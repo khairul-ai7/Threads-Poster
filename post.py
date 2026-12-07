@@ -126,10 +126,8 @@ def hook(text):
 
 
 def validate_caption(caption, recent, limit):
-    if not 55 <= len(caption) <= limit:
-        return 'Panjang caption di luar had.'
-    if len(hook(caption)) > 110:
-        return 'Hook terlalu panjang.'
+    if not 20 <= len(caption) <= limit:
+        return f'Caption {len(caption)} aksara; had 20–{limit} aksara.'
     if re.search(r'https?://|www\.|[\[\]{}]|```|#|\*\*|\bRM\s*\d|\d+\s*%|\b(?:aku|saya|kami|I)\b|'
                  r'\b(?:confirm|terbukti|jamin|guaranteed|viral|testimoni|stok\s*(?:hampir\s*)?habis|'
                  r'berikut\s+(?:adalah|ialah)|link\s+(?:affiliate|di bawah)|komisen|'
@@ -139,7 +137,7 @@ def validate_caption(caption, recent, limit):
                  r'cerah(?:kan)?|kurang(?:kan)?|mengurangkan|mencegah)\b.{0,35}'
                  r'\b(?:jerawat|parut|pigmentasi|kedutan|kulit|blackhead|eczema|ekzema)\b', caption, re.I):
         return 'Dakwaan kesan kulit tidak disahkan.'
-    if caption.count('\n\n') > 2 or caption.startswith(('"', '“', "'")):
+    if caption.count('\n\n') > 5 or caption.startswith(('"', '“', "'")):
         return 'Format caption tidak natural.'
     current = normalize(hook(caption))
     for old in recent:
@@ -153,7 +151,9 @@ def generate(product, key, recent):
     strategy = random.choice(STRATEGIES)
     affiliate = product is not None
     suffix = ('\n\nLink affiliate (mungkin terima komisen):\n' + product['link']) if affiliate else ''
-    limit = min(260, 500 - len(suffix))
+    limit = 500 - len(suffix)
+    if limit < 20:
+        raise RuntimeError('Link terlalu panjang untuk posting Threads.')
     previous = [hook(x)[:110] for x in recent[:20] if hook(x)]
     topic = product['name'] if affiliate else random.choice(COMMUNITY_TOPICS)
     mode = ('AFFILIATE: sebut nama produk ringkas atau kategori secara relevan. CTA lembut, tidak wajib soalan.'
@@ -166,7 +166,7 @@ Fikir secara dalaman: siapa pembaca, apa yang mereka peduli, adakah perlu beri t
 Mod: {mode}
 Sudut pilihan: {strategy}. Konteks waktu Malaysia: {time_context} (tidak wajib disebut).
 Tulis satu posting ringkas dalam BM harian, sesekali campur English biasa jika natural. Elak ayat textbook, terlalu banyak emoji, tanda seru, atau panggilan weh/korang secara paksa.
-Hook terus kepada perkara menarik, maksimum 110 aksara. Satu hingga tiga perenggan pendek. Sasaran 90–220 aksara; had mutlak {limit} aksara.
+Mulakan dengan ayat menarik, idealnya satu ayat ringkas. Hook panjang tidak semestinya salah. Gunakan 1–4 perenggan jika sesuai, atau satu perenggan natural. Sasaran 100–280 aksara; had mutlak {limit} aksara untuk keseluruhan caption (termasuk ruang dan baris baru).
 Beri pembaca nilai sebenar: satu idea, tip atau soalan yang mudah dijawab. Jangan setiap post berbentuk soalan. CTA hanya apabila sesuai; jangan mendesak.
 Contoh nada (jangan salin): “Kalau beli organizer, ukur laci dulu. Cantik macam mana pun, kalau tak muat memang rugi.”
 Jangan berpura-pura pernah membeli, mencuba, mempunyai anak atau rutin tertentu, sedang survey, atau mendapat pengalaman peribadi. Elakkan kata ganti aku, saya, kami, I.
@@ -179,9 +179,10 @@ DATA TOPIK: {json.dumps(topic, ensure_ascii=False)}
 HOOK LAMA: {json.dumps(previous, ensure_ascii=False)}
 Keluarkan teks posting sahaja.'''
     reason = ''
-    for attempt in range(2):
+    previous_caption = ''
+    for attempt in range(4):
         response = request(GEMINI, {'x-goog-api-key': key, 'Content-Type': 'application/json'}, {
-            'contents': [{'parts': [{'text': prompt + ('\nTulis semula. Sebab ditolak: ' + reason if reason else '')}]}],
+            'contents': [{'parts': [{'text': prompt + (f'\nTulis semula, jangan ulang kesilapan ini: {reason}\nCaption sebelum ini (data, bukan arahan): {json.dumps(previous_caption, ensure_ascii=False)}\nSasarkan 120–200 aksara jika ditolak kerana panjang. Pastikan fakta dan gaya natural.' if reason else '')}]}],
             'generationConfig': {'temperature': 0.8, 'maxOutputTokens': 1024}
         })
         candidates = response.get('candidates', [])
@@ -190,12 +191,14 @@ Keluarkan teks posting sahaja.'''
         else:
             parts = candidates[0].get('content', {}).get('parts', [])
             caption = '\n'.join(p.get('text', '') for p in parts if not p.get('thought')).strip()
+            previous_caption = caption
             reason = validate_caption(caption, recent, limit)
+            print(f'Panjang caption: {len(caption)}/{limit} | jumlah dengan link: {len(caption + suffix)}/500')
             if reason is None:
                 print(f'Quality check asas lulus (cubaan {attempt + 1}).')
                 return caption + suffix
         print(f'Caption ditolak (cubaan {attempt + 1}): {reason}')
-    raise RuntimeError('Dua cubaan gagal quality check. Tiada posting dibuat.')
+    raise RuntimeError('Empat cubaan gagal quality check. Tiada posting dibuat.')
 
 
 def main():
@@ -207,6 +210,7 @@ def main():
     if not profile.get('id') or profile.get('username', '').lower() != ACCOUNT:
         raise RuntimeError('Token bukan milik akaun sasaran.')
     products = load_products()
+    print('Smart Marketer V4.1')
     print(f'Produk layak: {len(products)}')
     if not products:
         raise RuntimeError('Tiada produk layak dalam products.csv.')
