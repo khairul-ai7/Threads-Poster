@@ -120,7 +120,7 @@ def run_learning():
     pending = list(pending_by_id.values())[-500:]
     state["pending_posts"] = pending
     analyzed = set(str(x) for x in state.get("analyzed_ids", []))
-    fresh = [item for item in pending if str(item.get("id")) not in analyzed]
+    fresh = [item for item in pending if str(item.get("id")) not in analyzed][:MAX_POSTS]
     save_state(state)
     print("Post baharu tersimpan:", len(fresh), "| inbox:", len(pending))
 
