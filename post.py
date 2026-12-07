@@ -292,7 +292,7 @@ def main():
         raise RuntimeError('Token bukan milik akaun sasaran.')
     products = load_products()
     print('Smart Marketer V5.0 — read-only insights + editorial')
-    preview = False
+    preview = os.getenv("DRY_RUN", "true").lower() == "true"
     print(f'Produk layak: {len(products)}')
     if not products:
         raise RuntimeError('Tiada produk layak dalam products.csv.')
