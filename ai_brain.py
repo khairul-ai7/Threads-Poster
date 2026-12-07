@@ -239,7 +239,9 @@ DATA PRODUK:
 {product_data}
 
 PERATURAN WAJIB:
-- Maksimum 500 aksara.
+- Tulis post yang SANGAT RINGKAS: sasarkan 1 ayat, maksimum 160 aksara.
+- Jika perlu, maksimum 2 ayat pendek. Jangan buat perenggan panjang.
+- Terus kepada isi; elakkan mukadimah, penerangan berulang dan ayat berbunga.
 - Jangan reka harga, rating, stok, jualan atau testimoni.
 - Jangan dakwa pernah membeli atau mencuba produk.
 - Jangan buat dakwaan kesihatan atau keberkesanan tanpa bukti.
