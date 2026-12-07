@@ -1,86 +1,134 @@
-"""Publish one random text post using the Threads API (Python 3.12, no pip)."""
-import json
+
 import os
-from pathlib import Path
+import json
 import random
-import re
-import sys
 import time
-from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode
-from urllib.request import Request, urlopen
+import sys
+import urllib.request
+import urllib.parse
+import urllib.error
+from pathlib import Path
 
 BASE_URL = "https://graph.threads.net/v1.0"
 
 
 def fail(message):
-    print(f"RALAT: {message}", file=sys.stderr)
-    raise SystemExit(1)
+    print(f"RALAT: {message}")
+    sys.exit(1)
 
 
-def redact(text, token):
-    # Retain the complete error body except for any echoed credential.
-    return text.replace(token, "[TOKEN DISOROK]") if token else text
+def api_post(endpoint, data, token):
+    url = f"{BASE_URL}/{endpoint}"
 
+    encoded_data = urllib.parse.urlencode(data).encode("utf-8")
 
-def api_post(path, fields, token):
-    request = Request(
-        f"{BASE_URL}/{path}",
-        data=urlencode(fields).encode("utf-8"),
+    request = urllib.request.Request(
+        url,
+        data=encoded_data,
         headers={
             "Authorization": f"Bearer {token}",
-            "Content-Type": "application/x-www-form-urlencoded; charset=utf-8",
-            "Accept": "application/json",
+            "Content-Type": "application/x-www-form-urlencoded"
         },
-        method="POST",
+        method="POST"
     )
+
     try:
-        with urlopen(request, timeout=60) as response:
-            status = response.status
-            body = response.read().decode("utf-8", errors="replace")
-    except HTTPError as error:
+        with urllib.request.urlopen(request, timeout=60) as response:
+            return json.loads(response.read().decode("utf-8"))
+
+    except urllib.error.HTTPError as error:
         body = error.read().decode("utf-8", errors="replace")
-        fail(f"API {path.rsplit('/', 1)[-1]} HTTP {error.code}\n{redact(body, token)}")
-    except (URLError, TimeoutError, OSError) as error:
-        fail(f"Sambungan API gagal: {redact(str(error), token)}")
-    try:
-        result = json.loads(body)
-    except json.JSONDecodeError:
-        fail(f"API HTTP {status}: respons bukan JSON\n{redact(body, token)}")
-    if not isinstance(result, dict) or "error" in result or not result.get("id"):
-        fail(f"API HTTP {status}: tiada ID berjaya\n{redact(body, token)}")
-    return result["id"]
+        body = body.replace(token, "***")
+        fail(f"HTTP {error.code}: {body}")
 
+    except urllib.error.URLError:
+        fail("Gagal menyambung ke Threads API.")
 
-def load_posts():
-    try:
-        raw = Path(__file__).with_name("posts.txt").read_text(encoding="utf-8-sig")
-    except (OSError, UnicodeError) as error:
-        fail(f"Tidak dapat membaca posts.txt: {error}")
-    posts = [part.strip() for part in re.split(r"(?m)^\s*---[ \t]*$", raw) if part.strip()]
-    if not posts:
-        fail("posts.txt kosong. Asingkan setiap post dengan --- pada baris sendiri.")
-    for index, post in enumerate(posts, 1):
-        # Conservative limit: count UTF-16 units as well as Python characters.
-        if len(post.encode("utf-16-le")) // 2 > 500:
-            fail(f"Post #{index} melebihi had 500 aksara. Pendekkan dalam posts.txt.")
-    return posts
+    except Exception as error:
+        fail(str(error).replace(token, "***"))
 
 
 def main():
     token = os.environ.get("THREADS_TOKEN", "").strip()
     user_id = os.environ.get("THREADS_USER_ID", "").strip()
-    if not re.fullmatch(r"[0-9]+", user_id):
-        fail("THREADS_USER_ID mesti nombor sahaja. Semak GitHub Actions Secrets.")
-    if not token.startswith("THAA") or len(token) <= 4 or any(c.isspace() or c in '\"\'{}' for c in token):
-        fail("THREADS_TOKEN mesti token penuh bermula THAA, tanpa Bearer, petikan atau JSON.")
-    text = random.choice(load_posts())
-    print("Mencipta container Threads...")
-    creation_id = api_post(f"{user_id}/threads", {"media_type": "TEXT", "text": text}, token)
-    print("Container berjaya. Menunggu 10 saat...")
+
+    # Semak token tanpa mengehadkan awalan
+    if not token:
+        fail("THREADS_TOKEN belum dimasukkan.")
+
+    if any(c.isspace() or c in "\"'{}" for c in token):
+        fail("THREADS_TOKEN tidak sah. Masukkan token sahaja tanpa Bearer, petikan atau JSON.")
+
+    # Semak User ID
+    if not user_id or not user_id.isascii() or not user_id.isdigit():
+        fail("THREADS_USER_ID mesti mengandungi nombor sahaja.")
+
+    print("Semakan GitHub Secrets berjaya.")
+
+    # Baca database posting
+    file_path = Path(__file__).resolve().parent / "posts.txt"
+
+    if not file_path.exists():
+        fail("Fail posts.txt tidak dijumpai.")
+
+    content = file_path.read_text(encoding="utf-8-sig")
+
+    posts = [
+        post.strip()
+        for post in content.split("---")
+        if post.strip() and len(post.strip()) <= 500
+    ]
+
+    if not posts:
+        fail("Tiada posting sah dalam posts.txt. Had maksimum 500 aksara.")
+
+    # Pilih posting secara rawak
+    post_text = random.choice(posts)
+
+    print("Posting dipilih.")
+    print(f"Jumlah aksara: {len(post_text)}")
+    print("Mencipta Threads container...")
+
+    # Langkah 1: Create container
+    result = api_post(
+        f"{user_id}/threads",
+        {
+            "media_type": "TEXT",
+            "text": post_text
+        },
+        token
+    )
+
+    creation_id = result.get("id")
+
+    if not creation_id:
+        fail("Threads API tidak memberikan creation ID.")
+
+    print("Container berjaya dicipta.")
+    print("Menunggu 10 saat...")
+
     time.sleep(10)
-    post_id = api_post(f"{user_id}/threads_publish", {"creation_id": creation_id}, token)
-    print(f"BERJAYA: Post diterbitkan. ID: {post_id}")
+
+    # Langkah 2: Publish
+    print("Menerbitkan posting...")
+
+    published = api_post(
+        f"{user_id}/threads_publish",
+        {
+            "creation_id": creation_id
+        },
+        token
+    )
+
+    post_id = published.get("id")
+
+    if not post_id:
+        fail("Posting gagal diterbitkan.")
+
+    print("==============================")
+    print("BERJAYA: Posting diterbitkan!")
+    print(f"Post ID: {post_id}")
+    print("==============================")
 
 
 if __name__ == "__main__":
