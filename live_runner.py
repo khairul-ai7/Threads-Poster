@@ -12,8 +12,8 @@ RUN_ID = os.getenv("GITHUB_RUN_ID", "local")
 STAGE = os.getenv("LIVE_STAGE", "worker")
 ROOT = Path(__file__).resolve().parent
 SECRET_PATTERNS = [
-    (re.compile(r"(?i)(access_token|api[_-]?key|authorization|bearer)\\s*[:=]\\s*[^\\s,;]+"), r"\\1=[REDACTED]"),
-    (re.compile(r"\\b(?:sk-[A-Za-z0-9_-]{16,}|AIza[A-Za-z0-9_-]{20,})\\b"), "[REDACTED_KEY]"),
+    (re.compile(r"(?i)(access_token|api[_-]?key|authorization|bearer)\s*[:=]\s*[^\s,;]+"), r"\1=[REDACTED]"),
+    (re.compile(r"\b(?:sk-[A-Za-z0-9_-]{16,}|AIza[A-Za-z0-9_-]{20,})\b"), "[REDACTED_KEY]"),
 ]
 
 def safe_message(line: str) -> str:
@@ -80,7 +80,7 @@ def main() -> int:
         bufsize=1, encoding="utf-8", errors="replace")
     assert process.stdout is not None
     for raw in process.stdout:
-        line = raw.rstrip("\\r\\n")
+        line = raw.rstrip("\r\n")
         print(line, flush=True)
         lowered = line.lower()
         level = "error" if any(word in lowered for word in ("traceback", "[error]", "::error::", "fatal")) else "info"
