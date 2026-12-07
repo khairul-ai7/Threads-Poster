@@ -90,13 +90,13 @@ def run():
     found = {}
     own_username = os.environ.get("THREADS_USERNAME", "qalesyanawra").strip().lstrip("@").lower()
 
-    # Carian komuniti lebih jarang untuk jimat kuota Threads API.
+    # Carian affiliate dibuat setiap 2 jam untuk ujian intensif.
     search_due = True
     last_search = state.get("last_search_at")
     if last_search:
         try:
             previous = datetime.fromisoformat(str(last_search))
-            if now - previous < timedelta(hours=12):
+            if now - previous < timedelta(hours=2):
                 search_due = False
         except ValueError:
             pass
@@ -159,20 +159,27 @@ def run():
         budget = json.loads(budget_file.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         budget = {}
-    if budget.get("last_gemini_date") == now.date().isoformat():
-        print("Had jimat kredit: Gemini sudah digunakan hari ini. Sampel affiliate disimpan.")
+    budget_date = now.date().isoformat()
+    calls_by_module = budget.get("calls_by_module", {}) if budget.get("date") == budget_date else {}
+    if not isinstance(calls_by_module, dict):
+        calls_by_module = {}
+    module_calls = int(calls_by_module.get("affiliate_learning.py", 0) or 0)
+    if module_calls >= 3:
+        print("Had pembelajaran affiliate dicapai: 3 analisis Gemini hari ini. Sampel disimpan.")
         return
     if not fresh:
         memory.log("affiliate_community_learning", "no_new_posts", f"results={len(found)}")
         print("Tiada post baharu untuk dianalisis.")
         return
 
-    # Reserve the shared daily Gemini allowance BEFORE the request.
-    # Failed or malformed responses still consume today's one-call limit.
+    # Reserve this module's daily allowance BEFORE the request.
+    # Failed or malformed responses still consume one of its three daily calls.
+    calls_by_module["affiliate_learning.py"] = module_calls + 1
     budget_file.write_text(json.dumps({
-        "last_gemini_date": now.date().isoformat(),
+        "date": budget_date,
+        "calls_by_module": calls_by_module,
+        "calls_today": sum(int(v or 0) for v in calls_by_module.values()),
         "last_module": "affiliate_learning.py",
-        "calls_today": 1,
         "status": "reserved"
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -244,7 +251,7 @@ POST:
     memory.log("affiliate_community_learning", "completed",
                f"analyzed={len(fresh)}; gemini_calls=1")
     print(json.dumps(session, ensure_ascii=False, indent=2))
-    print("Selesai: satu analisis Gemini; tiada komen, follow atau post dihantar.")
+    print("Analisis affiliate Gemini hari ini:", module_calls + 1, "/ 3; tiada komen, follow atau post dihantar.")
 
 
 if __name__ == "__main__":
