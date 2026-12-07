@@ -1,0 +1,102 @@
+[
+  {
+    "generated_at": "2026-12-07T22:27:24+08:00",
+    "date": "2026-12-07",
+    "posting": {
+      "published_affiliate": 4,
+      "published_community": 3,
+      "preview_affiliate": 9,
+      "preview_community": 3
+    },
+    "engagement": {
+      "public_posts_reviewed": 11,
+      "status_counts": {
+        "reviewed": 6,
+        "suggestion_ready": 2,
+        "published": 3
+      },
+      "own_comments_handled": 22
+    },
+    "learning": {
+      "topics_recorded": 4,
+      "successful_hooks": 4,
+      "performance_records": 25,
+      "qualified_posts_for_learning": 4,
+      "owned_post_metrics_totals": {
+        "views": 869,
+        "likes": 27,
+        "replies": 31,
+        "reposts": 1,
+        "quotes": 0,
+        "shares": 0
+      },
+      "top_posts": [
+        {
+          "post_id": "18379752301214814",
+          "category": "affiliate",
+          "hook": "Patutlah sekeliling lif wangi semacam je pagi ni, rupa-rupanya ramai dah tukar ke EDP paling laris 2025 ni pada harga RM14.36.",
+          "views": 1,
+          "likes": 0,
+          "replies": 1,
+          "reposts": 0,
+          "weighted_engagements": 2,
+          "engagement_rate": 2.0
+        },
+        {
+          "post_id": "18087918155411682",
+          "category": "unknown",
+          "hook": "Set Mandian Aromaterapi",
+          "views": 8,
+          "likes": 0,
+          "replies": 0,
+          "reposts": 1,
+          "weighted_engagements": 2,
+          "engagement_rate": 0.25
+        },
+        {
+          "post_id": "17924383368222882",
+          "category": "unknown",
+          "hook": "Kenapa saya post langsung tak ada view??",
+          "views": 511,
+          "likes": 23,
+          "replies": 24,
+          "reposts": 0,
+          "weighted_engagements": 71,
+          "engagement_rate": 0.13894324853228962
+        },
+        {
+          "post_id": "17975526825194108",
+          "category": "unknown",
+          "hook": "🔥 GXBank tengah bagi reward sehingga RM225! Rugi kalau tak tahu!",
+          "views": 30,
+          "likes": 0,
+          "replies": 2,
+          "reposts": 0,
+          "weighted_engagements": 4,
+          "engagement_rate": 0.13333333333333333
+        },
+        {
+          "post_id": "17965009341237070",
+          "category": "unknown",
+          "hook": "Nanti bila korang dah famous, jangan lupa aku yang ajak mutual masa follower kita ciput ni 😂🤝",
+          "views": 67,
+          "likes": 2,
+          "replies": 2,
+          "reposts": 0,
+          "weighted_engagements": 6,
+          "engagement_rate": 0.08955223880597014
+        }
+      ],
+      "lessons": [
+        "Utamakan pembukaan yang ringkas dan jelas; post terbaik setakat ini mencatat kadar engagement berwajaran 13.9% daripada 511 views.",
+        "Kategori unknown mempunyai lebih banyak post yang melepasi ambang prestasi dalam sampel semasa."
+      ]
+    },
+    "notes": [
+      "Preview bukan posting sebenar.",
+      "Metrik hanya berdasarkan data yang berjaya direkod.",
+      "Data kosong tidak bermaksud prestasi sifar.",
+      "Pembelajaran hanya menggunakan post akaun sendiri."
+    ]
+  }
+]

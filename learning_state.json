@@ -37,6 +37,44 @@
         "Meletakkan pautan luar tanpa konteks atau penerangan kegunaan produk"
       ],
       "created_at": "2026-12-07T21:57:51+08:00"
+    },
+    {
+      "generated_at": "2026-12-07T22:27:24+08:00",
+      "source": "own_threads_insights",
+      "hook_patterns": [
+        {
+          "category": "unknown",
+          "hook_reference": "Kenapa saya post langsung tak ada view??",
+          "views": 511,
+          "engagement_rate": 0.13894
+        },
+        {
+          "category": "unknown",
+          "hook_reference": "🔥 GXBank tengah bagi reward sehingga RM225! Rugi kalau tak tahu!",
+          "views": 30,
+          "engagement_rate": 0.13333
+        },
+        {
+          "category": "unknown",
+          "hook_reference": "Nanti bila korang dah famous, jangan lupa aku yang ajak mutual masa follower kita ciput ni 😂🤝",
+          "views": 67,
+          "engagement_rate": 0.08955
+        },
+        {
+          "category": "unknown",
+          "hook_reference": "Bila dah cuba-cuba jadi developer, kena siapkan juga, walaupun pening kepala.. #app #developer",
+          "views": 95,
+          "engagement_rate": 0.04211
+        }
+      ],
+      "lessons": [
+        "Utamakan pembukaan yang ringkas dan jelas; post terbaik setakat ini mencatat kadar engagement berwajaran 13.9% daripada 511 views.",
+        "Kategori unknown mempunyai lebih banyak post yang melepasi ambang prestasi dalam sampel semasa."
+      ],
+      "formats": [],
+      "themes": [],
+      "qualified_posts": 4,
+      "measured_posts": 25
     }
   ],
   "analyzed_ids": [
