@@ -88,6 +88,7 @@ def run():
     state = load_state()
     analyzed = set(str(x) for x in state.get("analyzed_ids", []))
     found = {}
+    own_username = os.environ.get("THREADS_USERNAME", "qalesyanawra").strip().lstrip("@").lower()
 
     # Carian komuniti lebih jarang untuk jimat kuota Threads API.
     search_due = True
@@ -116,6 +117,11 @@ def run():
             body = str(post.get("text") or "").strip()
             author = str(post.get("username") or "").strip()
             if not pid or len(body) < 35 or not author or post.get("is_reply") is True:
+                continue
+            # Affiliate discovery must learn from other public creators,
+            # not count this account's own affiliate posts as community finds.
+            if author.lstrip("@").lower() == own_username:
+                print(f"[SKIP] Post sendiri @{author}; bukan sampel komuniti.")
                 continue
             if pid not in found:
                 found[pid] = {
