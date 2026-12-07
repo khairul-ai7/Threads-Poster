@@ -100,8 +100,8 @@ jobs:
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
           THREADS_USERNAME: qalesyanawra
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          DRY_RUN: "${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}"
-          ENABLE_AUTO_POST: "${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run) }}"
+          DRY_RUN: "true"
+          ENABLE_AUTO_POST: "false"
           ENABLE_PUBLIC_COMMENTS: "false"
           ENABLE_OWN_REPLIES: "false"
           GEMINI_RETRIES: "3"
@@ -120,7 +120,7 @@ jobs:
           THREADS_KEYWORDS: Malaysia,kerja,gajet,keluarga,beli online
           DRY_RUN: "${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}"
           ENABLE_AUTO_POST: "false"
-          ENABLE_PUBLIC_COMMENTS: "${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run) }}"
+          ENABLE_PUBLIC_COMMENTS: "false"
           ENABLE_OWN_REPLIES: "false"
           MAX_PUBLIC_COMMENTS_PER_RUN: "1"
           GEMINI_RETRIES: "3"
@@ -137,7 +137,7 @@ jobs:
           DRY_RUN: "${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}"
           ENABLE_AUTO_POST: "false"
           ENABLE_PUBLIC_COMMENTS: "false"
-          ENABLE_OWN_REPLIES: "${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run) }}"
+          ENABLE_OWN_REPLIES: "false"
           MAX_OWN_REPLIES_PER_RUN: "2"
           GEMINI_RETRIES: "3"
           GEMINI_TIMEOUT: "120"
