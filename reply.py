@@ -13,7 +13,7 @@ from ai_brain import AIBrain, GeminiError
 from memory import memory
 
 
-STATE_FILE = settings.own_reply_state_file
+STATE_FILE = Path(settings.own_reply_state_file)
 SUGGESTION_FILE = Path("own_reply_suggestions.json")
 
 DRY_RUN = settings.dry_run
@@ -51,7 +51,9 @@ def save_json(path, data):
 
 def load_state():
     try:
-        data = json.loads(STATE_FILE.read_text(encoding="utf-8"))
+        data = json.loads(
+            STATE_FILE.read_text(encoding="utf-8")
+        )
     except (OSError, json.JSONDecodeError):
         data = {}
 
@@ -188,12 +190,10 @@ def run_replies():
                 },
             )
 
-            print(
-                json.dumps(
-                    suggestions[reply_id],
-                    ensure_ascii=False,
-                )
-            )
+            print(json.dumps(
+                suggestions[reply_id],
+                ensure_ascii=False,
+            ))
 
             if ENABLE_OWN_REPLIES and not DRY_RUN:
                 print(
