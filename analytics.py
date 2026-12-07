@@ -93,12 +93,18 @@ def build_learning(performance, own_posts):
         rate = score / views if views > 0 else None
         own = post_by_id.get(str(item.get("id")), {})
         hook = str(item.get("hook") or "").strip()
-        category = str(item.get("category") or own.get("mode") or "unknown")
-        topic = str(own.get("topic") or "")
+        category = str(item.get("category") or "").strip().lower()
+        if category not in {"affiliate", "community"}:
+            category = str(own.get("mode") or "unknown")
+        topic = str(item.get("topic") or own.get("topic") or "")
         if not hook:
             hook = str(own.get("text") or "").splitlines()[0][:200]
 
-        posted_at = own.get("created_at") or own.get("time")
+        posted_at = (
+            item.get("created_at")
+            or own.get("created_at")
+            or own.get("time")
+        )
         posting_hour = None
         if posted_at:
             try:
