@@ -298,6 +298,7 @@ def summarise(
     learning_state["sessions"] = sessions[-MAX_SESSIONS:]
     write_json(LEARNING_FILE, learning_state)
 
+    # Report only qualified posts; do not rank tiny samples with inflated rates.
     top_posts = [
         {
             "post_id": row["id"],
@@ -310,7 +311,7 @@ def summarise(
             "weighted_engagements": row["weighted_engagements"],
             "engagement_rate": row["engagement_rate"],
         }
-        for row in measured[:5]
+        for row in learning["top_posts"]
     ]
 
     report = {
