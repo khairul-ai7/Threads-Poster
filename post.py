@@ -517,10 +517,10 @@ def build_context(mode, recent):
         "writing_strategy": random.choice(STRATEGIES),
         "previous_hooks_to_avoid": previous_hooks,
         "successful_hooks_from_own_memory": successful_hooks[:10],
-        "public_learning_patterns": latest_learning.get("hook_patterns", [])[:8],
-        "public_learning_lessons": latest_learning.get("lessons", [])[:8],
-        "public_learning_formats": latest_learning.get("formats", [])[:8],
-        "public_learning_themes": latest_learning.get("themes", [])[:8],
+        "own_learning_patterns": latest_learning.get("hook_patterns", [])[:8],
+        "own_learning_lessons": latest_learning.get("lessons", [])[:8],
+        "own_learning_formats": latest_learning.get("formats", [])[:8],
+        "own_learning_themes": latest_learning.get("themes", [])[:8],
         "best_performing_own_posts": top_posts,
         "time_in_malaysia": now_local().strftime(
             "%A, %d %B %Y, %I:%M %p"
