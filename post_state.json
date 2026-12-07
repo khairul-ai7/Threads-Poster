@@ -5,12 +5,13 @@
     "community": 0
   },
   "preview": {
-    "affiliate": 1,
+    "affiliate": 2,
     "community": 1
   },
   "used_products": {
     "affiliate": [
-      "https://s.shopee.com.my/1154Emt3bw"
+      "https://s.shopee.com.my/1154Emt3bw",
+      "https://s.shopee.com.my/30q8cadGJe"
     ],
     "community": []
   }
