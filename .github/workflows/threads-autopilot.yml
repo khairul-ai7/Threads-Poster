@@ -127,11 +127,11 @@ jobs:
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
           THREADS_USERNAME: qalesyanawra
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          DRY_RUN: "true"
+          DRY_RUN: "false"
           ENABLE_AUTO_POST: "false"
           ENABLE_PUBLIC_COMMENTS: "false"
-          ENABLE_OWN_REPLIES: "false"
-          MAX_OWN_REPLIES_PER_RUN: "5"
+          ENABLE_OWN_REPLIES: "true"
+          MAX_OWN_REPLIES_PER_RUN: "2"
           GEMINI_RETRIES: "3"
           GEMINI_TIMEOUT: "120"
         run: python reply.py
