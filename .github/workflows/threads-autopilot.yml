@@ -32,6 +32,26 @@ jobs:
       - name: Install requirements
         run: pip install -r requirements.txt
 
+      - name: Verify Threads Account
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+        run: |
+          python - <<'PY'
+          import os, json, urllib.request, urllib.parse
+
+          token = os.environ["THREADS_TOKEN"]
+          url = "https://graph.threads.net/v1.0/me?" + urllib.parse.urlencode({
+              "fields": "id,username",
+              "access_token": token
+          })
+
+          with urllib.request.urlopen(url, timeout=30) as r:
+              data = json.loads(r.read())
+
+          print("Threads ID:", data.get("id"))
+          print("Username:", data.get("username"))
+          PY
+
       - name: Run AI post generator
         env:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
