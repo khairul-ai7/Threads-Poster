@@ -276,12 +276,13 @@ class ThreadsAPI:
 
         return post_id
 
-    def create_reply(self, post_id, text):
-        post_id = str(post_id or "").strip()
+    def create_reply(self, reply_to_id, text):
+        """Publish a reply directly to the supplied post or comment ID."""
+        reply_to_id = str(reply_to_id or "").strip()
         text = (text or "").strip()
 
-        if not post_id or not text:
-            raise ValueError("ID post dan teks balasan diperlukan.")
+        if not reply_to_id or not text:
+            raise ValueError("ID sasaran balasan dan teks diperlukan.")
 
         if len(text) > 500:
             raise ValueError("Balasan melebihi had 500 aksara.")
@@ -292,7 +293,7 @@ class ThreadsAPI:
             {
                 "media_type": "TEXT",
                 "text": text,
-                "reply_to_id": post_id,
+                "reply_to_id": reply_to_id,
             }
         )
 

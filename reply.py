@@ -181,15 +181,16 @@ def run_replies():
 
             if live_replying:
                 try:
-                    published = api.create_reply(post_id, suggestion)
+                    published = api.create_reply(reply_id, suggestion)
                     record["status"] = "published"
                     record["published_reply_id"] = str(
                         published.get("id") or ""
                     )
                     sent += 1
                     print(
-                        f"[LIVE] Balasan berjaya dihantar kepada "
-                        f"komen @{author} pada post {post_id}."
+                        f"[LIVE] Balasan berjaya dihantar terus kepada "
+                        f"komen @{author} (comment ID: {reply_id}) " 
+                        f"pada post {post_id}."
                     )
                 except (ThreadsAPIError, ValueError) as exc:
                     record["status"] = "send_failed_no_retry"
