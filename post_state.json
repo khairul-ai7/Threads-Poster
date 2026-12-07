@@ -1,7 +1,7 @@
 {
   "date": "2026-12-08",
   "published": {
-    "affiliate": 2,
+    "affiliate": 3,
     "community": 2
   },
   "preview": {
@@ -11,7 +11,8 @@
   "used_products": {
     "affiliate": [
       "https://s.shopee.com.my/3qPFcG4t4c",
-      "https://s.shopee.com.my/30q8cadGJe"
+      "https://s.shopee.com.my/30q8cadGJe",
+      "https://s.shopee.com.my/4qHmo0U2XH"
     ],
     "community": []
   },
@@ -19,6 +20,7 @@
     "17886205872631116",
     "18120404465083137",
     "17968542105203293",
-    "17926035306452109"
+    "17926035306452109",
+    "18104855270541653"
   ]
 }

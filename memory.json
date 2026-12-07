@@ -1,7 +1,7 @@
 {
   "version": 2,
   "created_at": "2026-12-07T18:12:48+08:00",
-  "updated_at": "2026-12-08T05:54:57+08:00",
+  "updated_at": "2026-12-08T05:58:15+08:00",
   "posts": [
     {
       "id": "18120269234115840",
@@ -122,6 +122,16 @@
       "status": "published",
       "product_id": null,
       "created_at": "2026-12-08T05:54:11+08:00"
+    },
+    {
+      "id": "18104855270541653",
+      "time": "2026-12-08T05:57:29+08:00",
+      "mode": "affiliate",
+      "topic": "urusan peniaga online",
+      "text": "Siapa dekat sini yang setiap petang wajib luang masa bungkus parcel order customer?\n\nDapatkan Disini: https://s.shopee.com.my/4qHmo0U2XH\n\n#CourierBag #ParcelBag #PlasticBag",
+      "status": "published",
+      "product_id": "5745472646",
+      "created_at": "2026-12-08T05:57:29+08:00"
     }
   ],
   "discovered_posts": [
@@ -754,6 +764,24 @@
       "status": "completed",
       "details": "generated=2; skipped=1; failed=0; processed=2",
       "time": "2026-12-08T05:54:47+08:00"
+    },
+    {
+      "action": "post_publish",
+      "status": "success",
+      "details": "mode=affiliate; post_id=18104855270541653; topic=urusan peniaga online",
+      "time": "2026-12-08T05:57:29+08:00"
+    },
+    {
+      "action": "public_post_discovery",
+      "status": "completed",
+      "details": "keywords=5; candidates=0; suggestions=0; skipped=0; failed=0",
+      "time": "2026-12-08T05:57:39+08:00"
+    },
+    {
+      "action": "own_reply_review",
+      "status": "completed",
+      "details": "generated=2; skipped=0; failed=0; processed=2",
+      "time": "2026-12-08T05:57:52+08:00"
     }
   ],
   "performance": [
@@ -771,7 +799,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": null,
-      "updated_at": "2026-12-08T05:54:53+08:00",
+      "updated_at": "2026-12-08T05:58:11+08:00",
       "topic": "Pilihan praktikal untuk kegunaan harian",
       "created_at": "2026-12-07T22:18:11+08:00"
     },
@@ -789,7 +817,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.3333333333333333,
-      "updated_at": "2026-12-08T05:54:53+08:00",
+      "updated_at": "2026-12-08T05:58:11+08:00",
       "topic": "",
       "created_at": "2026-12-07T14:14:42+0000"
     },
@@ -807,7 +835,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.6666666666666666,
-      "updated_at": "2026-12-08T05:54:53+08:00",
+      "updated_at": "2026-12-08T05:58:11+08:00",
       "topic": "PERFUME WANITA EDP (PALING LARIS 2025)",
       "created_at": "2026-12-07T21:59:37+08:00"
     },
@@ -825,7 +853,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-08T05:54:54+08:00",
+      "updated_at": "2026-12-08T05:58:11+08:00",
       "topic": "Montigo Ace Bottle Mega (950ml/32oz) - Durable Stainless Steel, Temperature Retention, Leakproof",
       "created_at": "2026-12-07T21:40:04+08:00"
     },
@@ -843,7 +871,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-08T05:54:54+08:00",
+      "updated_at": "2026-12-08T05:58:12+08:00",
       "topic": "Bajet membeli-belah keluarga",
       "created_at": "2026-12-07T21:29:43+08:00"
     },
@@ -861,7 +889,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-08T05:54:54+08:00",
+      "updated_at": "2026-12-08T05:58:12+08:00",
       "topic": "",
       "created_at": "2026-12-07T04:47:01+0000"
     },
@@ -879,7 +907,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": null,
-      "updated_at": "2026-12-08T05:54:54+08:00",
+      "updated_at": "2026-12-08T05:58:12+08:00",
       "topic": "",
       "created_at": "2026-12-07T03:54:54+0000"
     },
@@ -897,7 +925,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-08T05:54:54+08:00",
+      "updated_at": "2026-12-08T05:58:12+08:00",
       "topic": "",
       "created_at": "2026-12-07T00:32:57+0000"
     },
@@ -915,7 +943,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 0.13333333333333333,
-      "updated_at": "2026-12-08T05:54:55+08:00",
+      "updated_at": "2026-12-08T05:58:13+08:00",
       "topic": "",
       "created_at": "2026-12-02T16:14:38+0000"
     },
@@ -933,7 +961,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-08T05:54:55+08:00",
+      "updated_at": "2026-12-08T05:58:13+08:00",
       "topic": "",
       "created_at": "2026-11-21T16:03:08+0000"
     },
@@ -951,7 +979,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-08T05:54:55+08:00",
+      "updated_at": "2026-12-08T05:58:13+08:00",
       "topic": "",
       "created_at": "2026-11-01T05:09:17+0000"
     },
@@ -969,7 +997,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-08T05:54:55+08:00",
+      "updated_at": "2026-12-08T05:58:13+08:00",
       "topic": "",
       "created_at": "2026-11-01T02:45:58+0000"
     },
@@ -987,7 +1015,7 @@
       },
       "weighted_engagements": 71,
       "engagement_rate": 0.13894324853228962,
-      "updated_at": "2026-12-08T05:54:56+08:00",
+      "updated_at": "2026-12-08T05:58:13+08:00",
       "topic": "",
       "created_at": "2026-11-01T02:10:55+0000"
     },
@@ -1005,7 +1033,7 @@
       },
       "weighted_engagements": 6,
       "engagement_rate": 0.08955223880597014,
-      "updated_at": "2026-12-08T05:54:56+08:00",
+      "updated_at": "2026-12-08T05:58:14+08:00",
       "topic": "",
       "created_at": "2026-11-01T02:00:11+0000"
     },
@@ -1023,7 +1051,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-08T05:54:56+08:00",
+      "updated_at": "2026-12-08T05:58:14+08:00",
       "topic": "",
       "created_at": "2026-11-01T01:30:02+0000"
     },
@@ -1041,7 +1069,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-08T05:54:56+08:00",
+      "updated_at": "2026-12-08T05:58:14+08:00",
       "topic": "",
       "created_at": "2026-11-01T01:14:00+0000"
     },
@@ -1059,7 +1087,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-08T05:54:57+08:00",
+      "updated_at": "2026-12-08T05:58:14+08:00",
       "topic": "",
       "created_at": "2026-07-09T20:38:07+0000"
     },
@@ -1077,7 +1105,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-08T05:54:57+08:00",
+      "updated_at": "2026-12-08T05:58:14+08:00",
       "topic": "",
       "created_at": "2026-07-09T20:29:43+0000"
     },
@@ -1095,7 +1123,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-08T05:54:57+08:00",
+      "updated_at": "2026-12-08T05:58:15+08:00",
       "topic": "",
       "created_at": "2026-07-09T20:25:14+0000"
     },
@@ -1223,7 +1251,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 2.0,
-      "updated_at": "2026-12-08T05:54:53+08:00"
+      "updated_at": "2026-12-08T05:58:10+08:00"
     },
     {
       "id": "17886205872631116",
@@ -1241,7 +1269,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 1.0,
-      "updated_at": "2026-12-08T05:54:52+08:00"
+      "updated_at": "2026-12-08T05:58:10+08:00"
     },
     {
       "id": "18120404465083137",
@@ -1259,7 +1287,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.5,
-      "updated_at": "2026-12-08T05:54:52+08:00"
+      "updated_at": "2026-12-08T05:58:10+08:00"
     },
     {
       "id": "17968542105203293",
@@ -1277,7 +1305,7 @@
       },
       "weighted_engagements": 3,
       "engagement_rate": 1.0,
-      "updated_at": "2026-12-08T05:54:52+08:00"
+      "updated_at": "2026-12-08T05:58:10+08:00"
     },
     {
       "id": "17926035306452109",
@@ -1295,7 +1323,25 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": null,
-      "updated_at": "2026-12-08T05:54:52+08:00"
+      "updated_at": "2026-12-08T05:58:09+08:00"
+    },
+    {
+      "id": "18104855270541653",
+      "category": "affiliate",
+      "hook": "Siapa dekat sini yang setiap petang wajib luang masa bungkus parcel order customer?",
+      "topic": "urusan peniaga online",
+      "created_at": "2026-12-08T05:57:29+08:00",
+      "metrics": {
+        "views": 0,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 0,
+      "engagement_rate": null,
+      "updated_at": "2026-12-08T05:58:09+08:00"
     }
   ],
   "learning": {
@@ -1304,25 +1350,25 @@
         "hook": "Kenapa saya post langsung tak ada view??",
         "score": 0.13894324853228962,
         "category": "community",
-        "time": "2026-12-08T05:55:01+08:00"
+        "time": "2026-12-08T05:58:28+08:00"
       },
       {
         "hook": "🔥 GXBank tengah bagi reward sehingga RM225! Rugi kalau tak tahu!",
         "score": 0.13333333333333333,
         "category": "community",
-        "time": "2026-12-08T05:55:01+08:00"
+        "time": "2026-12-08T05:58:28+08:00"
       },
       {
         "hook": "Nanti bila korang dah famous, jangan lupa aku yang ajak mutual masa follower kita ciput ni 😂🤝",
         "score": 0.08955223880597014,
         "category": "community",
-        "time": "2026-12-08T05:55:01+08:00"
+        "time": "2026-12-08T05:58:28+08:00"
       },
       {
         "hook": "Bila dah cuba-cuba jadi developer, kena siapkan juga, walaupun pening kepala.. #app #developer",
         "score": 0.042105263157894736,
         "category": "community",
-        "time": "2026-12-08T05:55:01+08:00"
+        "time": "2026-12-08T05:58:28+08:00"
       }
     ],
     "topic_scores": {},
