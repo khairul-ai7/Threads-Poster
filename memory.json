@@ -1,7 +1,7 @@
 {
   "version": 2,
   "created_at": "2026-12-07T18:12:48+08:00",
-  "updated_at": "2026-12-07T22:31:51+08:00",
+  "updated_at": "2026-12-07T22:35:26+08:00",
   "posts": [
     {
       "id": "18120269234115840",
@@ -127,6 +127,15 @@
       "time": "2026-12-07T22:31:31+08:00",
       "author": "qalesyanawra",
       "permalink": "https://www.threads.com/@qalesyanawra/post/DgpoCdtkW68",
+      "keywords": [
+        "Malaysia"
+      ]
+    },
+    {
+      "id": "18028647266937913",
+      "time": "2026-12-07T22:35:10+08:00",
+      "author": "qalesyanawra",
+      "permalink": "https://www.threads.com/@qalesyanawra/post/DgpnpT9HA_t",
       "keywords": [
         "Malaysia"
       ]
@@ -448,6 +457,18 @@
       "status": "completed",
       "details": "generated=0; skipped=0; failed=0; processed=0",
       "time": "2026-12-07T22:31:41+08:00"
+    },
+    {
+      "action": "public_post_discovery",
+      "status": "completed",
+      "details": "keywords=5; candidates=1; suggestions=1; skipped=0; failed=0",
+      "time": "2026-12-07T22:35:10+08:00"
+    },
+    {
+      "action": "own_reply_review",
+      "status": "completed",
+      "details": "generated=0; skipped=0; failed=0; processed=0",
+      "time": "2026-12-07T22:35:17+08:00"
     }
   ],
   "performance": [
@@ -465,7 +486,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": null,
-      "updated_at": "2026-12-07T22:31:41+08:00"
+      "updated_at": "2026-12-07T22:35:18+08:00"
     },
     {
       "id": "18028647266937913",
@@ -481,7 +502,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": null,
-      "updated_at": "2026-12-07T22:31:42+08:00"
+      "updated_at": "2026-12-07T22:35:18+08:00"
     },
     {
       "id": "18379752301214814",
@@ -497,7 +518,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 2.0,
-      "updated_at": "2026-12-07T22:31:42+08:00"
+      "updated_at": "2026-12-07T22:35:19+08:00"
     },
     {
       "id": "18018266603764410",
@@ -513,7 +534,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-07T22:31:43+08:00"
+      "updated_at": "2026-12-07T22:35:19+08:00"
     },
     {
       "id": "18114595838227949",
@@ -529,7 +550,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-07T22:31:43+08:00"
+      "updated_at": "2026-12-07T22:35:19+08:00"
     },
     {
       "id": "17874714237659284",
@@ -545,7 +566,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-07T22:31:43+08:00"
+      "updated_at": "2026-12-07T22:35:20+08:00"
     },
     {
       "id": "17969650260212982",
@@ -561,7 +582,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": null,
-      "updated_at": "2026-12-07T22:31:44+08:00"
+      "updated_at": "2026-12-07T22:35:20+08:00"
     },
     {
       "id": "18362076304172749",
@@ -577,7 +598,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-07T22:31:44+08:00"
+      "updated_at": "2026-12-07T22:35:20+08:00"
     },
     {
       "id": "17975526825194108",
@@ -593,7 +614,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 0.13333333333333333,
-      "updated_at": "2026-12-07T22:31:45+08:00"
+      "updated_at": "2026-12-07T22:35:21+08:00"
     },
     {
       "id": "17886393735626988",
@@ -609,7 +630,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-07T22:31:45+08:00"
+      "updated_at": "2026-12-07T22:35:21+08:00"
     },
     {
       "id": "18033485951857358",
@@ -625,7 +646,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-07T22:31:46+08:00"
+      "updated_at": "2026-12-07T22:35:21+08:00"
     },
     {
       "id": "17975404113160327",
@@ -641,7 +662,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-07T22:31:46+08:00"
+      "updated_at": "2026-12-07T22:35:22+08:00"
     },
     {
       "id": "17924383368222882",
@@ -657,7 +678,7 @@
       },
       "weighted_engagements": 71,
       "engagement_rate": 0.13894324853228962,
-      "updated_at": "2026-12-07T22:31:46+08:00"
+      "updated_at": "2026-12-07T22:35:22+08:00"
     },
     {
       "id": "17965009341237070",
@@ -673,7 +694,7 @@
       },
       "weighted_engagements": 6,
       "engagement_rate": 0.08955223880597014,
-      "updated_at": "2026-12-07T22:31:47+08:00"
+      "updated_at": "2026-12-07T22:35:22+08:00"
     },
     {
       "id": "18160310440460423",
@@ -689,7 +710,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-07T22:31:47+08:00"
+      "updated_at": "2026-12-07T22:35:23+08:00"
     },
     {
       "id": "17954382231335736",
@@ -705,7 +726,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-07T22:31:48+08:00"
+      "updated_at": "2026-12-07T22:35:23+08:00"
     },
     {
       "id": "17925994554363629",
@@ -721,7 +742,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-07T22:31:48+08:00"
+      "updated_at": "2026-12-07T22:35:23+08:00"
     },
     {
       "id": "17952754725190056",
@@ -737,7 +758,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-07T22:31:48+08:00"
+      "updated_at": "2026-12-07T22:35:24+08:00"
     },
     {
       "id": "17988279480007011",
@@ -753,7 +774,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-07T22:31:49+08:00"
+      "updated_at": "2026-12-07T22:35:24+08:00"
     },
     {
       "id": "18029783162832363",
@@ -769,7 +790,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-07T22:31:49+08:00"
+      "updated_at": "2026-12-07T22:35:24+08:00"
     },
     {
       "id": "18104853332018072",
@@ -785,7 +806,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-07T22:31:49+08:00"
+      "updated_at": "2026-12-07T22:35:25+08:00"
     },
     {
       "id": "18091112069070576",
@@ -801,7 +822,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-07T22:31:50+08:00"
+      "updated_at": "2026-12-07T22:35:25+08:00"
     },
     {
       "id": "18087918155411682",
@@ -817,7 +838,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.25,
-      "updated_at": "2026-12-07T22:31:50+08:00"
+      "updated_at": "2026-12-07T22:35:25+08:00"
     },
     {
       "id": "18085631837449774",
@@ -833,7 +854,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-07T22:31:50+08:00"
+      "updated_at": "2026-12-07T22:35:26+08:00"
     },
     {
       "id": "18163845049439754",
@@ -849,7 +870,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 0.042105263157894736,
-      "updated_at": "2026-12-07T22:31:51+08:00"
+      "updated_at": "2026-12-07T22:35:26+08:00"
     }
   ],
   "learning": {
@@ -858,25 +879,25 @@
         "hook": "Kenapa saya post langsung tak ada view??",
         "score": 0.13894324853228962,
         "category": "unknown",
-        "time": "2026-12-07T22:31:51+08:00"
+        "time": "2026-12-07T22:35:26+08:00"
       },
       {
         "hook": "🔥 GXBank tengah bagi reward sehingga RM225! Rugi kalau tak tahu!",
         "score": 0.13333333333333333,
         "category": "unknown",
-        "time": "2026-12-07T22:31:51+08:00"
+        "time": "2026-12-07T22:35:26+08:00"
       },
       {
         "hook": "Nanti bila korang dah famous, jangan lupa aku yang ajak mutual masa follower kita ciput ni 😂🤝",
         "score": 0.08955223880597014,
         "category": "unknown",
-        "time": "2026-12-07T22:31:51+08:00"
+        "time": "2026-12-07T22:35:26+08:00"
       },
       {
         "hook": "Bila dah cuba-cuba jadi developer, kena siapkan juga, walaupun pening kepala.. #app #developer",
         "score": 0.042105263157894736,
         "category": "unknown",
-        "time": "2026-12-07T22:31:51+08:00"
+        "time": "2026-12-07T22:35:26+08:00"
       }
     ],
     "topic_scores": {},
