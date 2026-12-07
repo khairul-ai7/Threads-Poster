@@ -1,46 +1,143 @@
+
+"""Central configuration for Threads AI Autopilot."""
+from __future__ import annotations
+
 import os
 from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 
+
 def env_bool(name: str, default: bool = False) -> bool:
     value = os.getenv(name)
     if value is None:
         return default
-    return value.strip().lower() in ("1", "true", "yes", "on")
+    return value.strip().lower() in {"1", "true", "yes", "on"}
+
 
 def env_int(name: str, default: int, minimum: int = 0) -> int:
     try:
-        return max(minimum, int(os.getenv(name, default)))
+        return max(minimum, int(os.getenv(name, str(default))))
     except (TypeError, ValueError):
         return default
 
+
+def env_float(name: str, default: float, minimum: float = 0.0) -> float:
+    try:
+        return max(minimum, float(os.getenv(name, str(default))))
+    except (TypeError, ValueError):
+        return default
+
+
 @dataclass(frozen=True)
 class Settings:
+    # Credentials
     threads_token: str = os.getenv("THREADS_TOKEN", "").strip()
     threads_user_id: str = os.getenv("THREADS_USER_ID", "").strip()
     gemini_api_key: str = os.getenv("GEMINI_API_KEY", "").strip()
-    threads_base_url: str = "https://graph.threads.net/v1.0"
-    gemini_model: str = os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite")
-    account_username: str = "qalesyanawra"
-    daily_posts: int = env_int("DAILY_POST_LIMIT", 5, 0)
-    daily_comments: int = env_int("DAILY_COMMENT_LIMIT", 5, 0)
-    daily_replies: int = env_int("DAILY_REPLY_LIMIT", 10, 0)
-    min_comment_score: float = float(os.getenv("MIN_COMMENT_SCORE", "0.80"))
-    enable_public_comments: bool = env_bool("ENABLE_PUBLIC_COMMENTS", False)
-    enable_own_replies: bool = env_bool("ENABLE_OWN_REPLIES", False)
+
+    # API
+    threads_base_url: str = os.getenv(
+        "THREADS_GRAPH_BASE",
+        "https://graph.threads.net/v1.0"
+    ).rstrip("/")
+    gemini_model: str = os.getenv(
+        "GEMINI_MODEL",
+        "gemini-3.1-flash-lite"
+    )
+
+    # Account
+    account_username: str = os.getenv(
+        "THREADS_USERNAME",
+        "qalesyanawra"
+    ).strip().lower()
+
+    # Posting
+    target_affiliate: int = env_int("TARGET_AFFILIATE", 5, 0)
+    target_community: int = env_int("TARGET_COMMUNITY", 3, 0)
     dry_run: bool = env_bool("DRY_RUN", True)
+    enable_auto_post: bool = env_bool("ENABLE_AUTO_POST", False)
+
+    # Engagement
+    enable_public_comments: bool = env_bool(
+        "ENABLE_PUBLIC_COMMENTS", False
+    )
+    enable_own_replies: bool = env_bool(
+        "ENABLE_OWN_REPLIES", False
+    )
+    max_comments_per_run: int = env_int(
+        "MAX_PUBLIC_COMMENTS_PER_RUN", 2, 0
+    )
+    max_replies_per_run: int = env_int(
+        "MAX_OWN_REPLIES_PER_RUN", 5, 0
+    )
+    comment_cooldown_seconds: int = env_int(
+        "COMMENT_COOLDOWN_SECONDS", 180, 0
+    )
+
+    # AI
+    gemini_timeout: int = env_int("GEMINI_TIMEOUT", 90, 10)
+    gemini_retries: int = env_int("GEMINI_RETRIES", 3, 1)
+    max_ai_calls_per_run: int = env_int("MAX_AI_CALLS_PER_RUN", 20, 1)
+
+    # Files
     database: Path = ROOT / "products.csv"
-    state_file: Path = ROOT / "data" / "memory.json"
+    post_state_file: Path = ROOT / "post_state.json"
+    analytics_file: Path = ROOT / "analytics_history.json"
+    memory_file: Path = ROOT / "memory.json"
+    engagement_state_file: Path = ROOT / "engagement_state.json"
+    own_reply_state_file: Path = ROOT / "own_reply_state.json"
+
+    # Search
+    keywords: tuple[str, ...] = tuple(
+        item.strip()
+        for item in os.getenv(
+            "THREADS_KEYWORDS",
+            "Malaysia,kerja,gajet,keluarga,beli online"
+        ).split(",")
+        if item.strip()
+    )
+
 
 settings = Settings()
 
-def validate_credentials():
+
+def validate_credentials(require_threads: bool = True) -> None:
     missing = []
-    if not settings.threads_token:
+
+    if require_threads and not settings.threads_token:
         missing.append("THREADS_TOKEN")
+
+    if require_threads and not settings.threads_user_id:
+        missing.append("THREADS_USER_ID")
+
     if not settings.gemini_api_key:
         missing.append("GEMINI_API_KEY")
+
     if missing:
-        raise RuntimeError("GitHub Secrets belum lengkap: " + ", ".join(missing))
+        raise RuntimeError(
+            "GitHub Secrets belum lengkap: " + ", ".join(missing)
+        )
+
+
+def live_posting_allowed() -> bool:
+    """Fail closed: live publishing requires both switches."""
+    return (
+        not settings.dry_run
+        and settings.enable_auto_post
+    )
+
+
+def public_commenting_allowed() -> bool:
+    return (
+        not settings.dry_run
+        and settings.enable_public_comments
+    )
+
+
+def own_replying_allowed() -> bool:
+    return (
+        not settings.dry_run
+        and settings.enable_own_replies
+    )
