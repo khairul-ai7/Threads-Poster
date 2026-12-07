@@ -1,7 +1,7 @@
 {
   "version": 2,
   "created_at": "2026-12-07T18:12:48+08:00",
-  "updated_at": "2026-12-07T21:29:52+08:00",
+  "updated_at": "2026-12-07T21:40:13+08:00",
   "posts": [
     {
       "id": "18120269234115840",
@@ -22,6 +22,16 @@
       "status": "published",
       "product_id": null,
       "created_at": "2026-12-07T21:29:43+08:00"
+    },
+    {
+      "id": "18018266603764410",
+      "time": "2026-12-07T21:40:04+08:00",
+      "mode": "affiliate",
+      "topic": "Montigo Ace Bottle Mega (950ml/32oz) - Durable Stainless Steel, Temperature Retention, Leakproof",
+      "text": "Tanda botol air yang 'survive' dalam beg kerja:\n\n- Besi tahan lasak, tak mudah kemek kalau terjatuh\n- Air ais kekal sejuk walau letak dalam kereta panas\n- Tudung ketat tak risau basah fail pejabat\n- Saiz 950ml, tak perlu ulang alik toskan air\n\nMana yang tengah cari teman setia hidrasi harian, Montigo Ace Bottle Mega ni boleh tengok dekat beg kuning bawah ya.\n\nDapatkan Disini: https://s.shopee.com.my/gSDqRGwUj\n\n#ShoppingMalaysia #PilihanBijak #Malaysia",
+      "status": "published",
+      "product_id": "24881317224",
+      "created_at": "2026-12-07T21:40:04+08:00"
     }
   ],
   "discovered_posts": [
@@ -33,6 +43,16 @@
       "keywords": [
         "Malaysia",
         "keluarga"
+      ]
+    },
+    {
+      "id": "18018266603764410",
+      "time": "2026-12-07T21:40:07+08:00",
+      "author": "qalesyanawra",
+      "permalink": "https://www.threads.com/@qalesyanawra/post/Dgpjq7PEZsO",
+      "keywords": [
+        "Malaysia",
+        "kerja"
       ]
     }
   ],
@@ -46,6 +66,14 @@
       "link": "https://s.shopee.com.my/4qHmo0U2XH",
       "status": "published",
       "post_id": "18120269234115840"
+    },
+    {
+      "id": "24881317224",
+      "time": "2026-12-07T21:40:04+08:00",
+      "name": "Montigo Ace Bottle Mega (950ml/32oz) - Durable Stainless Steel, Temperature Retention, Leakproof",
+      "link": "https://s.shopee.com.my/gSDqRGwUj",
+      "status": "published",
+      "post_id": "18018266603764410"
     }
   ],
   "topic_history": [],
@@ -181,6 +209,24 @@
       "status": "completed",
       "details": "generated=0; skipped=0; failed=0; processed=0",
       "time": "2026-12-07T21:29:52+08:00"
+    },
+    {
+      "action": "post_publish",
+      "status": "success",
+      "details": "mode=affiliate; post_id=18018266603764410; topic=Montigo Ace Bottle Mega (950ml/32oz) - Durable Stainless Steel, Temperature Retention, Leakproof",
+      "time": "2026-12-07T21:40:04+08:00"
+    },
+    {
+      "action": "public_post_discovery",
+      "status": "completed",
+      "details": "keywords=5; candidates=1; suggestions=1; skipped=0; failed=0",
+      "time": "2026-12-07T21:40:07+08:00"
+    },
+    {
+      "action": "own_reply_review",
+      "status": "completed",
+      "details": "generated=0; skipped=0; failed=0; processed=0",
+      "time": "2026-12-07T21:40:13+08:00"
     }
   ],
   "performance": [],
