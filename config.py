@@ -35,16 +35,16 @@ class Settings:
     # Credentials
     threads_token: str = os.getenv("THREADS_TOKEN", "").strip()
     threads_user_id: str = os.getenv("THREADS_USER_ID", "").strip()
-    openai_api_key: str = os.getenv("OPENAI_API_KEY", "").strip()
+    gemini_api_key: str = os.getenv("GEMINI_API_KEY", "").strip()
 
     # API
     threads_base_url: str = os.getenv(
         "THREADS_GRAPH_BASE",
         "https://graph.threads.net/v1.0"
     ).rstrip("/")
-    openai_model: str = os.getenv(
-        "OPENAI_MODEL",
-        "gpt-4.1-mini"
+    gemini_model: str = os.getenv(
+        "GEMINI_MODEL",
+        "gemini-2.5-flash"
     )
 
     # Account
@@ -77,8 +77,8 @@ class Settings:
     )
 
     # AI
-    openai_timeout: int = env_int("OPENAI_TIMEOUT", 90, 10)
-    openai_retries: int = env_int("OPENAI_RETRIES", 2, 1)
+    gemini_timeout: int = env_int("GEMINI_TIMEOUT", 90, 10)
+    gemini_retries: int = env_int("GEMINI_RETRIES", 3, 1)
     max_ai_calls_per_run: int = env_int("MAX_AI_CALLS_PER_RUN", 20, 1)
 
     # Files
@@ -112,8 +112,8 @@ def validate_credentials(require_threads: bool = True) -> None:
     if require_threads and not settings.threads_user_id:
         missing.append("THREADS_USER_ID")
 
-    if not settings.openai_api_key:
-        missing.append("OPENAI_API_KEY")
+    if not settings.gemini_api_key:
+        missing.append("GEMINI_API_KEY")
 
     if missing:
         raise RuntimeError(
