@@ -1,7 +1,8 @@
-"""Three-times-daily batch learning from public Threads posts.
+"""Six-times-daily batch learning from public Threads posts.
 
 Uses official keyword search and one Gemini analysis call per session.
 It learns reusable patterns only; it never copies posts or publishes replies.
+TOP ranking is a discovery signal, not a verified view/comment count.
 """
 from __future__ import annotations
 
@@ -69,7 +70,7 @@ def run_learning():
 
     for keyword in keywords:
         try:
-            # TOP asks Threads to return its top-ranked matching results.
+            # TOP returns Meta-ranked results; it does not expose verified view/comment totals.
             results = api.keyword_search(keyword, limit=10, search_type="TOP")
             print(f"Keyword '{keyword}': {len(results)} hasil.")
         except (ThreadsAPIError, ValueError) as exc:

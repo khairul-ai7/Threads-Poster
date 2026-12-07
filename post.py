@@ -466,6 +466,13 @@ def make_topic(mode, product):
 
 def build_context(mode, recent):
     successful_hooks = memory.successful_hooks(limit=10)
+    learned = {}
+    try:
+        learned = json.loads(Path("learning_state.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        learned = {}
+    sessions = learned.get("sessions", []) if isinstance(learned, dict) else []
+    latest_learning = sessions[-1] if sessions and isinstance(sessions[-1], dict) else {}
 
     previous_hooks = [
         get_hook(item)
@@ -478,6 +485,10 @@ def build_context(mode, recent):
         "writing_strategy": random.choice(STRATEGIES),
         "previous_hooks_to_avoid": previous_hooks,
         "successful_hooks_from_own_memory": successful_hooks[:10],
+        "public_learning_patterns": latest_learning.get("hook_patterns", [])[:8],
+        "public_learning_lessons": latest_learning.get("lessons", [])[:8],
+        "public_learning_formats": latest_learning.get("formats", [])[:8],
+        "public_learning_themes": latest_learning.get("themes", [])[:8],
         "time_in_malaysia": now_local().strftime(
             "%A, %d %B %Y, %I:%M %p"
         ),
@@ -495,6 +506,7 @@ def build_context(mode, recent):
             "Jangan gunakan hashtag secara automatik.",
             "Jangan masukkan URL.",
             "Jangan gunakan gaya bahasa buku.",
+            "Gunakan corak pembelajaran awam sebagai inspirasi sahaja; hasilkan ayat dan idea sendiri.",
             "Jangan buat dakwaan yang tiada dalam maklumat produk.",
         ],
     }
