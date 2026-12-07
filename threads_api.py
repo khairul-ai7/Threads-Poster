@@ -224,22 +224,32 @@ class ThreadsAPI:
         )
         return self._list_data(response, "senarai replies")
 
-    def create_text_post(self, text):
+    def create_text_post(self, text, topic_tag=None):
         text = (text or "").strip()
 
         if not text:
             raise ValueError("Teks post kosong.")
 
-        if len(text) > 500:
-            raise ValueError("Post melebihi had 500 aksara.")
+        if len(text.encode("utf-8")) > 500:
+            raise ValueError("Post melebihi had 500 aksara UTF-8.")
+
+        params = {
+            "media_type": "TEXT",
+            "text": text,
+        }
+
+        if topic_tag:
+            topic_tag = str(topic_tag).strip()
+            if not 1 <= len(topic_tag) <= 50:
+                raise ValueError("Tag topik mesti antara 1 hingga 50 aksara.")
+            if "." in topic_tag or "&" in topic_tag:
+                raise ValueError("Tag topik tidak boleh mengandungi titik atau ampersand.")
+            params["topic_tag"] = topic_tag
 
         container = self._request(
             "POST",
             f"{self.user_id}/threads",
-            {
-                "media_type": "TEXT",
-                "text": text,
-            }
+            params
         )
 
         creation_id = container.get("id")
