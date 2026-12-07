@@ -508,7 +508,7 @@ def build_context(mode, recent):
 def fallback_caption(mode, product, topic, recent, limit):
     """Build a short, factual caption without depending on the AI service."""
     if mode == "affiliate":
-        name = re.sub(r"[^\\w\s&+.,()/-]", " ", product.get("name", ""))
+        name = re.sub(r"[^\w\s&+.,()/-]", " ", product.get("name", ""))
         name = " ".join(name.split()).strip(" -,.")
         if len(name) > 105:
             name = name[:102].rsplit(" ", 1)[0].rstrip(" -,.") + "..."
