@@ -3,7 +3,7 @@ name: Threads Auto Post
 
 on:
   schedule:
-    - cron: '0 1,5,12 * * *'
+    - cron: '0 0,4,8,12,14 * * *'
   workflow_dispatch:
 
 permissions:
