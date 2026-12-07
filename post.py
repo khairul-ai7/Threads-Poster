@@ -521,6 +521,7 @@ def build_context(mode, recent):
         "own_learning_lessons": latest_learning.get("lessons", [])[:8],
         "own_learning_formats": latest_learning.get("formats", [])[:8],
         "own_learning_themes": latest_learning.get("themes", [])[:8],
+        "own_learning_posting_windows": latest_learning.get("posting_windows", [])[:5],
         "best_performing_own_posts": top_posts,
         "time_in_malaysia": now_local().strftime(
             "%A, %d %B %Y, %I:%M %p"
@@ -541,7 +542,8 @@ def build_context(mode, recent):
             "Jangan gunakan gaya bahasa buku.",
             "Utamakan topik dan format yang menunjukkan interaksi baik dalam data post sendiri.",
             "Gunakan corak pembelajaran awam sebagai inspirasi sahaja; hasilkan ayat dan idea sendiri.",
-            "Jangan salin hook atau caption post lama; cipta variasi baru."
+            "Jangan salin hook atau caption post lama; cipta variasi baru.",
+            "Gunakan waktu prestasi hanya sebagai petunjuk analitik; jangan dakwa waktu terbaik jika sampel tidak mencukupi.",
             "Jangan buat dakwaan yang tiada dalam maklumat produk.",
         ],
     }
