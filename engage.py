@@ -7,10 +7,12 @@ import os
 import tempfile
 import time
 from pathlib import Path
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
 from ai_brain import AIBrain, GeminiError
 from threads_api import ThreadsAPI, ThreadsAPIError
-from config import settings
+from config import settings, public_commenting_allowed
 from memory import memory
 
 
@@ -19,7 +21,8 @@ KEYWORDS = list(settings.keywords)
 
 DRY_RUN = settings.dry_run
 ENABLE_PUBLIC_COMMENTS = settings.enable_public_comments
-MAX_PER_RUN = min(settings.max_comments_per_run, 10)
+MAX_PER_RUN = min(settings.max_comments_per_run, 1)
+MAX_PER_DAY = 5
 COOLDOWN = settings.comment_cooldown_seconds
 
 BLOCK_TERMS = (
@@ -70,6 +73,9 @@ def load_state():
         data["seen"] = {}
 
     data.setdefault("last_comment_at", 0)
+    data.setdefault("daily_public_comments", {})
+    if not isinstance(data["daily_public_comments"], dict):
+        data["daily_public_comments"] = {}
     return data
 
 
@@ -100,7 +106,8 @@ def run_engagement():
     print("Akaun:", settings.account_username)
     print("DRY_RUN:", DRY_RUN)
     print("ENABLE_PUBLIC_COMMENTS:", ENABLE_PUBLIC_COMMENTS)
-    print("Mod: cadangan komen untuk semakan manusia")
+    live_commenting = public_commenting_allowed()
+    print("Mod:", "LIVE — komen pada post awam" if live_commenting else "cadangan sahaja")
 
     api = ThreadsAPI()
     brain = AIBrain()
@@ -157,8 +164,21 @@ def run_engagement():
     skipped = 0
     failed = 0
     sent = 0
+    today = datetime.now(ZoneInfo("Asia/Kuala_Lumpur")).date().isoformat()
+    daily_counts = state["daily_public_comments"]
+    if daily_counts.get("date") != today:
+        daily_counts.clear()
+        daily_counts["date"] = today
+        daily_counts["count"] = 0
+    sent_today = int(daily_counts.get("count", 0) or 0)
+    remaining_today = max(0, MAX_PER_DAY - sent_today)
+    run_limit = min(MAX_PER_RUN, remaining_today) if live_commenting else 0
+    if live_commenting:
+        print(f"Had komen: {run_limit} run ini; baki hari ini: {remaining_today}")
 
     for post in candidates[:20]:
+        if live_commenting and sent >= run_limit:
+            break
         post_id = str(post["id"])
         author = str(post.get("username") or "").strip()
 
@@ -197,7 +217,6 @@ def run_engagement():
 
         record["status"] = "suggestion_ready"
         record["suggested_reply"] = suggestion
-        state["seen"][post_id] = record
 
         memory.record(
             "discovered_posts",
@@ -220,12 +239,24 @@ def run_engagement():
 
         suggestions += 1
 
-        # Keselamatan: tiada komen awam dihantar dalam versi ini.
-        if ENABLE_PUBLIC_COMMENTS and not DRY_RUN:
-            print(
-                "[LOCKED] Penerbitan komen awam dimatikan. "
-                "Cadangan disimpan sahaja."
-            )
+        if live_commenting and run_limit > 0:
+            try:
+                published = api.create_reply(post_id, suggestion)
+                record["status"] = "published"
+                record["published_reply_id"] = str(published.get("id") or "")
+                sent += 1
+                daily_counts["count"] = sent_today + sent
+                state["last_comment_at"] = time.time()
+                print(f"[LIVE] Komen dihantar pada post @{author} ({post_id}).")
+            except (ThreadsAPIError, ValueError) as exc:
+                record["status"] = "send_failed_no_retry"
+                record["send_error"] = str(exc)[:500]
+                failed += 1
+                print(f"[WARN] Komen gagal dihantar pada post {post_id}: {exc}")
+        else:
+            record["status"] = "suggestion_ready"
+
+        state["seen"][post_id] = record
 
     if len(state["seen"]) > 3000:
         state["seen"] = dict(list(state["seen"].items())[-2000:])
@@ -248,7 +279,7 @@ def run_engagement():
     print("Dilangkau:", skipped)
     print("Gagal:", failed)
     print("Komen dihantar:", sent)
-    print("Status: cadangan sahaja")
+    print("Status:", "LIVE" if live_commenting else "cadangan sahaja")
     print("--------------------------------")
 
 
