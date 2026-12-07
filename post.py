@@ -766,7 +766,7 @@ def main():
         product,
         topic,
     )
-    caption = caption.rstrip() + "\\n\\n" + " ".join(hashtags)
+    caption = caption.rstrip() + chr(10) + chr(10) + " ".join(hashtags)
 
     if len(caption) > 500:
         raise RuntimeError("Caption bersama hashtag melebihi had 500 aksara.")
