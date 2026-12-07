@@ -58,7 +58,7 @@ jobs:
           THREADS_USERNAME: qalesyanawra
           THREADS_KEYWORDS: Malaysia,kerja,gajet,keluarga,beli online
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_RETRIES: "1"
+          GEMINI_RETRIES: "2"
           GEMINI_TIMEOUT: "90"
           DRY_RUN: "true"
           ENABLE_AUTO_POST: "false"
@@ -72,7 +72,7 @@ jobs:
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
           THREADS_USERNAME: qalesyanawra
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_RETRIES: "1"
+          GEMINI_RETRIES: "2"
           GEMINI_TIMEOUT: "90"
           DRY_RUN: "true"
           ENABLE_AUTO_POST: "false"
@@ -85,10 +85,17 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # Learning owns isolated state; memory.json belongs to Autopilot.
+          # Learning owns these state files. memory.json belongs to Autopilot;
+          # learning scripts may touch it through memory.log(), so discard that
+          # runner-local change rather than mixing ownership or blocking rebase.
           for file in learning_state.json affiliate_learning_state.json learning_budget.json; do
             if [ -f "$file" ]; then git add -f "$file"; fi
           done
+          if git ls-files --error-unmatch memory.json >/dev/null 2>&1; then
+            git restore --worktree -- memory.json
+          fi
+          echo "Status sebelum simpan:"
+          git status --short
           if ! git diff --cached --quiet; then
             git commit -m "Save Threads learning state [skip ci]"
             pushed=false
