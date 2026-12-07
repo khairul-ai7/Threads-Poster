@@ -4,6 +4,7 @@ name: Threads AI Autopilot
 on:
   workflow_dispatch:
   schedule:
+    # 8 scheduled runs per day, Malaysia time (UTC+8).
     - cron: "0 0,3,6,9,12,15,18,21 * * *"
 
 permissions:
@@ -16,7 +17,7 @@ concurrency:
 jobs:
   autopilot:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
 
     steps:
       - name: Checkout repository
@@ -30,64 +31,124 @@ jobs:
           python-version: "3.12"
 
       - name: Install requirements
-        run: pip install -r requirements.txt
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
 
-      - name: Verify Threads Account
+      - name: Check Python syntax
+        run: |
+          python -m py_compile \
+            config.py \
+            threads_api.py \
+            ai_brain.py \
+            memory.py \
+            analytics.py \
+            post.py \
+            engage.py \
+            reply.py
+
+      - name: Verify Threads account
         env:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
         run: |
           python - <<'PY'
-          import os, json, urllib.request, urllib.parse
+          import json
+          import os
+          import urllib.parse
+          import urllib.request
 
-          token = os.environ["THREADS_TOKEN"]
-          url = "https://graph.threads.net/v1.0/me?" + urllib.parse.urlencode({
+          token = os.environ.get("THREADS_TOKEN", "").strip()
+
+          if not token:
+              raise SystemExit("THREADS_TOKEN tiada.")
+
+          query = urllib.parse.urlencode({
               "fields": "id,username",
-              "access_token": token
+              "access_token": token,
           })
 
-          with urllib.request.urlopen(url, timeout=30) as r:
-              data = json.loads(r.read())
+          url = "https://graph.threads.net/v1.0/me?" + query
 
-          print("Threads ID:", data.get("id"))
-          print("Username:", data.get("username"))
+          request = urllib.request.Request(
+              url,
+              headers={"Accept": "application/json"},
+          )
+
+          with urllib.request.urlopen(request, timeout=30) as response:
+              profile = json.loads(response.read().decode("utf-8"))
+
+          print("Threads ID:", profile.get("id"))
+          print("Username:", profile.get("username"))
+
+          if not profile.get("id") or not profile.get("username"):
+              raise SystemExit("Profil Threads tidak dapat disahkan.")
           PY
 
-      - name: Run AI post generator
+      - name: Generate post preview
         env:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_USERNAME: qalesyanawra
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DRY_RUN: "true"
           ENABLE_AUTO_POST: "false"
+          ENABLE_PUBLIC_COMMENTS: "false"
+          ENABLE_OWN_REPLIES: "false"
+          GEMINI_RETRIES: "3"
+          GEMINI_TIMEOUT: "120"
         run: python post.py
 
-      - name: Find public posts and prepare comments
+      - name: Discover public posts and prepare suggestions
         env:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_USERNAME: qalesyanawra
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          THREADS_KEYWORDS: Malaysia,kerja,gajet,keluarga,beli online
           DRY_RUN: "true"
+          ENABLE_AUTO_POST: "false"
           ENABLE_PUBLIC_COMMENTS: "false"
+          ENABLE_OWN_REPLIES: "false"
+          MAX_PUBLIC_COMMENTS_PER_RUN: "2"
+          GEMINI_RETRIES: "3"
+          GEMINI_TIMEOUT: "120"
         run: python engage.py
 
-      - name: Review replies
+      - name: Review replies on own posts
         env:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_USERNAME: qalesyanawra
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DRY_RUN: "true"
+          ENABLE_AUTO_POST: "false"
+          ENABLE_PUBLIC_COMMENTS: "false"
           ENABLE_OWN_REPLIES: "false"
+          MAX_OWN_REPLIES_PER_RUN: "5"
+          GEMINI_RETRIES: "3"
+          GEMINI_TIMEOUT: "120"
         run: python reply.py
 
+      - name: Generate analytics report
+        if: always()
+        run: python analytics.py
 
-      - name: Save AI memory and post state
+      - name: Save AI memory and state
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          echo "=== Semak fail state ==="
-          for file in post_state.json memory.json engagement_state.json own_reply_state.json; do
+          echo "=== State files ==="
+
+          for file in \
+            post_state.json \
+            memory.json \
+            engagement_state.json \
+            own_reply_state.json \
+            own_reply_suggestions.json \
+            analytics_history.json; do
+
             if [ -f "$file" ]; then
               echo "DIJUMPAI: $file"
               git add -f "$file"
@@ -96,14 +157,13 @@ jobs:
             fi
           done
 
-          echo "=== Status Git ==="
+          echo "=== Git status ==="
           git status --short
 
           if ! git diff --cached --quiet; then
             git commit -m "Save Threads AI state [skip ci]"
             git push
-            echo "STATE BERJAYA DISIMPAN KE GITHUB"
+            echo "STATE BERJAYA DISIMPAN"
           else
             echo "TIADA PERUBAHAN UNTUK DISIMPAN"
           fi
-
