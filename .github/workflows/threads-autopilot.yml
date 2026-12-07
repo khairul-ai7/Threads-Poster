@@ -43,6 +43,7 @@ jobs:
             ai_brain.py \
             memory.py \
             analytics.py \
+            performance.py \
             post.py \
             engage.py \
             reply.py
@@ -135,6 +136,14 @@ jobs:
           GEMINI_RETRIES: "3"
           GEMINI_TIMEOUT: "120"
         run: python reply.py
+
+      - name: Collect performance insights from own posts
+        if: always()
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_USERNAME: qalesyanawra
+        run: python performance.py
 
       - name: Generate analytics report
         if: always()
