@@ -505,125 +505,100 @@ def build_context(mode, recent):
     return json.dumps(context, ensure_ascii=False)
 
 
+def fallback_caption(mode, product, topic, recent, limit):
+    """Build a short, factual caption without depending on the AI service."""
+    if mode == "affiliate":
+        name = re.sub(r"[^\\w\\s&+.,()/-]", " ", product.get("name", ""))
+        name = " ".join(name.split()).strip(" -,.")
+        if len(name) > 105:
+            name = name[:102].rsplit(" ", 1)[0].rstrip(" -,.") + "..."
+        candidates = [
+            f"Tengah cari {name}? Sebelum pilih, semak saiz, variasi dan fungsi yang betul-betul diperlukan. Bandingkan pilihan dulu supaya pembelian lebih sesuai dengan kegunaan harian.",
+            f"{name} mungkin masuk dalam senarai carian kalau sedang membandingkan pilihan. Semak spesifikasi, saiz dan ulasan pembeli sebelum buat keputusan. Pilih ikut keperluan, bukan sebab ikut trend.",
+            f"Nak pilih {name}? Ambil masa semak butiran produk, variasi dan kesesuaian dengan kegunaan sendiri. Bandingkan beberapa pilihan dahulu sebelum checkout.",
+        ]
+    else:
+        candidates = [
+            f"{topic}: sebelum checkout, semak dulu sama ada barang itu memang diperlukan. Bandingkan harga keseluruhan, kos penghantaran dan pilihan yang ada. Beli ikut bajet, bukan ikut impuls.",
+            f"Satu tabiat mudah bila membeli online: semak spesifikasi, variasi dan kos penghantaran sebelum bayar. Perkara kecil macam ni boleh bantu buat pilihan yang lebih tepat.",
+            f"{topic}. Cuba senaraikan apa yang diperlukan dahulu, kemudian bandingkan pilihan ikut bajet dan fungsi. Tak semestinya pilihan paling popular paling sesuai untuk semua orang.",
+        ]
+
+    for candidate in candidates:
+        candidate = candidate.strip()
+        if len(candidate) > limit:
+            candidate = candidate[:limit].rsplit(" ", 1)[0].rstrip(" ,;:-") + "."
+        reason = validate_caption(candidate, recent, limit)
+        if reason is None:
+            return candidate
+
+    # Final unique, short neutral fallback if recent hooks overlap.
+    final = (
+        "Sebelum membeli online, semak keperluan, spesifikasi dan jumlah kos "
+        "termasuk penghantaran. Bandingkan pilihan dahulu supaya keputusan "
+        "lebih sesuai dengan bajet."
+    )
+    if len(final) <= limit and validate_caption(final, recent, limit) is None:
+        return final
+    raise RuntimeError("Caption sandaran tidak melepasi semakan kandungan.")
+
+
 def generate_caption(brain, mode, product, recent):
     topic = make_topic(mode, product)
     context = build_context(mode, recent)
 
     product_data = None
-
     if mode == "affiliate":
         product_data = {
             "name": product["name"],
             "price_from_database": product["price"],
         }
-
         suffix = (
-            f"\n\n{AFFILIATE_CTA} {product['link']}"
-            f"\n\n{AFFILIATE_DISCLOSURE}"
+            f"\\n\\n{AFFILIATE_CTA} {product['link']}"
+            f"\\n\\n{AFFILIATE_DISCLOSURE}"
         )
     else:
         suffix = ""
 
     limit = 500 - len(suffix)
-
     if limit < 80:
-        raise RuntimeError(
-            "Pautan/disclosure terlalu panjang untuk ruang caption."
-        )
+        raise RuntimeError("Pautan/disclosure terlalu panjang untuk ruang caption.")
 
-    last_error = None
-    draft = ""
+    # Try Gemini once. A 503 or an invalid/overlong draft falls back locally.
+    try:
+        draft = brain.draft_post(
+            topic=topic,
+            context=(
+                context
+                + f"\\n\\nWAJIB: Maksimum {limit} aksara. "
+                + "Sasarkan 180 hingga 260 aksara. "
+                + "Jangan masukkan CTA, URL atau disclosure."
+            ),
+            affiliate_product=product_data,
+        ).strip()
+        caption = brain.clean_text(draft)
 
-    for attempt in range(5):
-        try:
-            if attempt < 2 or not draft:
-                draft = brain.draft_post(
-                    topic=topic,
-                    context=(
-                        context
-                        + f"\n\nWAJIB: Caption maksimum {limit} aksara. "
-                        + "Sasarkan 220 hingga 300 aksara. "
-                        + "Jangan masukkan CTA, URL atau disclosure."
-                    ),
-                    affiliate_product=product_data,
-                ).strip()
+        if mode == "affiliate":
+            caption = re.sub(r"https?://\\S+", "", caption).strip()
+            caption = re.sub(
+                r"Dapatkan\\s+Disini\\s*:?", "", caption, flags=re.I
+            ).strip()
 
-            else:
-                rewrite_prompt = f"""
-Tulis semula caption Threads di bawah supaya lebih ringkas.
+        reason = validate_caption(caption, recent, limit)
+        if reason is None and len(caption + suffix) <= 500:
+            print("[Caption] Gemini berjaya; semakan lulus.")
+            return caption + suffix, topic
 
-SYARAT:
-- Bahasa Melayu Malaysia santai dan natural.
-- Maksimum {limit} aksara termasuk ruang.
-- Sasarkan 220 hingga 300 aksara.
-- Kekalkan maksud utama.
-- Jangan tambah fakta atau dakwaan baharu.
-- Jangan masukkan URL, hashtag, CTA atau disclosure.
-- Ayat mesti lengkap.
-- Pulangkan caption sahaja.
+        print("[Caption] Draf Gemini ditolak:", reason or "melebihi had Threads.")
+    except GeminiError as exc:
+        print("[Caption] Gemini tidak tersedia; guna caption sandaran:", str(exc)[:240])
 
-TOPIK:
-{topic}
-
-CAPTION ASAL:
-{draft}
-"""
-
-                draft = brain.clean_text(
-                    brain.generate(
-                        rewrite_prompt,
-                        temperature=0.35,
-                        max_tokens=350,
-                    )
-                )
-
-            caption = brain.clean_text(draft)
-
-            if mode == "affiliate":
-                caption = re.sub(
-                    r"https?://\S+",
-                    "",
-                    caption,
-                ).strip()
-
-                caption = re.sub(
-                    r"Dapatkan\s+Disini\s*:?",
-                    "",
-                    caption,
-                    flags=re.I,
-                ).strip()
-
-            reason = validate_caption(
-                caption,
-                recent,
-                limit,
-            )
-
-            if reason is None:
-                final_text = caption + suffix
-
-                if len(final_text) <= 500:
-                    return final_text, topic
-
-                reason = "Jumlah aksara melebihi had Threads."
-
-            last_error = reason
-
-            print(
-                f"[Semakan kandungan] Cubaan {attempt + 1}: "
-                f"{reason}"
-            )
-
-        except GeminiError as exc:
-            last_error = str(exc)
-            print(
-                f"[Gemini] Cubaan {attempt + 1} gagal: {exc}"
-            )
-
-    raise RuntimeError(
-        "Gagal menghasilkan caption yang lulus semakan: "
-        + str(last_error)
-    )
+    caption = fallback_caption(mode, product, topic, recent, limit)
+    final_text = caption + suffix
+    if len(final_text) > 500:
+        raise RuntimeError("Caption sandaran melebihi had 500 aksara.")
+    print("[Caption] Sandaran tempatan berjaya; panjang:", len(final_text), "/ 500")
+    return final_text, topic
 
 def record_published(state, mode, product, post_id, caption, topic):
     state["published"][mode] += 1
