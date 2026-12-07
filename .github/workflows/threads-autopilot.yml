@@ -4,7 +4,7 @@ name: Threads AI Autopilot
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 0,4,8,12,14 * * *"
+    - cron: "0 0,3,6,9,12,15,18,21 * * *"
 
 permissions:
   contents: write
@@ -16,7 +16,7 @@ concurrency:
 jobs:
   autopilot:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
 
     steps:
       - name: Checkout repository
@@ -58,6 +58,7 @@ jobs:
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DRY_RUN: "true"
+          ENABLE_AUTO_POST: "false"
         run: python post.py
 
       - name: Find public posts and prepare comments
@@ -78,13 +79,15 @@ jobs:
           ENABLE_OWN_REPLIES: "false"
         run: python reply.py
 
-      - name: Save AI memory
+      - name: Save AI memory and post state
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add memory.json engagement_state.json own_reply_state.json 2>/dev/null || true
+
+          git add post_state.json memory.json engagement_state.json own_reply_state.json 2>/dev/null || true
+
           if ! git diff --cached --quiet; then
-            git commit -m "Save AI memory [skip ci]"
+            git commit -m "Save Threads AI state [skip ci]"
             git push
           fi
