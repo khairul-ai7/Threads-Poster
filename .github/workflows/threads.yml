@@ -1,3 +1,4 @@
+
 name: Threads Auto Post
 
 on:
@@ -16,13 +17,17 @@ jobs:
   post:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Publish to Threads
+
+      - name: AI Generate and Publish to Threads
         env:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python post.py
