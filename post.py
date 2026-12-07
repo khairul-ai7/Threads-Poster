@@ -20,7 +20,7 @@ from threads_api import ThreadsAPI, ThreadsAPIError
 from memory import memory
 
 
-VERSION = "V11-GEMINI"
+VERSION = "V1-TEST"
 MY_TZ = timezone(timedelta(hours=8))
 
 DATABASE = settings.database
