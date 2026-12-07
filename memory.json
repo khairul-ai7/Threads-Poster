@@ -1,7 +1,7 @@
 {
   "version": 2,
   "created_at": "2026-12-07T18:12:48+08:00",
-  "updated_at": "2026-12-07T22:35:26+08:00",
+  "updated_at": "2026-12-07T22:40:52+08:00",
   "posts": [
     {
       "id": "18120269234115840",
@@ -469,6 +469,18 @@
       "status": "completed",
       "details": "generated=0; skipped=0; failed=0; processed=0",
       "time": "2026-12-07T22:35:17+08:00"
+    },
+    {
+      "action": "public_post_discovery",
+      "status": "completed",
+      "details": "keywords=5; candidates=0; suggestions=0; skipped=0; failed=0",
+      "time": "2026-12-07T22:40:38+08:00"
+    },
+    {
+      "action": "own_reply_review",
+      "status": "completed",
+      "details": "generated=0; skipped=0; failed=0; processed=0",
+      "time": "2026-12-07T22:40:44+08:00"
     }
   ],
   "performance": [
@@ -486,14 +498,16 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": null,
-      "updated_at": "2026-12-07T22:35:18+08:00"
+      "updated_at": "2026-12-07T22:40:45+08:00",
+      "topic": "Pilihan praktikal untuk kegunaan harian",
+      "created_at": "2026-12-07T22:18:11+08:00"
     },
     {
       "id": "18028647266937913",
-      "category": "unknown",
+      "category": "community",
       "hook": "Korang jenis simpan barang ikut kategori atau main sumbat je dalam laci?",
       "metrics": {
-        "views": 0,
+        "views": 1,
         "likes": 0,
         "replies": 1,
         "reposts": 0,
@@ -501,8 +515,10 @@
         "shares": 0
       },
       "weighted_engagements": 2,
-      "engagement_rate": null,
-      "updated_at": "2026-12-07T22:35:18+08:00"
+      "engagement_rate": 2.0,
+      "updated_at": "2026-12-07T22:40:45+08:00",
+      "topic": "",
+      "created_at": "2026-12-07T14:14:42+0000"
     },
     {
       "id": "18379752301214814",
@@ -518,7 +534,9 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 2.0,
-      "updated_at": "2026-12-07T22:35:19+08:00"
+      "updated_at": "2026-12-07T22:40:45+08:00",
+      "topic": "PERFUME WANITA EDP (PALING LARIS 2025)",
+      "created_at": "2026-12-07T21:59:37+08:00"
     },
     {
       "id": "18018266603764410",
@@ -534,7 +552,9 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-07T22:35:19+08:00"
+      "updated_at": "2026-12-07T22:40:46+08:00",
+      "topic": "Montigo Ace Bottle Mega (950ml/32oz) - Durable Stainless Steel, Temperature Retention, Leakproof",
+      "created_at": "2026-12-07T21:40:04+08:00"
     },
     {
       "id": "18114595838227949",
@@ -550,11 +570,13 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-07T22:35:19+08:00"
+      "updated_at": "2026-12-07T22:40:46+08:00",
+      "topic": "Bajet membeli-belah keluarga",
+      "created_at": "2026-12-07T21:29:43+08:00"
     },
     {
       "id": "17874714237659284",
-      "category": "unknown",
+      "category": "affiliate",
       "hook": "Bantal hotel jenis fiber 1kg ni biasanya bagi sokongan yang lebih padat berbanding bantal biasa. Kalau jenis yang suka bantal tinggi sikit untuk menyokong leher, ketebalan macam ni memang membantu sup",
       "metrics": {
         "views": 4,
@@ -566,11 +588,13 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-07T22:35:20+08:00"
+      "updated_at": "2026-12-07T22:40:46+08:00",
+      "topic": "",
+      "created_at": "2026-12-07T04:47:01+0000"
     },
     {
       "id": "17969650260212982",
-      "category": "unknown",
+      "category": "affiliate",
       "hook": "Kadang kulit rasa kusam bukan sebab produk tak jalan, tapi sel kulit mati yang tak dibuang dengan betul. Boleh cuba selitkan exfoliating gel dalam rutin mingguan untuk rasa lebih bersih. SHEEureka Chl",
       "metrics": {
         "views": 0,
@@ -582,11 +606,13 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": null,
-      "updated_at": "2026-12-07T22:35:20+08:00"
+      "updated_at": "2026-12-07T22:40:46+08:00",
+      "topic": "",
+      "created_at": "2026-12-07T03:54:54+0000"
     },
     {
       "id": "18362076304172749",
-      "category": "unknown",
+      "category": "community",
       "hook": "Rumah sempit tak semestinya kena beli banyak organizer. Cuba asingkan barang ikut kegunaan dulu, baru ukur ruang sebelum cari organizer dekat Shopee. Jimat duit, barang pun lebih tersusun.",
       "metrics": {
         "views": 9,
@@ -598,11 +624,13 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-07T22:35:20+08:00"
+      "updated_at": "2026-12-07T22:40:47+08:00",
+      "topic": "",
+      "created_at": "2026-12-07T00:32:57+0000"
     },
     {
       "id": "17975526825194108",
-      "category": "unknown",
+      "category": "community",
       "hook": "🔥 GXBank tengah bagi reward sehingga RM225! Rugi kalau tak tahu!",
       "metrics": {
         "views": 30,
@@ -614,11 +642,13 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 0.13333333333333333,
-      "updated_at": "2026-12-07T22:35:21+08:00"
+      "updated_at": "2026-12-07T22:40:47+08:00",
+      "topic": "",
+      "created_at": "2026-12-02T16:14:38+0000"
     },
     {
       "id": "17886393735626988",
-      "category": "unknown",
+      "category": "community",
       "hook": "Wei korang! 😍🔥",
       "metrics": {
         "views": 7,
@@ -630,11 +660,13 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-07T22:35:21+08:00"
+      "updated_at": "2026-12-07T22:40:47+08:00",
+      "topic": "",
+      "created_at": "2026-11-21T16:03:08+0000"
     },
     {
       "id": "18033485951857358",
-      "category": "unknown",
+      "category": "affiliate",
       "hook": "Korang Kalau Video Ni Mantap Tolong Like dan Follow, Baru Semangat Sikit Nak edit Video😋.",
       "metrics": {
         "views": 19,
@@ -646,11 +678,13 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-07T22:35:21+08:00"
+      "updated_at": "2026-12-07T22:40:48+08:00",
+      "topic": "",
+      "created_at": "2026-11-01T05:09:17+0000"
     },
     {
       "id": "17975404113160327",
-      "category": "unknown",
+      "category": "community",
       "hook": "▓▓",
       "metrics": {
         "views": 20,
@@ -662,11 +696,13 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-07T22:35:22+08:00"
+      "updated_at": "2026-12-07T22:40:48+08:00",
+      "topic": "",
+      "created_at": "2026-11-01T02:45:58+0000"
     },
     {
       "id": "17924383368222882",
-      "category": "unknown",
+      "category": "community",
       "hook": "Kenapa saya post langsung tak ada view??",
       "metrics": {
         "views": 511,
@@ -678,11 +714,13 @@
       },
       "weighted_engagements": 71,
       "engagement_rate": 0.13894324853228962,
-      "updated_at": "2026-12-07T22:35:22+08:00"
+      "updated_at": "2026-12-07T22:40:48+08:00",
+      "topic": "",
+      "created_at": "2026-11-01T02:10:55+0000"
     },
     {
       "id": "17965009341237070",
-      "category": "unknown",
+      "category": "community",
       "hook": "Nanti bila korang dah famous, jangan lupa aku yang ajak mutual masa follower kita ciput ni 😂🤝",
       "metrics": {
         "views": 67,
@@ -694,11 +732,13 @@
       },
       "weighted_engagements": 6,
       "engagement_rate": 0.08955223880597014,
-      "updated_at": "2026-12-07T22:35:22+08:00"
+      "updated_at": "2026-12-07T22:40:48+08:00",
+      "topic": "",
+      "created_at": "2026-11-01T02:00:11+0000"
     },
     {
       "id": "18160310440460423",
-      "category": "unknown",
+      "category": "affiliate",
       "hook": "Geng pink, yang ni memang bahaya untuk wishlist korang! 🩷🔥",
       "metrics": {
         "views": 13,
@@ -710,11 +750,13 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-07T22:35:23+08:00"
+      "updated_at": "2026-12-07T22:40:49+08:00",
+      "topic": "",
+      "created_at": "2026-11-01T01:30:02+0000"
     },
     {
       "id": "17954382231335736",
-      "category": "unknown",
+      "category": "affiliate",
       "hook": "Geng kasut hitam putih, PUMA ni memang kena masuk wishlist! 🔥",
       "metrics": {
         "views": 13,
@@ -726,11 +768,13 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-07T22:35:23+08:00"
+      "updated_at": "2026-12-07T22:40:49+08:00",
+      "topic": "",
+      "created_at": "2026-11-01T01:14:00+0000"
     },
     {
       "id": "17925994554363629",
-      "category": "unknown",
+      "category": "affiliate",
       "hook": "Kalau tak tau nak sumbat dekat mana lagi, mai sini nak sumbat..",
       "metrics": {
         "views": 16,
@@ -742,11 +786,13 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-07T22:35:23+08:00"
+      "updated_at": "2026-12-07T22:40:49+08:00",
+      "topic": "",
+      "created_at": "2026-07-09T20:38:07+0000"
     },
     {
       "id": "17952754725190056",
-      "category": "unknown",
+      "category": "affiliate",
       "hook": "Jamban ni ada 2 Mode😏",
       "metrics": {
         "views": 10,
@@ -758,11 +804,13 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-07T22:35:24+08:00"
+      "updated_at": "2026-12-07T22:40:50+08:00",
+      "topic": "",
+      "created_at": "2026-07-09T20:29:43+0000"
     },
     {
       "id": "17988279480007011",
-      "category": "unknown",
+      "category": "affiliate",
       "hook": "Beli Dekat Anak, Mak Yang Sapu🤣",
       "metrics": {
         "views": 10,
@@ -774,11 +822,13 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-07T22:35:24+08:00"
+      "updated_at": "2026-12-07T22:40:50+08:00",
+      "topic": "",
+      "created_at": "2026-07-09T20:25:14+0000"
     },
     {
       "id": "18029783162832363",
-      "category": "unknown",
+      "category": "affiliate",
       "hook": "Tak Kencing Memang, Memang Smooth ja",
       "metrics": {
         "views": 9,
@@ -790,11 +840,13 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-07T22:35:24+08:00"
+      "updated_at": "2026-12-07T22:40:50+08:00",
+      "topic": "",
+      "created_at": "2026-07-09T20:15:44+0000"
     },
     {
       "id": "18104853332018072",
-      "category": "unknown",
+      "category": "affiliate",
       "hook": "Memang Waterproof ke??",
       "metrics": {
         "views": 5,
@@ -806,11 +858,13 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-07T22:35:25+08:00"
+      "updated_at": "2026-12-07T22:40:50+08:00",
+      "topic": "",
+      "created_at": "2026-07-09T20:13:40+0000"
     },
     {
       "id": "18091112069070576",
-      "category": "unknown",
+      "category": "affiliate",
       "hook": "Aku tak sangka sofa ni boleh jadi macam ni… 😳",
       "metrics": {
         "views": 2,
@@ -822,11 +876,13 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-07T22:35:25+08:00"
+      "updated_at": "2026-12-07T22:40:51+08:00",
+      "topic": "",
+      "created_at": "2026-07-09T20:12:10+0000"
     },
     {
       "id": "18087918155411682",
-      "category": "unknown",
+      "category": "affiliate",
       "hook": "Set Mandian Aromaterapi",
       "metrics": {
         "views": 8,
@@ -838,11 +894,13 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.25,
-      "updated_at": "2026-12-07T22:35:25+08:00"
+      "updated_at": "2026-12-07T22:40:51+08:00",
+      "topic": "",
+      "created_at": "2026-07-09T04:47:17+0000"
     },
     {
       "id": "18085631837449774",
-      "category": "unknown",
+      "category": "affiliate",
       "hook": "* AULA L99 ni lain macam sedap weh. Taip pun syok, main game pun padu. 🔥",
       "metrics": {
         "views": 8,
@@ -854,11 +912,13 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-07T22:35:26+08:00"
+      "updated_at": "2026-12-07T22:40:51+08:00",
+      "topic": "",
+      "created_at": "2026-07-09T03:43:12+0000"
     },
     {
       "id": "18163845049439754",
-      "category": "unknown",
+      "category": "community",
       "hook": "Bila dah cuba-cuba jadi developer, kena siapkan juga, walaupun pening kepala.. #app #developer",
       "metrics": {
         "views": 95,
@@ -870,7 +930,9 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 0.042105263157894736,
-      "updated_at": "2026-12-07T22:35:26+08:00"
+      "updated_at": "2026-12-07T22:40:52+08:00",
+      "topic": "",
+      "created_at": "2026-05-10T12:20:47+0000"
     }
   ],
   "learning": {
@@ -878,26 +940,26 @@
       {
         "hook": "Kenapa saya post langsung tak ada view??",
         "score": 0.13894324853228962,
-        "category": "unknown",
-        "time": "2026-12-07T22:35:26+08:00"
+        "category": "community",
+        "time": "2026-12-07T22:40:52+08:00"
       },
       {
         "hook": "🔥 GXBank tengah bagi reward sehingga RM225! Rugi kalau tak tahu!",
         "score": 0.13333333333333333,
-        "category": "unknown",
-        "time": "2026-12-07T22:35:26+08:00"
+        "category": "community",
+        "time": "2026-12-07T22:40:52+08:00"
       },
       {
         "hook": "Nanti bila korang dah famous, jangan lupa aku yang ajak mutual masa follower kita ciput ni 😂🤝",
         "score": 0.08955223880597014,
-        "category": "unknown",
-        "time": "2026-12-07T22:35:26+08:00"
+        "category": "community",
+        "time": "2026-12-07T22:40:52+08:00"
       },
       {
         "hook": "Bila dah cuba-cuba jadi developer, kena siapkan juga, walaupun pening kepala.. #app #developer",
         "score": 0.042105263157894736,
-        "category": "unknown",
-        "time": "2026-12-07T22:35:26+08:00"
+        "category": "community",
+        "time": "2026-12-07T22:40:52+08:00"
       }
     ],
     "topic_scores": {},
