@@ -1,7 +1,8 @@
-"""Run an existing worker while forwarding sanitized live log events to Supabase."""
+"""Run a worker, forward sanitized logs, and publish a safe dashboard snapshot."""
 from __future__ import annotations
 import json, os, re, subprocess, sys
 from datetime import datetime, timezone
+from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.error import URLError, HTTPError
 
@@ -9,10 +10,10 @@ URL = os.getenv("SUPABASE_URL", "").rstrip("/")
 KEY = os.getenv("SUPABASE_SERVICE_ROLE_KEY", "")
 RUN_ID = os.getenv("GITHUB_RUN_ID", "local")
 STAGE = os.getenv("LIVE_STAGE", "worker")
-
+ROOT = Path(__file__).resolve().parent
 SECRET_PATTERNS = [
-    (re.compile(r"(?i)(access_token|api[_-]?key|authorization|bearer)\s*[:=]\s*[^\s,;]+"), r"\1=[REDACTED]"),
-    (re.compile(r"\b(?:sk-[A-Za-z0-9_-]{16,}|AIza[A-Za-z0-9_-]{20,})\b"), "[REDACTED_KEY]"),
+    (re.compile(r"(?i)(access_token|api[_-]?key|authorization|bearer)\\s*[:=]\\s*[^\\s,;]+"), r"\\1=[REDACTED]"),
+    (re.compile(r"\\b(?:sk-[A-Za-z0-9_-]{16,}|AIza[A-Za-z0-9_-]{20,})\\b"), "[REDACTED_KEY]"),
 ]
 
 def safe_message(line: str) -> str:
@@ -21,45 +22,65 @@ def safe_message(line: str) -> str:
         value = pattern.sub(replacement, value)
     return value
 
-def send_event(message: str, level: str = "info") -> None:
+def request_json(path: str, payload: dict, method: str = "POST", prefer: str = "return=minimal") -> None:
     if not URL or not KEY:
         return
-    payload = json.dumps({
-        "run_id": str(RUN_ID),
-        "stage": STAGE,
-        "level": level,
-        "message": safe_message(message),
-        "source": "github-actions",
-    }).encode()
-    request = Request(
-        URL + "/rest/v1/live_events",
-        data=payload,
-        headers={
-            "apikey": KEY,
-            "Authorization": "Bearer " + KEY,
-            "Content-Type": "application/json",
-            "Prefer": "return=minimal",
-        },
-        method="POST",
-    )
+    body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+    request = Request(URL + path, data=body, headers={
+        "apikey": KEY, "Authorization": "Bearer " + KEY,
+        "Content-Type": "application/json", "Prefer": prefer,
+    }, method=method)
     try:
-        with urlopen(request, timeout=8):
+        with urlopen(request, timeout=12):
             pass
     except (HTTPError, URLError, TimeoutError, OSError) as exc:
-        print("[LIVE-DASHBOARD] Event delivery unavailable:", type(exc).__name__, file=sys.stderr)
+        print("[LIVE-DASHBOARD] Supabase delivery unavailable:", type(exc).__name__, file=sys.stderr)
+
+def send_event(message: str, level: str = "info") -> None:
+    request_json("/rest/v1/live_events", {
+        "run_id": str(RUN_ID), "stage": STAGE, "level": level,
+        "message": safe_message(message), "source": "github-actions",
+    })
+
+def read_json(name: str, fallback):
+    try:
+        with (ROOT / name).open("r", encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, json.JSONDecodeError):
+        return fallback
+
+def publish_snapshot() -> None:
+    # Only operational state is sent. Credentials and environment variables are never included.
+    names = {
+        "post_state": ("post_state.json", {}),
+        "engagement_state": ("engagement_state.json", {}),
+        "own_reply_state": ("own_reply_state.json", {}),
+        "own_reply_suggestions": ("own_reply_suggestions.json", {}),
+        "analytics_history": ("analytics_history.json", []),
+        "memory": ("memory.json", {}),
+        "learning_state": ("learning_state.json", {}),
+        "affiliate_learning_state": ("affiliate_learning_state.json", {}),
+        "learning_budget": ("learning_budget.json", {}),
+    }
+    data = {key: read_json(filename, fallback) for key, (filename, fallback) in names.items()}
+    request_json("/rest/v1/live_snapshots?on_conflict=id", {
+        "id": 1, "updated_at": datetime.now(timezone.utc).isoformat(),
+        "data": data,
+    }, method="POST", prefer="resolution=merge-duplicates,return=minimal")
 
 def main() -> int:
     if len(sys.argv) < 2:
         print("Usage: python live_runner.py script.py [args...]")
         return 2
     script = sys.argv[1]
-    args = [sys.executable, "-u", script, *sys.argv[2:]]
     send_event("Worker started: " + script)
     print("[LIVE-DASHBOARD] Starting", script, flush=True)
-    process = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1, encoding="utf-8", errors="replace")
+    process = subprocess.Popen([sys.executable, "-u", script, *sys.argv[2:]],
+        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+        bufsize=1, encoding="utf-8", errors="replace")
     assert process.stdout is not None
     for raw in process.stdout:
-        line = raw.rstrip("\r\n")
+        line = raw.rstrip("\\r\\n")
         print(line, flush=True)
         lowered = line.lower()
         level = "error" if any(word in lowered for word in ("traceback", "[error]", "::error::", "fatal")) else "info"
@@ -67,6 +88,7 @@ def main() -> int:
             send_event(line, level)
     code = process.wait()
     send_event(f"Worker finished: {script} (exit {code})", "error" if code else "success")
+    publish_snapshot()
     return code
 
 if __name__ == "__main__":
