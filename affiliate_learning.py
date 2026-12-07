@@ -138,9 +138,13 @@ def run():
     pending = state.get("pending_posts", [])
     if not isinstance(pending, list):
         pending = []
+    # Purge previously queued posts from our own account as well as
+    # filtering new search results above; only external creators count here.
     pending_by_id = {
         str(item.get("id")): item for item in pending
-        if isinstance(item, dict) and item.get("id")
+        if isinstance(item, dict)
+        and item.get("id")
+        and str(item.get("author") or "").strip().lstrip("@").lower() != own_username
     }
     for item in found.values():
         pending_by_id.setdefault(item["id"], item)
