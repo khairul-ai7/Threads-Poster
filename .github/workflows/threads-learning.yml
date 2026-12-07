@@ -1,4 +1,4 @@
-name: Threads AI Learning (3x Daily)
+name: Threads AI Learning (Continuous Collection, Low Credit)
 
 on:
   schedule:
@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: threads-ai-learning
+  group: threads-main-writer
   cancel-in-progress: false
 
 jobs:
@@ -89,8 +89,26 @@ jobs:
             if [ -f "$file" ]; then git add -f "$file"; fi
           done
           if ! git diff --cached --quiet; then
-            git commit -m "Save daily Threads learning [skip ci]"
-            git push
+            git commit -m "Save Threads learning state [skip ci]"
+            pushed=false
+            for attempt in 1 2 3; do
+              echo "Cuba simpan learning state: $attempt/3"
+              git fetch origin main
+              if ! git rebase origin/main; then
+                echo "::error::Rebase learning state gagal; tiada remote ditindih."
+                git rebase --abort || true
+                exit 1
+              fi
+              if git push origin HEAD:main; then
+                pushed=true
+                break
+              fi
+              sleep $((attempt * 2))
+            done
+            if [ "$pushed" != "true" ]; then
+              echo "::error::Learning state gagal disimpan selepas 3 cubaan."
+              exit 1
+            fi
           else
             echo "Tiada perubahan untuk disimpan."
           fi
