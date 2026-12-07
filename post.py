@@ -580,6 +580,8 @@ def generate_content_plan(brain, mode, product, recent):
 
     if not topic or not topic_tag or not caption or len(hashtags) < 2:
         raise RuntimeError("Pelan AI tidak lengkap: topik, label, caption dan sekurang-kurangnya 2 hashtag diperlukan.")
+    if "." in topic_tag or "&" in topic_tag:
+        raise RuntimeError("Label topik AI mengandungi aksara yang tidak diterima Threads.")
     if len(caption) > max_chars:
         raise RuntimeError("Caption AI melebihi had aksara.")
     reason = validate_caption(caption, recent, max_chars)
