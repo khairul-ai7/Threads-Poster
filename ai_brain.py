@@ -3,8 +3,12 @@
 from __future__ import annotations
 
 import json
+import os
 import re
+import tempfile
 import time
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -47,8 +51,61 @@ class AIBrain:
                 "GEMINI_API_KEY belum ditetapkan."
             )
 
+    def _reserve_daily_call(self):
+        """Reserve one shared Gemini call from the Malaysia-time daily budget."""
+        limit = max(0, int(os.getenv("MAX_GEMINI_CALLS_PER_DAY", "10")))
+        if limit == 0:
+            raise GeminiError("Had panggilan Gemini harian ditetapkan kepada 0.")
+
+        now = datetime.now(timezone(timedelta(hours=8)))
+        today = now.date().isoformat()
+        path = Path(os.getenv("GEMINI_BUDGET_FILE", "gemini_budget.json"))
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            if not isinstance(data, dict):
+                data = {}
+        except (OSError, json.JSONDecodeError):
+            data = {}
+
+        if data.get("date") != today:
+            data = {"date": today, "calls": 0}
+
+        calls = max(0, int(data.get("calls", 0) or 0))
+        if calls >= limit:
+            raise GeminiError(
+                f"Had Gemini harian dicapai: {calls}/{limit}. "
+                "Panggilan baharu dihentikan sehingga hari Malaysia berikutnya."
+            )
+
+        data.update({
+            "date": today,
+            "calls": calls + 1,
+            "daily_limit": limit,
+            "last_reserved_at": now.isoformat(timespec="seconds"),
+        })
+        path.parent.mkdir(parents=True, exist_ok=True)
+        fd, temp_name = tempfile.mkstemp(
+            prefix=path.name + ".", suffix=".tmp", dir=str(path.parent)
+        )
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as handle:
+                json.dump(data, handle, ensure_ascii=False, indent=2)
+                handle.write("\n")
+                handle.flush()
+                os.fsync(handle.fileno())
+            os.replace(temp_name, path)
+        except Exception:
+            try:
+                os.unlink(temp_name)
+            except OSError:
+                pass
+            raise
+
+        print(f"[Gemini Budget] Panggilan hari ini: {calls + 1}/{limit}")
+
     def generate(self, prompt, temperature=0.7, max_tokens=900):
-        """Call Gemini with bounded retries and useful error messages."""
+        """Call Gemini with bounded retries and a shared daily call cap."""
+        self._reserve_daily_call()
         url = (
             "https://generativelanguage.googleapis.com/v1beta/models/"
             f"{urllib.parse.quote(self.model)}:generateContent"
