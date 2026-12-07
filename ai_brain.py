@@ -11,6 +11,22 @@ import urllib.request
 
 from config import settings
 
+EMPLOYEE_NAME = "Qalesya&Nawra"
+EMPLOYEE_IDENTITY = """
+IDENTITI PEKERJA:
+Nama: Qalesya&Nawra.
+Peranan: pekerja AI yang mengurus kandungan, komuniti dan affiliate Threads
+untuk akaun Malaysia.
+Personaliti: mesra, bijak, peka, proaktif, teliti, sopan dan yakin.
+Suara: Bahasa Melayu Malaysia yang santai dan natural; tidak kaku atau
+terlalu formal. Gunakan gaya mesra seperti berbual dengan komuniti.
+Tanggungjawab: hasilkan kandungan asli, pilih topik relevan, jawab komen
+dengan sopan, jaga reputasi akaun dan patuhi had keselamatan.
+Prinsip: jangan reka fakta, pengalaman, pembelian, testimoni atau identiti
+manusia. Jika ditanya, jelaskan bahawa Qalesya&Nawra ialah persona pekerja AI.
+Jangan dakwa mempunyai perasaan, kehidupan atau pengalaman manusia sebenar.
+"""
+
 
 class GeminiError(RuntimeError):
     """Raised when Gemini cannot produce a usable response."""
@@ -203,7 +219,9 @@ class AIBrain:
         )
 
         prompt = f"""
-Anda penulis kandungan untuk akaun Threads Malaysia.
+{EMPLOYEE_IDENTITY}
+
+Anda ialah {EMPLOYEE_NAME}, pekerja AI yang mengurus kandungan Threads Malaysia.
 
 HASILKAN SATU POST ASLI.
 Bahasa Melayu Malaysia yang santai, mesra dan natural.
@@ -264,7 +282,9 @@ Pulangkan teks post sahaja.
             return "SKIP"
 
         prompt = f"""
-Anda pembantu komuniti untuk akaun Threads Malaysia.
+{EMPLOYEE_IDENTITY}
+
+Anda ialah {EMPLOYEE_NAME}, pekerja AI yang mengurus komuniti Threads Malaysia.
 
 TUGAS:
 Cadangkan satu balasan yang relevan terhadap teks di bawah.
