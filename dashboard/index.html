@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10121b"><title>Threads AI Live Command Center</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1018;--panel:#171c29;--line:#293247;--muted:#9aa6bd;--text:#f4f6fb;--green:#45d69a;--red:#ff6b78;--purple:#a78bfa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0,#25204a 0,transparent 40%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1100px;margin:auto;padding:24px 16px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(22px,4vw,32px);margin:0}.sub{color:var(--muted);margin:7px 0 22px}.pill{border:1px solid var(--line);border-radius:99px;padding:7px 12px;color:var(--muted)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:7px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card{background:linear-gradient(145deg,#1a2030,#141925);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}.label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}.value{font-size:24px;font-weight:700;margin-top:8px;overflow-wrap:anywhere}
+section{margin-top:16px}.section-title{font-size:17px;margin:0 0 10px}.events{display:flex;flex-direction:column;gap:8px;max-height:58vh;overflow:auto}
+.event{display:grid;grid-template-columns:90px 110px 1fr;gap:10px;align-items:start;padding:12px;border:1px solid var(--line);background:#141925;border-radius:12px}.time,.stage{font-size:12px;color:var(--muted)}.stage{color:var(--purple);font-weight:650}.message{white-space:pre-wrap;overflow-wrap:anywhere;font:13px ui-monospace,SFMono-Regular,monospace}
+.note{color:var(--muted);font-size:13px;line-height:1.55}.config{display:grid;grid-template-columns:1fr 1fr;gap:10px}.config input{width:100%;background:#0d121d;border:1px solid var(--line);border-radius:9px;padding:12px;color:var(--text)}button{background:#7255d9;border:0;border-radius:10px;padding:11px 16px;color:white;font-weight:650;cursor:pointer}
+@media(max-width:650px){.grid{grid-template-columns:1fr 1fr}.event{grid-template-columns:1fr;gap:4px}.config{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<div class="top"><div><h1>Threads AI Command Center</h1><div class="sub">Live process monitor · GitHub Actions · Malaysia time</div></div><div class="pill" id="connection"><span class="dot"></span>Connecting…</div></div>
+<div class="grid">
+<div class="card"><div class="label">Connection</div><div class="value" id="connValue">Waiting</div></div>
+<div class="card"><div class="label">Latest process</div><div class="value" id="stageValue">—</div></div>
+<div class="card"><div class="label">Latest event</div><div class="value" id="lastValue">—</div></div>
+</div>
+<section class="card"><h2 class="section-title">Connect live event stream</h2>
+<p class="note">Masukkan Supabase Project URL dan anon/publishable key. Nilai ini disimpan dalam browser ini sahaja. Jangan masukkan service-role key di sini.</p>
+<div class="config"><input id="url" placeholder="https://YOUR-PROJECT.supabase.co"><input id="key" placeholder="Supabase anon / publishable key"></div>
+<div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button id="connect">Connect</button><span class="note" id="configStatus">Belum disambungkan</span></div>
+</section>
+<section><h2 class="section-title">Live activity stream</h2><div class="events card" id="events"><div class="note">Sambungkan Supabase untuk melihat event sebenar daripada worker Python.</div></div></section>
+<section class="note">Dashboard ini hanya memaparkan log yang dihantar oleh runner. Ia tidak membaca private chain-of-thought Gemini. Elakkan memasukkan token, API key atau maklumat peribadi dalam log.</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+let client=null,channel=null,seen=new Set();
+const $=id=>document.getElementById(id);
+function showStatus(ok,text){$("connection").innerHTML='<span class="dot" style="background:'+(ok?'#45d69a':'#ff6b78')+'"></span>'+text;$("connValue").textContent=ok?'LIVE':'OFFLINE'}
+function addEvent(row){
+ if(!row||seen.has(row.id))return;seen.add(row.id);
+ const box=document.createElement('div');box.className='event';
+ const date=new Date(row.created_at);
+ const time=date.toLocaleTimeString('en-MY',{timeZone:'Asia/Kuala_Lumpur',hour12:false});
+ const a=document.createElement('div');a.className='time';a.textContent=time;
+ const b=document.createElement('div');b.className='stage';b.textContent=row.stage||'worker';
+ const c=document.createElement('div');c.className='message';c.textContent=(row.level==='error'?'⚠ ':'')+(row.message||'');
+ box.append(a,b,c);$("events").prepend(box);
+ $("stageValue").textContent=row.stage||'Worker';$("lastValue").textContent=time;
+ while($("events").children.length>250)$("events").lastChild.remove();
+}
+async function connect(){
+ const url=$("url").value.trim().replace(/\/$/,''),key=$("key").value.trim();
+ if(!url||!key){$("configStatus").textContent='Isi kedua-dua ruangan dahulu';return}
+ try{
+  client=window.supabase.createClient(url,key);
+  const {data,error}=await client.from('live_events').select('*').order('created_at',{ascending:false}).limit(80);
+  if(error)throw error;
+  $("events").innerHTML='';seen.clear();(data||[]).reverse().forEach(addEvent);
+  if(channel)await client.removeChannel(channel);
+  channel=client.channel('threads-live-events').on('postgres_changes',{event:'INSERT',schema:'public',table:'live_events'},payload=>addEvent(payload.new)).subscribe(status=>{
+    if(status==='SUBSCRIBED'){showStatus(true,'LIVE STREAM');$("configStatus").textContent='Realtime connected'}
+    else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'){showStatus(false,'Connection error');$("configStatus").textContent=status}
+  });
+ }catch(e){showStatus(false,'OFFLINE');$("configStatus").textContent=e.message||'Connection failed'}
+}
+$("connect").addEventListener('click',connect);
+</script></body></html>
