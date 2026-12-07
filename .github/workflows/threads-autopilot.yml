@@ -4,7 +4,6 @@ name: Threads AI Autopilot
 on:
   workflow_dispatch:
   schedule:
-    # 8 scheduled runs per day, Malaysia time (UTC+8).
     - cron: "0 0,3,6,9,12,15,18,21 * * *"
 
 permissions:
@@ -139,8 +138,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          echo "=== State files ==="
-
           for file in \
             post_state.json \
             memory.json \
@@ -157,7 +154,6 @@ jobs:
             fi
           done
 
-          echo "=== Git status ==="
           git status --short
 
           if ! git diff --cached --quiet; then
