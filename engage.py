@@ -1,5 +1,5 @@
 
-"""Discover relevant Threads posts and prepare human-reviewed reply suggestions."""
+"""Discover top-ranked public Threads posts and join conversations carefully."""
 from __future__ import annotations
 
 import json
@@ -124,7 +124,7 @@ def run_engagement():
             results = api.keyword_search(
                 keyword,
                 limit=25,
-                search_type="RECENT",
+                search_type="TOP",
             )
             print(f"Keyword '{keyword}': {len(results)} hasil diterima.")
 
@@ -151,11 +151,8 @@ def run_engagement():
 
     candidates = list(candidates_by_id.values())
 
-    # Susun berdasarkan panjang kandungan, bukan andaian jumlah likes/views.
-    candidates.sort(
-        key=lambda item: len(str(item.get("text") or "")),
-        reverse=True,
-    )
+    # Kekalkan susunan TOP yang dipulangkan Threads. Ini ranking carian,
+    # bukan jumlah views atau komen yang disahkan.
 
     print("Calon unik:", len(candidates))
 
@@ -193,8 +190,11 @@ def run_engagement():
                 post.get("text", ""),
                 author=author,
                 context=(
-                    "Cadangan komen untuk perbualan awam Threads. "
-                    "Utamakan respons ikhlas, relevan dan tidak menjual."
+                    "Anda menyertai perbualan awam yang ditemui melalui carian TOP Threads. "
+                    "Tulis secara santai dan ringkas, spesifik pada isi post. "
+                    "Beri reaksi atau pandangan berguna; tanya soalan hanya jika natural. "
+                    "Elakkan ayat generik, jangan paksa promosi dan jangan dakwa pengalaman sendiri. "
+                    "Jika ditanya identiti, jujur bahawa anda AI Qalesya&Nawra."
                 ),
             ).strip()
 
