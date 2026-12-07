@@ -3,6 +3,9 @@ name: Threads AI Autopilot
 
 on:
   workflow_dispatch:
+  schedule:
+    # Malaysia time: 8am, 10am, noon, 2pm, 4pm, 6pm, 8pm, 10pm.
+    - cron: '0 0,2,4,6,8,10,12,14 * * *'
 
 permissions:
   contents: write
@@ -84,14 +87,14 @@ jobs:
               raise SystemExit("Akaun Threads tidak sepadan. Posting dihentikan.")
           PY
 
-      - name: Prepare one Threads post (safe preview)
+      - name: Publish one scheduled Threads post
         env:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
           THREADS_USERNAME: qalesyanawra
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          DRY_RUN: "true"
-          ENABLE_AUTO_POST: "false"
+          DRY_RUN: "false"
+          ENABLE_AUTO_POST: "true"
           ENABLE_PUBLIC_COMMENTS: "false"
           ENABLE_OWN_REPLIES: "false"
           GEMINI_RETRIES: "3"
