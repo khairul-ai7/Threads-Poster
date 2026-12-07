@@ -14,7 +14,7 @@ from config import settings
 from memory import memory
 
 
-STATE_FILE = settings.engagement_state_file
+STATE_FILE = Path(settings.engagement_state_file)
 KEYWORDS = list(settings.keywords)
 
 DRY_RUN = settings.dry_run
@@ -23,15 +23,9 @@ MAX_PER_RUN = min(settings.max_comments_per_run, 10)
 COOLDOWN = settings.comment_cooldown_seconds
 
 BLOCK_TERMS = (
-    "bunuh diri",
-    "self harm",
-    "suicide",
-    "kematian",
-    "kemalangan",
-    "cerai",
-    "scam",
-    "pinjaman segera",
-    "ugut",
+    "bunuh diri", "self harm", "suicide",
+    "kematian", "kemalangan", "cerai",
+    "scam", "pinjaman segera", "ugut",
     "gangguan seksual",
 )
 
@@ -125,11 +119,7 @@ def run_engagement():
                 limit=25,
                 search_type="RECENT",
             )
-
-            print(
-                f"Keyword '{keyword}': "
-                f"{len(results)} hasil diterima."
-            )
+            print(f"Keyword '{keyword}': {len(results)} hasil diterima.")
 
         except (ThreadsAPIError, ValueError) as exc:
             print(f"[WARN] Carian '{keyword}' gagal: {exc}")
@@ -154,7 +144,7 @@ def run_engagement():
 
     candidates = list(candidates_by_id.values())
 
-    # Prioritise posts with enough context, not assumed popularity.
+    # Susun berdasarkan panjang kandungan, bukan andaian jumlah likes/views.
     candidates.sort(
         key=lambda item: len(str(item.get("text") or "")),
         reverse=True,
@@ -183,14 +173,13 @@ def run_engagement():
                 author=author,
                 context=(
                     "Cadangan komen untuk perbualan awam Threads. "
-                    "Utamakan respons yang ikhlas, relevan dan tidak menjual."
+                    "Utamakan respons ikhlas, relevan dan tidak menjual."
                 ),
             ).strip()
 
         except GeminiError as exc:
             failed += 1
             print(f"[WARN] Gemini gagal untuk post {post_id}: {exc}")
-            # Do not mark as seen; a later run may retry.
             continue
 
         record = {
@@ -220,35 +209,26 @@ def run_engagement():
             },
         )
 
-        print(
-            json.dumps(
-                {
-                    "post_id": post_id,
-                    "author": author,
-                    "permalink": post.get("permalink"),
-                    "matched_keywords": post.get("_matched_keywords", []),
-                    "post_text": post.get("text", ""),
-                    "suggested_reply": suggestion,
-                },
-                ensure_ascii=False,
-            )
-        )
+        print(json.dumps({
+            "post_id": post_id,
+            "author": author,
+            "permalink": post.get("permalink"),
+            "matched_keywords": post.get("_matched_keywords", []),
+            "post_text": post.get("text", ""),
+            "suggested_reply": suggestion,
+        }, ensure_ascii=False))
 
         suggestions += 1
 
-        # Posting is deliberately disabled in this release.
-        # This prevents accidental public comments even if an
-        # environment variable is changed by mistake.
+        # Keselamatan: tiada komen awam dihantar dalam versi ini.
         if ENABLE_PUBLIC_COMMENTS and not DRY_RUN:
             print(
-                "[LOCKED] Public comment publishing is disabled "
-                "in this release. Suggestion saved only."
+                "[LOCKED] Penerbitan komen awam dimatikan. "
+                "Cadangan disimpan sahaja."
             )
 
     if len(state["seen"]) > 3000:
-        state["seen"] = dict(
-            list(state["seen"].items())[-2000:]
-        )
+        state["seen"] = dict(list(state["seen"].items())[-2000:])
 
     save_json(STATE_FILE, state)
 
@@ -256,10 +236,8 @@ def run_engagement():
         "public_post_discovery",
         "completed",
         (
-            f"keywords={len(KEYWORDS)}; "
-            f"candidates={len(candidates)}; "
-            f"suggestions={suggestions}; "
-            f"skipped={skipped}; failed={failed}"
+            f"keywords={len(KEYWORDS)}; candidates={len(candidates)}; "
+            f"suggestions={suggestions}; skipped={skipped}; failed={failed}"
         ),
     )
 
