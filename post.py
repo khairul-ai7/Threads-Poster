@@ -466,6 +466,38 @@ def make_topic(mode, product):
 
 def build_context(mode, recent):
     successful_hooks = memory.successful_hooks(limit=10)
+    memory_data = memory.load()
+    performance = memory_data.get("performance", [])
+    top_posts = []
+    for item in performance:
+        if not isinstance(item, dict):
+            continue
+        metrics = item.get("metrics", {})
+        if not isinstance(metrics, dict):
+            continue
+        interactions = item.get("weighted_engagements", 0)
+        views = metrics.get("views", 0)
+        if interactions <= 0:
+            continue
+        top_posts.append({
+            "category": item.get("category", "unknown"),
+            "hook_pattern_reference": item.get("hook", "")[:160],
+            "views": views,
+            "likes": metrics.get("likes", 0),
+            "replies": metrics.get("replies", 0),
+            "reposts": metrics.get("reposts", 0),
+            "weighted_engagements": interactions,
+            "engagement_rate": item.get("engagement_rate"),
+        })
+    top_posts.sort(
+        key=lambda item: (
+            item.get("engagement_rate") is not None,
+            item.get("engagement_rate") or 0,
+            item.get("weighted_engagements") or 0,
+        ),
+        reverse=True,
+    )
+    top_posts = top_posts[:5]
     learned = {}
     try:
         learned = json.loads(Path("learning_state.json").read_text(encoding="utf-8"))
@@ -489,6 +521,7 @@ def build_context(mode, recent):
         "public_learning_lessons": latest_learning.get("lessons", [])[:8],
         "public_learning_formats": latest_learning.get("formats", [])[:8],
         "public_learning_themes": latest_learning.get("themes", [])[:8],
+        "best_performing_own_posts": top_posts,
         "time_in_malaysia": now_local().strftime(
             "%A, %d %B %Y, %I:%M %p"
         ),
@@ -506,7 +539,9 @@ def build_context(mode, recent):
             "Jangan gunakan hashtag secara automatik.",
             "Jangan masukkan URL.",
             "Jangan gunakan gaya bahasa buku.",
+            "Utamakan topik dan format yang menunjukkan interaksi baik dalam data post sendiri.",
             "Gunakan corak pembelajaran awam sebagai inspirasi sahaja; hasilkan ayat dan idea sendiri.",
+            "Jangan salin hook atau caption post lama; cipta variasi baru."
             "Jangan buat dakwaan yang tiada dalam maklumat produk.",
         ],
     }
