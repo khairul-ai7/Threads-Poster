@@ -1,6 +1,6 @@
 """Six-times-daily batch learning from public Threads posts.
 
-Uses official keyword search and up to three Gemini analysis calls per Malaysia day.
+Uses official keyword search and up to six Gemini analysis calls per Malaysia day.
 It learns reusable patterns only; it never copies posts or publishes replies.
 TOP ranking is a discovery signal, not a verified view/comment count.
 """
@@ -134,8 +134,8 @@ def run_learning():
     if not isinstance(calls_by_module, dict):
         calls_by_module = {}
     module_calls = int(calls_by_module.get("learn.py", 0) or 0)
-    if module_calls >= 3:
-        print("Had pembelajaran umum dicapai: 3 analisis Gemini hari ini. Sampel disimpan.")
+    if module_calls >= 6:
+        print("Had pembelajaran umum dicapai: 6 analisis Gemini hari ini. Sampel disimpan.")
         return
     if not fresh:
         memory.log("public_post_learning", "no_new_posts", f"slot={slot}")
@@ -143,7 +143,7 @@ def run_learning():
         return
 
     # Reserve this module's daily allowance BEFORE the request.
-    # Failed or malformed responses still consume one of its three daily calls.
+    # Failed or malformed responses still consume one of its six daily calls.
     calls_by_module["learn.py"] = module_calls + 1
     budget_file.write_text(json.dumps({
         "date": budget_date,
@@ -224,7 +224,7 @@ POST UNTUK DIANALISIS:
         f"slot={slot}; analyzed={len(fresh)}; gemini_calls=1"
     )
     print(json.dumps(history[-1], ensure_ascii=False, indent=2))
-    print("Gemini digunakan hari ini untuk pembelajaran umum:", module_calls + 1, "/ 3")
+    print("Gemini digunakan hari ini untuk pembelajaran umum:", module_calls + 1, "/ 6")
 
 
 if __name__ == "__main__":
