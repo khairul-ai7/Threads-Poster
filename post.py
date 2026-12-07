@@ -32,33 +32,6 @@ TARGET_COMMUNITY = settings.target_community
 AFFILIATE_CTA = "Dapatkan Disini:"
 AFFILIATE_DISCLOSURE = ""
 
-COMMUNITY_TOPICS = [
-    "Tip semak variasi produk sebelum checkout",
-    "Bajet membeli-belah keluarga",
-    "Kebiasaan membeli-belah online",
-    "Tip menyusun barangan rumah",
-    "Pilihan praktikal untuk kegunaan harian",
-    "Perkara yang patut disemak sebelum membeli",
-    "Cara membandingkan kos penghantaran",
-    "Tip mengelakkan pembelian impulsif",
-    "Barang rumah yang memudahkan rutin harian",
-    "Cara memilih barang mengikut keperluan",
-    "Pengalaman umum membeli-belah online",
-    "Perkara kecil yang boleh menjimatkan masa",
-]
-
-STRATEGIES = [
-    "Pemerhatian santai yang relatable",
-    "Tip ringkas yang boleh terus digunakan",
-    "Soalan yang menggalakkan perbualan sebenar",
-    "Perbandingan dua pilihan",
-    "Checklist mini",
-    "Humor ringan yang sesuai untuk pembaca Malaysia",
-    "Product discovery tanpa hard sell",
-    "Pendapat seimbang tentang situasi harian",
-]
-
-
 def now_local():
     return datetime.now(MY_TZ)
 
@@ -555,40 +528,6 @@ def build_context(mode, recent):
     return json.dumps(context, ensure_ascii=False)
 
 
-def fallback_caption(mode, product, topic, recent, limit):
-    """Build a short, factual caption without depending on the AI service."""
-    if mode == "affiliate":
-        name = re.sub(r"[^\w\s&+.,()/-]", " ", product.get("name", ""))
-        name = " ".join(name.split()).strip(" -,.")
-        if len(name) > 105:
-            name = name[:102].rsplit(" ", 1)[0].rstrip(" -,.") + "..."
-        candidates = [
-            f"Tengah cari {name}? Semak variasi dan spesifikasi dulu sebelum checkout.",
-            f"{name} nampak menarik? Bandingkan pilihan dan pilih ikut keperluan.",
-            f"Nak pilih {name}? Pastikan saiz dan fungsinya sesuai dengan kegunaan.",
-        ]
-    else:
-        candidates = [
-            f"{topic}: semak keperluan dan bajet sebelum checkout.",
-            "Sebelum checkout, bandingkan harga dan kos penghantaran dulu.",
-            "Beli ikut keperluan, bukan sebab nampak menarik semata-mata.",
-        ]
-
-    for candidate in candidates:
-        candidate = candidate.strip()
-        if len(candidate) > limit:
-            candidate = candidate[:limit].rsplit(" ", 1)[0].rstrip(" ,;:-") + "."
-        reason = validate_caption(candidate, recent, limit)
-        if reason is None:
-            return candidate
-
-    # Final unique, short neutral fallback if recent hooks overlap.
-    final = "Semak keperluan dan bajet dulu sebelum checkout."
-    if len(final) <= limit and validate_caption(final, recent, limit) is None:
-        return final
-    raise RuntimeError("Caption sandaran tidak melepasi semakan kandungan.")
-
-
 def generate_content_plan(brain, mode, product, recent):
     """Ask AI to decide the product interpretation and complete content strategy."""
     context = build_context(mode, recent)
@@ -599,7 +538,7 @@ def generate_content_plan(brain, mode, product, recent):
             "price_myr": product["price"],
             "item_id": product["id"],
         }
-        suffix = f"\\n\\n{AFFILIATE_CTA} {product['link']}"
+        suffix = f"\n\n{AFFILIATE_CTA} {product['link']}"
     else:
         suffix = ""
 
@@ -613,7 +552,7 @@ def generate_content_plan(brain, mode, product, recent):
             mode=mode,
             product_data=product_data,
             learning_context=context,
-            recent_posts="\\n".join(recent[:20]),
+            recent_posts="\n".join(recent[:20]),
             max_chars=max_chars,
         )
     except GeminiError as exc:
@@ -632,7 +571,7 @@ def generate_content_plan(brain, mode, product, recent):
     hashtags = []
     for item in raw_hashtags:
         tag = str(item or "").strip()
-        if not re.fullmatch(r"#[\\w]{1,40}", tag, flags=re.UNICODE):
+        if not re.fullmatch(r"#[\w]{1,40}", tag, flags=re.UNICODE):
             continue
         if tag.casefold() not in {value.casefold() for value in hashtags}:
             hashtags.append(tag)
@@ -647,7 +586,7 @@ def generate_content_plan(brain, mode, product, recent):
     if reason:
         raise RuntimeError("Caption AI gagal semakan keselamatan: " + reason)
 
-    final_text = caption + suffix + "\\n\\n" + " ".join(hashtags)
+    final_text = caption + suffix + "\n\n" + " ".join(hashtags)
     if len(final_text) > 500:
         raise RuntimeError("Caption, pautan dan hashtag melebihi had Threads.")
 
