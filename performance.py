@@ -38,7 +38,20 @@ def main():
         if not post_id:
             continue
         try:
-            raw = api.get_post_insights(post_id)
+            try:
+                raw = api.get_post_insights(post_id)
+            except ThreadsAPIError as full_error:
+                print(
+                    f"[INFO] Metrik penuh tak tersedia untuk {post_id}; "
+                    "cuba metrik interaksi asas."
+                )
+                try:
+                    raw = api.get_post_insights(
+                        post_id,
+                        metrics=("likes", "replies", "reposts", "quotes"),
+                    )
+                except ThreadsAPIError:
+                    raise full_error
             metrics = {}
             for item in raw:
                 name = str(item.get("name") or "").strip().lower()
