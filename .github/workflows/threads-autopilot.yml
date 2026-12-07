@@ -22,6 +22,7 @@ jobs:
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
       SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+      MAX_GEMINI_CALLS_PER_DAY: "10"
 
     steps:
       - name: Checkout repository
@@ -190,6 +191,7 @@ jobs:
             own_reply_suggestions.json \
             analytics_history.json \
             learning_state.json \
+            gemini_budget.json \
             dashboard/config.js; do
 
             if [ -f "$file" ]; then
