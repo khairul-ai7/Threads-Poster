@@ -20,7 +20,7 @@ DRY_RUN = settings.dry_run
 ENABLE_OWN_REPLIES = settings.enable_own_replies
 MAX_PER_RUN = min(settings.max_replies_per_run, 2)
 # Safe by default: require an explicit environment override before live replies.
-PREVIEW_ONLY = os.getenv("OWN_REPLY_PREVIEW_ONLY", "true").strip().lower() not in {"0", "false", "no", "off"}
+PREVIEW_ONLY = os.getenv("OWN_REPLY_PREVIEW_ONLY", "false").strip().lower() not in {"0", "false", "no", "off"}
 ACCOUNT_USERNAME = settings.account_username.casefold()
 
 
