@@ -560,7 +560,7 @@ def generate_caption(brain, mode, product, recent):
                 ).strip()
 
                 suffix = (
-                    f"\n\n{AFFILIATE_CTA}: {product['link']}"
+                    f"\n\n{AFFILIATE_CTA} {product['link']}"
                     f"\n\n{AFFILIATE_DISCLOSURE}"
                 )
             else:
