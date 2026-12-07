@@ -18,6 +18,9 @@ jobs:
   autopilot:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
 
     steps:
       - name: Checkout repository
@@ -93,6 +96,7 @@ jobs:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
           THREADS_USERNAME: qalesyanawra
+          LIVE_STAGE: post.py
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DRY_RUN: "false"
           ENABLE_AUTO_POST: "true"
@@ -102,11 +106,12 @@ jobs:
           GEMINI_TIMEOUT: "120"
           TARGET_AFFILIATE: "5"
           TARGET_COMMUNITY: "3"
-        run: python post.py
+        run: python live_runner.py post.py
 
       - name: Discover public posts and prepare suggestions
         if: always()
         env:
+          LIVE_STAGE: engage.py
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
           THREADS_USERNAME: qalesyanawra
@@ -119,11 +124,12 @@ jobs:
           MAX_PUBLIC_COMMENTS_PER_RUN: "1"
           GEMINI_RETRIES: "3"
           GEMINI_TIMEOUT: "120"
-        run: python engage.py
+        run: python live_runner.py engage.py
 
       - name: Review replies on own posts
         if: always()
         env:
+          LIVE_STAGE: reply.py
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
           THREADS_USERNAME: qalesyanawra
@@ -135,19 +141,22 @@ jobs:
           MAX_OWN_REPLIES_PER_RUN: "2"
           GEMINI_RETRIES: "3"
           GEMINI_TIMEOUT: "120"
-        run: python reply.py
+        run: python live_runner.py reply.py
 
       - name: Collect performance insights from own posts
         if: always()
         env:
+          LIVE_STAGE: performance.py
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
           THREADS_USERNAME: qalesyanawra
-        run: python performance.py
+        run: python live_runner.py performance.py
 
       - name: Generate analytics report
         if: always()
-        run: python analytics.py
+        env:
+          LIVE_STAGE: analytics.py
+        run: python live_runner.py analytics.py
 
       - name: Save AI memory and state
         if: always()

@@ -17,6 +17,9 @@ jobs:
   learn:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -53,6 +56,7 @@ jobs:
 
       - name: Learn from public Threads posts (up to six daily analyses)
         env:
+          LIVE_STAGE: learn.py
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
           THREADS_USERNAME: qalesyanawra
@@ -64,10 +68,11 @@ jobs:
           ENABLE_AUTO_POST: "false"
           ENABLE_PUBLIC_COMMENTS: "false"
           ENABLE_OWN_REPLIES: "false"
-        run: python learn.py
+        run: python live_runner.py learn.py
 
       - name: Learn from affiliate communities and creators (up to six daily analyses)
         env:
+          LIVE_STAGE: affiliate_learning.py
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
           THREADS_USERNAME: qalesyanawra
@@ -78,7 +83,7 @@ jobs:
           ENABLE_AUTO_POST: "false"
           ENABLE_PUBLIC_COMMENTS: "false"
           ENABLE_OWN_REPLIES: "false"
-        run: python affiliate_learning.py
+        run: python live_runner.py affiliate_learning.py
 
       - name: Save learning memory
         if: always()
