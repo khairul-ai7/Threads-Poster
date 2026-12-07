@@ -170,8 +170,36 @@ jobs:
 
           if ! git diff --cached --quiet; then
             git commit -m "Save Threads AI state [skip ci]"
-            git push
-            echo "STATE BERJAYA DISIMPAN"
+
+            # Another workflow or a manual merge may update main while this
+            # runner is working. Rebase our state commit onto the latest main
+            # and retry a normal fast-forward push; never force-push state.
+            pushed=false
+            for attempt in 1 2 3; do
+              echo "Cuba simpan state: $attempt/3"
+              git fetch origin main
+
+              if ! git rebase origin/main; then
+                echo "::error::Rebase state gagal kerana konflik. Tiada perubahan remote ditindih."
+                git rebase --abort || true
+                exit 1
+              fi
+
+              if git push origin HEAD:main; then
+                pushed=true
+                break
+              fi
+
+              echo "Push ditolak kerana main berubah lagi; cuba semula."
+              sleep $((attempt * 2))
+            done
+
+            if [ "$pushed" = "true" ]; then
+              echo "STATE BERJAYA DISIMPAN"
+            else
+              echo "::error::State tidak berjaya disimpan selepas 3 percubaan."
+              exit 1
+            fi
           else
             echo "TIADA PERUBAHAN UNTUK DISIMPAN"
           fi
