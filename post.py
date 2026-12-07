@@ -774,7 +774,9 @@ def main():
     print("\n========== KANDUNGAN ==========")
     print(caption)
     print("================================")
-    print("Tag topik:", topic_tag)\n    print("Hashtag:", " ".join(hashtags))\n    print("Panjang:", len(caption), "/ 500")
+    print("Tag topik:", topic_tag)
+    print("Hashtag:", " ".join(hashtags))
+    print("Panjang:", len(caption), "/ 500")
 
     if live_mode:
         print("\nMenghantar post ke Threads...")
