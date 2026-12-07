@@ -20,7 +20,7 @@ from threads_api import ThreadsAPI, ThreadsAPIError
 from memory import memory
 
 
-VERSION = "V9-SAFE-RESTORE"
+VERSION = "V10-OPENAI-GPT"
 MY_TZ = timezone(timedelta(hours=8))
 
 DATABASE = settings.database
@@ -564,7 +564,7 @@ def generate_caption(brain, mode, product, recent):
     if limit < 80:
         raise RuntimeError("Pautan/disclosure terlalu panjang untuk ruang caption.")
 
-    # Try Gemini once. A 503 or an invalid/overlong draft falls back locally.
+    # Try GPT once. API errors or invalid drafts fall back locally.
     try:
         draft = brain.draft_post(
             topic=topic,
@@ -586,12 +586,12 @@ def generate_caption(brain, mode, product, recent):
 
         reason = validate_caption(caption, recent, limit)
         if reason is None and len(caption + suffix) <= 500:
-            print("[Caption] Gemini berjaya; semakan lulus.")
+            print("[Caption] OpenAI GPT berjaya; semakan lulus.")
             return caption + suffix, topic
 
-        print("[Caption] Draf Gemini ditolak:", reason or "melebihi had Threads.")
+        print("[Caption] Draf GPT ditolak:", reason or "melebihi had Threads.")
     except GeminiError as exc:
-        print("[Caption] Gemini tidak tersedia; guna caption sandaran:", str(exc)[:240])
+        print("[Caption] GPT tidak tersedia; guna caption sandaran:", str(exc)[:240])
 
     caption = fallback_caption(mode, product, topic, recent, limit)
     final_text = caption + suffix
@@ -668,8 +668,8 @@ def main():
             "THREADS_TOKEN atau THREADS_USER_ID belum ditetapkan."
         )
 
-    if not settings.gemini_api_key:
-        raise RuntimeError("GEMINI_API_KEY belum ditetapkan.")
+    if not settings.openai_api_key:
+        raise RuntimeError("OPENAI_API_KEY belum ditetapkan.")
 
     state = load_state()
 
@@ -777,7 +777,7 @@ if __name__ == "__main__":
 
         for secret in (
             settings.threads_token,
-            settings.gemini_api_key,
+            settings.openai_api_key,
         ):
             if secret:
                 message = message.replace(secret, "***")
