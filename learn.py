@@ -107,12 +107,34 @@ def run_learning():
         state = json.loads(STATE_FILE.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         state = {}
-    analyzed = set(state.get("analyzed_ids", []))
-    fresh = [item for item in posts if item["id"] not in analyzed]
-    print("Post baharu:", len(fresh))
+    # Simpan sampel baharu secara lokal setiap sesi; Gemini tidak diperlukan untuk kutipan.
+    pending = state.get("pending_posts", [])
+    if not isinstance(pending, list):
+        pending = []
+    pending_by_id = {
+        str(item.get("id")): item for item in pending
+        if isinstance(item, dict) and item.get("id")
+    }
+    for item in posts:
+        pending_by_id.setdefault(item["id"], item)
+    pending = list(pending_by_id.values())[-500:]
+    state["pending_posts"] = pending
+    analyzed = set(str(x) for x in state.get("analyzed_ids", []))
+    fresh = [item for item in pending if str(item.get("id")) not in analyzed]
+    save_state(state)
+    print("Post baharu tersimpan:", len(fresh), "| inbox:", len(pending))
+
+    budget_file = Path("learning_budget.json")
+    try:
+        budget = json.loads(budget_file.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        budget = {}
+    if budget.get("last_gemini_date") == now.date().isoformat():
+        print("Had jimat kredit: Gemini sudah digunakan hari ini. Sampel disimpan untuk sesi seterusnya.")
+        return
     if not fresh:
         memory.log("public_post_learning", "no_new_posts", f"slot={slot}")
-        print("Semua hasil sudah dipelajari; jimat kuota Gemini.")
+        print("Tiada sampel baharu; tiada panggilan Gemini.")
         return
 
     # A hard one-call budget for each learning session.
@@ -176,7 +198,17 @@ POST UNTUK DIANALISIS:
     })
     state["sessions"] = history[-90:]
     state["analyzed_ids"] = list((analyzed | {item["id"] for item in fresh}))[-3000:]
+    learned_ids = {str(item["id"]) for item in fresh}
+    state["pending_posts"] = [
+        item for item in state.get("pending_posts", [])
+        if str(item.get("id")) not in learned_ids
+    ][-500:]
     save_state(state)
+    budget_file.write_text(json.dumps({
+        "last_gemini_date": now.date().isoformat(),
+        "last_module": "learn.py",
+        "calls_today": 1
+    }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     memory.log(
         "public_post_learning", "completed",
         f"slot={slot}; analyzed={len(fresh)}; gemini_calls=1"
