@@ -1,7 +1,7 @@
 {
   "version": 2,
   "created_at": "2026-12-07T18:12:48+08:00",
-  "updated_at": "2026-12-07T21:40:13+08:00",
+  "updated_at": "2026-12-07T21:49:13+08:00",
   "posts": [
     {
       "id": "18120269234115840",
@@ -32,6 +32,16 @@
       "status": "published",
       "product_id": "24881317224",
       "created_at": "2026-12-07T21:40:04+08:00"
+    },
+    {
+      "id": "17987287301897967",
+      "time": "2026-12-07T21:48:52+08:00",
+      "mode": "community",
+      "topic": "Tip menyusun barangan rumah",
+      "text": "Nak mula kemas rumah tapi tak tahu nak mula dari mana? Cuba guna checklist mini ni hujung minggu ni:\n\n1. Kumpul semua barang sejenis di satu tempat (baju, buku, atau perkakas dapur).\n2. Asingkan mana yang dah lama tak guna atau rosak.\n3. Baru cari bekas yang ada di rumah untuk simpan ikut kategori.\n\nKorang ada cara tersendiri tak untuk pastikan rumah sentiasa kemas? Boleh kongsi kat bawah, Qalesya & Nawra nak ambik idea juga!\n\n#BarangRumah #GayaHidup #Malaysia",
+      "status": "published",
+      "product_id": null,
+      "created_at": "2026-12-07T21:48:52+08:00"
     }
   ],
   "discovered_posts": [
@@ -53,6 +63,15 @@
       "keywords": [
         "Malaysia",
         "kerja"
+      ]
+    },
+    {
+      "id": "17987287301897967",
+      "time": "2026-12-07T21:48:57+08:00",
+      "author": "qalesyanawra",
+      "permalink": "https://www.threads.com/@qalesyanawra/post/DgpkrnGmwNO",
+      "keywords": [
+        "Malaysia"
       ]
     }
   ],
@@ -227,6 +246,24 @@
       "status": "completed",
       "details": "generated=0; skipped=0; failed=0; processed=0",
       "time": "2026-12-07T21:40:13+08:00"
+    },
+    {
+      "action": "post_publish",
+      "status": "success",
+      "details": "mode=community; post_id=17987287301897967; topic=Tip menyusun barangan rumah",
+      "time": "2026-12-07T21:48:52+08:00"
+    },
+    {
+      "action": "public_post_discovery",
+      "status": "completed",
+      "details": "keywords=5; candidates=1; suggestions=1; skipped=0; failed=0",
+      "time": "2026-12-07T21:49:08+08:00"
+    },
+    {
+      "action": "own_reply_review",
+      "status": "completed",
+      "details": "generated=0; skipped=1; failed=0; processed=0",
+      "time": "2026-12-07T21:49:13+08:00"
     }
   ],
   "performance": [],
