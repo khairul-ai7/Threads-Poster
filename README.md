@@ -1,6 +1,6 @@
-# Threads AI Autopilot — V1 Live Test
+# Threads AI Autopilot — V1 Extreme Affiliate Test
 
-Versi ujian V1 untuk akaun Threads **qalesyanawra**.
+Versi ujian intensif untuk akaun Threads **qalesyanawra**.
 
 ## Mod ujian LIVE
 
@@ -10,13 +10,15 @@ Semua fungsi utama diaktifkan. Kandungan dan interaksi boleh diterbitkan secara 
 - Auto-comment pada post awam: **ON**
 - Auto-reply pada komen di post sendiri: **ON**
 - DRY_RUN: **OFF**
-- Autopilot dijadualkan dua kali sehari: 8:00 pagi dan 8:00 malam waktu Malaysia.
-- Had penerbitan: sasaran 1 affiliate + 1 komuniti bagi setiap sesi.
+- Autopilot berjalan setiap 3 jam (8 sesi sehari).
+- Had harian: sasaran **5 post affiliate + 3 post komuniti**.
 - Komen awam: maksimum 1 setiap sesi, 5 sehari.
 - Balasan pada komen post sendiri: maksimum 2 setiap sesi.
-- Learning mengumpul post awam setiap 4 jam.
-- Dua modul learning berkongsi had maksimum **1 panggilan Gemini sehari**.
-- Carian affiliate komuniti dibuat maksimum setiap 12 jam. Post akaun sendiri ditapis daripada inbox komuniti.
+- Kedua-dua modul learning berjalan setiap 4 jam: **6 sesi sehari**.
+- Pembelajaran umum: maksimum **6 analisis Gemini sehari**.
+- Pembelajaran affiliate: maksimum **6 analisis Gemini sehari**.
+- Jumlah maksimum pembelajaran: **12 panggilan Gemini sehari**, jika ada sampel baharu.
+- Carian affiliate dilakukan setiap sesi learning (dengan sela minimum 2 jam). Post akaun sendiri ditapis daripada inbox creator luar.
 
 > PENTING: Ini mod LIVE. Post, komen dan balasan yang berjaya dihantar akan kelihatan kepada pengguna Threads lain. Semak kandungan dan akaun secara berkala sepanjang ujian.
 
@@ -42,7 +44,7 @@ Semak:
 - engagement_state.json: status komen yang dihantar atau dilangkau.
 - own_reply_state.json: balasan yang dihantar atau dilangkau.
 - learning_state.json dan affiliate_learning_state.json: sesi dan sampel pembelajaran.
-- learning_budget.json: maksimum satu panggilan Gemini learning bagi setiap tarikh Malaysia.
+- learning_budget.json: maksimum 6 panggilan bagi setiap modul sehari (12 jumlah).
 - analytics_history.json: laporan prestasi.
 
 Jika kandungan yang diterbitkan tidak sesuai, hentikan workflow Autopilot melalui tab Actions atau matikan workflow tersebut sementara. Jangan kongsi token/API key dalam log atau mesej.
@@ -59,7 +61,7 @@ Jangan masukkan token atau API key ke dalam fail kod.
 ## Nota teknikal
 
 - Menggunakan Python standard library dan Threads Graph API rasmi.
-- Jadual GitHub Actions menggunakan UTC; jadual V1 ditetapkan pada 8 pagi dan 8 malam waktu Malaysia.
+- Jadual GitHub Actions menggunakan UTC; autopilot setiap 3 jam dan learning setiap 4 jam waktu Malaysia.
 - GitHub Actions boleh memulakan scheduled run lewat ketika beban tinggi.
 - Kedua-dua workflow berkongsi concurrency group untuk mengurangkan konflik penulisan state.
 - Learning dan Autopilot menyimpan fail state masing-masing untuk mengurangkan konflik Git.
