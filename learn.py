@@ -1,6 +1,6 @@
 """Six-times-daily batch learning from public Threads posts.
 
-Uses official keyword search and one Gemini analysis call per session.
+Uses official keyword search and up to three Gemini analysis calls per Malaysia day.
 It learns reusable patterns only; it never copies posts or publishes replies.
 TOP ranking is a discovery signal, not a verified view/comment count.
 """
@@ -129,20 +129,27 @@ def run_learning():
         budget = json.loads(budget_file.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         budget = {}
-    if budget.get("last_gemini_date") == now.date().isoformat():
-        print("Had jimat kredit: Gemini sudah digunakan hari ini. Sampel disimpan untuk sesi seterusnya.")
+    budget_date = now.date().isoformat()
+    calls_by_module = budget.get("calls_by_module", {}) if budget.get("date") == budget_date else {}
+    if not isinstance(calls_by_module, dict):
+        calls_by_module = {}
+    module_calls = int(calls_by_module.get("learn.py", 0) or 0)
+    if module_calls >= 3:
+        print("Had pembelajaran umum dicapai: 3 analisis Gemini hari ini. Sampel disimpan.")
         return
     if not fresh:
         memory.log("public_post_learning", "no_new_posts", f"slot={slot}")
         print("Tiada sampel baharu; tiada panggilan Gemini.")
         return
 
-    # Reserve the shared daily Gemini allowance BEFORE the request.
-    # Failed or malformed responses still consume today's one-call limit.
+    # Reserve this module's daily allowance BEFORE the request.
+    # Failed or malformed responses still consume one of its three daily calls.
+    calls_by_module["learn.py"] = module_calls + 1
     budget_file.write_text(json.dumps({
-        "last_gemini_date": now.date().isoformat(),
+        "date": budget_date,
+        "calls_by_module": calls_by_module,
+        "calls_today": sum(int(v or 0) for v in calls_by_module.values()),
         "last_module": "learn.py",
-        "calls_today": 1,
         "status": "reserved"
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -217,7 +224,7 @@ POST UNTUK DIANALISIS:
         f"slot={slot}; analyzed={len(fresh)}; gemini_calls=1"
     )
     print(json.dumps(history[-1], ensure_ascii=False, indent=2))
-    print("Gemini digunakan: 1 panggilan untuk sesi ini.")
+    print("Gemini digunakan hari ini untuk pembelajaran umum:", module_calls + 1, "/ 3")
 
 
 if __name__ == "__main__":
