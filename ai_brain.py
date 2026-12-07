@@ -17,7 +17,7 @@ class OpenAIError(RuntimeError):
 
 
 # Compatibility alias for existing callers in engage.py and reply.py.
-GPTError = OpenAIError
+GeminiError = OpenAIError
 
 
 class AIBrain:
