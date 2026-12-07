@@ -1,0 +1,50 @@
+name: Generate Dashboard Config
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/dashboard-config.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dashboard-config
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Generate public dashboard config
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          python - <<'PY'
+          import json, os
+          url = os.environ.get("SUPABASE_URL", "").strip()
+          key = os.environ.get("SUPABASE_PUBLISHABLE_KEY", "").strip()
+          if not url or not key:
+              raise SystemExit("Missing SUPABASE_URL or SUPABASE_PUBLISHABLE_KEY GitHub Secret.")
+          with open("dashboard/config.js", "w", encoding="utf-8") as f:
+              json.dump({"url": url, "key": key}, f)
+          print("Dashboard config generated using publishable key only.")
+          PY
+
+      - name: Commit config
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dashboard/config.js
+          if git diff --cached --quiet; then
+            echo "Dashboard config unchanged."
+            exit 0
+          fi
+          git commit -m "Update public dashboard config [skip ci]"
+          git push
