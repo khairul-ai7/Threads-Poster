@@ -594,6 +594,39 @@ def generate_caption(brain, mode, product, recent):
     print("[Caption] Sandaran tempatan berjaya; panjang:", len(final_text), "/ 500")
     return final_text, topic
 
+def select_topic_and_hashtags(mode, product, topic):
+    """Choose one Threads topic tag and three relevant visible hashtags."""
+    source = " ".join([
+        str(topic or ""),
+        str(product.get("name", "") if isinstance(product, dict) else ""),
+    ]).casefold()
+
+    topic_rules = [
+        (("telefon", "gajet", "laptop", "tablet", "charger", "earphone", "headphone", "powerbank", "tech", "elektronik"), "Teknologi", ["#Gajet", "#Teknologi", "#Malaysia"]),
+        (("baju", "kasut", "seluar", "dress", "tudung", "fashion", "fesyen", "shirt", "sandal", "beg"), "Fesyen", ["#Fesyen", "#GayaHidup", "#Malaysia"]),
+        (("skincare", "makeup", "kosmetik", "serum", "lip", "beauty", "kecantikan", "tudung"), "Kecantikan dan Penjagaan Diri", ["#Kecantikan", "#PenjagaanDiri", "#Malaysia"]),
+        (("dapur", "rumah", "storage", "organizer", "clean", "pembersih", "perabot", "lampu", "dekorasi"), "Rumah dan Gaya Hidup", ["#BarangRumah", "#GayaHidup", "#Malaysia"]),
+        (("makanan", "food", "snack", "kopi", "minuman", "masak", "kitchen"), "Makanan", ["#Makanan", "#FoodMalaysia", "#Malaysia"]),
+        (("kerja", "pejabat", "office", "kurier", "parcel", "shipping", "courier"), "Kehidupan Harian", ["#TipsHarian", "#KehidupanHarian", "#Malaysia"]),
+        (("travel", "beg luggage", "suitcase", "hotel", "camping", "outdoor"), "Travel", ["#TravelMalaysia", "#Travel", "#Malaysia"]),
+        (("fitness", "gym", "sport", "sukan", "running", "kasut lari"), "Sukan dan Kecergasan", ["#Kecergasan", "#Sukan", "#Malaysia"]),
+        (("kereta", "motor", "car", "automotif", "dashcam", "tayar"), "Automotif", ["#Automotif", "#AksesoriKereta", "#Malaysia"]),
+    ]
+
+    for keywords, topic_tag, hashtags in topic_rules:
+        if any(word in source for word in keywords):
+            return topic_tag, hashtags
+
+    if mode == "community":
+        if any(word in source for word in ("bajet", "belanja", "harga", "kos")):
+            return "Pengurusan Kewangan", ["#Bajet", "#TipsBerbelanja", "#Malaysia"]
+        if any(word in source for word in ("beli", "checkout", "produk", "shopping")):
+            return "Shopping", ["#TipsMembeli", "#ShoppingMalaysia", "#Malaysia"]
+        return "Gaya Hidup", ["#GayaHidup", "#TipsHarian", "#Malaysia"]
+
+    return "Shopping", ["#ShoppingMalaysia", "#PilihanBijak", "#Malaysia"]
+
+
 def record_published(state, mode, product, post_id, caption, topic):
     state["published"][mode] += 1
 
@@ -728,17 +761,24 @@ def main():
         recent,
     )
 
+    topic_tag, hashtags = select_topic_and_hashtags(
+        mode,
+        product,
+        topic,
+    )
+    caption = caption.rstrip() + "\\n\\n" + " ".join(hashtags)
+
     if len(caption) > 500:
-        raise RuntimeError("Caption melebihi had 500 aksara.")
+        raise RuntimeError("Caption bersama hashtag melebihi had 500 aksara.")
 
     print("\n========== KANDUNGAN ==========")
     print(caption)
     print("================================")
-    print("Panjang:", len(caption), "/ 500")
+    print("Tag topik:", topic_tag)\n    print("Hashtag:", " ".join(hashtags))\n    print("Panjang:", len(caption), "/ 500")
 
     if live_mode:
         print("\nMenghantar post ke Threads...")
-        post_id = api.create_text_post(caption)
+        post_id = api.create_text_post(caption, topic_tag=topic_tag)
         if not post_id:
             raise RuntimeError("Threads tidak mengesahkan penerbitan.")
         record_published(state, mode, product, str(post_id), caption, topic)
