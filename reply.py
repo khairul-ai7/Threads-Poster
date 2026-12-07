@@ -19,6 +19,8 @@ SUGGESTION_FILE = Path("own_reply_suggestions.json")
 DRY_RUN = settings.dry_run
 ENABLE_OWN_REPLIES = settings.enable_own_replies
 MAX_PER_RUN = min(settings.max_replies_per_run, 2)
+# Safe by default: require an explicit environment override before live replies.
+PREVIEW_ONLY = os.getenv("OWN_REPLY_PREVIEW_ONLY", "true").strip().lower() not in {"0", "false", "no", "off"}
 ACCOUNT_USERNAME = settings.account_username.casefold()
 
 
@@ -82,8 +84,9 @@ def run_replies():
     print("Akaun:", settings.account_username)
     print("DRY_RUN:", DRY_RUN)
     print("ENABLE_OWN_REPLIES:", ENABLE_OWN_REPLIES)
-    live_replying = own_replying_allowed()
-    print("Mod:", "LIVE — balasan pada post sendiri" if live_replying else "cadangan sahaja")
+    live_replying = own_replying_allowed() and not PREVIEW_ONLY
+    print("Preview sahaja:", PREVIEW_ONLY)
+    print("Mod:", "LIVE — balasan pada post sendiri" if live_replying else "PREVIEW — tiada komen dihantar")
 
     api = ThreadsAPI()
     brain = AIBrain()
@@ -97,6 +100,9 @@ def run_replies():
     failed = 0
     sent = 0
     processed_this_run = 0
+    reused = 0
+    posts_with_replies = 0
+    total_replies_seen = 0
 
     own_posts = api.get_own_posts(limit=30)
     print("Post sendiri diperiksa:", len(own_posts))
@@ -113,10 +119,15 @@ def run_replies():
             continue
 
         try:
-            replies = api.get_post_replies(
+            # /conversation includes nested replies; /replies only returns the first level.
+            replies = api.get_post_conversation(
                 post_id,
-                limit=50,
+                limit=100,
             )
+            total_replies_seen += len(replies)
+            if replies:
+                posts_with_replies += 1
+            print(f"[READ] Post {post_id}: {len(replies)} komen/reply ditemui.")
         except ThreadsAPIError as exc:
             print(
                 f"[WARN] Tidak dapat membaca replies "
@@ -142,26 +153,35 @@ def run_replies():
                 skipped += 1
                 continue
 
-            try:
-                suggestion = brain.draft_reply(
-                    comment,
-                    author=author,
-                    context=(
-                        "Ini ialah komen pada post akaun sendiri. "
-                        "Balas dengan mesra dan relevan. "
-                        "Jangan promosi produk secara paksa."
-                    ),
-                ).strip()
+            existing = suggestions.get(reply_id, {})
+            suggestion = str(existing.get("suggested_reply") or "").strip()
 
-            except GeminiError as exc:
-                print(
-                    "[WARN] Gemini tidak tersedia. "
-                    "Komen ini akan dicuba semula pada run seterusnya."
-                )
-                print(f"Butiran: {exc}")
-                failed += 1
-                stop_due_to_gemini = True
-                break
+            if suggestion and existing.get("status") == "preview_ready":
+                reused += 1
+            else:
+                try:
+                    suggestion = brain.draft_reply(
+                        comment,
+                        author=author,
+                        context=(
+                            "Ini ialah komen pada post akaun sendiri. "
+                            "Baca konteks post dan komen dengan teliti. "
+                            "Balas dalam Bahasa Melayu Malaysia yang santai, "
+                            "spesifik, mesra dan tidak generik. "
+                            "Jangan reka fakta, pengalaman atau promosi. "
+                            "Jika komen tidak memerlukan balasan, pulangkan SKIP."
+                        ),
+                    ).strip()
+
+                except GeminiError as exc:
+                    print(
+                        "[WARN] Gemini tidak tersedia. "
+                        "Komen ini akan dicuba semula pada run seterusnya."
+                    )
+                    print(f"Butiran: {exc}")
+                    failed += 1
+                    stop_due_to_gemini = True
+                    break
 
             processed_this_run += 1
 
@@ -176,7 +196,7 @@ def run_replies():
                 "author": author,
                 "original_comment": comment[:1500],
                 "suggested_reply": suggestion,
-                "status": "needs_human_review",
+                "status": "preview_ready",
             }
 
             if live_replying:
@@ -199,7 +219,8 @@ def run_replies():
                     print(f"[WARN] Balasan gagal dihantar: {exc}")
 
             suggestions[reply_id] = record
-            handled.add(reply_id)
+            if live_replying:
+                handled.add(reply_id)
             generated += 1
 
             memory.record(
@@ -242,9 +263,12 @@ def run_replies():
     print("Dilangkau:", skipped)
     print("Gagal / tertangguh:", failed)
     print("Jumlah diproses:", processed_this_run)
+    print("Post yang ada komen:", posts_with_replies)
+    print("Jumlah komen/reply dibaca:", total_replies_seen)
     print("Cadangan disimpan:", len(suggestions))
+    print("Cadangan sedia ada digunakan:", reused)
     print("Balasan dihantar:", sent)
-    print("Mod akhir:", "LIVE" if live_replying else "cadangan sahaja")
+    print("Mod akhir:", "LIVE" if live_replying else "PREVIEW — tiada balasan dihantar")
     print("--------------------------------")
 
 

@@ -233,6 +233,22 @@ class ThreadsAPI:
         )
         return self._list_data(response, "senarai replies")
 
+    def get_post_conversation(self, post_id, limit=100):
+        """Return top-level and nested replies for one of our root posts."""
+        response = self._request(
+            "GET",
+            f"{post_id}/conversation",
+            {
+                "fields": (
+                    "id,text,username,timestamp,permalink,has_replies,"
+                    "is_reply,replied_to,root_post"
+                ),
+                "limit": max(1, min(int(limit), 100)),
+                "reverse": "true",
+            }
+        )
+        return self._list_data(response, "senarai conversation")
+
     def create_text_post(self, text, topic_tag=None):
         text = (text or "").strip()
 
