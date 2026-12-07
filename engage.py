@@ -164,6 +164,7 @@ def run_engagement():
     skipped = 0
     failed = 0
     sent = 0
+    attempted_live = 0
     today = datetime.now(ZoneInfo("Asia/Kuala_Lumpur")).date().isoformat()
     daily_counts = state["daily_public_comments"]
     if daily_counts.get("date") != today:
@@ -177,7 +178,7 @@ def run_engagement():
         print(f"Had komen: {run_limit} run ini; baki hari ini: {remaining_today}")
 
     for post in candidates[:20]:
-        if live_commenting and sent >= run_limit:
+        if live_commenting and attempted_live >= run_limit:
             break
         post_id = str(post["id"])
         author = str(post.get("username") or "").strip()
@@ -240,6 +241,7 @@ def run_engagement():
         suggestions += 1
 
         if live_commenting and run_limit > 0:
+            attempted_live += 1
             try:
                 published = api.create_reply(post_id, suggestion)
                 record["status"] = "published"
