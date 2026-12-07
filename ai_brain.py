@@ -302,8 +302,11 @@ KONTEKS:
 {str(context)[:1000]}
 
 PERATURAN:
-- Bahasa Melayu Malaysia yang natural.
-- Balas isi sebenar, bukan sekadar "betul" atau "setuju".
+- Bahasa Melayu Malaysia yang natural dan santai seperti perbualan sebenar.
+- Utamakan satu ayat ringkas; maksimum dua ayat pendek.
+- Balas isi sebenar secara spesifik, bukan sekadar "betul" atau "setuju".
+- Elakkan ayat pembuka generik dan pujian kosong.
+- Jangan cuba nampak seperti manusia; jika ditanya, jelaskan bahawa anda AI.
 - Jangan berpura-pura kenal penulis.
 - Jangan reka pengalaman sendiri.
 - Jangan reka fakta, statistik atau nasihat pakar.
