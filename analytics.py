@@ -16,6 +16,7 @@ LEARNING_FILE = ROOT / "learning_state.json"
 HISTORY_FILE = ROOT / "analytics_history.json"
 MAX_HISTORY = 90
 MAX_SESSIONS = 90
+MY_TZ = timezone(timedelta(hours=8))
 
 
 def now_iso():
@@ -97,11 +98,25 @@ def build_learning(performance, own_posts):
         if not hook:
             hook = str(own.get("text") or "").splitlines()[0][:200]
 
+        posted_at = own.get("created_at") or own.get("time")
+        posting_hour = None
+        if posted_at:
+            try:
+                parsed_time = datetime.fromisoformat(
+                    str(posted_at).replace("Z", "+00:00")
+                )
+                if parsed_time.tzinfo is None:
+                    parsed_time = parsed_time.replace(tzinfo=MY_TZ)
+                posting_hour = parsed_time.astimezone(MY_TZ).hour
+            except (TypeError, ValueError, OverflowError):
+                posting_hour = None
+
         measured.append({
             "id": str(item.get("id")),
             "hook": hook[:200],
             "category": category,
             "topic": topic[:160],
+            "posting_hour": posting_hour,
             "views": views,
             "weighted_engagements": score,
             "engagement_rate": rate,
@@ -158,6 +173,40 @@ def build_learning(performance, own_posts):
         for row in top if row["hook"] and row["engagement_rate"] is not None
     ]
 
+    # Recommend posting windows only when at least two measured posts support
+    # the same Malaysia-local hour. This avoids overfitting one viral post.
+    hourly = {}
+    for row in measured:
+        hour = row.get("posting_hour")
+        rate = row.get("engagement_rate")
+        if hour is None or rate is None or row["views"] < 20:
+            continue
+        bucket = hourly.setdefault(hour, {"rates": [], "posts": 0, "views": 0})
+        bucket["rates"].append(rate)
+        bucket["posts"] += 1
+        bucket["views"] += row["views"]
+
+    posting_windows = []
+    for hour, bucket in hourly.items():
+        if bucket["posts"] < 2:
+            continue
+        posting_windows.append({
+            "hour": hour,
+            "posts": bucket["posts"],
+            "average_engagement_rate": round(
+                sum(bucket["rates"]) / len(bucket["rates"]), 5
+            ),
+            "total_views": bucket["views"],
+        })
+    posting_windows.sort(
+        key=lambda item: (
+            item["average_engagement_rate"],
+            item["posts"],
+            item["total_views"],
+        ),
+        reverse=True,
+    )
+
     formats = []
     themes = sorted({
         row["topic"] for row in top if row["topic"]
@@ -168,6 +217,7 @@ def build_learning(performance, own_posts):
         "lessons": lessons,
         "formats": formats,
         "themes": themes,
+        "posting_windows": posting_windows[:5],
         "qualified_posts": len(qualified),
         "measured_posts": len(measured),
         "top_posts": top,
@@ -285,6 +335,7 @@ def summarise(
         "lessons": learning["lessons"],
         "formats": learning["formats"],
         "themes": learning["themes"],
+        "posting_windows": learning["posting_windows"],
         "qualified_posts": learning["qualified_posts"],
         "measured_posts": learning["measured_posts"],
     }
@@ -339,6 +390,7 @@ def summarise(
             "owned_post_metrics_totals": totals,
             "top_posts": top_posts,
             "lessons": learning["lessons"],
+            "recommended_posting_windows": learning["posting_windows"],
         },
         "notes": [
             "Preview bukan posting sebenar.",
