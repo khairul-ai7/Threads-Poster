@@ -50,12 +50,12 @@ def extract_json(text):
     text = re.sub(r"^\x60{3}(?:json)?\s*", "", text, flags=re.I)
     text = re.sub(r"\s*\x60{3}$", "", text)
     try:
-        return json.loads(text)
+        return json.loads(text, strict=False)
     except json.JSONDecodeError:
         match = re.search(r"\{.*\}", text, re.S)
         if not match:
             raise
-        return json.loads(match.group(0))
+        return json.loads(match.group(0), strict=False)
 
 
 def run_learning():
@@ -137,7 +137,15 @@ def run_learning():
         print("Tiada sampel baharu; tiada panggilan Gemini.")
         return
 
-    # A hard one-call budget for each learning session.
+    # Reserve the shared daily Gemini allowance BEFORE the request.
+    # Failed or malformed responses still consume today's one-call limit.
+    budget_file.write_text(json.dumps({
+        "last_gemini_date": now.date().isoformat(),
+        "last_module": "learn.py",
+        "calls_today": 1,
+        "status": "reserved"
+    }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
     payload = [
         {
             "text": item["text"],
@@ -204,11 +212,6 @@ POST UNTUK DIANALISIS:
         if str(item.get("id")) not in learned_ids
     ][-500:]
     save_state(state)
-    budget_file.write_text(json.dumps({
-        "last_gemini_date": now.date().isoformat(),
-        "last_module": "learn.py",
-        "calls_today": 1
-    }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     memory.log(
         "public_post_learning", "completed",
         f"slot={slot}; analyzed={len(fresh)}; gemini_calls=1"
