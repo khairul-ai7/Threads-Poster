@@ -152,16 +152,25 @@ class ThreadsAPI:
         )
         return self._list_data(response, "senarai post sendiri")
 
-    def get_post_insights(self, post_id):
+    def get_post_insights(self, post_id, metrics=None):
         if not str(post_id).isdigit():
             raise ThreadsAPIError("ID post tidak sah.")
+
+        metric_names = metrics or (
+            "views", "likes", "replies", "reposts", "quotes", "shares"
+        )
+        metric_names = [
+            str(name).strip().lower()
+            for name in metric_names
+            if str(name).strip()
+        ]
+        if not metric_names:
+            raise ValueError("Sekurang-kurangnya satu metrik diperlukan.")
 
         response = self._request(
             "GET",
             f"{post_id}/insights",
-            {
-                "metric": "views,likes,replies,reposts,quotes,shares"
-            }
+            {"metric": ",".join(metric_names)}
         )
         return self._list_data(response, "post insights")
 
