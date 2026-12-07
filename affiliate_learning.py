@@ -102,7 +102,7 @@ def run():
             pass
     terms_to_search = TERMS if search_due else ()
     if not search_due:
-        print("Carian komuniti dilangkau: belum cukup 12 jam.")
+        print("Carian affiliate dilangkau: belum cukup 2 jam.")
 
     for term in terms_to_search:
         try:
