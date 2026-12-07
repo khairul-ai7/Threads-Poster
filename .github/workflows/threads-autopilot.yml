@@ -1,6 +1,5 @@
 
-name: Threa          LIVE_STAGE: analytics.py
-ds AI Autopilot
+name: Threads AI Autopilot
 
 on:
   workflow_dispatch:
@@ -155,6 +154,8 @@ jobs:
 
       - name: Generate analytics report
         if: always()
+        env:
+          LIVE_STAGE: analytics.py
         run: python live_runner.py analytics.py
 
       - name: Save AI memory and state
