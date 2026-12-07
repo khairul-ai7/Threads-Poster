@@ -7,7 +7,7 @@ import os
 import tempfile
 from pathlib import Path
 
-from config import settings
+from config import settings, own_replying_allowed
 from threads_api import ThreadsAPI, ThreadsAPIError
 from ai_brain import AIBrain, GeminiError
 from memory import memory
@@ -18,7 +18,7 @@ SUGGESTION_FILE = Path("own_reply_suggestions.json")
 
 DRY_RUN = settings.dry_run
 ENABLE_OWN_REPLIES = settings.enable_own_replies
-MAX_PER_RUN = min(settings.max_replies_per_run, 20)
+MAX_PER_RUN = min(settings.max_replies_per_run, 2)
 ACCOUNT_USERNAME = settings.account_username.casefold()
 
 
@@ -82,7 +82,8 @@ def run_replies():
     print("Akaun:", settings.account_username)
     print("DRY_RUN:", DRY_RUN)
     print("ENABLE_OWN_REPLIES:", ENABLE_OWN_REPLIES)
-    print("Mod: cadangan balasan sahaja")
+    live_replying = own_replying_allowed()
+    print("Mod:", "LIVE — balasan pada post sendiri" if live_replying else "cadangan sahaja")
 
     api = ThreadsAPI()
     brain = AIBrain()
@@ -94,6 +95,7 @@ def run_replies():
     generated = 0
     skipped = 0
     failed = 0
+    sent = 0
     processed_this_run = 0
 
     own_posts = api.get_own_posts(limit=30)
@@ -168,7 +170,7 @@ def run_replies():
                 skipped += 1
                 continue
 
-            suggestions[reply_id] = {
+            record = {
                 "reply_id": reply_id,
                 "on_post_id": post_id,
                 "author": author,
@@ -177,6 +179,25 @@ def run_replies():
                 "status": "needs_human_review",
             }
 
+            if live_replying:
+                try:
+                    published = api.create_reply(post_id, suggestion)
+                    record["status"] = "published"
+                    record["published_reply_id"] = str(
+                        published.get("id") or ""
+                    )
+                    sent += 1
+                    print(
+                        f"[LIVE] Balasan berjaya dihantar kepada "
+                        f"komen @{author} pada post {post_id}."
+                    )
+                except (ThreadsAPIError, ValueError) as exc:
+                    record["status"] = "send_failed_no_retry"
+                    record["send_error"] = str(exc)[:500]
+                    failed += 1
+                    print(f"[WARN] Balasan gagal dihantar: {exc}")
+
+            suggestions[reply_id] = record
             handled.add(reply_id)
             generated += 1
 
@@ -186,20 +207,11 @@ def run_replies():
                 {
                     "post_id": post_id,
                     "author": author,
-                    "status": "suggestion_saved",
+                    "status": record["status"],
                 },
             )
 
-            print(json.dumps(
-                suggestions[reply_id],
-                ensure_ascii=False,
-            ))
-
-            if ENABLE_OWN_REPLIES and not DRY_RUN:
-                print(
-                    "[LOCKED] Auto-reply publishing is disabled "
-                    "in this release. Suggestion saved only."
-                )
+            print(json.dumps(record, ensure_ascii=False))
 
         if stop_due_to_gemini:
             break
@@ -230,7 +242,8 @@ def run_replies():
     print("Gagal / tertangguh:", failed)
     print("Jumlah diproses:", processed_this_run)
     print("Cadangan disimpan:", len(suggestions))
-    print("Status: tiada balasan dihantar")
+    print("Balasan dihantar:", sent)
+    print("Mod akhir:", "LIVE" if live_replying else "cadangan sahaja")
     print("--------------------------------")
 
 
