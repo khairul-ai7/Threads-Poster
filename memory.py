@@ -375,11 +375,26 @@ class Memory:
                 existing = item
                 break
 
+        views = clean_metrics.get("views", 0)
+        weighted_engagements = (
+            clean_metrics.get("likes", 0)
+            + 2 * clean_metrics.get("replies", 0)
+            + 2 * clean_metrics.get("reposts", 0)
+            + 2 * clean_metrics.get("quotes", 0)
+            + clean_metrics.get("shares", 0)
+        )
+        engagement_rate = (
+            weighted_engagements / views
+            if isinstance(views, (int, float)) and views > 0
+            else None
+        )
         record = {
             "id": str(post_id),
             "category": str(category)[:40],
             "hook": str(hook)[:200],
             "metrics": clean_metrics,
+            "weighted_engagements": weighted_engagements,
+            "engagement_rate": engagement_rate,
             "updated_at": now_iso(),
         }
 
