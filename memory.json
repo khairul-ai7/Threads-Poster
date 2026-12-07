@@ -1,12 +1,32 @@
 {
   "version": 2,
   "created_at": "2026-12-07T18:12:48+08:00",
-  "updated_at": "2026-12-07T21:07:29+08:00",
-  "posts": [],
+  "updated_at": "2026-12-07T21:12:14+08:00",
+  "posts": [
+    {
+      "id": "18120269234115840",
+      "time": "2026-12-07T21:12:08+08:00",
+      "mode": "affiliate",
+      "topic": "Courier Bag Pocket Parcel Bag Flyer Flyers Courier Plastic Pos Kurier Plastik Mailing 快递袋 Packing Shipping Packagingwuu",
+      "text": "Pernah tak tengok abang kurier senyum sampai teliinga bila ambil parcel kita? Silap-silap sebab bungkusan tu kemas elok pakai courier bag yang ada poket ekstra ni. Senang nak selit risit atau surat consignee\n tanpa tape merimaskan. \n\nPilihan saiz pun banyak dekat Shopee tu kalau nak ganti plastik lama dekat rumah.\n\nDapatkan Disini: https://s.shopee.com.my/4qHmo0U2XH\n\nPautan affiliate. Akaun ini mungkin menerima komisen tanpa kos tambahan kepada anda.",
+      "status": "published",
+      "product_id": "5745472646",
+      "created_at": "2026-12-07T21:12:08+08:00"
+    }
+  ],
   "discovered_posts": [],
   "commented_posts": [],
   "replied_posts": [],
-  "promoted_products": [],
+  "promoted_products": [
+    {
+      "id": "5745472646",
+      "time": "2026-12-07T21:12:08+08:00",
+      "name": "Courier Bag Pocket Parcel Bag Flyer Flyers Courier Plastic Pos Kurier Plastik Mailing 快递袋 Packing Shipping Packagingwuu",
+      "link": "https://s.shopee.com.my/4qHmo0U2XH",
+      "status": "published",
+      "post_id": "18120269234115840"
+    }
+  ],
   "topic_history": [],
   "activity": [
     {
@@ -104,6 +124,24 @@
       "status": "completed",
       "details": "generated=0; skipped=0; failed=0; processed=0",
       "time": "2026-12-07T21:07:29+08:00"
+    },
+    {
+      "action": "post_publish",
+      "status": "success",
+      "details": "mode=affiliate; post_id=18120269234115840; topic=Courier Bag Pocket Parcel Bag Flyer Flyers Courier Plastic Pos Kurier Plastik Mailing 快递袋 Packing Shipping Packagingwuu",
+      "time": "2026-12-07T21:12:08+08:00"
+    },
+    {
+      "action": "public_post_discovery",
+      "status": "completed",
+      "details": "keywords=5; candidates=0; suggestions=0; skipped=0; failed=0",
+      "time": "2026-12-07T21:12:10+08:00"
+    },
+    {
+      "action": "own_reply_review",
+      "status": "completed",
+      "details": "generated=0; skipped=0; failed=0; processed=0",
+      "time": "2026-12-07T21:12:14+08:00"
     }
   ],
   "performance": [],

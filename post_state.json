@@ -1,7 +1,7 @@
 {
   "date": "2026-12-07",
   "published": {
-    "affiliate": 0,
+    "affiliate": 1,
     "community": 0
   },
   "preview": {
@@ -14,9 +14,12 @@
       "https://s.shopee.com.my/30q8cadGJe",
       "https://s.shopee.com.my/30q8cQ2T0O",
       "https://s.shopee.com.my/6L6aaXpmED",
-      "https://s.shopee.com.my/9AQlxnNy2G"
+      "https://s.shopee.com.my/9AQlxnNy2G",
+      "https://s.shopee.com.my/4qHmo0U2XH"
     ],
     "community": []
   },
-  "published_ids": []
+  "published_ids": [
+    "18120269234115840"
+  ]
 }
