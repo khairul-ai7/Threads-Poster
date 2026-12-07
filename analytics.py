@@ -133,6 +133,33 @@ def summarise(
             if isinstance(value, (int, float)) and value >= 0:
                 totals[key] += value
 
+    top_posts = []
+    for item in performance:
+        if not isinstance(item, dict):
+            continue
+        metrics = item.get("metrics", {})
+        if not isinstance(metrics, dict):
+            continue
+        top_posts.append({
+            "post_id": item.get("id"),
+            "category": item.get("category", "unknown"),
+            "hook": item.get("hook", ""),
+            "views": metrics.get("views"),
+            "likes": metrics.get("likes"),
+            "replies": metrics.get("replies"),
+            "reposts": metrics.get("reposts"),
+            "weighted_engagements": item.get("weighted_engagements", 0),
+            "engagement_rate": item.get("engagement_rate"),
+        })
+    top_posts.sort(
+        key=lambda item: (
+            item.get("engagement_rate") is not None,
+            item.get("engagement_rate") or 0,
+            item.get("weighted_engagements") or 0,
+        ),
+        reverse=True,
+    )
+
     report = {
         "generated_at": now_iso(),
         "date": datetime.now(MY_TZ).strftime("%Y-%m-%d"),
@@ -170,6 +197,7 @@ def summarise(
             ),
             "performance_records": metric_records,
             "owned_post_metrics_totals": totals,
+            "top_posts": top_posts[:5],
         },
         "notes": [
             "Preview bukan posting sebenar.",
