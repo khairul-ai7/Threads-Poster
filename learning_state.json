@@ -208,22 +208,51 @@
       ],
       "qualified_posts": 4,
       "measured_posts": 27
+    },
+    {
+      "date": "2026-12-08",
+      "slot": "08:00",
+      "posts_analyzed": 1,
+      "themes": [
+        "Ulasan produk dan aksesori harian",
+        "Cadangan barangan gaya hidup",
+        "Pemasaran produk afiliasi"
+      ],
+      "hook_patterns": [
+        "Menyebut variasi dan pilihan produk yang pelbagai di awal ayat",
+        "Mengetengahkan penyelesaian kepada keperluan harian pengguna"
+      ],
+      "formats": [
+        "Post berbentuk pengesyoran produk dengan pautan rujukan",
+        "Catatan ringkas berserta tanda pagar berkaitan"
+      ],
+      "lessons": [
+        "Nyatakan kepelbagaian pilihan saiz atau warna produk untuk menarik minat pelbagai jenis pengguna",
+        "Sertakan panggilan bertindak (CTA) dan pautan yang jelas untuk memudahkan pembelian",
+        "Gunakan tanda pagar yang relevan bagi meningkatkan keboleh-temui sesuatu hantaran"
+      ],
+      "avoid": [
+        "Membuat ayat yang terlalu panjang tanpa fokus kepada kelebihan produk",
+        "Meletakkan pautan afiliasi tanpa memberi konteks kegunaan barangan tersebut"
+      ],
+      "created_at": "2026-12-08T04:22:43+08:00"
     }
   ],
   "analyzed_ids": [
     "17954382231335736",
-    "17911899363270183",
-    "18122770790327825",
     "17959655460277885",
     "17999987364113937",
-    "18018266603764410",
-    "18028647266937913",
     "18114595838227949",
+    "18018266603764410",
+    "17987287301897967",
+    "17911899363270183",
+    "17886205872631116",
+    "18160310440460423",
     "18114979081587379",
     "18379752301214814",
-    "17987287301897967",
     "18033485951857358",
-    "18160310440460423"
+    "18122770790327825",
+    "18028647266937913"
   ],
   "pending_posts": [
     {
