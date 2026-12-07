@@ -115,6 +115,7 @@ jobs:
           THREADS_USERNAME: qalesyanawra
           LIVE_STAGE: post.py
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      MAX_GEMINI_CALLS_PER_DAY: "10"
           DRY_RUN: "false"
           ENABLE_AUTO_POST: "true"
           ENABLE_PUBLIC_COMMENTS: "true"
