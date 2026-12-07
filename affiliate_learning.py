@@ -112,8 +112,29 @@ def run():
             elif term not in found[pid]["terms"]:
                 found[pid]["terms"].append(term)
 
-    fresh = [p for p in found.values() if p["id"] not in analyzed][:MAX_POSTS]
-    print("Post unik:", len(found), "| post baharu:", len(fresh))
+    pending = state.get("pending_posts", [])
+    if not isinstance(pending, list):
+        pending = []
+    pending_by_id = {
+        str(item.get("id")): item for item in pending
+        if isinstance(item, dict) and item.get("id")
+    }
+    for item in found.values():
+        pending_by_id.setdefault(item["id"], item)
+    pending = list(pending_by_id.values())[-500:]
+    state["pending_posts"] = pending
+    fresh = [p for p in pending if str(p.get("id")) not in analyzed][:MAX_POSTS]
+    save_state(state)
+    print("Post unik:", len(found), "| inbox:", len(pending), "| menunggu analisis:", len(fresh))
+
+    budget_file = Path("learning_budget.json")
+    try:
+        budget = json.loads(budget_file.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        budget = {}
+    if budget.get("last_gemini_date") == now.date().isoformat():
+        print("Had jimat kredit: Gemini sudah digunakan hari ini. Sampel affiliate disimpan.")
+        return
     if not fresh:
         memory.log("affiliate_community_learning", "no_new_posts", f"results={len(found)}")
         print("Tiada post baharu untuk dianalisis.")
@@ -178,7 +199,17 @@ POST:
     sessions.append(session)
     state["sessions"] = sessions[-120:]
     state["analyzed_ids"] = list(analyzed.union(p["id"] for p in fresh))[-5000:]
+    learned_ids = {str(p["id"]) for p in fresh}
+    state["pending_posts"] = [
+        item for item in state.get("pending_posts", [])
+        if str(item.get("id")) not in learned_ids
+    ][-500:]
     save_state(state)
+    budget_file.write_text(json.dumps({
+        "last_gemini_date": now.date().isoformat(),
+        "last_module": "affiliate_learning.py",
+        "calls_today": 1
+    }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     memory.log("affiliate_community_learning", "completed",
                f"analyzed={len(fresh)}; gemini_calls=1")
     print(json.dumps(session, ensure_ascii=False, indent=2))
