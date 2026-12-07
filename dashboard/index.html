@@ -21,11 +21,7 @@ section{margin-top:16px}.section-title{font-size:17px;margin:0 0 10px}.events{di
 <div class="card"><div class="label">Latest process</div><div class="value" id="stageValue">—</div></div>
 <div class="card"><div class="label">Latest event</div><div class="value" id="lastValue">—</div></div>
 </div>
-<section class="card"><h2 class="section-title">Connect live event stream</h2>
-<p class="note">Masukkan Supabase Project URL dan anon/publishable key. Nilai ini disimpan dalam browser ini sahaja. Jangan masukkan service-role key di sini.</p>
-<div class="config"><input id="url" placeholder="https://YOUR-PROJECT.supabase.co"><input id="key" placeholder="Supabase anon / publishable key"></div>
-<div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button id="connect">Connect</button><span class="note" id="configStatus">Belum disambungkan</span></div>
-</section>
+<section class="card"><h2 class="section-title">Live connection</h2><p class="note" id="configStatus">Menyambung secara automatik menggunakan konfigurasi GitHub Actions…</p></section>
 <section><h2 class="section-title">Live activity stream</h2><div class="events card" id="events"><div class="note">Sambungkan Supabase untuk melihat event sebenar daripada worker Python.</div></div></section>
 <section class="note">Dashboard ini hanya memaparkan log yang dihantar oleh runner. Ia tidak membaca private chain-of-thought Gemini. Elakkan memasukkan token, API key atau maklumat peribadi dalam log.</section>
 </main>
@@ -47,19 +43,22 @@ function addEvent(row){
  while($("events").children.length>250)$("events").lastChild.remove();
 }
 async function connect(){
- const url=$("url").value.trim().replace(/\/$/,''),key=$("key").value.trim();
- if(!url||!key){$("configStatus").textContent='Isi kedua-dua ruangan dahulu';return}
  try{
-  client=window.supabase.createClient(url,key);
+  const response=await fetch('./config.js',{cache:'no-store'});
+  if(!response.ok)throw new Error('Konfigurasi belum dijana. Tambah GitHub Secret SUPABASE_PUBLISHABLE_KEY dan jalankan workflow Autopilot sekali.');
+  const config=await response.json();
+  if(!config.url||!config.key)throw new Error('Konfigurasi Supabase tidak lengkap.');
+  if(!window.supabase)throw new Error('Pustaka Supabase gagal dimuatkan. Semak sambungan internet.');
+  client=window.supabase.createClient(config.url,config.key);
   const {data,error}=await client.from('live_events').select('*').order('created_at',{ascending:false}).limit(80);
   if(error)throw error;
-  $("events").innerHTML='';seen.clear();(data||[]).reverse().forEach(addEvent);
+  $('events').innerHTML='';seen.clear();(data||[]).reverse().forEach(addEvent);
   if(channel)await client.removeChannel(channel);
   channel=client.channel('threads-live-events').on('postgres_changes',{event:'INSERT',schema:'public',table:'live_events'},payload=>addEvent(payload.new)).subscribe(status=>{
-    if(status==='SUBSCRIBED'){showStatus(true,'LIVE STREAM');$("configStatus").textContent='Realtime connected'}
-    else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'){showStatus(false,'Connection error');$("configStatus").textContent=status}
+    if(status==='SUBSCRIBED'){showStatus(true,'LIVE STREAM');$('configStatus').textContent='Disambungkan secara automatik · Realtime aktif'}
+    else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'){showStatus(false,'Connection error');$('configStatus').textContent='Realtime: '+status}
   });
- }catch(e){showStatus(false,'OFFLINE');$("configStatus").textContent=e.message||'Connection failed'}
+ }catch(e){showStatus(false,'OFFLINE');$('configStatus').textContent=e.message||'Connection failed'}
 }
-$("connect").addEventListener('click',connect);
+connect();
 </script></body></html>
