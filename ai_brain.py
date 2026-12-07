@@ -18,17 +18,50 @@ class AIBrain:
         if not self.api_key:
             raise GeminiError("GEMINI_API_KEY belum ditetapkan.")
 
-    def generate(self, prompt, temperature=0.8):
-        url = (f"https://generativelanguage.googleapis.com/v1beta/models/"
-               f"{self.model}:generateContent?key={urllib.parse.quote(self.api_key)}")
-        body = {
-            "contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {"temperature": temperature, "maxOutputTokens": 900},
-        }
+    
+def generate(self, prompt, temperature=0.8):
+    url = (
+        "https://generativelanguage.googleapis.com/v1beta/models/"
+        f"{self.model}:generateContent?key={urllib.parse.quote(self.api_key)}"
+    )
+
+    body = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {
+            "temperature": temperature,
+            "maxOutputTokens": 900,
+        },
+    }
+
+    for attempt in range(3):
         req = urllib.request.Request(
-            url, data=json.dumps(body).encode(),
-            headers={"Content-Type": "application/json"}, method="POST"
+            url,
+            data=json.dumps(body).encode(),
+            headers={"Content-Type": "application/json"},
+            method="POST"
         )
+
+        try:
+            with urllib.request.urlopen(req, timeout=120) as res:
+                result = json.loads(res.read().decode())
+                return result["candidates"][0]["content"]["parts"][0]["text"].strip()
+
+        except urllib.error.HTTPError as exc:
+            detail = exc.read().decode("utf-8", errors="replace")
+            raise RuntimeError(
+                f"Gemini HTTP {exc.code}: {detail[:1000]}"
+            ) from None
+
+        except (TimeoutError, urllib.error.URLError) as exc:
+            print(f"Gemini timeout/error: cubaan {attempt + 1}/3")
+
+            if attempt == 2:
+                raise RuntimeError(
+                    f"Gemini gagal selepas 3 cubaan: {exc}"
+                ) from None
+
+            time.sleep(5 * (attempt + 1))
+
         try:
             with urllib.request.urlopen(req, timeout=45) as res:
                 data = json.loads(res.read().decode())
