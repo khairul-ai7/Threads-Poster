@@ -20,7 +20,7 @@ from threads_api import ThreadsAPI, ThreadsAPIError
 from memory import memory
 
 
-VERSION = "V8-LIVE"
+VERSION = "V9-SAFE-RESTORE"
 MY_TZ = timezone(timedelta(hours=8))
 
 DATABASE = settings.database
@@ -624,3 +624,188 @@ CAPTION ASAL:
         "Gagal menghasilkan caption yang lulus semakan: "
         + str(last_error)
     )
+
+def record_published(state, mode, product, post_id, caption, topic):
+    state["published"][mode] += 1
+
+    if product:
+        used = state["used_products"]["affiliate"]
+
+        if product["link"] not in used:
+            used.append(product["link"])
+
+        state["used_products"]["affiliate"] = used[-200:]
+
+    if post_id not in state["published_ids"]:
+        state["published_ids"].append(post_id)
+
+    state["published_ids"] = state["published_ids"][-500:]
+
+    save_json(STATE_FILE, state)
+
+    memory.record(
+        "posts",
+        str(post_id),
+        {
+            "mode": mode,
+            "topic": topic,
+            "text": caption,
+            "status": "published",
+            "product_id": product["id"] if product else None,
+            "created_at": now_local().isoformat(
+                timespec="seconds"
+            ),
+        },
+    )
+
+    if product:
+        memory.record(
+            "promoted_products",
+            product["id"],
+            {
+                "name": product["name"],
+                "link": product["link"],
+                "status": "published",
+                "post_id": str(post_id),
+            },
+        )
+
+    memory.log(
+        "post_publish",
+        "success",
+        f"mode={mode}; post_id={post_id}; topic={topic}",
+    )
+
+
+def main():
+    print("=" * 50)
+    print(f"THREADS AI AUTOPILOT {VERSION}")
+    print("Akaun:", settings.account_username)
+    print("Tarikh Malaysia:", today_string())
+    print("Auto-post dibenarkan:", live_posting_allowed())
+    print("=" * 50)
+
+    live_mode = live_posting_allowed()
+    print("Mod:", "LIVE" if live_mode else "DRY-RUN (tiada post dihantar)")
+
+    if not settings.threads_token or not settings.threads_user_id:
+        raise RuntimeError(
+            "THREADS_TOKEN atau THREADS_USER_ID belum ditetapkan."
+        )
+
+    if not settings.gemini_api_key:
+        raise RuntimeError("GEMINI_API_KEY belum ditetapkan.")
+
+    state = load_state()
+
+    print(
+        "Rekod post hari ini:",
+        json.dumps(state["published"], ensure_ascii=False),
+    )
+
+    mode = choose_mode(state)
+
+    if mode is None:
+        print(
+            "SASARAN SELESAI: "
+            f"{TARGET_AFFILIATE} affiliate + "
+            f"{TARGET_COMMUNITY} komuniti."
+        )
+        return
+
+    api = ThreadsAPI()
+    brain = AIBrain()
+
+    rows = get_recent_posts(api)
+    recent = recent_texts(rows)
+    recent_links = get_recent_links(rows)
+
+    print("Post sendiri dibaca:", len(rows))
+
+    product = None
+
+    if mode == "affiliate":
+        products = load_products()
+
+        print("Produk layak:", len(products))
+
+        if not products:
+            raise RuntimeError("Tiada produk affiliate yang layak.")
+
+        used_links = set(
+            state["used_products"]["affiliate"]
+        )
+
+        product = choose_product(
+            products,
+            used_links,
+            recent_links,
+        )
+
+        if product is None:
+            raise RuntimeError(
+                "Tiada produk unik yang boleh dipilih."
+            )
+
+        print("Produk dipilih:", product["name"])
+        print("ID produk:", product["id"])
+
+    print("Jenis post:", mode.upper())
+
+    caption, topic = generate_caption(
+        brain,
+        mode,
+        product,
+        recent,
+    )
+
+    if len(caption) > 500:
+        raise RuntimeError("Caption melebihi had 500 aksara.")
+
+    print("\n========== KANDUNGAN ==========")
+    print(caption)
+    print("================================")
+    print("Panjang:", len(caption), "/ 500")
+
+    if live_mode:
+        print("\nMenghantar post ke Threads...")
+        post_id = api.create_text_post(caption)
+        if not post_id:
+            raise RuntimeError("Threads tidak mengesahkan penerbitan.")
+        record_published(state, mode, product, str(post_id), caption, topic)
+        print("\nPOST BERJAYA DITERBITKAN!")
+        print("Post ID:", post_id)
+    else:
+        state["preview"][mode] = safe_int(state["preview"].get(mode)) + 1
+        save_json(STATE_FILE, state)
+        print("\nDRY-RUN BERJAYA: caption disediakan, tiada post dihantar.")
+    print(
+        "Affiliate hari ini:",
+        state["published"]["affiliate"],
+        "/",
+        TARGET_AFFILIATE,
+    )
+    print(
+        "Komuniti hari ini:",
+        state["published"]["community"],
+        "/",
+        TARGET_COMMUNITY,
+    )
+    print("=" * 50)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as exc:
+        message = str(exc)
+
+        for secret in (
+            settings.threads_token,
+            settings.gemini_api_key,
+        ):
+            if secret:
+                message = message.replace(secret, "***")
+
+        print("RALAT:", message)
+        sys.exit(1)
