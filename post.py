@@ -1,12 +1,4 @@
 
-"""Threads AI Autopilot V7 - memory-connected preview engine.
-
-Safety:
-- Preview only. This version never publishes to Threads.
-- Keeps published and preview counters separate.
-- Uses AI memory for topic and hook variation.
-- Uses only product data supplied in products.csv.
-"""
 from __future__ import annotations
 
 import csv
@@ -22,13 +14,13 @@ from difflib import SequenceMatcher
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from config import settings
+from config import settings, live_posting_allowed
 from ai_brain import AIBrain, GeminiError
 from threads_api import ThreadsAPI, ThreadsAPIError
 from memory import memory
 
 
-VERSION = "V7"
+VERSION = "V8-LIVE"
 MY_TZ = timezone(timedelta(hours=8))
 
 DATABASE = settings.database
@@ -37,17 +29,11 @@ STATE_FILE = settings.post_state_file
 TARGET_AFFILIATE = settings.target_affiliate
 TARGET_COMMUNITY = settings.target_community
 
-# HARD SAFETY LOCK:
-# This version only generates previews.
-# No API publishing method is called anywhere in this file.
-PREVIEW_ONLY = True
-
+AFFILIATE_CTA = "Dapatkan Disini:"
 AFFILIATE_DISCLOSURE = (
     "Pautan affiliate. Akaun ini mungkin menerima "
     "komisen tanpa kos tambahan kepada anda."
 )
-
-AFFILIATE_CTA = "Dapatkan Disini:"
 
 COMMUNITY_TOPICS = [
     "Tip semak variasi produk sebelum checkout",
@@ -82,6 +68,13 @@ def now_local():
 
 def today_string():
     return now_local().strftime("%Y-%m-%d")
+
+
+def safe_int(value):
+    try:
+        return max(0, int(value))
+    except (TypeError, ValueError, OverflowError):
+        return 0
 
 
 def save_json(path, data):
@@ -122,7 +115,6 @@ def load_state():
     if not isinstance(state, dict):
         state = {}
 
-    # Preserve existing counters if they belong to today.
     if state.get("date") != today:
         state = {
             "date": today,
@@ -138,6 +130,7 @@ def load_state():
                 "affiliate": [],
                 "community": [],
             },
+            "published_ids": [],
         }
 
     for group in ("published", "preview"):
@@ -160,19 +153,14 @@ def load_state():
         ):
             state["used_products"][category] = []
 
+    if not isinstance(state.get("published_ids"), list):
+        state["published_ids"] = []
+
     return state
 
 
-def safe_int(value):
-    try:
-        return max(0, int(value))
-    except (TypeError, ValueError, OverflowError):
-        return 0
-
-
 def choose_mode(state):
-    counts = state["preview"]
-
+    counts = state["published"]
     affiliate_count = counts["affiliate"]
     community_count = counts["community"]
 
@@ -190,6 +178,7 @@ def choose_mode(state):
         affiliate_count / TARGET_AFFILIATE
         if TARGET_AFFILIATE else 1
     )
+
     community_progress = (
         community_count / TARGET_COMMUNITY
         if TARGET_COMMUNITY else 1
@@ -202,20 +191,10 @@ def choose_mode(state):
     )
 
 
-def record_preview(state, mode, product=None):
-    state["preview"][mode] += 1
-
-    if product:
-        used = state["used_products"]["affiliate"]
-
-        if product["link"] not in used:
-            used.append(product["link"])
-
-        state["used_products"]["affiliate"] = used[-200:]
-
-
-def normalize(text):
-    return " ".join(re.findall(r"\w+", str(text).casefold()))
+def normalize(value):
+    return " ".join(
+        re.findall(r"\w+", str(value).casefold())
+    )
 
 
 def get_hook(text):
@@ -230,8 +209,6 @@ def load_products():
     if not DATABASE.exists():
         raise RuntimeError("products.csv tidak dijumpai.")
 
-    products = []
-
     required = [
         "Review Status",
         "Offer Link",
@@ -242,6 +219,8 @@ def load_products():
         "Item Id",
         "Item Name",
     ]
+
+    products = []
 
     with DATABASE.open(
         "r",
@@ -265,7 +244,11 @@ def load_products():
             )
 
         for row in reader:
-            if str(row.get("Review Status", "")).strip().upper() != "CANDIDATE":
+            if (
+                str(row.get("Review Status", ""))
+                .strip()
+                .upper() != "CANDIDATE"
+            ):
                 continue
 
             link = str(row.get("Offer Link", "")).strip()
@@ -282,7 +265,9 @@ def load_products():
                 sales = int(row["Sales Minimum"])
                 value = float(row["Sales Value Proxy MYR"])
                 rate = float(
-                    str(row["Commission Rate"]).strip().rstrip("%")
+                    str(row["Commission Rate"])
+                    .strip()
+                    .rstrip("%")
                 )
                 price = float(row["Price"])
             except (ValueError, TypeError):
@@ -370,8 +355,7 @@ def get_recent_posts(api):
     except ThreadsAPIError as exc:
         raise RuntimeError(
             "Tidak dapat membaca post sendiri. "
-            "Preview dibatalkan supaya sejarah post tidak diandaikan kosong. "
-            + str(exc)
+            "Penerbitan dibatalkan: " + str(exc)
         ) from None
 
 
@@ -380,7 +364,9 @@ def get_recent_links(rows):
 
     for row in rows:
         text = str(row.get("text") or "")
-        attachment = str(row.get("link_attachment_url") or "")
+        attachment = str(
+            row.get("link_attachment_url") or ""
+        )
 
         for source in (text, attachment):
             matches = re.findall(
@@ -424,7 +410,7 @@ def validate_caption(caption, recent, limit):
         caption,
         re.I,
     ):
-        return "Caption mengandungi dakwaan yang tidak disahkan."
+        return "Caption mengandungi dakwaan tidak disahkan."
 
     if re.search(
         r"\b(?:aku|saya|kami|I)\b",
@@ -434,7 +420,7 @@ def validate_caption(caption, recent, limit):
         return "Caption menggunakan pengalaman diri yang tidak disahkan."
 
     if caption.count("\n\n") > 5:
-        return "Caption terlalu panjang atau terlalu banyak perenggan."
+        return "Caption terlalu panjang."
 
     current_hook = normalize(get_hook(caption))
 
@@ -451,7 +437,7 @@ def validate_caption(caption, recent, limit):
         ).ratio()
 
         if similarity >= 0.82:
-            return "Hook terlalu serupa dengan kandungan terdahulu."
+            return "Hook terlalu serupa dengan post terdahulu."
 
     return None
 
@@ -465,11 +451,14 @@ def make_topic(mode, product):
         category="community",
     )
 
+    used = {
+        normalize(item)
+        for item in recent_topics
+    }
+
     available = [
         topic for topic in COMMUNITY_TOPICS
-        if normalize(topic) not in {
-            normalize(item) for item in recent_topics
-        }
+        if normalize(topic) not in used
     ]
 
     if not available:
@@ -478,8 +467,8 @@ def make_topic(mode, product):
     return random.choice(available)
 
 
-def build_context(mode, recent, successful_hooks):
-    strategy = random.choice(STRATEGIES)
+def build_context(mode, recent):
+    successful_hooks = memory.successful_hooks(limit=10)
 
     previous_hooks = [
         get_hook(item)
@@ -489,18 +478,19 @@ def build_context(mode, recent, successful_hooks):
 
     context = {
         "mode": mode,
-        "writing_strategy": strategy,
+        "writing_strategy": random.choice(STRATEGIES),
         "previous_hooks_to_avoid": previous_hooks,
         "successful_hooks_from_own_memory": successful_hooks[:10],
         "time_in_malaysia": now_local().strftime(
             "%A, %d %B %Y, %I:%M %p"
         ),
         "style": (
-            "Bahasa Melayu Malaysia yang santai, mesra, "
-            "natural dan tidak berbunyi seperti iklan keras."
+            "Bahasa Melayu Malaysia santai, mesra, natural. "
+            "Gaya sempoi seperti berkongsi dengan kawan."
         ),
         "rules": [
-            "Tulis kandungan asli, jangan salin post orang lain.",
+            "Tulis kandungan asli.",
+            "Jangan salin post orang lain.",
             "Jangan reka pengalaman sendiri.",
             "Jangan reka harga, stok, rating atau testimoni.",
             "Jangan cipta dakwaan kesihatan atau keberkesanan.",
@@ -508,6 +498,7 @@ def build_context(mode, recent, successful_hooks):
             "Jangan gunakan hashtag secara automatik.",
             "Jangan masukkan URL.",
             "Jangan gunakan gaya bahasa buku.",
+            "Jangan buat dakwaan yang tiada dalam maklumat produk.",
         ],
     }
 
@@ -516,14 +507,7 @@ def build_context(mode, recent, successful_hooks):
 
 def generate_caption(brain, mode, product, recent):
     topic = make_topic(mode, product)
-
-    successful_hooks = memory.successful_hooks(limit=10)
-
-    context = build_context(
-        mode,
-        recent,
-        successful_hooks,
-    )
+    context = build_context(mode, recent)
 
     product_data = None
 
@@ -533,7 +517,6 @@ def generate_caption(brain, mode, product, recent):
             "price_from_database": product["price"],
         }
 
-    # Generate through the shared AI brain.
     last_error = None
 
     for attempt in range(3):
@@ -545,7 +528,6 @@ def generate_caption(brain, mode, product, recent):
             ).strip()
 
             if mode == "affiliate":
-                # Remove an accidental AI-generated URL or CTA.
                 caption = re.sub(
                     r"https?://\S+",
                     "",
@@ -588,15 +570,14 @@ def generate_caption(brain, mode, product, recent):
 
             last_error = reason
             print(
-                f"[Quality Check] Cubaan {attempt + 1}: "
+                f"[Semakan kandungan] Cubaan {attempt + 1}: "
                 f"{reason}"
             )
 
-            # Add correction guidance to the next generation.
             context += (
                 "\n\nPEMBETULAN WAJIB: "
                 + str(reason)
-                + " Tulis versi baharu yang berbeza."
+                + " Hasilkan versi baharu."
             )
 
         except GeminiError as exc:
@@ -611,14 +592,71 @@ def generate_caption(brain, mode, product, recent):
     )
 
 
+def record_published(state, mode, product, post_id, caption, topic):
+    state["published"][mode] += 1
+
+    if product:
+        used = state["used_products"]["affiliate"]
+
+        if product["link"] not in used:
+            used.append(product["link"])
+
+        state["used_products"]["affiliate"] = used[-200:]
+
+    if post_id not in state["published_ids"]:
+        state["published_ids"].append(post_id)
+
+    state["published_ids"] = state["published_ids"][-500:]
+
+    save_json(STATE_FILE, state)
+
+    memory.record(
+        "posts",
+        str(post_id),
+        {
+            "mode": mode,
+            "topic": topic,
+            "text": caption,
+            "status": "published",
+            "product_id": product["id"] if product else None,
+            "created_at": now_local().isoformat(
+                timespec="seconds"
+            ),
+        },
+    )
+
+    if product:
+        memory.record(
+            "promoted_products",
+            product["id"],
+            {
+                "name": product["name"],
+                "link": product["link"],
+                "status": "published",
+                "post_id": str(post_id),
+            },
+        )
+
+    memory.log(
+        "post_publish",
+        "success",
+        f"mode={mode}; post_id={post_id}; topic={topic}",
+    )
+
+
 def main():
-    print("=" * 48)
+    print("=" * 50)
     print(f"THREADS AI AUTOPILOT {VERSION}")
     print("Akaun:", settings.account_username)
     print("Tarikh Malaysia:", today_string())
-    print("MODE: PREVIEW ONLY")
-    print("Live publishing: LOCKED")
-    print("=" * 48)
+    print("Auto-post dibenarkan:", live_posting_allowed())
+    print("=" * 50)
+
+    if not live_posting_allowed():
+        raise RuntimeError(
+            "Auto-post dikunci. Tetapkan DRY_RUN=false "
+            "dan ENABLE_AUTO_POST=true dalam workflow."
+        )
 
     if not settings.threads_token or not settings.threads_user_id:
         raise RuntimeError(
@@ -631,12 +669,7 @@ def main():
     state = load_state()
 
     print(
-        "Rekod preview hari ini:",
-        json.dumps(state["preview"], ensure_ascii=False),
-    )
-
-    print(
-        "Rekod posting sebenar:",
+        "Rekod post hari ini:",
         json.dumps(state["published"], ensure_ascii=False),
     )
 
@@ -644,13 +677,12 @@ def main():
 
     if mode is None:
         print(
-            "SASARAN PREVIEW HARIAN SELESAI: "
+            "SASARAN SELESAI: "
             f"{TARGET_AFFILIATE} affiliate + "
             f"{TARGET_COMMUNITY} komuniti."
         )
         return
 
-    # Threads API is used only to read the user's own posts.
     api = ThreadsAPI()
     brain = AIBrain()
 
@@ -660,18 +692,16 @@ def main():
 
     print("Post sendiri dibaca:", len(rows))
 
-    products = []
+    product = None
 
     if mode == "affiliate":
         products = load_products()
+
         print("Produk layak:", len(products))
 
         if not products:
             raise RuntimeError("Tiada produk affiliate yang layak.")
 
-    product = None
-
-    if mode == "affiliate":
         used_links = set(
             state["used_products"]["affiliate"]
         )
@@ -687,14 +717,10 @@ def main():
                 "Tiada produk unik yang boleh dipilih."
             )
 
-        print(
-            "Produk dipilih:",
-            product["id"],
-            "| skor:",
-            round(product["score"], 3),
-        )
+        print("Produk dipilih:", product["name"])
+        print("ID produk:", product["id"])
 
-    print("Mod posting:", mode.upper())
+    print("Jenis post:", mode.upper())
 
     caption, topic = generate_caption(
         brain,
@@ -706,72 +732,44 @@ def main():
     if len(caption) > 500:
         raise RuntimeError("Caption melebihi had 500 aksara.")
 
-    print("\n========== PREVIEW CONTENT ==========")
+    print("\n========== KANDUNGAN ==========")
     print(caption)
-    print("=====================================")
+    print("================================")
     print("Panjang:", len(caption), "/ 500")
 
-    # Record preview only. Never increment published counters.
-    record_preview(
+    print("\nMenghantar post ke Threads...")
+
+    post_id = api.create_text_post(caption)
+
+    if not post_id:
+        raise RuntimeError(
+            "Threads tidak mengesahkan penerbitan."
+        )
+
+    record_published(
         state,
         mode,
         product,
+        str(post_id),
+        caption,
+        topic,
     )
 
-    save_json(STATE_FILE, state)
-
-    # Store generated preview in persistent AI memory.
-    preview_id = (
-        today_string()
-        + "-"
-        + mode
-        + "-"
-        + str(state["preview"][mode])
+    print("\nPOST BERJAYA DITERBITKAN!")
+    print("Post ID:", post_id)
+    print(
+        "Affiliate hari ini:",
+        state["published"]["affiliate"],
+        "/",
+        TARGET_AFFILIATE,
     )
-
-    memory.record(
-        "posts",
-        preview_id,
-        {
-            "mode": mode,
-            "topic": topic,
-            "text": caption,
-            "status": "preview_only",
-            "product_id": product["id"] if product else None,
-            "created_at": now_local().isoformat(
-                timespec="seconds"
-            ),
-        },
+    print(
+        "Komuniti hari ini:",
+        state["published"]["community"],
+        "/",
+        TARGET_COMMUNITY,
     )
-
-    if product:
-        memory.record(
-            "promoted_products",
-            product["id"],
-            {
-                "name": product["name"],
-                "link": product["link"],
-                "status": "preview_only",
-            },
-        )
-
-    memory.log(
-        "post_preview",
-        "completed",
-        (
-            f"mode={mode}; "
-            f"topic={topic}; "
-            f"length={len(caption)}; "
-            "live_published=false"
-        ),
-    )
-
-    print("\nPREVIEW BERJAYA DISIMPAN.")
-    print("Preview slot:", json.dumps(state["preview"]))
-    print("Posting sebenar:", json.dumps(state["published"]))
-    print("AI memory:", memory.summary())
-    print("Tiada post diterbitkan ke Threads.")
-    print("=" * 48)
+    print("=" * 50)
 
 
 if __name__ == "__main__":
