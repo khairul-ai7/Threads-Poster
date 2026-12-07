@@ -1,7 +1,7 @@
 {
   "version": 2,
   "created_at": "2026-12-07T18:12:48+08:00",
-  "updated_at": "2026-12-07T22:14:31+08:00",
+  "updated_at": "2026-12-07T22:18:46+08:00",
   "posts": [
     {
       "id": "18120269234115840",
@@ -62,6 +62,16 @@
       "status": "published",
       "product_id": "29262586649",
       "created_at": "2026-12-07T21:59:37+08:00"
+    },
+    {
+      "id": "18122770790327825",
+      "time": "2026-12-07T22:18:11+08:00",
+      "mode": "community",
+      "topic": "Pilihan praktikal untuk kegunaan harian",
+      "text": "Pilihan praktikal untuk kegunaan harian: semak keperluan dan bajet sebelum checkout.\n\n#GayaHidup #TipsHarian #Malaysia",
+      "status": "published",
+      "product_id": null,
+      "created_at": "2026-12-07T22:18:11+08:00"
     }
   ],
   "discovered_posts": [
@@ -387,9 +397,428 @@
       "status": "gemini_failed",
       "details": "slot=20:00; Invalid control character at: line 22 column 38 (char 703)",
       "time": "2026-12-07T22:14:31+08:00"
+    },
+    {
+      "action": "post_publish",
+      "status": "success",
+      "details": "mode=community; post_id=18122770790327825; topic=Pilihan praktikal untuk kegunaan harian",
+      "time": "2026-12-07T22:18:11+08:00"
+    },
+    {
+      "action": "public_post_discovery",
+      "status": "completed",
+      "details": "keywords=5; candidates=2; suggestions=0; skipped=0; failed=1",
+      "time": "2026-12-07T22:18:28+08:00"
+    },
+    {
+      "action": "own_reply_review",
+      "status": "completed",
+      "details": "generated=0; skipped=1; failed=0; processed=0",
+      "time": "2026-12-07T22:18:36+08:00"
     }
   ],
-  "performance": [],
+  "performance": [
+    {
+      "id": "18122770790327825",
+      "category": "community",
+      "hook": "Pilihan praktikal untuk kegunaan harian: semak keperluan dan bajet sebelum checkout.",
+      "metrics": {
+        "views": 0,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 0,
+      "engagement_rate": null,
+      "updated_at": "2026-12-07T22:18:37+08:00"
+    },
+    {
+      "id": "18028647266937913",
+      "category": "unknown",
+      "hook": "Korang jenis simpan barang ikut kategori atau main sumbat je dalam laci?",
+      "metrics": {
+        "views": 0,
+        "likes": 0,
+        "replies": 1,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 2,
+      "engagement_rate": null,
+      "updated_at": "2026-12-07T22:18:38+08:00"
+    },
+    {
+      "id": "18379752301214814",
+      "category": "affiliate",
+      "hook": "Patutlah sekeliling lif wangi semacam je pagi ni, rupa-rupanya ramai dah tukar ke EDP paling laris 2025 ni pada harga RM14.36.",
+      "metrics": {
+        "views": 0,
+        "likes": 0,
+        "replies": 1,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 2,
+      "engagement_rate": null,
+      "updated_at": "2026-12-07T22:18:38+08:00"
+    },
+    {
+      "id": "18018266603764410",
+      "category": "affiliate",
+      "hook": "Tanda botol air yang 'survive' dalam beg kerja:",
+      "metrics": {
+        "views": 10,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 0,
+      "engagement_rate": 0.0,
+      "updated_at": "2026-12-07T22:18:39+08:00"
+    },
+    {
+      "id": "18114595838227949",
+      "category": "community",
+      "hook": "Bajet membeli-belah keluarga: sebelum checkout, semak dulu sama ada barang itu memang diperlukan. Bandingkan harga keseluruhan, kos penghantaran dan pilihan yang ada. Beli ikut bajet, bukan ikut impul",
+      "metrics": {
+        "views": 1,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 0,
+      "engagement_rate": 0.0,
+      "updated_at": "2026-12-07T22:18:39+08:00"
+    },
+    {
+      "id": "17874714237659284",
+      "category": "unknown",
+      "hook": "Bantal hotel jenis fiber 1kg ni biasanya bagi sokongan yang lebih padat berbanding bantal biasa. Kalau jenis yang suka bantal tinggi sikit untuk menyokong leher, ketebalan macam ni memang membantu sup",
+      "metrics": {
+        "views": 4,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 0,
+      "engagement_rate": 0.0,
+      "updated_at": "2026-12-07T22:18:39+08:00"
+    },
+    {
+      "id": "17969650260212982",
+      "category": "unknown",
+      "hook": "Kadang kulit rasa kusam bukan sebab produk tak jalan, tapi sel kulit mati yang tak dibuang dengan betul. Boleh cuba selitkan exfoliating gel dalam rutin mingguan untuk rasa lebih bersih. SHEEureka Chl",
+      "metrics": {
+        "views": 0,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 0,
+      "engagement_rate": null,
+      "updated_at": "2026-12-07T22:18:40+08:00"
+    },
+    {
+      "id": "18362076304172749",
+      "category": "unknown",
+      "hook": "Rumah sempit tak semestinya kena beli banyak organizer. Cuba asingkan barang ikut kegunaan dulu, baru ukur ruang sebelum cari organizer dekat Shopee. Jimat duit, barang pun lebih tersusun.",
+      "metrics": {
+        "views": 9,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 0,
+      "engagement_rate": 0.0,
+      "updated_at": "2026-12-07T22:18:40+08:00"
+    },
+    {
+      "id": "17975526825194108",
+      "category": "unknown",
+      "hook": "🔥 GXBank tengah bagi reward sehingga RM225! Rugi kalau tak tahu!",
+      "metrics": {
+        "views": 30,
+        "likes": 0,
+        "replies": 2,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 4,
+      "engagement_rate": 0.13333333333333333,
+      "updated_at": "2026-12-07T22:18:40+08:00"
+    },
+    {
+      "id": "17886393735626988",
+      "category": "unknown",
+      "hook": "Wei korang! 😍🔥",
+      "metrics": {
+        "views": 7,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 0,
+      "engagement_rate": 0.0,
+      "updated_at": "2026-12-07T22:18:41+08:00"
+    },
+    {
+      "id": "18033485951857358",
+      "category": "unknown",
+      "hook": "Korang Kalau Video Ni Mantap Tolong Like dan Follow, Baru Semangat Sikit Nak edit Video😋.",
+      "metrics": {
+        "views": 19,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 0,
+      "engagement_rate": 0.0,
+      "updated_at": "2026-12-07T22:18:41+08:00"
+    },
+    {
+      "id": "17975404113160327",
+      "category": "unknown",
+      "hook": "▓▓",
+      "metrics": {
+        "views": 20,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 0,
+      "engagement_rate": 0.0,
+      "updated_at": "2026-12-07T22:18:41+08:00"
+    },
+    {
+      "id": "17924383368222882",
+      "category": "unknown",
+      "hook": "Kenapa saya post langsung tak ada view??",
+      "metrics": {
+        "views": 511,
+        "likes": 23,
+        "replies": 24,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 71,
+      "engagement_rate": 0.13894324853228962,
+      "updated_at": "2026-12-07T22:18:42+08:00"
+    },
+    {
+      "id": "17965009341237070",
+      "category": "unknown",
+      "hook": "Nanti bila korang dah famous, jangan lupa aku yang ajak mutual masa follower kita ciput ni 😂🤝",
+      "metrics": {
+        "views": 67,
+        "likes": 2,
+        "replies": 2,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 6,
+      "engagement_rate": 0.08955223880597014,
+      "updated_at": "2026-12-07T22:18:42+08:00"
+    },
+    {
+      "id": "18160310440460423",
+      "category": "unknown",
+      "hook": "Geng pink, yang ni memang bahaya untuk wishlist korang! 🩷🔥",
+      "metrics": {
+        "views": 13,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 0,
+      "engagement_rate": 0.0,
+      "updated_at": "2026-12-07T22:18:42+08:00"
+    },
+    {
+      "id": "17954382231335736",
+      "category": "unknown",
+      "hook": "Geng kasut hitam putih, PUMA ni memang kena masuk wishlist! 🔥",
+      "metrics": {
+        "views": 13,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 0,
+      "engagement_rate": 0.0,
+      "updated_at": "2026-12-07T22:18:43+08:00"
+    },
+    {
+      "id": "17925994554363629",
+      "category": "unknown",
+      "hook": "Kalau tak tau nak sumbat dekat mana lagi, mai sini nak sumbat..",
+      "metrics": {
+        "views": 16,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 0,
+      "engagement_rate": 0.0,
+      "updated_at": "2026-12-07T22:18:43+08:00"
+    },
+    {
+      "id": "17952754725190056",
+      "category": "unknown",
+      "hook": "Jamban ni ada 2 Mode😏",
+      "metrics": {
+        "views": 10,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 0,
+      "engagement_rate": 0.0,
+      "updated_at": "2026-12-07T22:18:43+08:00"
+    },
+    {
+      "id": "17988279480007011",
+      "category": "unknown",
+      "hook": "Beli Dekat Anak, Mak Yang Sapu🤣",
+      "metrics": {
+        "views": 10,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 0,
+      "engagement_rate": 0.0,
+      "updated_at": "2026-12-07T22:18:44+08:00"
+    },
+    {
+      "id": "18029783162832363",
+      "category": "unknown",
+      "hook": "Tak Kencing Memang, Memang Smooth ja",
+      "metrics": {
+        "views": 9,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 0,
+      "engagement_rate": 0.0,
+      "updated_at": "2026-12-07T22:18:44+08:00"
+    },
+    {
+      "id": "18104853332018072",
+      "category": "unknown",
+      "hook": "Memang Waterproof ke??",
+      "metrics": {
+        "views": 5,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 0,
+      "engagement_rate": 0.0,
+      "updated_at": "2026-12-07T22:18:44+08:00"
+    },
+    {
+      "id": "18091112069070576",
+      "category": "unknown",
+      "hook": "Aku tak sangka sofa ni boleh jadi macam ni… 😳",
+      "metrics": {
+        "views": 2,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 0,
+      "engagement_rate": 0.0,
+      "updated_at": "2026-12-07T22:18:45+08:00"
+    },
+    {
+      "id": "18087918155411682",
+      "category": "unknown",
+      "hook": "Set Mandian Aromaterapi",
+      "metrics": {
+        "views": 8,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 1,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 2,
+      "engagement_rate": 0.25,
+      "updated_at": "2026-12-07T22:18:46+08:00"
+    },
+    {
+      "id": "18085631837449774",
+      "category": "unknown",
+      "hook": "* AULA L99 ni lain macam sedap weh. Taip pun syok, main game pun padu. 🔥",
+      "metrics": {
+        "views": 8,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 0,
+      "engagement_rate": 0.0,
+      "updated_at": "2026-12-07T22:18:46+08:00"
+    },
+    {
+      "id": "18163845049439754",
+      "category": "unknown",
+      "hook": "Bila dah cuba-cuba jadi developer, kena siapkan juga, walaupun pening kepala.. #app #developer",
+      "metrics": {
+        "views": 95,
+        "likes": 2,
+        "replies": 1,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 4,
+      "engagement_rate": 0.042105263157894736,
+      "updated_at": "2026-12-07T22:18:46+08:00"
+    }
+  ],
   "learning": {
     "successful_hooks": [
       {
