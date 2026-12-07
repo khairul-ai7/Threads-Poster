@@ -1,7 +1,7 @@
 {
   "version": 2,
   "created_at": "2026-12-07T18:12:48+08:00",
-  "updated_at": "2026-12-07T21:49:13+08:00",
+  "updated_at": "2026-12-07T21:55:25+08:00",
   "posts": [
     {
       "id": "18120269234115840",
@@ -42,6 +42,16 @@
       "status": "published",
       "product_id": null,
       "created_at": "2026-12-07T21:48:52+08:00"
+    },
+    {
+      "id": "17999987364113937",
+      "time": "2026-12-07T21:55:09+08:00",
+      "mode": "affiliate",
+      "topic": "《Mega Deal》Ice Silk Seamless Underwear Middle Waist Panties Women Clothing",
+      "text": "Kategori *middle waist* atau *low waist*? Dua-dua jenis *ice silk seamless* ni selesa dipakai harian tanpa rasa ketat.\n\nDapatkan Disini: https://s.shopee.com.my/8AYEm1tAXc\n\n#ShoppingMalaysia #PilihanBijak #Malaysia",
+      "status": "published",
+      "product_id": "2167390081",
+      "created_at": "2026-12-07T21:55:09+08:00"
     }
   ],
   "discovered_posts": [
@@ -73,6 +83,15 @@
       "keywords": [
         "Malaysia"
       ]
+    },
+    {
+      "id": "17999987364113937",
+      "time": "2026-12-07T21:55:11+08:00",
+      "author": "qalesyanawra",
+      "permalink": "https://www.threads.com/@qalesyanawra/post/DgplZWgm7Gv",
+      "keywords": [
+        "Malaysia"
+      ]
     }
   ],
   "commented_posts": [],
@@ -93,6 +112,14 @@
       "link": "https://s.shopee.com.my/gSDqRGwUj",
       "status": "published",
       "post_id": "18018266603764410"
+    },
+    {
+      "id": "2167390081",
+      "time": "2026-12-07T21:55:09+08:00",
+      "name": "《Mega Deal》Ice Silk Seamless Underwear Middle Waist Panties Women Clothing",
+      "link": "https://s.shopee.com.my/8AYEm1tAXc",
+      "status": "published",
+      "post_id": "17999987364113937"
     }
   ],
   "topic_history": [],
@@ -264,6 +291,24 @@
       "status": "completed",
       "details": "generated=0; skipped=1; failed=0; processed=0",
       "time": "2026-12-07T21:49:13+08:00"
+    },
+    {
+      "action": "post_publish",
+      "status": "success",
+      "details": "mode=affiliate; post_id=17999987364113937; topic=《Mega Deal》Ice Silk Seamless Underwear Middle Waist Panties Women Clothing",
+      "time": "2026-12-07T21:55:09+08:00"
+    },
+    {
+      "action": "public_post_discovery",
+      "status": "completed",
+      "details": "keywords=5; candidates=1; suggestions=1; skipped=0; failed=0",
+      "time": "2026-12-07T21:55:21+08:00"
+    },
+    {
+      "action": "own_reply_review",
+      "status": "completed",
+      "details": "generated=0; skipped=1; failed=0; processed=0",
+      "time": "2026-12-07T21:55:25+08:00"
     }
   ],
   "performance": [],
