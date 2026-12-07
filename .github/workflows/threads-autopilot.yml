@@ -94,10 +94,10 @@ jobs:
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
           THREADS_USERNAME: qalesyanawra
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          DRY_RUN: "true"
-          ENABLE_AUTO_POST: "false"
-          ENABLE_PUBLIC_COMMENTS: "false"
-          ENABLE_OWN_REPLIES: "false"
+          DRY_RUN: "false"
+          ENABLE_AUTO_POST: "true"
+          ENABLE_PUBLIC_COMMENTS: "true"
+          ENABLE_OWN_REPLIES: "true"
           GEMINI_RETRIES: "3"
           GEMINI_TIMEOUT: "120"
           TARGET_AFFILIATE: "1"
@@ -112,10 +112,10 @@ jobs:
           THREADS_USERNAME: qalesyanawra
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           THREADS_KEYWORDS: Malaysia,kerja,gajet,keluarga,beli online
-          DRY_RUN: "true"
-          ENABLE_AUTO_POST: "false"
-          ENABLE_PUBLIC_COMMENTS: "false"
-          ENABLE_OWN_REPLIES: "false"
+          DRY_RUN: "false"
+          ENABLE_AUTO_POST: "true"
+          ENABLE_PUBLIC_COMMENTS: "true"
+          ENABLE_OWN_REPLIES: "true"
           MAX_PUBLIC_COMMENTS_PER_RUN: "1"
           GEMINI_RETRIES: "3"
           GEMINI_TIMEOUT: "120"
@@ -128,10 +128,10 @@ jobs:
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
           THREADS_USERNAME: qalesyanawra
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          DRY_RUN: "true"
-          ENABLE_AUTO_POST: "false"
-          ENABLE_PUBLIC_COMMENTS: "false"
-          ENABLE_OWN_REPLIES: "false"
+          DRY_RUN: "false"
+          ENABLE_AUTO_POST: "true"
+          ENABLE_PUBLIC_COMMENTS: "true"
+          ENABLE_OWN_REPLIES: "true"
           MAX_OWN_REPLIES_PER_RUN: "2"
           GEMINI_RETRIES: "3"
           GEMINI_TIMEOUT: "120"
