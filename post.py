@@ -21,17 +21,35 @@ DATABASE = Path(__file__).with_name('products.csv')
 
 
 def request(url, headers, data=None):
-    body = None if data is None else json.dumps(data, ensure_ascii=False).encode('utf-8')
-    req = urllib.request.Request(url, data=body, headers=headers,
-                                 method='GET' if data is None else 'POST')
-    try:
-        with urllib.request.urlopen(req, timeout=60) as response:
-            return json.loads(response.read().decode('utf-8'))
-    except urllib.error.HTTPError as exc:
-        detail = exc.read().decode('utf-8', errors='replace')
-        raise RuntimeError(f'HTTP {exc.code}: {detail}') from None
+    body = None if data is None else json.dumps(
+        data, ensure_ascii=False
+    ).encode('utf-8')
 
+    req = urllib.request.Request(
+        url,
+        data=body,
+        headers=headers,
+        method='GET' if data is None else 'POST'
+    )
 
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=120) as response:
+                return json.loads(response.read().decode('utf-8'))
+
+        except urllib.error.HTTPError as exc:
+            detail = exc.read().decode('utf-8', errors='replace')
+            raise RuntimeError(f'HTTP {exc.code}: {detail}') from None
+
+        except (TimeoutError, urllib.error.URLError) as exc:
+            print(f'Connection timeout/error: cubaan {attempt + 1}/3')
+
+            if attempt == 2:
+                raise RuntimeError(
+                    f'API gagal selepas 3 cubaan: {exc}'
+                ) from None
+
+            time.sleep(5 * (attempt + 1))
 def threads(endpoint, token, data=None):
     return request(f'{THREADS}/{endpoint}', {
         'Authorization': f'Bearer {token}',
