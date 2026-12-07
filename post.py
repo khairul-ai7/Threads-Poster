@@ -20,7 +20,7 @@ from threads_api import ThreadsAPI, ThreadsAPIError
 from memory import memory
 
 
-VERSION = "V1-TEST"
+VERSION = "V2-AI-STRATEGIST"
 MY_TZ = timezone(timedelta(hours=8))
 
 DATABASE = settings.database
@@ -31,33 +31,6 @@ TARGET_COMMUNITY = settings.target_community
 
 AFFILIATE_CTA = "Dapatkan Disini:"
 AFFILIATE_DISCLOSURE = ""
-
-COMMUNITY_TOPICS = [
-    "Tip semak variasi produk sebelum checkout",
-    "Bajet membeli-belah keluarga",
-    "Kebiasaan membeli-belah online",
-    "Tip menyusun barangan rumah",
-    "Pilihan praktikal untuk kegunaan harian",
-    "Perkara yang patut disemak sebelum membeli",
-    "Cara membandingkan kos penghantaran",
-    "Tip mengelakkan pembelian impulsif",
-    "Barang rumah yang memudahkan rutin harian",
-    "Cara memilih barang mengikut keperluan",
-    "Pengalaman umum membeli-belah online",
-    "Perkara kecil yang boleh menjimatkan masa",
-]
-
-STRATEGIES = [
-    "Pemerhatian santai yang relatable",
-    "Tip ringkas yang boleh terus digunakan",
-    "Soalan yang menggalakkan perbualan sebenar",
-    "Perbandingan dua pilihan",
-    "Checklist mini",
-    "Humor ringan yang sesuai untuk pembaca Malaysia",
-    "Product discovery tanpa hard sell",
-    "Pendapat seimbang tentang situasi harian",
-]
-
 
 def now_local():
     return datetime.now(MY_TZ)
@@ -439,31 +412,6 @@ def validate_caption(caption, recent, limit):
     return None
 
 
-def make_topic(mode, product):
-    if mode == "affiliate":
-        return product["name"]
-
-    recent_topics = memory.recent_topics(
-        limit=50,
-        category="community",
-    )
-
-    used = {
-        normalize(item)
-        for item in recent_topics
-    }
-
-    available = [
-        topic for topic in COMMUNITY_TOPICS
-        if normalize(topic) not in used
-    ]
-
-    if not available:
-        available = COMMUNITY_TOPICS[:]
-
-    return random.choice(available)
-
-
 def build_context(mode, recent):
     successful_hooks = memory.successful_hooks(limit=10)
     memory_data = memory.load()
@@ -505,6 +453,22 @@ def build_context(mode, recent):
         learned = {}
     sessions = learned.get("sessions", []) if isinstance(learned, dict) else []
     latest_learning = sessions[-1] if sessions and isinstance(sessions[-1], dict) else {}
+    affiliate_learned = {}
+    try:
+        affiliate_learned = json.loads(
+            Path("affiliate_learning_state.json").read_text(encoding="utf-8")
+        )
+    except (OSError, json.JSONDecodeError):
+        affiliate_learned = {}
+    affiliate_sessions = (
+        affiliate_learned.get("sessions", [])
+        if isinstance(affiliate_learned, dict) else []
+    )
+    latest_affiliate_learning = (
+        affiliate_sessions[-1]
+        if affiliate_sessions and isinstance(affiliate_sessions[-1], dict)
+        else {}
+    )
 
     previous_hooks = [
         get_hook(item)
@@ -514,9 +478,22 @@ def build_context(mode, recent):
 
     context = {
         "mode": mode,
-        "writing_strategy": random.choice(STRATEGIES),
         "previous_hooks_to_avoid": previous_hooks,
         "successful_hooks_from_own_memory": successful_hooks[:10],
+        "public_creator_learning": {
+            "themes": latest_learning.get("themes", [])[:8],
+            "hook_patterns": latest_learning.get("hook_patterns", [])[:8],
+            "formats": latest_learning.get("formats", [])[:8],
+            "lessons": latest_learning.get("lessons", [])[:8],
+            "avoid": latest_learning.get("avoid", [])[:8],
+        },
+        "affiliate_creator_learning": {
+            "topics": latest_affiliate_learning.get("topics", [])[:8],
+            "hook_formulas": latest_affiliate_learning.get("hook_formulas", [])[:8],
+            "content_methods": latest_affiliate_learning.get("content_methods", [])[:8],
+            "affiliate_lessons": latest_affiliate_learning.get("affiliate_lessons", [])[:8],
+            "pitfalls": latest_affiliate_learning.get("pitfalls", [])[:8],
+        },
         "own_learning_patterns": latest_learning.get("hook_patterns", [])[:8],
         "own_learning_lessons": latest_learning.get("lessons", [])[:8],
         "own_learning_formats": latest_learning.get("formats", [])[:8],
@@ -551,128 +528,79 @@ def build_context(mode, recent):
     return json.dumps(context, ensure_ascii=False)
 
 
-def fallback_caption(mode, product, topic, recent, limit):
-    """Build a short, factual caption without depending on the AI service."""
-    if mode == "affiliate":
-        name = re.sub(r"[^\w\s&+.,()/-]", " ", product.get("name", ""))
-        name = " ".join(name.split()).strip(" -,.")
-        if len(name) > 105:
-            name = name[:102].rsplit(" ", 1)[0].rstrip(" -,.") + "..."
-        candidates = [
-            f"Tengah cari {name}? Semak variasi dan spesifikasi dulu sebelum checkout.",
-            f"{name} nampak menarik? Bandingkan pilihan dan pilih ikut keperluan.",
-            f"Nak pilih {name}? Pastikan saiz dan fungsinya sesuai dengan kegunaan.",
-        ]
-    else:
-        candidates = [
-            f"{topic}: semak keperluan dan bajet sebelum checkout.",
-            "Sebelum checkout, bandingkan harga dan kos penghantaran dulu.",
-            "Beli ikut keperluan, bukan sebab nampak menarik semata-mata.",
-        ]
-
-    for candidate in candidates:
-        candidate = candidate.strip()
-        if len(candidate) > limit:
-            candidate = candidate[:limit].rsplit(" ", 1)[0].rstrip(" ,;:-") + "."
-        reason = validate_caption(candidate, recent, limit)
-        if reason is None:
-            return candidate
-
-    # Final unique, short neutral fallback if recent hooks overlap.
-    final = "Semak keperluan dan bajet dulu sebelum checkout."
-    if len(final) <= limit and validate_caption(final, recent, limit) is None:
-        return final
-    raise RuntimeError("Caption sandaran tidak melepasi semakan kandungan.")
-
-
-def generate_caption(brain, mode, product, recent):
-    topic = make_topic(mode, product)
+def generate_content_plan(brain, mode, product, recent):
+    """Ask AI to decide the product interpretation and complete content strategy."""
     context = build_context(mode, recent)
-
     product_data = None
     if mode == "affiliate":
         product_data = {
             "name": product["name"],
-            "price_from_database": product["price"],
+            "price_myr": product["price"],
+            "item_id": product["id"],
         }
         suffix = f"\n\n{AFFILIATE_CTA} {product['link']}"
     else:
         suffix = ""
 
-    # Keep the actual post short and leave room for the affiliate link
-    # plus the topic hashtags appended later.
-    limit = min(180, 420 - len(suffix))
-    if limit < 60:
-        raise RuntimeError("Pautan/disclosure terlalu panjang untuk ruang caption.")
+    hashtag_reserve = 90
+    max_chars = min(160, 500 - len(suffix) - hashtag_reserve)
+    if max_chars < 45:
+        raise RuntimeError("Ruang caption tidak mencukupi untuk pautan affiliate.")
 
-    # Try Gemini once. API errors or invalid drafts fall back locally.
     try:
-        draft = brain.draft_post(
-            topic=topic,
-            context=(
-                context
-                + f"\n\nWAJIB: Maksimum {limit} aksara. "
-                + "Sasarkan 80 hingga 150 aksara sahaja. "
-                + "Utamakan satu ayat ringkas; maksimum dua ayat pendek. "
-                + "Jangan masukkan CTA, URL atau disclosure."
-            ),
-            affiliate_product=product_data,
-        ).strip()
-        caption = brain.clean_text(draft)
-
-        if mode == "affiliate":
-            caption = re.sub(r"https?://\S+", "", caption).strip()
-            caption = re.sub(
-                r"Dapatkan\s+Disini\s*:?", "", caption, flags=re.I
-            ).strip()
-
-        reason = validate_caption(caption, recent, limit)
-        if reason is None and len(caption + suffix) <= 500:
-            print("[Caption] Gemini berjaya; semakan lulus.")
-            return caption + suffix, topic
-
-        print("[Caption] Draf Gemini ditolak:", reason or "melebihi had Threads.")
+        plan = brain.plan_content(
+            mode=mode,
+            product_data=product_data,
+            learning_context=context,
+            recent_posts="\n".join(recent[:20]),
+            max_chars=max_chars,
+        )
     except GeminiError as exc:
-        print("[Caption] Gemini tidak tersedia; guna caption sandaran:", str(exc)[:240])
+        # Fail closed: do not silently fall back to hard-coded topics/hashtags.
+        raise RuntimeError(
+            "AI gagal merancang kandungan. Posting dibatalkan supaya "
+            "sistem tidak kembali kepada strategi statik: " + str(exc)[:240]
+        ) from None
 
-    caption = fallback_caption(mode, product, topic, recent, limit)
-    final_text = caption + suffix
+    topic = str(plan.get("topic") or "").strip()[:180]
+    topic_tag = str(plan.get("threads_topic") or "").strip()[:40]
+    caption = brain.clean_text(str(plan.get("caption") or ""))
+    raw_hashtags = plan.get("hashtags", [])
+    if not isinstance(raw_hashtags, list):
+        raw_hashtags = []
+    hashtags = []
+    for item in raw_hashtags:
+        tag = str(item or "").strip()
+        if not re.fullmatch(r"#[\w]{1,40}", tag, flags=re.UNICODE):
+            continue
+        if tag.casefold() not in {value.casefold() for value in hashtags}:
+            hashtags.append(tag)
+        if len(hashtags) >= 4:
+            break
+
+    if not topic or not topic_tag or not caption or len(hashtags) < 2:
+        raise RuntimeError("Pelan AI tidak lengkap: topik, label, caption dan sekurang-kurangnya 2 hashtag diperlukan.")
+    if "." in topic_tag or "&" in topic_tag:
+        raise RuntimeError("Label topik AI mengandungi aksara yang tidak diterima Threads.")
+    if len(caption) > max_chars:
+        raise RuntimeError("Caption AI melebihi had aksara.")
+    reason = validate_caption(caption, recent, max_chars)
+    if reason:
+        raise RuntimeError("Caption AI gagal semakan keselamatan: " + reason)
+
+    final_text = caption + suffix + "\n\n" + " ".join(hashtags)
     if len(final_text) > 500:
-        raise RuntimeError("Caption sandaran melebihi had 500 aksara.")
-    print("[Caption] Sandaran tempatan berjaya; panjang:", len(final_text), "/ 500")
-    return final_text, topic
+        raise RuntimeError("Caption, pautan dan hashtag melebihi had Threads.")
 
-def select_topic_and_hashtags(mode, product, topic):
-    """Choose one Threads topic tag and three relevant visible hashtags."""
-    source = " ".join([
-        str(topic or ""),
-        str(product.get("name", "") if isinstance(product, dict) else ""),
-    ]).casefold()
-
-    topic_rules = [
-        (("telefon", "gajet", "laptop", "tablet", "charger", "earphone", "headphone", "powerbank", "tech", "elektronik"), "Teknologi", ["#Gajet", "#Teknologi", "#Malaysia"]),
-        (("baju", "kasut", "seluar", "dress", "tudung", "fashion", "fesyen", "shirt", "sandal", "beg"), "Fesyen", ["#Fesyen", "#GayaHidup", "#Malaysia"]),
-        (("skincare", "makeup", "kosmetik", "serum", "lip", "beauty", "kecantikan", "tudung"), "Kecantikan dan Penjagaan Diri", ["#Kecantikan", "#PenjagaanDiri", "#Malaysia"]),
-        (("dapur", "rumah", "storage", "organizer", "clean", "pembersih", "perabot", "lampu", "dekorasi"), "Rumah dan Gaya Hidup", ["#BarangRumah", "#GayaHidup", "#Malaysia"]),
-        (("makanan", "food", "snack", "kopi", "minuman", "masak", "kitchen"), "Makanan", ["#Makanan", "#FoodMalaysia", "#Malaysia"]),
-        (("kerja", "pejabat", "office", "kurier", "parcel", "shipping", "courier"), "Kehidupan Harian", ["#TipsHarian", "#KehidupanHarian", "#Malaysia"]),
-        (("travel", "beg luggage", "suitcase", "hotel", "camping", "outdoor"), "Travel", ["#TravelMalaysia", "#Travel", "#Malaysia"]),
-        (("fitness", "gym", "sport", "sukan", "running", "kasut lari"), "Sukan dan Kecergasan", ["#Kecergasan", "#Sukan", "#Malaysia"]),
-        (("kereta", "motor", "car", "automotif", "dashcam", "tayar"), "Automotif", ["#Automotif", "#AksesoriKereta", "#Malaysia"]),
-    ]
-
-    for keywords, topic_tag, hashtags in topic_rules:
-        if any(word in source for word in keywords):
-            return topic_tag, hashtags
-
-    if mode == "community":
-        if any(word in source for word in ("bajet", "belanja", "harga", "kos")):
-            return "Pengurusan Kewangan", ["#Bajet", "#TipsBerbelanja", "#Malaysia"]
-        if any(word in source for word in ("beli", "checkout", "produk", "shopping")):
-            return "Shopping", ["#TipsMembeli", "#ShoppingMalaysia", "#Malaysia"]
-        return "Gaya Hidup", ["#GayaHidup", "#TipsHarian", "#Malaysia"]
-
-    return "Shopping", ["#ShoppingMalaysia", "#PilihanBijak", "#Malaysia"]
+    print("[AI Strategy] Jenis produk:", str(plan.get("product_type") or "—")[:100])
+    print("[AI Strategy] Tujuan:", str(plan.get("product_purpose") or "—")[:180])
+    print("[AI Strategy] Sudut:", str(plan.get("content_angle") or "—")[:180])
+    print("[AI Strategy] Keyakinan:", str(plan.get("confidence") or "unknown"))
+    print("[AI Strategy] Sebab:", str(plan.get("reasoning") or "—")[:240])
+    print("[AI Strategy] Topik:", topic)
+    print("[AI Strategy] Hashtag:", " ".join(hashtags))
+    print("[Caption] Pelan AI lulus semua semakan.")
+    return final_text, topic, topic_tag, plan
 
 
 def record_published(state, mode, product, post_id, caption, topic):
@@ -802,19 +730,12 @@ def main():
 
     print("Jenis post:", mode.upper())
 
-    caption, topic = generate_caption(
+    caption, topic, topic_tag, content_plan = generate_content_plan(
         brain,
         mode,
         product,
         recent,
     )
-
-    topic_tag, hashtags = select_topic_and_hashtags(
-        mode,
-        product,
-        topic,
-    )
-    caption = caption.rstrip() + chr(10) + chr(10) + " ".join(hashtags)
 
     if len(caption) > 500:
         raise RuntimeError("Caption bersama hashtag melebihi had 500 aksara.")
