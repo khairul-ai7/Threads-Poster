@@ -510,15 +510,15 @@ def fallback_caption(mode, product, topic, recent, limit):
         if len(name) > 105:
             name = name[:102].rsplit(" ", 1)[0].rstrip(" -,.") + "..."
         candidates = [
-            f"Tengah cari {name}? Sebelum pilih, semak saiz, variasi dan fungsi yang betul-betul diperlukan. Bandingkan pilihan dulu supaya pembelian lebih sesuai dengan kegunaan harian.",
-            f"{name} mungkin masuk dalam senarai carian kalau sedang membandingkan pilihan. Semak spesifikasi, saiz dan ulasan pembeli sebelum buat keputusan. Pilih ikut keperluan, bukan sebab ikut trend.",
-            f"Nak pilih {name}? Ambil masa semak butiran produk, variasi dan kesesuaian dengan kegunaan sendiri. Bandingkan beberapa pilihan dahulu sebelum checkout.",
+            f"Tengah cari {name}? Semak variasi dan spesifikasi dulu sebelum checkout.",
+            f"{name} nampak menarik? Bandingkan pilihan dan pilih ikut keperluan.",
+            f"Nak pilih {name}? Pastikan saiz dan fungsinya sesuai dengan kegunaan.",
         ]
     else:
         candidates = [
-            f"{topic}: sebelum checkout, semak dulu sama ada barang itu memang diperlukan. Bandingkan harga keseluruhan, kos penghantaran dan pilihan yang ada. Beli ikut bajet, bukan ikut impuls.",
-            f"Satu tabiat mudah bila membeli online: semak spesifikasi, variasi dan kos penghantaran sebelum bayar. Perkara kecil macam ni boleh bantu buat pilihan yang lebih tepat.",
-            f"{topic}. Cuba senaraikan apa yang diperlukan dahulu, kemudian bandingkan pilihan ikut bajet dan fungsi. Tak semestinya pilihan paling popular paling sesuai untuk semua orang.",
+            f"{topic}: semak keperluan dan bajet sebelum checkout.",
+            "Sebelum checkout, bandingkan harga dan kos penghantaran dulu.",
+            "Beli ikut keperluan, bukan sebab nampak menarik semata-mata.",
         ]
 
     for candidate in candidates:
@@ -530,11 +530,7 @@ def fallback_caption(mode, product, topic, recent, limit):
             return candidate
 
     # Final unique, short neutral fallback if recent hooks overlap.
-    final = (
-        "Sebelum membeli online, semak keperluan, spesifikasi dan jumlah kos "
-        "termasuk penghantaran. Bandingkan pilihan dahulu supaya keputusan "
-        "lebih sesuai dengan bajet."
-    )
+    final = "Semak keperluan dan bajet dulu sebelum checkout."
     if len(final) <= limit and validate_caption(final, recent, limit) is None:
         return final
     raise RuntimeError("Caption sandaran tidak melepasi semakan kandungan.")
@@ -554,8 +550,10 @@ def generate_caption(brain, mode, product, recent):
     else:
         suffix = ""
 
-    limit = 500 - len(suffix)
-    if limit < 80:
+    # Keep the actual post short and leave room for the affiliate link
+    # plus the topic hashtags appended later.
+    limit = min(180, 420 - len(suffix))
+    if limit < 60:
         raise RuntimeError("Pautan/disclosure terlalu panjang untuk ruang caption.")
 
     # Try Gemini once. API errors or invalid drafts fall back locally.
@@ -565,7 +563,8 @@ def generate_caption(brain, mode, product, recent):
             context=(
                 context
                 + f"\n\nWAJIB: Maksimum {limit} aksara. "
-                + "Sasarkan 180 hingga 260 aksara. "
+                + "Sasarkan 80 hingga 150 aksara sahaja. "
+                + "Utamakan satu ayat ringkas; maksimum dua ayat pendek. "
                 + "Jangan masukkan CTA, URL atau disclosure."
             ),
             affiliate_product=product_data,
