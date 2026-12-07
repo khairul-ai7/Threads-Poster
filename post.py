@@ -30,10 +30,7 @@ TARGET_AFFILIATE = settings.target_affiliate
 TARGET_COMMUNITY = settings.target_community
 
 AFFILIATE_CTA = "Dapatkan Disini:"
-AFFILIATE_DISCLOSURE = (
-    "Jika anda membeli melalui pautan ini, saya mungkin menerima "
-    "sedikit ganjaran tanpa caj tambahan kepada anda."
-)
+AFFILIATE_DISCLOSURE = ""
 
 COMMUNITY_TOPICS = [
     "Tip semak variasi produk sebelum checkout",
@@ -553,10 +550,7 @@ def generate_caption(brain, mode, product, recent):
             "name": product["name"],
             "price_from_database": product["price"],
         }
-        suffix = (
-            f"\n\n{AFFILIATE_CTA} {product['link']}"
-            f"\n\n{AFFILIATE_DISCLOSURE}"
-        )
+        suffix = f"\n\n{AFFILIATE_CTA} {product['link']}"
     else:
         suffix = ""
 
