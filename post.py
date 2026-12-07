@@ -31,8 +31,8 @@ TARGET_COMMUNITY = settings.target_community
 
 AFFILIATE_CTA = "Dapatkan Disini:"
 AFFILIATE_DISCLOSURE = (
-    "Pautan affiliate. Akaun ini mungkin menerima "
-    "komisen tanpa kos tambahan kepada anda."
+    "Jika anda membeli melalui pautan ini, saya mungkin menerima "
+    "sedikit ganjaran tanpa caj tambahan kepada anda."
 )
 
 COMMUNITY_TOPICS = [
