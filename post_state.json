@@ -2,7 +2,7 @@
   "date": "2026-12-07",
   "published": {
     "affiliate": 1,
-    "community": 0
+    "community": 1
   },
   "preview": {
     "affiliate": 8,
@@ -20,6 +20,7 @@
     "community": []
   },
   "published_ids": [
-    "18120269234115840"
+    "18120269234115840",
+    "18114595838227949"
   ]
 }
