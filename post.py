@@ -517,15 +517,67 @@ def generate_caption(brain, mode, product, recent):
             "price_from_database": product["price"],
         }
 
-    last_error = None
+        suffix = (
+            f"\n\n{AFFILIATE_CTA} {product['link']}"
+            f"\n\n{AFFILIATE_DISCLOSURE}"
+        )
+    else:
+        suffix = ""
 
-    for attempt in range(3):
+    limit = 500 - len(suffix)
+
+    if limit < 80:
+        raise RuntimeError(
+            "Pautan/disclosure terlalu panjang untuk ruang caption."
+        )
+
+    last_error = None
+    draft = ""
+
+    for attempt in range(5):
         try:
-            caption = brain.draft_post(
-                topic=topic,
-                context=context,
-                affiliate_product=product_data,
-            ).strip()
+            if attempt < 2 or not draft:
+                draft = brain.draft_post(
+                    topic=topic,
+                    context=(
+                        context
+                        + f"\n\nWAJIB: Caption maksimum {limit} aksara. "
+                        + "Sasarkan 220 hingga 300 aksara. "
+                        + "Jangan masukkan CTA, URL atau disclosure."
+                    ),
+                    affiliate_product=product_data,
+                ).strip()
+
+            else:
+                rewrite_prompt = f"""
+Tulis semula caption Threads di bawah supaya lebih ringkas.
+
+SYARAT:
+- Bahasa Melayu Malaysia santai dan natural.
+- Maksimum {limit} aksara termasuk ruang.
+- Sasarkan 220 hingga 300 aksara.
+- Kekalkan maksud utama.
+- Jangan tambah fakta atau dakwaan baharu.
+- Jangan masukkan URL, hashtag, CTA atau disclosure.
+- Ayat mesti lengkap.
+- Pulangkan caption sahaja.
+
+TOPIK:
+{topic}
+
+CAPTION ASAL:
+{draft}
+"""
+
+                draft = brain.clean_text(
+                    brain.generate(
+                        rewrite_prompt,
+                        temperature=0.35,
+                        max_tokens=350,
+                    )
+                )
+
+            caption = brain.clean_text(draft)
 
             if mode == "affiliate":
                 caption = re.sub(
@@ -541,15 +593,6 @@ def generate_caption(brain, mode, product, recent):
                     flags=re.I,
                 ).strip()
 
-                suffix = (
-                    f"\n\n{AFFILIATE_CTA} {product['link']}"
-                    f"\n\n{AFFILIATE_DISCLOSURE}"
-                )
-            else:
-                suffix = ""
-
-            limit = 500 - len(suffix)
-
             reason = validate_caption(
                 caption,
                 recent,
@@ -560,24 +603,15 @@ def generate_caption(brain, mode, product, recent):
                 final_text = caption + suffix
 
                 if len(final_text) <= 500:
-                    memory.record_topic(
-                        topic,
-                        category=mode,
-                    )
                     return final_text, topic
 
                 reason = "Jumlah aksara melebihi had Threads."
 
             last_error = reason
+
             print(
                 f"[Semakan kandungan] Cubaan {attempt + 1}: "
                 f"{reason}"
-            )
-
-            context += (
-                "\n\nPEMBETULAN WAJIB: "
-                + str(reason)
-                + " Hasilkan versi baharu."
             )
 
         except GeminiError as exc:
@@ -590,200 +624,3 @@ def generate_caption(brain, mode, product, recent):
         "Gagal menghasilkan caption yang lulus semakan: "
         + str(last_error)
     )
-
-
-def record_published(state, mode, product, post_id, caption, topic):
-    state["published"][mode] += 1
-
-    if product:
-        used = state["used_products"]["affiliate"]
-
-        if product["link"] not in used:
-            used.append(product["link"])
-
-        state["used_products"]["affiliate"] = used[-200:]
-
-    if post_id not in state["published_ids"]:
-        state["published_ids"].append(post_id)
-
-    state["published_ids"] = state["published_ids"][-500:]
-
-    save_json(STATE_FILE, state)
-
-    memory.record(
-        "posts",
-        str(post_id),
-        {
-            "mode": mode,
-            "topic": topic,
-            "text": caption,
-            "status": "published",
-            "product_id": product["id"] if product else None,
-            "created_at": now_local().isoformat(
-                timespec="seconds"
-            ),
-        },
-    )
-
-    if product:
-        memory.record(
-            "promoted_products",
-            product["id"],
-            {
-                "name": product["name"],
-                "link": product["link"],
-                "status": "published",
-                "post_id": str(post_id),
-            },
-        )
-
-    memory.log(
-        "post_publish",
-        "success",
-        f"mode={mode}; post_id={post_id}; topic={topic}",
-    )
-
-
-def main():
-    print("=" * 50)
-    print(f"THREADS AI AUTOPILOT {VERSION}")
-    print("Akaun:", settings.account_username)
-    print("Tarikh Malaysia:", today_string())
-    print("Auto-post dibenarkan:", live_posting_allowed())
-    print("=" * 50)
-
-    if not live_posting_allowed():
-        raise RuntimeError(
-            "Auto-post dikunci. Tetapkan DRY_RUN=false "
-            "dan ENABLE_AUTO_POST=true dalam workflow."
-        )
-
-    if not settings.threads_token or not settings.threads_user_id:
-        raise RuntimeError(
-            "THREADS_TOKEN atau THREADS_USER_ID belum ditetapkan."
-        )
-
-    if not settings.gemini_api_key:
-        raise RuntimeError("GEMINI_API_KEY belum ditetapkan.")
-
-    state = load_state()
-
-    print(
-        "Rekod post hari ini:",
-        json.dumps(state["published"], ensure_ascii=False),
-    )
-
-    mode = choose_mode(state)
-
-    if mode is None:
-        print(
-            "SASARAN SELESAI: "
-            f"{TARGET_AFFILIATE} affiliate + "
-            f"{TARGET_COMMUNITY} komuniti."
-        )
-        return
-
-    api = ThreadsAPI()
-    brain = AIBrain()
-
-    rows = get_recent_posts(api)
-    recent = recent_texts(rows)
-    recent_links = get_recent_links(rows)
-
-    print("Post sendiri dibaca:", len(rows))
-
-    product = None
-
-    if mode == "affiliate":
-        products = load_products()
-
-        print("Produk layak:", len(products))
-
-        if not products:
-            raise RuntimeError("Tiada produk affiliate yang layak.")
-
-        used_links = set(
-            state["used_products"]["affiliate"]
-        )
-
-        product = choose_product(
-            products,
-            used_links,
-            recent_links,
-        )
-
-        if product is None:
-            raise RuntimeError(
-                "Tiada produk unik yang boleh dipilih."
-            )
-
-        print("Produk dipilih:", product["name"])
-        print("ID produk:", product["id"])
-
-    print("Jenis post:", mode.upper())
-
-    caption, topic = generate_caption(
-        brain,
-        mode,
-        product,
-        recent,
-    )
-
-    if len(caption) > 500:
-        raise RuntimeError("Caption melebihi had 500 aksara.")
-
-    print("\n========== KANDUNGAN ==========")
-    print(caption)
-    print("================================")
-    print("Panjang:", len(caption), "/ 500")
-
-    print("\nMenghantar post ke Threads...")
-
-    post_id = api.create_text_post(caption)
-
-    if not post_id:
-        raise RuntimeError(
-            "Threads tidak mengesahkan penerbitan."
-        )
-
-    record_published(
-        state,
-        mode,
-        product,
-        str(post_id),
-        caption,
-        topic,
-    )
-
-    print("\nPOST BERJAYA DITERBITKAN!")
-    print("Post ID:", post_id)
-    print(
-        "Affiliate hari ini:",
-        state["published"]["affiliate"],
-        "/",
-        TARGET_AFFILIATE,
-    )
-    print(
-        "Komuniti hari ini:",
-        state["published"]["community"],
-        "/",
-        TARGET_COMMUNITY,
-    )
-    print("=" * 50)
-
-
-if __name__ == "__main__":
-    try:
-        main()
-    except Exception as exc:
-        message = str(exc)
-
-        for secret in (
-            settings.threads_token,
-            settings.gemini_api_key,
-        ):
-            if secret:
-                message = message.replace(secret, "***")
-
-        print("RALAT:", message)
-        sys.exit(1)
