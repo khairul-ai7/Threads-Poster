@@ -1,0 +1,53 @@
+{
+  "sessions": [
+    {
+      "date": "2026-12-07",
+      "slot": "20:00",
+      "posts_analyzed": 9,
+      "themes": [
+        "Ulasan produk dan fesyen harian",
+        "Tips pengurusan rumah dan organisasi",
+        "Cadangan barangan gaya hidup dan gajet",
+        "Perkongsian penjimatan dan promosi beli-belah"
+      ],
+      "hook_patterns": [
+        "Soalan pilihan antara dua kategori produk",
+        "Pertanyaan masalah harian yang dekat dengan pembaca",
+        "Pernyataan ciri ketahanan atau kualiti sesuatu barangan",
+        "Panggilan khusus kepada komuniti atau minat tertentu",
+        "Pengumuman tawaran promosi dan harga diskaun"
+      ],
+      "formats": [
+        "Senarai semak panduan langkah demi langkah",
+        "Senarai bullet point ciri-ciri produk dengan emoji",
+        "Pertanyaan terbuka untuk menggalakkan interaksi pembaca",
+        "Teks pendek pengesyoran produk disertakan pautan afiliasi"
+      ],
+      "lessons": [
+        "Gunakan senarai titik (bullet points) untuk memudahkan pembaca mengimbas ciri utama produk",
+        "Wujudkan interaksi di hujung hantaran dengan meminta pendapat atau pengalaman pembaca",
+        "Fokus kepada penyelesaian masalah praktikal seperti ketahanan barang dan keselesaan",
+        "Sasarkan kumpulan pembaca yang spesifik melalui kata panggilan yang dekat di hati mereka",
+        "Sertakan panduan bajet dan nilai faedah sebelum meletakkan pautan pembelian"
+      ],
+      "avoid": [
+        "Memuatkan terlalu banyak tanda pagar yang tidak berkaitan secara berlebihan",
+        "Memaksa pembaca menyukai hantaran secara terang-terangan tanpa nilai tambah",
+        "Menulis teks yang terlalu padat tanpa perenggan atau ruang kosong",
+        "Meletakkan pautan luar tanpa konteks atau penerangan kegunaan produk"
+      ],
+      "created_at": "2026-12-07T21:57:51+08:00"
+    }
+  ],
+  "analyzed_ids": [
+    "17911899363270183",
+    "18160310440460423",
+    "18114979081587379",
+    "18033485951857358",
+    "18018266603764410",
+    "17954382231335736",
+    "17999987364113937",
+    "18114595838227949",
+    "17987287301897967"
+  ]
+}
