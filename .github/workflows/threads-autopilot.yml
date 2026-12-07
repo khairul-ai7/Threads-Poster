@@ -17,7 +17,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: threads-ai-autopilot
+  group: threads-main-writer
   cancel-in-progress: false
 
 jobs:
