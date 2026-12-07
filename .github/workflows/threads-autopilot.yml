@@ -21,12 +21,29 @@ jobs:
     env:
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
+      - name: Generate public dashboard configuration
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          python - <<'PY'
+          import json, os
+          url = os.environ.get("SUPABASE_URL", "").strip()
+          key = os.environ.get("SUPABASE_PUBLISHABLE_KEY", "").strip()
+          if not url or not key:
+              raise SystemExit("Set SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY in GitHub Actions Secrets.")
+          with open("dashboard/config.js", "w", encoding="utf-8") as f:
+              json.dump({"url": url, "key": key}, f)
+          print("Dashboard configuration generated.")
+          PY
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -171,7 +188,8 @@ jobs:
             own_reply_state.json \
             own_reply_suggestions.json \
             analytics_history.json \
-            learning_state.json; do
+            learning_state.json \\
+            dashboard/config.js; do
 
             if [ -f "$file" ]; then
               git add -f "$file"
