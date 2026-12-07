@@ -336,7 +336,9 @@ class Memory:
         post_id,
         metrics,
         category="unknown",
-        hook=""
+        hook="",
+        topic="",
+        created_at=""
     ):
         """Store actual metrics returned for an owned post."""
         if not post_id or not isinstance(metrics, dict):
@@ -392,6 +394,8 @@ class Memory:
             "id": str(post_id),
             "category": str(category)[:40],
             "hook": str(hook)[:200],
+            "topic": str(topic)[:160],
+            "created_at": str(created_at)[:80],
             "metrics": clean_metrics,
             "weighted_engagements": weighted_engagements,
             "engagement_rate": engagement_rate,
