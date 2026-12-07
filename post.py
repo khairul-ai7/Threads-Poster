@@ -230,7 +230,7 @@ def validate_caption(caption, recent, limit):
 def generate(product, key, recent, successful_hooks=()):
     strategy = random.choice(STRATEGIES)
     affiliate = product is not None
-    suffix = ('\n\nIklan affiliate (komisen): ' + product['link']) if affiliate else ''
+    suffix = ('\n\nBeli Disini: ' + product['link']) if affiliate else ''
     limit = 500 - len(suffix)
     if limit < 20:
         raise RuntimeError('Link terlalu panjang untuk posting Threads.')
