@@ -77,27 +77,33 @@ jobs:
               profile = json.loads(response.read().decode("utf-8"))
 
           print("Threads ID:", profile.get("id"))
-          print("Username:", profile.get("username"))
+          print("Threads username:", profile.get("username"))
 
           if not profile.get("id") or not profile.get("username"):
               raise SystemExit("Profil Threads tidak dapat disahkan.")
+
+          if profile.get("username", "").lower() != "qalesyanawra":
+              raise SystemExit("Akaun Threads tidak sepadan. Posting dihentikan.")
           PY
 
-      - name: Generate post preview
+      - name: Publish one Threads post
         env:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
           THREADS_USERNAME: qalesyanawra
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          DRY_RUN: "true"
-          ENABLE_AUTO_POST: "false"
+          DRY_RUN: "false"
+          ENABLE_AUTO_POST: "true"
           ENABLE_PUBLIC_COMMENTS: "false"
           ENABLE_OWN_REPLIES: "false"
           GEMINI_RETRIES: "3"
           GEMINI_TIMEOUT: "120"
+          TARGET_AFFILIATE: "5"
+          TARGET_COMMUNITY: "3"
         run: python post.py
 
       - name: Discover public posts and prepare suggestions
+        if: always()
         env:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
@@ -114,6 +120,7 @@ jobs:
         run: python engage.py
 
       - name: Review replies on own posts
+        if: always()
         env:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
@@ -147,14 +154,9 @@ jobs:
             analytics_history.json; do
 
             if [ -f "$file" ]; then
-              echo "DIJUMPAI: $file"
               git add -f "$file"
-            else
-              echo "BELUM WUJUD: $file"
             fi
           done
-
-          git status --short
 
           if ! git diff --cached --quiet; then
             git commit -m "Save Threads AI state [skip ci]"
