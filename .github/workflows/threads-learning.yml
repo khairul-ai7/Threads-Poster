@@ -20,6 +20,7 @@ jobs:
     env:
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      MAX_GEMINI_CALLS_PER_DAY: "10"
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -93,7 +94,7 @@ jobs:
           # Learning owns these state files. memory.json belongs to Autopilot;
           # learning scripts may touch it through memory.log(), so discard that
           # runner-local change rather than mixing ownership or blocking rebase.
-          for file in learning_state.json affiliate_learning_state.json learning_budget.json; do
+          for file in learning_state.json affiliate_learning_state.json learning_budget.json gemini_budget.json; do
             if [ -f "$file" ]; then git add -f "$file"; fi
           done
           if git ls-files --error-unmatch memory.json >/dev/null 2>&1; then
