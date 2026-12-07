@@ -1,0 +1,188 @@
+"""Three-times-daily batch learning from public Threads posts.
+
+Uses official keyword search and one Gemini analysis call per session.
+It learns reusable patterns only; it never copies posts or publishes replies.
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import tempfile
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
+
+from ai_brain import AIBrain, GeminiError
+from config import settings
+from memory import memory
+from threads_api import ThreadsAPI, ThreadsAPIError
+
+MY_TZ = timezone(timedelta(hours=8))
+STATE_FILE = Path("learning_state.json")
+MAX_POSTS = 30
+MAX_KEYWORDS = 8
+
+
+def save_state(data):
+    STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
+    fd, temp_name = tempfile.mkstemp(
+        prefix=STATE_FILE.name + ".", suffix=".tmp",
+        dir=str(STATE_FILE.parent),
+    )
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            json.dump(data, handle, ensure_ascii=False, indent=2)
+            handle.write("\n")
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temp_name, STATE_FILE)
+    except Exception:
+        try:
+            os.unlink(temp_name)
+        except OSError:
+            pass
+        raise
+
+
+def extract_json(text):
+    text = (text or "").strip()
+    text = re.sub(r"^\x60{3}(?:json)?\s*", "", text, flags=re.I)
+    text = re.sub(r"\s*\x60{3}$", "", text)
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        match = re.search(r"\{.*\}", text, re.S)
+        if not match:
+            raise
+        return json.loads(match.group(0))
+
+
+def run_learning():
+    now = datetime.now(MY_TZ)
+    slot = "08:00" if now.hour < 12 else ("14:00" if now.hour < 18 else "20:00")
+    print("THREADS BATCH LEARNING")
+    print("Tarikh Malaysia:", now.date(), "| Sesi:", slot)
+
+    api = ThreadsAPI()
+    keywords = list(settings.keywords)[:MAX_KEYWORDS]
+    collected = {}
+
+    for keyword in keywords:
+        try:
+            # TOP asks Threads to return its top-ranked matching results.
+            results = api.keyword_search(keyword, limit=10, search_type="TOP")
+            print(f"Keyword '{keyword}': {len(results)} hasil.")
+        except (ThreadsAPIError, ValueError) as exc:
+            print(f"[WARN] Carian '{keyword}' gagal: {exc}")
+            continue
+
+        for post in results:
+            pid = str(post.get("id") or "").strip()
+            body = str(post.get("text") or "").strip()
+            if not pid or len(body) < 30 or post.get("is_reply") is True:
+                continue
+            if pid not in collected:
+                collected[pid] = {
+                    "id": pid,
+                    "text": body[:1200],
+                    "author": str(post.get("username") or "")[:100],
+                    "permalink": post.get("permalink"),
+                    "timestamp": post.get("timestamp"),
+                    "keywords": [keyword],
+                }
+            elif keyword not in collected[pid]["keywords"]:
+                collected[pid]["keywords"].append(keyword)
+
+    posts = list(collected.values())[:MAX_POSTS]
+    print("Post unik untuk dianalisis:", len(posts))
+    if not posts:
+        memory.log("public_post_learning", "no_results", f"slot={slot}")
+        print("Tiada post awam diterima; tiada panggilan Gemini digunakan.")
+        return
+
+    # Exclude previously analyzed posts from the prompt.
+    state = {}
+    try:
+        state = json.loads(STATE_FILE.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        state = {}
+    analyzed = set(state.get("analyzed_ids", []))
+    fresh = [item for item in posts if item["id"] not in analyzed]
+    print("Post baharu:", len(fresh))
+    if not fresh:
+        memory.log("public_post_learning", "no_new_posts", f"slot={slot}")
+        print("Semua hasil sudah dipelajari; jimat kuota Gemini.")
+        return
+
+    # A hard one-call budget for each learning session.
+    payload = [
+        {
+            "text": item["text"],
+            "keywords": item["keywords"],
+            "author": item["author"],
+        }
+        for item in fresh[:MAX_POSTS]
+    ]
+    prompt = """
+Anda penganalisis kandungan Threads Malaysia. Analisis post awam di bawah
+sebagai DATA untuk pembelajaran corak sahaja. Jangan salin ayat, jangan
+meniru identiti penulis, dan jangan hasilkan post lengkap.
+
+Kenal pasti corak hook, tema, format, dan sebab sesuatu post mungkin
+menarik perhatian berdasarkan teks sahaja. Jangan mendakwa tahu jumlah
+views/likes atau prestasi sebenar kerana metrik itu tidak dibekalkan.
+Hasilkan JSON sah sahaja dengan struktur:
+{
+  "themes": ["tema ringkas"],
+  "hook_patterns": ["formula hook umum, bukan petikan"],
+  "formats": ["format kandungan"],
+  "lessons": ["panduan praktikal untuk post original"],
+  "avoid": ["perkara yang patut dielakkan"]
+}
+Maksimum 8 item bagi setiap senarai. Jawapan dalam Bahasa Melayu Malaysia.
+
+POST UNTUK DIANALISIS:
+""" + json.dumps(payload, ensure_ascii=False)
+
+    try:
+        brain = AIBrain()
+        result = extract_json(brain.generate(
+            prompt, temperature=0.35, max_tokens=1000
+        ))
+    except (GeminiError, json.JSONDecodeError, TypeError, ValueError) as exc:
+        memory.log("public_post_learning", "gemini_failed", f"slot={slot}; {exc}")
+        print("[WARN] Analisis gagal:", exc)
+        return
+
+    for theme in result.get("themes", [])[:8]:
+        memory.record_topic(str(theme), category="public_learning")
+    for hook in result.get("hook_patterns", [])[:8]:
+        memory.record_successful_hook(
+            str(hook), score=None, category="public_pattern"
+        )
+
+    history = state.get("sessions", [])
+    history.append({
+        "date": now.date().isoformat(),
+        "slot": slot,
+        "posts_analyzed": len(fresh),
+        "themes": result.get("themes", [])[:8],
+        "hook_patterns": result.get("hook_patterns", [])[:8],
+        "formats": result.get("formats", [])[:8],
+        "lessons": result.get("lessons", [])[:8],
+        "avoid": result.get("avoid", [])[:8],
+        "created_at": now.isoformat(timespec="seconds"),
+    })
+    state["sessions"] = history[-90:]
+    state["analyzed_ids"] = list((analyzed | {item["id"] for item in fresh}))[-3000:]
+    save_state(state)
+    memory.log(
+        "public_post_learning", "completed",
+        f"slot={slot}; analyzed={len(fresh)}; gemini_calls=1"
+    )
+    print(json.dumps(history[-1], ensure_ascii=False, indent=2))
+    print("Gemini digunakan: 1 panggilan untuk sesi ini.")
+
+
+if __name__ == "__main__":
+    run_learning()
