@@ -17,7 +17,7 @@ Semua fungsi utama diaktifkan. Kandungan dan interaksi boleh diterbitkan secara 
 - Kedua-dua modul learning berjalan setiap 4 jam: **6 sesi sehari**.
 - Pembelajaran umum: maksimum **6 analisis Gemini sehari**.
 - Pembelajaran affiliate: maksimum **6 analisis Gemini sehari**.
-- Jumlah maksimum pembelajaran: **12 panggilan Gemini sehari**, jika ada sampel baharu.
+- Had global Gemini: **10 panggilan sehari** untuk semua modul (post, balasan dan pembelajaran). Had dikongsi dan dikira mengikut tarikh Malaysia.
 - Carian affiliate dilakukan setiap sesi learning (dengan sela minimum 2 jam). Post akaun sendiri ditapis daripada inbox creator luar.
 
 > PENTING: Ini mod LIVE. Post, komen dan balasan yang berjaya dihantar akan kelihatan kepada pengguna Threads lain. Semak kandungan dan akaun secara berkala sepanjang ujian.
@@ -44,7 +44,7 @@ Semak:
 - engagement_state.json: status komen yang dihantar atau dilangkau.
 - own_reply_state.json: balasan yang dihantar atau dilangkau.
 - learning_state.json dan affiliate_learning_state.json: sesi dan sampel pembelajaran.
-- learning_budget.json: maksimum 6 panggilan bagi setiap modul sehari (12 jumlah).
+- gemini_budget.json: maksimum 10 panggilan Gemini keseluruhan sehari.
 - analytics_history.json: laporan prestasi.
 
 Jika kandungan yang diterbitkan tidak sesuai, hentikan workflow Autopilot melalui tab Actions atau matikan workflow tersebut sementara. Jangan kongsi token/API key dalam log atau mesej.
