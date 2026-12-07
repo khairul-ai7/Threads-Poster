@@ -4,8 +4,8 @@ name: Threads AI Autopilot
 on:
   workflow_dispatch:
   schedule:
-    # V1 test cadence: 8am and 8pm Malaysia time (UTC 00:00 and 12:00).
-    - cron: '0 0,12 * * *'
+    # Extreme affiliate test: every three hours (8 runs/day, Malaysia time).
+    - cron: '0 */3 * * *'
 
 permissions:
   contents: write
@@ -100,8 +100,8 @@ jobs:
           ENABLE_OWN_REPLIES: "true"
           GEMINI_RETRIES: "3"
           GEMINI_TIMEOUT: "120"
-          TARGET_AFFILIATE: "1"
-          TARGET_COMMUNITY: "1"
+          TARGET_AFFILIATE: "5"
+          TARGET_COMMUNITY: "3"
         run: python post.py
 
       - name: Discover public posts and prepare suggestions
