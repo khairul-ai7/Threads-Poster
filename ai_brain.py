@@ -233,7 +233,7 @@ TOPIK:
 {str(topic)[:500]}
 
 KONTEKS TAMBAHAN:
-{str(context)[:1000]}
+{str(context)[:5000]}
 
 DATA PRODUK:
 {product_data}
