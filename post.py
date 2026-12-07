@@ -600,7 +600,7 @@ def generate_content_plan(brain, mode, product, recent):
     print("[AI Strategy] Topik:", topic)
     print("[AI Strategy] Hashtag:", " ".join(hashtags))
     print("[Caption] Pelan AI lulus semua semakan.")
-    return final_text, topic, topic_tag, plan
+    return final_text, topic, topic_tag, plan, hashtags
 
 
 def record_published(state, mode, product, post_id, caption, topic):
@@ -730,7 +730,7 @@ def main():
 
     print("Jenis post:", mode.upper())
 
-    caption, topic, topic_tag, content_plan = generate_content_plan(
+    caption, topic, topic_tag, content_plan, hashtags = generate_content_plan(
         brain,
         mode,
         product,
