@@ -89,7 +89,21 @@ def run():
     analyzed = set(str(x) for x in state.get("analyzed_ids", []))
     found = {}
 
-    for term in TERMS:
+    # Carian komuniti lebih jarang untuk jimat kuota Threads API.
+    search_due = True
+    last_search = state.get("last_search_at")
+    if last_search:
+        try:
+            previous = datetime.fromisoformat(str(last_search))
+            if now - previous < timedelta(hours=12):
+                search_due = False
+        except ValueError:
+            pass
+    terms_to_search = TERMS if search_due else ()
+    if not search_due:
+        print("Carian komuniti dilangkau: belum cukup 12 jam.")
+
+    for term in terms_to_search:
         try:
             results = api.keyword_search(term, limit=8, search_type="TOP")
             print(f"Carian '{term}': {len(results)} hasil.")
@@ -111,6 +125,9 @@ def run():
                 }
             elif term not in found[pid]["terms"]:
                 found[pid]["terms"].append(term)
+
+    if search_due:
+        state["last_search_at"] = now.isoformat(timespec="seconds")
 
     pending = state.get("pending_posts", [])
     if not isinstance(pending, list):
