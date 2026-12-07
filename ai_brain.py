@@ -1,5 +1,5 @@
 
-"""Gemini AI brain for original Threads content and reply suggestions."""
+"""OpenAI GPT brain for original Threads content and reply suggestions."""
 from __future__ import annotations
 
 import json
@@ -12,50 +12,39 @@ import urllib.request
 from config import settings
 
 
-class GeminiError(RuntimeError):
-    """Raised when Gemini cannot produce a usable response."""
+class OpenAIError(RuntimeError):
+    """Raised when OpenAI cannot produce a usable response."""
+
+
+# Compatibility alias for existing callers in engage.py and reply.py.
+GeminiError = OpenAIError
 
 
 class AIBrain:
     def __init__(self, api_key=None, model=None):
         self.api_key = (
-            api_key or settings.gemini_api_key
+            api_key or settings.openai_api_key
         ).strip()
 
-        self.model = model or settings.gemini_model
-        self.timeout = settings.gemini_timeout
-        self.retries = settings.gemini_retries
+        self.model = model or settings.openai_model
+        self.timeout = settings.openai_timeout
+        self.retries = settings.openai_retries
 
         if not self.api_key:
-            raise GeminiError(
-                "GEMINI_API_KEY belum ditetapkan."
+            raise OpenAIError(
+                "OPENAI_API_KEY belum ditetapkan dalam GitHub Secrets."
             )
 
     def generate(self, prompt, temperature=0.7, max_tokens=900):
-        """Call Gemini with bounded retries and useful error messages."""
-        url = (
-            "https://generativelanguage.googleapis.com/v1beta/models/"
-            f"{urllib.parse.quote(self.model)}:generateContent"
-        )
-
+        """Call the OpenAI Chat Completions API with bounded retries."""
+        url = "https://api.openai.com/v1/chat/completions"
         payload = {
-            "contents": [
-                {
-                    "role": "user",
-                    "parts": [{"text": str(prompt)}]
-                }
-            ],
-            "generationConfig": {
-                "temperature": temperature,
-                "maxOutputTokens": max_tokens,
-            }
+            "model": self.model,
+            "messages": [{"role": "user", "content": str(prompt)}],
+            "temperature": temperature,
+            "max_tokens": max_tokens,
         }
-
-        body = json.dumps(
-            payload,
-            ensure_ascii=False
-        ).encode("utf-8")
-
+        body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
         retry_codes = {408, 429, 500, 502, 503, 504}
 
         for attempt in range(self.retries):
@@ -64,103 +53,38 @@ class AIBrain:
                 data=body,
                 headers={
                     "Content-Type": "application/json",
-                    "x-goog-api-key": self.api_key,
+                    "Authorization": f"Bearer {self.api_key}",
                 },
                 method="POST",
             )
-
             try:
-                with urllib.request.urlopen(
-                    request,
-                    timeout=self.timeout
-                ) as response:
-                    data = json.loads(
-                        response.read().decode("utf-8")
-                    )
-
-                candidates = data.get("candidates") or []
-
-                if not candidates:
-                    feedback = data.get("promptFeedback", {})
-                    raise GeminiError(
-                        "Gemini tidak memberikan candidate: "
-                        + json.dumps(
-                            feedback,
-                            ensure_ascii=False
-                        )[:700]
-                    )
-
-                candidate = candidates[0]
-
-                finish_reason = candidate.get("finishReason")
-
-                if finish_reason not in (None, "STOP"):
-                    raise GeminiError(
-                        "Gemini menghentikan jawapan: "
-                        + str(finish_reason)
-                    )
-
-                parts = (
-                    candidate.get("content", {})
-                    .get("parts", [])
+                with urllib.request.urlopen(request, timeout=self.timeout) as response:
+                    data = json.loads(response.read().decode("utf-8"))
+                choices = data.get("choices") or []
+                if not choices:
+                    raise OpenAIError("OpenAI tidak memulangkan pilihan jawapan.")
+                result = (
+                    choices[0].get("message", {}).get("content", "")
                 )
-
-                result = "\n".join(
-                    part.get("text", "")
-                    for part in parts
-                    if isinstance(part, dict)
-                    and isinstance(part.get("text"), str)
-                ).strip()
-
-                if not result:
-                    raise GeminiError(
-                        "Gemini memulangkan jawapan kosong."
-                    )
-
-                return result
-
+                if not isinstance(result, str) or not result.strip():
+                    raise OpenAIError("OpenAI memulangkan jawapan kosong.")
+                return result.strip()
             except urllib.error.HTTPError as exc:
-                detail = exc.read().decode(
-                    "utf-8",
-                    errors="replace"
-                )
-
-                if (
-                    exc.code not in retry_codes
-                    or attempt == self.retries - 1
-                ):
-                    raise GeminiError(
-                        f"Gemini HTTP {exc.code}: {detail[:900]}"
+                detail = exc.read().decode("utf-8", errors="replace")
+                if exc.code not in retry_codes or attempt == self.retries - 1:
+                    raise OpenAIError(
+                        f"OpenAI HTTP {exc.code}: {detail[:900]}"
                     ) from None
-
-                wait = min(30, 4 * (2 ** attempt))
-                print(
-                    f"[Gemini] HTTP {exc.code}; "
-                    f"cubaan {attempt + 1}/{self.retries}, "
-                    f"tunggu {wait}s."
-                )
+                wait = min(20, 3 * (2 ** attempt))
+                print(f"[OpenAI] HTTP {exc.code}; cubaan {attempt + 1}/{self.retries}, tunggu {wait}s.")
                 time.sleep(wait)
-
-            except (
-                TimeoutError,
-                urllib.error.URLError,
-                ConnectionError
-            ) as exc:
+            except (TimeoutError, urllib.error.URLError, ConnectionError) as exc:
                 if attempt == self.retries - 1:
-                    raise GeminiError(
-                        f"Gemini gagal selepas {self.retries} cubaan: "
-                        f"{exc}"
-                    ) from None
-
-                wait = min(30, 4 * (2 ** attempt))
-                print(
-                    f"[Gemini] Ralat rangkaian; "
-                    f"cubaan {attempt + 1}/{self.retries}, "
-                    f"tunggu {wait}s."
-                )
+                    raise OpenAIError(f"OpenAI gagal selepas {self.retries} cubaan: {exc}") from None
+                wait = min(20, 3 * (2 ** attempt))
+                print(f"[OpenAI] Ralat rangkaian; cubaan {attempt + 1}/{self.retries}, tunggu {wait}s.")
                 time.sleep(wait)
-
-        raise GeminiError("Gemini gagal menghasilkan jawapan.")
+        raise OpenAIError("OpenAI gagal menghasilkan jawapan.")
 
     @staticmethod
     def clean_text(text):
@@ -247,7 +171,7 @@ Pulangkan teks post sahaja.
         )
 
         if not result:
-            raise GeminiError("Draf post kosong.")
+            raise OpenAIError("Draf post kosong.")
 
         return result
 
