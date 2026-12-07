@@ -5,7 +5,7 @@
     "community": 0
   },
   "preview": {
-    "affiliate": 5,
+    "affiliate": 6,
     "community": 3
   },
   "used_products": {
@@ -17,5 +17,6 @@
       "https://s.shopee.com.my/9AQlxnNy2G"
     ],
     "community": []
-  }
+  },
+  "published_ids": []
 }
