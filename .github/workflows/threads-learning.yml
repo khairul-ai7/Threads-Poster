@@ -1,4 +1,4 @@
-name: Threads AI Learning (Continuous Collection, Low Credit)
+name: Threads AI Learning (Six Sessions Daily — Extreme Test)
 
 on:
   schedule:
@@ -51,7 +51,7 @@ jobs:
               raise SystemExit("Akaun Threads tidak sepadan.")
           PY
 
-      - name: Learn from public Threads posts (one Gemini batch)
+      - name: Learn from public Threads posts (up to six daily analyses)
         env:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
@@ -66,7 +66,7 @@ jobs:
           ENABLE_OWN_REPLIES: "false"
         run: python learn.py
 
-      - name: Learn from affiliate communities and creators
+      - name: Learn from affiliate communities and creators (up to six daily analyses)
         env:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
