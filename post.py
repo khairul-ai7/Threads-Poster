@@ -508,7 +508,7 @@ def build_context(mode, recent):
 def fallback_caption(mode, product, topic, recent, limit):
     """Build a short, factual caption without depending on the AI service."""
     if mode == "affiliate":
-        name = re.sub(r"[^\\w\\s&+.,()/-]", " ", product.get("name", ""))
+        name = re.sub(r"[^\w\s&+.,()/-]", " ", product.get("name", ""))
         name = " ".join(name.split()).strip(" -,.")
         if len(name) > 105:
             name = name[:102].rsplit(" ", 1)[0].rstrip(" -,.") + "..."
@@ -554,8 +554,8 @@ def generate_caption(brain, mode, product, recent):
             "price_from_database": product["price"],
         }
         suffix = (
-            f"\\n\\n{AFFILIATE_CTA} {product['link']}"
-            f"\\n\\n{AFFILIATE_DISCLOSURE}"
+            f"\n\n{AFFILIATE_CTA} {product['link']}"
+            f"\n\n{AFFILIATE_DISCLOSURE}"
         )
     else:
         suffix = ""
@@ -570,7 +570,7 @@ def generate_caption(brain, mode, product, recent):
             topic=topic,
             context=(
                 context
-                + f"\\n\\nWAJIB: Maksimum {limit} aksara. "
+                + f"\n\nWAJIB: Maksimum {limit} aksara. "
                 + "Sasarkan 180 hingga 260 aksara. "
                 + "Jangan masukkan CTA, URL atau disclosure."
             ),
@@ -579,9 +579,9 @@ def generate_caption(brain, mode, product, recent):
         caption = brain.clean_text(draft)
 
         if mode == "affiliate":
-            caption = re.sub(r"https?://\\S+", "", caption).strip()
+            caption = re.sub(r"https?://\S+", "", caption).strip()
             caption = re.sub(
-                r"Dapatkan\\s+Disini\\s*:?", "", caption, flags=re.I
+                r"Dapatkan\s+Disini\s*:?", "", caption, flags=re.I
             ).strip()
 
         reason = validate_caption(caption, recent, limit)
@@ -589,7 +589,7 @@ def generate_caption(brain, mode, product, recent):
             print("[Caption] Gemini berjaya; semakan lulus.")
             return caption + suffix, topic
 
-        print("[Caption] Draf GPT ditolak:", reason or "melebihi had Threads.")
+        print("[Caption] Draf Gemini ditolak:", reason or "melebihi had Threads.")
     except GeminiError as exc:
         print("[Caption] Gemini tidak tersedia; guna caption sandaran:", str(exc)[:240])
 
@@ -777,7 +777,7 @@ if __name__ == "__main__":
 
         for secret in (
             settings.threads_token,
-            settings.openai_api_key,
+            settings.gemini_api_key,
         ):
             if secret:
                 message = message.replace(secret, "***")
