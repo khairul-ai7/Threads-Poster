@@ -164,8 +164,8 @@ def run():
     if not isinstance(calls_by_module, dict):
         calls_by_module = {}
     module_calls = int(calls_by_module.get("affiliate_learning.py", 0) or 0)
-    if module_calls >= 3:
-        print("Had pembelajaran affiliate dicapai: 3 analisis Gemini hari ini. Sampel disimpan.")
+    if module_calls >= 6:
+        print("Had pembelajaran affiliate dicapai: 6 analisis Gemini hari ini. Sampel disimpan.")
         return
     if not fresh:
         memory.log("affiliate_community_learning", "no_new_posts", f"results={len(found)}")
@@ -173,7 +173,7 @@ def run():
         return
 
     # Reserve this module's daily allowance BEFORE the request.
-    # Failed or malformed responses still consume one of its three daily calls.
+    # Failed or malformed responses still consume one of its six daily calls.
     calls_by_module["affiliate_learning.py"] = module_calls + 1
     budget_file.write_text(json.dumps({
         "date": budget_date,
@@ -251,7 +251,7 @@ POST:
     memory.log("affiliate_community_learning", "completed",
                f"analyzed={len(fresh)}; gemini_calls=1")
     print(json.dumps(session, ensure_ascii=False, indent=2))
-    print("Analisis affiliate Gemini hari ini:", module_calls + 1, "/ 3; tiada komen, follow atau post dihantar.")
+    print("Analisis affiliate Gemini hari ini:", module_calls + 1, "/ 6; tiada komen, follow atau post dihantar.")
 
 
 if __name__ == "__main__":
