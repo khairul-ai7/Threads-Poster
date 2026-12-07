@@ -65,11 +65,31 @@ def main():
             own = by_id.get(post_id, {})
             text = str(own.get("text") or post.get("text") or "")
             hook = next((line.strip() for line in text.splitlines() if line.strip()), "")[:200]
+
+            # Recover metadata directly from the official Threads post record
+            # when older posts are not present in our local publishing memory.
+            created_at = (
+                own.get("created_at")
+                or own.get("time")
+                or post.get("timestamp")
+                or ""
+            )
+            topic = str(own.get("topic") or "")
+            category = str(own.get("mode") or "").strip().lower()
+            if category not in {"affiliate", "community"}:
+                category = (
+                    "affiliate"
+                    if "s.shopee.com.my/" in text
+                    else "community"
+                )
+
             memory.record_performance(
                 post_id,
                 metrics,
-                category=str(own.get("mode") or "unknown"),
+                category=category,
                 hook=hook,
+                topic=topic,
+                created_at=created_at,
             )
             collected += 1
             print({
