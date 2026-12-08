@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "published": {
     "affiliate": 1,
-    "community": 1,
-    "current_affairs": 1,
+    "community": 0,
+    "current_affairs": 0,
     "life": 0
   },
   "preview": {
@@ -14,18 +14,14 @@
   },
   "used_products": {
     "affiliate": [
-      "https://s.shopee.com.my/9AQlxnNy2G"
+      "https://s.shopee.com.my/2qWiNrFrYF"
     ],
     "community": []
   },
   "published_ids": [
-    "18131037763804524",
-    "18125382773070260"
+    "18604788034069636"
   ],
-  "last_published_at": "2026-12-08T22:14:31+08:00",
-  "used_topics": [
-    "Isu semasa Malaysia: Police arrest 143 suspected gang members under Sosma, highest in three years"
-  ],
+  "last_published_at": "2026-12-09T01:50:24+08:00",
   "current_affairs_history": [
     {
       "title": "Police arrest 143 suspected gang members under Sosma, highest in three years",
@@ -35,5 +31,6 @@
       "threads_post_id": "18125382773070260",
       "posted_at": "2026-12-08T22:14:31+08:00"
     }
-  ]
+  ],
+  "used_topics": []
 }
