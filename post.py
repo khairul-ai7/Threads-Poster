@@ -29,7 +29,6 @@ STATE_FILE = settings.post_state_file
 
 TARGET_AFFILIATE = settings.target_affiliate
 TARGET_COMMUNITY = settings.target_community
-TARGET_CURRENT_AFFAIRS = max(0, safe_int(os.getenv("TARGET_CURRENT_AFFAIRS", "5")))
 
 AFFILIATE_CTA = "Dapatkan Disini:"
 AFFILIATE_DISCLOSURE = ""
@@ -59,6 +58,9 @@ def safe_int(value):
         return max(0, int(value))
     except (TypeError, ValueError, OverflowError):
         return 0
+
+
+TARGET_CURRENT_AFFAIRS = safe_int(os.getenv("TARGET_CURRENT_AFFAIRS", "5"))
 
 
 def save_json(path, data):
@@ -100,6 +102,9 @@ def load_state():
         state = {}
 
     previous_last_published_at = str(state.get("last_published_at") or "")
+    previous_current_affairs_history = state.get("current_affairs_history", [])
+    if not isinstance(previous_current_affairs_history, list):
+        previous_current_affairs_history = []
 
     if state.get("date") != today:
         state = {
@@ -120,6 +125,7 @@ def load_state():
             },
             "published_ids": [],
             "last_published_at": previous_last_published_at,
+            "current_affairs_history": previous_current_affairs_history[-300:],
         }
 
     for group in ("published", "preview"):
@@ -150,6 +156,8 @@ def load_state():
 
     if not isinstance(state.get("published_ids"), list):
         state["published_ids"] = []
+    if not isinstance(state.get("current_affairs_history"), list):
+        state["current_affairs_history"] = previous_current_affairs_history[-300:]
 
     state.setdefault("last_published_at", previous_last_published_at)
     return state
