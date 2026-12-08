@@ -345,13 +345,26 @@ def summarise(
         "qualified_posts": learning["qualified_posts"],
         "measured_posts": learning["measured_posts"],
     }
-    if sessions and isinstance(sessions[-1], dict):
-        if sessions[-1].get("generated_at", "")[:10] == session["generated_at"][:10]:
-            sessions[-1] = session
-        else:
-            sessions.append(session)
-    else:
+    # Update only this source's session for the current Malaysia-local day.
+    # Other learning sources (public Threads / affiliate) must never be overwritten.
+    session_day = session["generated_at"][:10]
+    replaced = False
+    for index in range(len(sessions) - 1, -1, -1):
+        existing = sessions[index]
+        if not isinstance(existing, dict):
+            continue
+        if (
+            existing.get("source") == session["source"]
+            and str(existing.get("generated_at", ""))[:10] == session_day
+        ):
+            sessions[index] = session
+            replaced = True
+            break
+    if not replaced:
         sessions.append(session)
+
+    # Keep recent sessions while retaining at least one recent entry per source.
+    sessions = [item for item in sessions if isinstance(item, dict)]
     learning_state["sessions"] = sessions[-MAX_SESSIONS:]
     write_json(LEARNING_FILE, learning_state)
 
