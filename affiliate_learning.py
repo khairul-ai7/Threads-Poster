@@ -332,5 +332,7 @@ POST:
 
 if __name__ == "__main__":
     result = run()
-    if result in {"external_access_missing", "search_failed", "gemini_failed"}:
-        raise SystemExit("Affiliate learning tidak lengkap: " + result)
+    if result == "external_access_missing":
+        print("::warning::Meta has not granted usable external Threads keyword-search access. External discovery, external learning, and public commenting remain disabled. Request Advanced Access for threads_keyword_search in Meta App Review, reauthorize the Threads user, then replace the THREADS_TOKEN GitHub secret.")
+    elif result in {"search_failed", "gemini_failed"}:
+        raise SystemExit("Affiliate learning gagal: " + result)
