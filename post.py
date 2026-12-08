@@ -455,7 +455,11 @@ def build_context(mode, recent):
     except (OSError, json.JSONDecodeError):
         learned = {}
     sessions = learned.get("sessions", []) if isinstance(learned, dict) else []
-    latest_learning = sessions[-1] if sessions and isinstance(sessions[-1], dict) else {}
+    public_sessions = [
+        item for item in sessions
+        if isinstance(item, dict) and item.get("source") == "public_threads"
+    ]
+    latest_learning = public_sessions[-1] if public_sessions else {}
     affiliate_learned = {}
     try:
         affiliate_learned = json.loads(
