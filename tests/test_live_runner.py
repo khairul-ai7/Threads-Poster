@@ -92,6 +92,27 @@ class LiveRunnerTests(unittest.TestCase):
             )
         self.assertEqual(result[2], "Daily Routine 2026")
 
+    def test_workflow_schedules_and_state_ownership_are_consistent(self):
+        root = Path(__file__).resolve().parents[1]
+        autopilot = (root / ".github/workflows/threads-autopilot.yml").read_text(encoding="utf-8")
+        commenter = (root / ".github/workflows/threads-public-commenter.yml").read_text(encoding="utf-8")
+        auto_reply = (root / ".github/workflows/threads-auto-reply.yml").read_text(encoding="utf-8")
+        learning = (root / ".github/workflows/threads-learning.yml").read_text(encoding="utf-8")
+        dashboard = (root / "dashboard/index.html").read_text(encoding="utf-8")
+
+        self.assertIn("cron: '0 0-16,23 * * *'", autopilot)
+        self.assertIn("cron: '*/30 0-16,23 * * *'", commenter)
+        self.assertIn("cron: '*/15 0-16,23 * * *'", auto_reply)
+        self.assertIn("cron: '*/30 * * * *'", learning)
+        self.assertNotIn("name: Discover public posts and prepare suggestions", autopilot)
+        self.assertNotIn("name: Review replies on own posts", autopilot)
+        self.assertIn("for file in engagement_state.json gemini_budget.json; do", commenter)
+        self.assertIn("git restore --worktree -- memory.json", commenter)
+        self.assertIn("for file in own_reply_state.json own_reply_suggestions.json gemini_budget.json; do", auto_reply)
+        self.assertIn("git restore --worktree -- memory.json", auto_reply)
+        self.assertIn("targetA=10,targetC=5", dashboard)
+        self.assertIn("10 affiliate + 5 community", dashboard)
+
     def test_snapshot_includes_global_gemini_budget(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
