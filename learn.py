@@ -135,6 +135,13 @@ def run_learning():
         "external_authors": len(external_authors),
     }
     if not posts:
+        if search_access_status == "own_posts_only":
+            # Earlier runs could have learned from our own posts while Meta
+            # returned only account-owned search results. Remove those sessions
+            # so they are not mistaken for external community learning.
+            state["sessions"] = []
+            state["pending_posts"] = []
+            print("[RESET] Sesi pembelajaran lama dibuang kerana sampel bukan daripada creator luar.")
         save_state(state)
         memory.log(
             "public_post_learning",
