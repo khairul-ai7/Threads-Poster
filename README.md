@@ -12,9 +12,9 @@ Semua fungsi utama diaktifkan. Kandungan dan interaksi boleh diterbitkan secara 
 - DRY_RUN: **OFF**
 - Autopilot dijadualkan setiap 1 jam dari **7:00 pagi hingga 12:00 tengah malam waktu Malaysia** (18 slot sehari; cron UTC: 23:00 dan 00:00–16:00).
 - Had harian: sasaran **10 post affiliate + 5 post komuniti** (15 post keseluruhan).
-- Komen awam: maksimum 1 setiap sesi, 5 sehari.
+- Komen awam: maksimum 1 setiap sesi, 5 sehari; workflow komen berjalan setiap 30 minit dari 7:00 pagi hingga 12:00 tengah malam waktu Malaysia.
 - Balasan pada komen post sendiri: maksimum 2 setiap sesi.
-- Modul Gemini Continuous Learning dijadualkan setiap 30 minit (48 kitaran sehari; tertakluk kepada had GitHub Actions dan ketersediaan data).
+- Modul Gemini Continuous Learning dijadualkan setiap 30 minit sepanjang 24 jam (48 kitaran sehari; tidak terikat pada waktu post/komen, tertakluk kepada had GitHub Actions dan ketersediaan data).
 - Pembelajaran umum: maksimum **24 panggilan Gemini sehari**.
 - Pembelajaran affiliate: maksimum **24 panggilan Gemini sehari**.
 - Had global Gemini: **48 panggilan sehari** untuk semua modul (post, balasan dan pembelajaran). Had dikongsi dan dikira mengikut tarikh Malaysia.
@@ -64,7 +64,7 @@ Untuk dashboard, jalankan SQL dalam `dashboard/supabase.sql` di Supabase SQL Edi
 ## Nota teknikal
 
 - Menggunakan Python standard library dan Threads Graph API rasmi.
-- Jadual GitHub Actions menggunakan UTC: autopilot setiap 3 jam, auto-reply setiap 15 minit, public commenter setiap 30 minit dan continuous learning setiap 30 minit. Empat workflow utama berkongsi concurrency queue beratur maksimum 100 run supaya run pending tidak diganti setiap kali ada jadual baharu. GitHub masih boleh melambatkan run; 48 slot pembelajaran ialah jadual, bukan jaminan 48 analisis berjaya.
+- Jadual GitHub Actions menggunakan UTC: autopilot setiap 1 jam dan public commenter setiap 30 minit, kedua-duanya dari 7:00 pagi hingga 12:00 tengah malam waktu Malaysia; continuous learning setiap 30 minit sepanjang 24 jam. Balasan pada komen post sendiri dibuat oleh autopilot. Workflow berkongsi concurrency queue supaya penulisan state tidak bertembung. GitHub masih boleh melambatkan run; slot berjadual bukan jaminan semua analisis atau interaksi berjaya.
 - GitHub Actions boleh memulakan scheduled run lewat ketika beban tinggi.
 - Semua workflow yang menulis state atau dashboard config berkongsi concurrency group yang sama; run beratur dan dijalankan satu demi satu untuk mengelakkan konflik fail.
 - Learning dan Autopilot menyimpan fail state masing-masing untuk mengurangkan konflik Git.
