@@ -146,7 +146,12 @@ def run_engagement():
     print("DRY_RUN:", DRY_RUN)
     print("ENABLE_PUBLIC_COMMENTS:", ENABLE_PUBLIC_COMMENTS)
     live_commenting = public_commenting_allowed()
-    print("Mod:", "LIVE — komen pada post awam" if live_commenting else "cadangan sahaja")
+    print(
+        "Mod:",
+        "LIVE AKTIF — komen hanya jika post awam layak ditemui"
+        if live_commenting
+        else "PREVIEW — tiada komen dihantar",
+    )
 
     api = ThreadsAPI()
     brain = AIBrain()
@@ -251,6 +256,12 @@ def run_engagement():
         "results": search_result_count,
         "own_account_results": own_account_results,
         "external_authors": len(external_authors),
+        "required_permission": "threads_keyword_search",
+        "next_action": (
+            "Semak Advanced Access Meta untuk threads_keyword_search dan authorize semula token."
+            if search_access_status == "own_posts_only"
+            else ""
+        ),
     }
 
     # Utamakan post terbaru apabila timestamp disediakan oleh Threads.
@@ -443,7 +454,21 @@ def run_engagement():
     print("Gagal:", failed)
     print("Post awam dianalisis hari ini:", review_counts.get("count", 0), "/", MAX_REVIEWED_PER_DAY)
     print("Komen dihantar:", sent, "/", MAX_PER_DAY, "had harian")
-    print("Status:", "LIVE" if live_commenting else "cadangan sahaja")
+    if not live_commenting:
+        final_status = "PREVIEW — tiada komen dihantar"
+    elif sent:
+        final_status = f"LIVE — {sent} komen berjaya diterbitkan"
+    elif search_access_status == "own_posts_only":
+        final_status = (
+            "LIVE AKTIF TETAPI TERHALANG — Meta hanya pulangkan post sendiri; "
+            "semak Advanced Access threads_keyword_search"
+        )
+    elif not candidates:
+        final_status = "LIVE AKTIF — tiada post awam luar yang layak ditemui"
+    else:
+        final_status = "LIVE AKTIF — tiada komen diterbitkan dalam run ini"
+
+    print("Status:", final_status)
     print("--------------------------------")
 
 
