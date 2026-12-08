@@ -179,7 +179,7 @@ def sanitize_topic_tag(value):
     """Normalize a Gemini topic label to the Threads API constraints."""
     tag = str(value or "").strip()
     tag = re.sub(r"[.&]", " ", tag)
-    tag = re.sub(r"\\s+", " ", tag).strip()
+    tag = re.sub(r"\s+", " ", tag).strip()
     return tag[:50].strip()
 
 
