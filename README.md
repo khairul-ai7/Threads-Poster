@@ -10,8 +10,8 @@ Semua fungsi utama diaktifkan. Kandungan dan interaksi boleh diterbitkan secara 
 - Auto-comment pada post awam: **ON**
 - Auto-reply pada komen di post sendiri: **ON**
 - DRY_RUN: **OFF**
-- Autopilot berjalan setiap 3 jam (8 sesi sehari).
-- Had harian: sasaran **5 post affiliate + 3 post komuniti**.
+- Autopilot dijadualkan setiap 1 jam (24 slot sehari; GitHub boleh melambatkan scheduled run).
+- Had harian: sasaran **10 post affiliate + 5 post komuniti** (15 post keseluruhan).
 - Komen awam: maksimum 1 setiap sesi, 5 sehari.
 - Balasan pada komen post sendiri: maksimum 2 setiap sesi.
 - Modul Gemini Continuous Learning dijadualkan setiap 30 minit (48 kitaran sehari; tertakluk kepada had GitHub Actions dan ketersediaan data).
