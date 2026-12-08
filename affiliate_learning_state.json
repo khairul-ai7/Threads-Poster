@@ -2,10 +2,10 @@
   "last_search_at": "2026-12-08T15:22:12+08:00",
   "pending_posts": [],
   "search_access": {
-    "status": "own_posts_only",
-    "checked_at": "2026-12-08T15:22:12+08:00",
-    "results": 4,
-    "own_account_results": 4,
+    "status": "no_external_results",
+    "checked_at": "2026-12-08T15:51:22+08:00",
+    "results": 0,
+    "own_account_results": 0,
     "external_authors": 0
   }
 }
