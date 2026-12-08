@@ -4,8 +4,9 @@ name: Threads AI Autopilot
 on:
   workflow_dispatch:
   schedule:
-    # Malaysia time: run hourly from 07:00 through 00:00 (UTC 23:00 and 00:00-16:00).
-    - cron: '0 0-16,23 * * *'
+    # Malaysia time: run every 30 minutes from 07:00 through 00:00.
+    - cron: '0,30 0-15,23 * * *'
+    - cron: '0 16 * * *'
 
 permissions:
   contents: write
@@ -126,6 +127,7 @@ jobs:
           GEMINI_TIMEOUT: "120"
           TARGET_AFFILIATE: "10"
           TARGET_COMMUNITY: "5"
+          TARGET_ORGANIC: "10"
         run: python live_runner.py post.py
 
       - name: Collect performance insights from own posts
