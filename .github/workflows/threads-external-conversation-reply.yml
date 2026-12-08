@@ -4,7 +4,17 @@ on:
   workflow_dispatch:
     inputs:
       live_external_replies:
-        description: "LIVE hanya selepas Meta mengesahkan akses reply pada komen luar"
+        description: "Hidupkan LIVE untuk run ini sahaja"
+        required: false
+        type: boolean
+        default: false
+      confirm_read_permission:
+        description: "Saya sudah sahkan threads_read_replies pada token Threads"
+        required: false
+        type: boolean
+        default: false
+      confirm_publish_permission:
+        description: "Saya sudah sahkan threads_manage_replies dan threads_content_publish"
         required: false
         type: boolean
         default: false
@@ -52,6 +62,8 @@ jobs:
           DRY_RUN: ${{ !(github.event_name == 'workflow_dispatch' && inputs.live_external_replies) }}
           ENABLE_EXTERNAL_REPLIES: ${{ github.event_name == 'workflow_dispatch' && inputs.live_external_replies }}
           EXTERNAL_REPLY_PREVIEW_ONLY: ${{ !(github.event_name == 'workflow_dispatch' && inputs.live_external_replies) }}
+          EXTERNAL_REPLY_READ_PERMISSION_CONFIRMED: ${{ github.event_name == 'workflow_dispatch' && inputs.confirm_read_permission }}
+          EXTERNAL_REPLY_PUBLISH_PERMISSION_CONFIRMED: ${{ github.event_name == 'workflow_dispatch' && inputs.confirm_publish_permission }}
           MAX_EXTERNAL_REPLIES_PER_RUN: "2"
           MAX_GEMINI_CALLS_PER_DAY: "48"
           GEMINI_RETRIES: "3"
