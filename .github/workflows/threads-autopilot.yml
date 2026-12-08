@@ -157,6 +157,7 @@ jobs:
           ENABLE_AUTO_POST: "true"
           ENABLE_PUBLIC_COMMENTS: "true"
           ENABLE_OWN_REPLIES: "true"
+          OWN_REPLY_PREVIEW_ONLY: "false"
           MAX_OWN_REPLIES_PER_RUN: "2"
           GEMINI_RETRIES: "3"
           GEMINI_TIMEOUT: "120"
