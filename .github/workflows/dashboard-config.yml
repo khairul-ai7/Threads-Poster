@@ -11,8 +11,9 @@ permissions:
   contents: write
 
 concurrency:
-  group: dashboard-config
+  group: threads-main-writer
   cancel-in-progress: false
+  queue: max
 
 jobs:
   generate:
