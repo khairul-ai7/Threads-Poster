@@ -229,6 +229,26 @@ class V1AIRegressionTests(unittest.TestCase):
         topic = make_topic("community", None, current_issue=issue)
         self.assertEqual(topic, "Isu semasa Malaysia: Isu perkhidmatan awam terkini")
 
+    def test_current_affairs_caption_is_rejected_without_source_attribution(self):
+        class UnattributedGemini:
+            def draft_post(self, **kwargs):
+                return "Perubahan ini memberi kesan kepada kehidupan harian ramai pengguna."
+
+            def clean_text(self, value):
+                return str(value).strip()
+
+        issue = {
+            "title": "Perubahan perkhidmatan awam",
+            "publisher": "BERNAMA",
+            "url": "https://www.bernama.com/en/news.php?id=123",
+        }
+        with patch("post.build_context", return_value="{}"):
+            with self.assertRaisesRegex(GeminiError, "nama sumber berita"):
+                generate_caption(
+                    UnattributedGemini(), "community", None, [],
+                    current_issue=issue,
+                )
+
     def test_gemini_current_affairs_prompt_attributes_source_and_stays_neutral(self):
         brain = AIBrain(api_key="unit-test-key")
         captured = {}
