@@ -6,6 +6,8 @@ import json
 import os
 import tempfile
 from pathlib import Path
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
 from config import settings, own_replying_allowed
 from threads_api import ThreadsAPI, ThreadsAPIError
@@ -19,6 +21,7 @@ SUGGESTION_FILE = Path("own_reply_suggestions.json")
 DRY_RUN = settings.dry_run
 ENABLE_OWN_REPLIES = settings.enable_own_replies
 MAX_PER_RUN = min(settings.max_replies_per_run, 2)
+MAX_PER_DAY = 15
 # Safe by default: require an explicit environment override before live replies.
 # Live replies require the workflow to explicitly set OWN_REPLY_PREVIEW_ONLY=false.
 PREVIEW_ONLY = os.getenv("OWN_REPLY_PREVIEW_ONLY", "true").strip().lower() not in {"0", "false", "no", "off"}
@@ -95,6 +98,12 @@ def run_replies():
     state = load_state()
     handled = set(str(item) for item in state["handled"])
     suggestions = load_suggestions()
+    today = datetime.now(ZoneInfo("Asia/Kuala_Lumpur")).date().isoformat()
+    if state.get("daily_reply_date") != today:
+        state["daily_reply_date"] = today
+        state["daily_reply_count"] = 0
+    sent_today = int(state.get("daily_reply_count", 0) or 0)
+    print(f"Had balasan harian: {sent_today}/{MAX_PER_DAY}")
 
     generated = 0
     skipped = 0
@@ -111,7 +120,7 @@ def run_replies():
     stop_due_to_gemini = False
 
     for own_post in own_posts:
-        if processed_this_run >= MAX_PER_RUN:
+        if processed_this_run >= MAX_PER_RUN or sent_today + sent >= MAX_PER_DAY:
             break
 
         post_id = str(own_post.get("id") or "")
@@ -138,7 +147,7 @@ def run_replies():
             continue
 
         for item in replies:
-            if processed_this_run >= MAX_PER_RUN:
+            if processed_this_run >= MAX_PER_RUN or sent_today + sent >= MAX_PER_DAY:
                 break
 
             reply_id = str(item.get("id") or "")
@@ -218,6 +227,7 @@ def run_replies():
                         published.get("id") or ""
                     )
                     sent += 1
+                    state['daily_reply_count'] = sent_today + sent
                     print(
                         f"[LIVE] Balasan berjaya dihantar terus kepada "
                         f"komen @{author} (comment ID: {reply_id}) " 
