@@ -1,6 +1,6 @@
 """Continuous batch learning from public Threads posts.
 
-Uses official keyword search and up to 24 Gemini analysis calls per Malaysia day.
+Uses official keyword search and up to 6 Gemini analysis calls per Malaysia day. It keeps collecting samples between analysis batches.
 It learns reusable patterns only; it never copies posts or publishes replies.
 TOP ranking is a discovery signal, not a verified view/comment count.
 """
@@ -22,6 +22,7 @@ MY_TZ = timezone(timedelta(hours=8))
 STATE_FILE = Path("learning_state.json")
 MAX_POSTS = 30
 MAX_KEYWORDS = 8
+MAX_DAILY_GEMINI_CALLS = 6
 
 
 def save_state(data):
@@ -182,8 +183,8 @@ def run_learning():
     if not isinstance(calls_by_module, dict):
         calls_by_module = {}
     module_calls = int(calls_by_module.get("learn.py", 0) or 0)
-    if module_calls >= 24:
-        print("Had pembelajaran umum dicapai: 24 analisis Gemini hari ini. Sampel disimpan.")
+    if module_calls >= MAX_DAILY_GEMINI_CALLS:
+        print(f"Had pembelajaran umum dicapai: {MAX_DAILY_GEMINI_CALLS} analisis Gemini hari ini. Sampel baharu kekal disimpan.")
         return
     if not fresh:
         memory.log("public_post_learning", "no_new_posts", f"slot={slot}")
@@ -280,7 +281,7 @@ POST UNTUK DIANALISIS:
         f"slot={slot}; analyzed={len(fresh)}; gemini_calls=1"
     )
     print(json.dumps(history[-1], ensure_ascii=False, indent=2))
-    print("Gemini digunakan hari ini untuk pembelajaran umum:", module_calls + 1, "/ 24")
+    print("Gemini digunakan hari ini untuk pembelajaran umum:", module_calls + 1, "/", MAX_DAILY_GEMINI_CALLS)
 
 
 if __name__ == "__main__":
