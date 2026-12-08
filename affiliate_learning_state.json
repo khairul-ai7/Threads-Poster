@@ -1,4 +1,19 @@
 {
-  "last_search_at": "2026-12-07T23:02:16+08:00",
-  "pending_posts": []
+  "last_search_at": "2026-12-08T21:06:55+08:00",
+  "pending_posts": [],
+  "last_search": {
+    "status": "external_access_missing",
+    "own_results": 4,
+    "external_results": 0,
+    "successful_searches": 8,
+    "search_errors": 0,
+    "checked_at": "2026-12-08T21:06:55+08:00"
+  },
+  "activity": [
+    {
+      "status": "external_access_missing",
+      "details": "results=0; own=4; external=0",
+      "created_at": "2026-12-08T21:06:55+08:00"
+    }
+  ]
 }
