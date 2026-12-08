@@ -28,6 +28,7 @@ STATE_FILE = settings.post_state_file
 
 TARGET_AFFILIATE = settings.target_affiliate
 TARGET_COMMUNITY = settings.target_community
+TARGET_ORGANIC = settings.target_organic
 
 AFFILIATE_CTA = "Dapatkan Disini:"
 AFFILIATE_DISCLOSURE = ""
@@ -91,10 +92,12 @@ def load_state():
             "published": {
                 "affiliate": 0,
                 "community": 0,
+                "organic": 0,
             },
             "preview": {
                 "affiliate": 0,
                 "community": 0,
+                "organic": 0,
             },
             "used_products": {
                 "affiliate": [],
@@ -113,6 +116,9 @@ def load_state():
         state[group]["community"] = safe_int(
             state[group].get("community")
         )
+        state[group]["organic"] = safe_int(
+            state[group].get("organic")
+        )
 
     if not isinstance(state.get("used_products"), dict):
         state["used_products"] = {}
@@ -130,34 +136,23 @@ def load_state():
 
 
 def choose_mode(state):
+    """Choose the most under-filled publishing category using target progress."""
+    targets = {
+        "affiliate": TARGET_AFFILIATE,
+        "community": TARGET_COMMUNITY,
+        "organic": TARGET_ORGANIC,
+    }
     counts = state["published"]
-    affiliate_count = counts["affiliate"]
-    community_count = counts["community"]
-
-    if affiliate_count >= TARGET_AFFILIATE:
-        return (
-            "community"
-            if community_count < TARGET_COMMUNITY
-            else None
-        )
-
-    if community_count >= TARGET_COMMUNITY:
-        return "affiliate"
-
-    affiliate_progress = (
-        affiliate_count / TARGET_AFFILIATE
-        if TARGET_AFFILIATE else 1
-    )
-
-    community_progress = (
-        community_count / TARGET_COMMUNITY
-        if TARGET_COMMUNITY else 1
-    )
-
-    return (
-        "affiliate"
-        if affiliate_progress <= community_progress
-        else "community"
+    pending = [
+        (category, counts.get(category, 0) / target)
+        for category, target in targets.items()
+        if target > 0 and counts.get(category, 0) < target
+    ]
+    if not pending:
+        return None
+    return min(
+        pending,
+        key=lambda item: (item[1], list(targets).index(item[0])),
     )
 
 
@@ -494,6 +489,13 @@ def build_context(mode, recent):
             "formats": latest_learning.get("formats", [])[:8],
             "lessons": latest_learning.get("lessons", [])[:8],
             "avoid": latest_learning.get("avoid", [])[:8],
+            "knowledge_notes": latest_learning.get("knowledge_notes", [])[:8],
+        },
+        "public_creator_learning_source": {
+            "source": latest_learning.get("source", ""),
+            "date": latest_learning.get("date", ""),
+            "posts_analyzed": latest_learning.get("posts_analyzed", 0),
+            "slot": latest_learning.get("slot", ""),
         },
         "affiliate_creator_learning": {
             "topics": latest_affiliate_learning.get("topics", [])[:8],
@@ -540,6 +542,23 @@ def generate_content_plan(brain, mode, product, recent):
     """Ask AI to decide the product interpretation and complete content strategy."""
     context = build_context(mode, recent)
     product_data = None
+    if mode == "organic":
+        learning = json.loads(context)
+        source = learning.get("public_creator_learning_source", {})
+        patterns = learning.get("public_creator_learning", {})
+        if (
+            source.get("source") != "public_threads"
+            or safe_int(source.get("posts_analyzed")) <= 0
+            or not any(patterns.get(key) for key in ("themes", "hook_patterns", "formats", "lessons"))
+        ):
+            raise RuntimeError(
+                "Post biasa dibatalkan: tiada sampel pembelajaran post awam creator lain "
+                "yang sah. Sistem tidak akan menggantikan sumber dengan idea rawak."
+            )
+        print(
+            "[Organic Learning] Sumber: public_threads | "
+            f"tarikh={source.get('date')} | sampel={source.get('posts_analyzed')}"
+        )
     if mode == "affiliate":
         product_data = {
             "name": product["name"],
@@ -695,7 +714,8 @@ def main():
         print(
             "SASARAN SELESAI: "
             f"{TARGET_AFFILIATE} affiliate + "
-            f"{TARGET_COMMUNITY} komuniti."
+            f"{TARGET_COMMUNITY} komuniti + "
+            f"{TARGET_ORGANIC} post biasa."
         )
         return
 
@@ -778,6 +798,12 @@ def main():
         state["published"]["community"],
         "/",
         TARGET_COMMUNITY,
+    )
+    print(
+        "Post biasa hari ini:",
+        state["published"]["organic"],
+        "/",
+        TARGET_ORGANIC,
     )
     print("=" * 50)
 
