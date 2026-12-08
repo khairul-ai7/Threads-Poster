@@ -20,6 +20,7 @@ DRY_RUN = settings.dry_run
 ENABLE_OWN_REPLIES = settings.enable_own_replies
 MAX_PER_RUN = min(settings.max_replies_per_run, 2)
 # Safe by default: require an explicit environment override before live replies.
+# Live replies require the workflow to explicitly set OWN_REPLY_PREVIEW_ONLY=false.
 PREVIEW_ONLY = os.getenv("OWN_REPLY_PREVIEW_ONLY", "true").strip().lower() not in {"0", "false", "no", "off"}
 ACCOUNT_USERNAME = settings.account_username.casefold()
 
@@ -154,23 +155,33 @@ def run_replies():
                 continue
 
             existing = suggestions.get(reply_id, {})
+
+            # Never publish a comment twice, including comments already attempted.
+            if existing.get("status") in {"published", "send_failed_no_retry"}:
+                handled.add(reply_id)
+                skipped += 1
+                continue
+
             suggestion = str(existing.get("suggested_reply") or "").strip()
 
             if suggestion and existing.get("status") == "preview_ready":
                 reused += 1
             else:
                 try:
+                    root_text = str(own_post.get("text") or "").strip()
+                    reply_context = (
+                        "Ini ialah komen pada post akaun sendiri. "
+                        "Konteks post asal: " + (root_text[:1200] or "(teks post tiada)") + ". "
+                        "Balas komen berdasarkan konteks post asal dan maksud komen. "
+                        "Jika komen bertanya soalan tentang post, jawab hanya berdasarkan maklumat tersedia. "
+                        "Gunakan Bahasa Melayu Malaysia yang santai, spesifik, mesra dan natural. "
+                        "Jangan reka fakta, pengalaman atau promosi. "
+                        "Jika komen tidak memerlukan balasan, pulangkan SKIP."
+                    )
                     suggestion = brain.draft_reply(
                         comment,
                         author=author,
-                        context=(
-                            "Ini ialah komen pada post akaun sendiri. "
-                            "Baca konteks post dan komen dengan teliti. "
-                            "Balas dalam Bahasa Melayu Malaysia yang santai, "
-                            "spesifik, mesra dan tidak generik. "
-                            "Jangan reka fakta, pengalaman atau promosi. "
-                            "Jika komen tidak memerlukan balasan, pulangkan SKIP."
-                        ),
+                        context=reply_context,
                     ).strip()
 
                 except GeminiError as exc:
