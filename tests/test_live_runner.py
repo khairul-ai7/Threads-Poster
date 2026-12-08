@@ -112,6 +112,34 @@ class LiveRunnerTests(unittest.TestCase):
             }), encoding="utf-8")
             self.assertTrue(post.has_public_creator_learning(state_path))
 
+    def test_organic_learning_falls_back_to_measured_own_account_insights(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            state_path = Path(temp_dir) / "learning_state.json"
+            state_path.write_text(json.dumps({
+                "sessions": [{
+                    "source": "own_threads_insights",
+                    "measured_posts": 6,
+                    "qualified_posts": 2,
+                    "themes": ["Teknologi harian"],
+                    "hook_patterns": [{"hook_reference": "Soalan ringkas"}],
+                    "lessons": ["Uji satu idea pada satu masa"],
+                }]
+            }), encoding="utf-8")
+            self.assertFalse(post.has_public_creator_learning(state_path))
+            self.assertTrue(post.has_usable_organic_learning(state_path))
+
+    def test_organic_learning_rejects_empty_or_unmeasured_sessions(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            state_path = Path(temp_dir) / "learning_state.json"
+            state_path.write_text(json.dumps({
+                "sessions": [{
+                    "source": "own_threads_insights",
+                    "measured_posts": 0,
+                    "themes": ["Tiada sampel"],
+                }]
+            }), encoding="utf-8")
+            self.assertFalse(post.has_usable_organic_learning(state_path))
+
     def test_choose_mode_returns_none_when_all_targets_are_met(self):
         state = {
             "published": {
