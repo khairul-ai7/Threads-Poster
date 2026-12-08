@@ -142,6 +142,39 @@ class V1AIRegressionTests(unittest.TestCase):
             with self.assertRaises(GeminiError):
                 generate_caption(OfflineGemini(), "community", None, [])
 
+    def test_all_state_writers_use_the_shared_race_safe_saver(self):
+        from pathlib import Path
+
+        saver = Path(".github/scripts/save-state.sh").read_text(encoding="utf-8")
+        self.assertIn("git stash push --include-untracked", saver)
+        self.assertIn("git rebase origin/main", saver)
+        self.assertIn("git push origin HEAD:main", saver)
+        self.assertNotIn("git push --force", saver)
+
+        for filename in (
+            ".github/workflows/threads-autopilot.yml",
+            ".github/workflows/threads-learning.yml",
+            ".github/workflows/threads-public-commenter.yml",
+        ):
+            workflow = Path(filename).read_text(encoding="utf-8")
+            self.assertIn("bash .github/scripts/save-state.sh", workflow)
+
+    def test_meta_external_access_block_is_reported_as_warning_not_hidden(self):
+        from pathlib import Path
+
+        for filename in ("engage.py", "learn.py", "affiliate_learning.py"):
+            source = Path(filename).read_text(encoding="utf-8")
+            self.assertIn('result == "external_access_missing"', source)
+            self.assertIn("::warning::Meta has not granted usable external Threads keyword-search access.", source)
+
+    def test_meta_access_requirements_are_documented(self):
+        from pathlib import Path
+
+        guide = Path("META_ACCESS_REQUIREMENTS.md").read_text(encoding="utf-8")
+        self.assertIn("threads_keyword_search", guide)
+        self.assertIn("reauthorize", guide)
+        self.assertIn("THREADS_TOKEN", guide)
+
 
 if __name__ == "__main__":
     unittest.main()
