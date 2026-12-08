@@ -52,7 +52,7 @@ function render(){
  $('engagementMetrics').innerHTML=card('Public posts seen',n(Object.keys(seen).length),'Keyword discovery')+card('Reviewed',n(statusCounts.reviewed||0),'Disemak / ditapis')+card('Suggestions ready',n(statusCounts.suggestion_ready||0),'Cadangan komen AI')+card('Comments published',n(statusCounts.published||0),'Komen awam dihantar');
  const searchAccess=obj(eng.search_access);
  const accessBanner=searchAccess.status==='own_posts_only'
-  ? '<div class="empty">Carian awam disekat: Threads API hanya memulangkan post akaun sendiri. Aktifkan kebenaran Meta <b>threads_keyword_search</b> untuk mencari post creator lain. Bot tidak akan komen pada post sendiri.</div>'
+  ? '<div class="empty">API hanya memulangkan post akaun sendiri walaupun permintaan carian berjaya. Jika Advanced Access sudah diluluskan, punca seterusnya ialah status scope/token yang digunakan atau token belum dijana semula selepas kelulusan. Bot tidak akan komen pada post sendiri.</div>'
   : searchAccess.status==='public_results_available'
    ? '<div class="empty">Carian awam aktif · '+n(searchAccess.external_authors||0)+' akaun luar ditemui dalam semakan terakhir.</div>'
    : '';
