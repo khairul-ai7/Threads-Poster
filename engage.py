@@ -258,9 +258,13 @@ def run_engagement():
         "external_authors": len(external_authors),
         "required_permission": "threads_keyword_search",
         "next_action": (
-            "Semak Advanced Access Meta untuk threads_keyword_search dan authorize semula token."
+            "Perlu kelulusan Advanced Access threads_keyword_search dan token baharu yang di-authorize semula."
             if search_access_status == "own_posts_only"
-            else ""
+            else (
+                "Tiada post luar ditemui. Semak padanan keyword; jika API hanya pulangkan post sendiri, fungsi komen awam kekal terhad sehingga Advanced Access diluluskan."
+                if search_access_status == "no_external_results"
+                else ""
+            )
         ),
     }
 
@@ -460,11 +464,16 @@ def run_engagement():
         final_status = f"LIVE — {sent} komen berjaya diterbitkan"
     elif search_access_status == "own_posts_only":
         final_status = (
-            "LIVE AKTIF TETAPI TERHALANG — Meta hanya pulangkan post sendiri; "
-            "semak Advanced Access threads_keyword_search"
+            "TERHALANG OLEH AKSES META — carian hanya memulangkan post sendiri; "
+            "komen awam tidak boleh berjalan tanpa Advanced Access threads_keyword_search"
+        )
+    elif search_access_status == "no_external_results" and not candidates:
+        final_status = (
+            "BELUM DAPAT DISAHKAN — tiada post luar diterima oleh API; "
+            "tiada komen dihantar dan tiada kejayaan palsu direkod"
         )
     elif not candidates:
-        final_status = "LIVE AKTIF — tiada post awam luar yang layak ditemui"
+        final_status = "TIADA CALON — tiada post awam luar yang layak ditemui"
     else:
         final_status = "LIVE AKTIF — tiada komen diterbitkan dalam run ini"
 
