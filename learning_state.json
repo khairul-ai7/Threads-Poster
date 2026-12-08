@@ -311,14 +311,14 @@
       "created_at": "2026-12-08T08:56:24+08:00"
     },
     {
-      "generated_at": "2026-12-08T14:33:05+08:00",
+      "generated_at": "2026-12-08T14:43:53+08:00",
       "source": "own_threads_insights",
       "hook_patterns": [
         {
           "category": "community",
           "hook_reference": "Kenapa saya post langsung tak ada view??",
           "views": 511,
-          "engagement_rate": 0.14286
+          "engagement_rate": 0.14677
         },
         {
           "category": "community",
@@ -340,7 +340,7 @@
         }
       ],
       "lessons": [
-        "Utamakan pembukaan yang ringkas dan jelas; post terbaik setakat ini mencatat kadar engagement berwajaran 14.3% daripada 511 views.",
+        "Utamakan pembukaan yang ringkas dan jelas; post terbaik setakat ini mencatat kadar engagement berwajaran 14.7% daripada 511 views.",
         "Kategori community mempunyai lebih banyak post yang melepasi ambang prestasi dalam sampel semasa."
       ],
       "formats": [],
@@ -349,7 +349,7 @@
         {
           "hour": 10,
           "posts": 3,
-          "average_engagement_rate": 0.07747,
+          "average_engagement_rate": 0.07877,
           "total_views": 598
         }
       ],

@@ -166,12 +166,12 @@
     "date": "2026-12-08",
     "count": 4
   },
-  "keyword_cursor": 5,
+  "keyword_cursor": 13,
   "search_access": {
     "status": "own_posts_only",
-    "checked_at": "2026-12-08T14:32:15+08:00",
-    "results": 22,
-    "own_account_results": 22,
+    "checked_at": "2026-12-08T14:43:16+08:00",
+    "results": 8,
+    "own_account_results": 8,
     "external_authors": 0
   }
 }
