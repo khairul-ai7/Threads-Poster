@@ -12,6 +12,7 @@ permissions:
 concurrency:
   group: threads-main-writer
   cancel-in-progress: false
+  queue: max
 
 jobs:
   public-commenter:
