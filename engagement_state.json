@@ -150,6 +150,11 @@
       "status": "external_access_missing",
       "details": "own=28; external=0; candidates=0; suggestions=0; published=0; errors=0",
       "time": 1796749443.382817
+    },
+    {
+      "status": "external_access_missing",
+      "details": "own=28; external=0; candidates=0; suggestions=0; published=0; errors=0",
+      "time": 1796753814.9294987
     }
   ],
   "last_search": {
@@ -162,6 +167,6 @@
     "eligible_candidates": 0,
     "suggestions": 0,
     "comments_published": 0,
-    "checked_at": "2026-12-09T01:04:03+08:00"
+    "checked_at": "2026-12-09T02:16:54+08:00"
   }
 }
