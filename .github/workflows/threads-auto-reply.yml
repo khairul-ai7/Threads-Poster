@@ -2,6 +2,12 @@ name: Threads AI Auto Reply
 
 on:
   workflow_dispatch:
+    inputs:
+      live_replies:
+        description: "Benarkan balasan sebenar pada komen post sendiri untuk manual run ini"
+        required: false
+        type: boolean
+        default: false
   schedule:
     # Malaysia time: check own-post replies every 15 minutes from 07:00 through 00:00.
     - cron: '*/15 0-15,23 * * *'
@@ -50,9 +56,9 @@ jobs:
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
           THREADS_USERNAME: qalesyanawra
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          DRY_RUN: "false"
-          ENABLE_OWN_REPLIES: "true"
-          OWN_REPLY_PREVIEW_ONLY: "false"
+          DRY_RUN: ${{ !(github.event_name == 'schedule' || inputs.live_replies) }}
+          ENABLE_OWN_REPLIES: ${{ github.event_name == 'schedule' || inputs.live_replies }}
+          OWN_REPLY_PREVIEW_ONLY: ${{ !(github.event_name == 'schedule' || inputs.live_replies) }}
           MAX_OWN_REPLIES_PER_RUN: "2"
           MAX_GEMINI_CALLS_PER_DAY: "48"
           GEMINI_RETRIES: "3"
