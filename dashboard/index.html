@@ -215,6 +215,7 @@ th{color:var(--muted);font-weight:700}
 <script>
 let client=null,channel=null,events=[],snapshot={},postFilter='all';
 const $=id=>document.getElementById(id);
+const targetA=10,targetC=5;
 const n=v=>Number(v||0).toLocaleString('en-MY');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const arr=v=>Array.isArray(v)?v:[];
@@ -300,7 +301,7 @@ function render(){
  const ownComments=allOwnComments(),discovery=allDiscovery(),postRows=buildPostRows(),publishedCount=Number(pub.affiliate||0)+Number(pub.community||0);
  const statusCounts=Object.values(seen).reduce((a,x)=>{const k=String(obj(x).status||'reviewed');a[k]=(a[k]||0)+1;return a;},{});
  $('overviewMetrics').innerHTML=card('Published today',n(publishedCount),'Affiliate '+n(pub.affiliate||0)+' · Community '+n(pub.community||0))+card('Posts in archive',n(postRows.length),'Memory + performance history')+card('Detailed comments',n(ownComments.length),'Original comment + AI reply record')+card('Handled comment IDs',n(arr(obj(snapshot.own_reply_state).handled).length),'Includes legacy IDs without saved text');
- $('targetProgress').innerHTML=[['Affiliate',Number(pub.affiliate||0),10],['Community',Number(pub.community||0),5]].map(x=>'<div style="margin:14px 0"><div class="itemtop"><b>'+esc(x[0])+'</b><span>'+n(x[1])+' / '+n(x[2])+'</span></div><div class="bar"><i style="width:'+Math.min(100,x[1]/x[2]*100)+'%"></i></div></div>').join('')+'<div class="small muted">Preview: '+n(pre.affiliate||0)+' affiliate · '+n(pre.community||0)+' community (belum diterbitkan)</div>';
+ $('targetProgress').innerHTML=[['Affiliate',Number(pub.affiliate||0),targetA],['Community',Number(pub.community||0),targetC]].map(x=>'<div style="margin:14px 0"><div class="itemtop"><b>'+esc(x[0])+'</b><span>'+n(x[1])+' / '+n(x[2])+'</span></div><div class="bar"><i style="width:'+Math.min(100,x[1]/x[2]*100)+'%"></i></div></div>').join('')+'<div class="small muted">Preview: '+n(pre.affiliate||0)+' affiliate · '+n(pre.community||0)+' community (belum diterbitkan)</div>';
  $('recentActivity').innerHTML=list(events.slice(0,6),r=>'<div class="item"><div class="itemtop"><b>'+esc(r.stage||'worker')+'</b><span>'+esc(fmtShort(r.created_at))+'</span></div><div class="itembody">'+esc(r.message||'')+'</div></div>');
  $('overviewAnalytics').innerHTML=metricTable([['Views',n(totals.views)],['Likes',n(totals.likes)],['Replies',n(totals.replies)],['Reposts',n(totals.reposts)],['Quotes',n(totals.quotes)],['Shares',n(totals.shares)],['Performance records',n(obj(latest.learning).performance_records)]]);
  $('dataCoverage').innerHTML='<strong>Data coverage:</strong> '+n(posts.length)+' post teks penuh tersimpan dalam memory, '+n(perf.length)+' performance rows, '+n(ownComments.length)+' komen dengan teks asal/cadangan yang direkodkan, '+n(discovery.length)+' discovery records. Status discovery: '+Object.entries(statusCounts).map(([k,v])=>esc(k.replaceAll('_',' '))+' '+n(v)).join(' · ')+'. Rekod lama yang hanya menyimpan ID ditandakan berasingan.';
