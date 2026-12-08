@@ -24,6 +24,7 @@ TERMS = (
     "creator affiliate",
 )
 MAX_POSTS = 32
+MAX_DAILY_GEMINI_CALLS = 6
 
 
 def load_state():
@@ -190,8 +191,8 @@ def run():
     if not isinstance(calls_by_module, dict):
         calls_by_module = {}
     module_calls = int(calls_by_module.get("affiliate_learning.py", 0) or 0)
-    if module_calls >= 24:
-        print("Had pembelajaran affiliate dicapai: 24 analisis Gemini hari ini. Sampel disimpan.")
+    if module_calls >= MAX_DAILY_GEMINI_CALLS:
+        print(f"Had pembelajaran affiliate dicapai: {MAX_DAILY_GEMINI_CALLS} analisis Gemini hari ini. Sampel baharu kekal disimpan.")
         return
     if not fresh:
         memory.log("affiliate_community_learning", "no_new_posts", f"results={len(found)}")
@@ -277,7 +278,7 @@ POST:
     memory.log("affiliate_community_learning", "completed",
                f"analyzed={len(fresh)}; gemini_calls=1")
     print(json.dumps(session, ensure_ascii=False, indent=2))
-    print("Analisis affiliate Gemini hari ini:", module_calls + 1, "/ 24; tiada komen, follow atau post dihantar.")
+    print("Analisis affiliate Gemini hari ini:", module_calls + 1, "/", MAX_DAILY_GEMINI_CALLS, "; tiada komen, follow atau post dihantar.")
 
 
 if __name__ == "__main__":
