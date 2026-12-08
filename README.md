@@ -10,9 +10,9 @@ Semua fungsi utama diaktifkan. Kandungan dan interaksi boleh diterbitkan secara 
 - Auto-comment pada post awam: **ON**
 - Auto-reply pada komen di post sendiri: **ON**
 - DRY_RUN: **OFF**
-- Autopilot dijadualkan setiap 1 jam dari **7:00 pagi hingga 12:00 tengah malam waktu Malaysia** (18 slot sehari; cron UTC: 23:00 dan 00:00–16:00).
-- Had harian: sasaran **10 post affiliate + 5 post komuniti** (15 post keseluruhan).
-- Komen awam: maksimum 1 setiap sesi, 5 sehari; workflow komen berjalan setiap 30 minit dari 7:00 pagi hingga 12:00 tengah malam waktu Malaysia.
+- Autopilot dijadualkan setiap 30 minit dari **7:00 pagi hingga 12:00 tengah malam waktu Malaysia** (36 slot sehari; maksimum 25 post mengikut sasaran kategori).
+- Had harian: sasaran **10 post affiliate + 5 post komuniti + 10 post biasa/organic** (25 post keseluruhan). Post organic hanya diterbitkan jika sesi pembelajaran `public_threads` daripada post creator lain tersedia; jika tiada sampel, post organic dihentikan (fail closed).
+- Komen awam: semakan sehingga 100 post unik sehari dan simpan rekod/cadangan mengikut bajet Gemini; komen sebenar kekal maksimum 1 setiap sesi dan 5 sehari. Workflow berjalan setiap 30 minit.
 - Balasan pada komen post sendiri: workflow berasingan setiap 15 minit dari 7:00 pagi hingga 12:00 tengah malam; maksimum 2 setiap sesi dan 15 sehari.
 - Modul Gemini Continuous Learning dijadualkan setiap 30 minit sepanjang 24 jam (48 kitaran sehari; tidak terikat pada waktu post/komen, tertakluk kepada had GitHub Actions dan ketersediaan data).
 - Pembelajaran umum: maksimum **6 panggilan Gemini sehari**.
@@ -25,7 +25,7 @@ Semua fungsi utama diaktifkan. Kandungan dan interaksi boleh diterbitkan secara 
 
 ## Apa yang V1 buat
 
-1. Menjana dan menerbitkan kandungan affiliate/komuniti daripada data produk dan memori.
+1. Menjana dan menerbitkan kandungan affiliate, komuniti dan organic; post organic menggunakan corak/pengetahuan abstrak daripada post awam creator lain, bukan salinan teks.
 2. Mengumpul post awam Threads melalui carian keyword rasmi.
 3. Mempelajari corak kandungan dan affiliate secara berkumpulan dengan had kredit.
 4. Mencari post awam yang sesuai untuk interaksi dan menerbitkan komen AI mengikut had.
@@ -57,7 +57,7 @@ Jika kandungan yang diterbitkan tidak sesuai, hentikan workflow Autopilot melalu
 - Auto-reply: `own_reply_state.json` dan `own_reply_suggestions.json`.
 - Learning: `learning_state.json` (sesi pembelajaran umum), `affiliate_learning_state.json` dan `learning_budget.json`.
 - `learning_state.json` dikemas kini oleh Autopilot dan Learning untuk sumber data berbeza; semua writer berjalan dalam concurrency queue yang sama.
-- `gemini_budget.json` dikongsi merentas workflow di bawah concurrency queue untuk mengekalkan had global. Bajet pembelajaran dihadkan kepada 12 panggilan sehari (6 umum + 6 affiliate), meninggalkan ruang sehingga 36 panggilan untuk 15 post, sehingga 5 komen awam dan sehingga 15 balasan sendiri.
+- `gemini_budget.json` dikongsi merentas workflow di bawah concurrency queue untuk mengekalkan had global. Bajet pembelajaran dihadkan kepada 12 panggilan sehari (6 umum + 6 affiliate), meninggalkan ruang sehingga 36 panggilan untuk 15 post, sehingga 5 komen awam diterbitkan (dengan semakan sehingga 100 post awam sehari) dan sehingga 15 balasan sendiri.
 
 ## GitHub Secrets
 
@@ -74,7 +74,7 @@ Untuk dashboard, jalankan SQL dalam `dashboard/supabase.sql` di Supabase SQL Edi
 ## Nota teknikal
 
 - Menggunakan Python standard library dan Threads Graph API rasmi.
-- Jadual GitHub Actions menggunakan UTC: autopilot post setiap 1 jam, public commenter setiap 30 minit dan auto-reply komen sendiri setiap 15 minit; ketiga-tiganya hanya dari 7:00 pagi hingga 12:00 tengah malam waktu Malaysia. Continuous learning berjalan setiap 30 minit sepanjang 24 jam. Fail state mempunyai writer yang ditetapkan; `learning_state.json` dikemas kini oleh Autopilot dan Learning dalam concurrency queue yang sama supaya perubahan kedua-dua sumber tidak bertembung. Workflow turut berkongsi had Gemini global 48 panggilan sehari. GitHub masih boleh melambatkan run; slot berjadual bukan jaminan semua analisis atau interaksi berjaya.
+- Jadual GitHub Actions menggunakan UTC: autopilot post setiap 30 minit, public commenter setiap 30 minit dan auto-reply komen sendiri setiap 15 minit; ketiga-tiganya hanya dari 7:00 pagi hingga 12:00 tengah malam waktu Malaysia. Continuous learning berjalan setiap 30 minit sepanjang 24 jam. Fail state mempunyai writer yang ditetapkan; `learning_state.json` dikemas kini oleh Autopilot dan Learning dalam concurrency queue yang sama supaya perubahan kedua-dua sumber tidak bertembung. Workflow turut berkongsi had Gemini global 48 panggilan sehari. GitHub masih boleh melambatkan run; slot berjadual bukan jaminan semua analisis atau interaksi berjaya.
 - GitHub Actions boleh memulakan scheduled run lewat ketika beban tinggi.
 - Semua workflow yang menulis state atau dashboard config berkongsi concurrency group yang sama; run beratur dan dijalankan satu demi satu untuk mengelakkan konflik fail.
 - Semua writer state berkongsi concurrency queue; Autopilot menyimpan juga `learning_state.json` kerana `analytics.py` menambah insight post sendiri ke fail tersebut.
