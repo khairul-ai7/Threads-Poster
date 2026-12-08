@@ -1,13 +1,13 @@
 {
-  "last_search_at": "2026-12-08T21:06:55+08:00",
+  "last_search_at": "2026-12-09T01:02:03+08:00",
   "pending_posts": [],
   "last_search": {
-    "status": "no_external_results",
-    "own_results": 0,
+    "status": "external_access_missing",
+    "own_results": 5,
     "external_results": 0,
-    "successful_searches": 0,
+    "successful_searches": 8,
     "search_errors": 0,
-    "checked_at": "2026-12-08T22:26:23+08:00"
+    "checked_at": "2026-12-09T01:02:03+08:00"
   },
   "activity": [
     {
@@ -24,6 +24,11 @@
       "status": "no_new_posts",
       "details": "results=0; own=0; external=0",
       "created_at": "2026-12-08T22:26:23+08:00"
+    },
+    {
+      "status": "external_access_missing",
+      "details": "results=0; own=5; external=0",
+      "created_at": "2026-12-09T01:02:03+08:00"
     }
   ]
 }
