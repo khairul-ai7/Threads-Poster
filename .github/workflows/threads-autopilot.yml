@@ -135,7 +135,7 @@ jobs:
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
           THREADS_USERNAME: qalesyanawra
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          THREADS_KEYWORDS: Malaysia,kerja,gajet,keluarga,beli online
+          THREADS_KEYWORDS: Malaysia,kerja,gajet,keluarga,beli online,affiliate,TikTok affiliate,Shopee affiliate,review produk,barang viral,bisnes kecil,content creator,produk Malaysia,jualan online,tips bajet,resepi,telefon,Kedah,Penang
           DRY_RUN: "false"
           ENABLE_AUTO_POST: "true"
           ENABLE_PUBLIC_COMMENTS: "true"
