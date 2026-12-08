@@ -58,6 +58,7 @@ jobs:
           THREADS_USERNAME: qalesyanawra
           THREADS_KEYWORDS: Malaysia,kerja,gajet,keluarga,beli online
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: "gemini-3.5-flash-lite"
           GEMINI_RETRIES: "2"
           GEMINI_TIMEOUT: "90"
           DRY_RUN: "true"
@@ -72,6 +73,7 @@ jobs:
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
           THREADS_USERNAME: qalesyanawra
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: "gemini-3.5-flash-lite"
           GEMINI_RETRIES: "2"
           GEMINI_TIMEOUT: "90"
           DRY_RUN: "true"

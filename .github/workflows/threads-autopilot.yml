@@ -4,8 +4,8 @@ name: Threads AI Autopilot
 on:
   workflow_dispatch:
   schedule:
-    # Extreme affiliate test: every three hours (8 runs/day, Malaysia time).
-    - cron: '0 */3 * * *'
+    # One post attempt per hour; V1 state caps output at 10 affiliate + 10 community posts per day.
+    - cron: '0 * * * *'
 
 permissions:
   contents: write
@@ -51,6 +51,7 @@ jobs:
       - name: Verify Threads account
         env:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
         run: |
           python - <<'PY'
           import json
@@ -59,8 +60,9 @@ jobs:
           import urllib.request
 
           token = os.environ.get("THREADS_TOKEN", "").strip()
+          expected_id = os.environ.get("THREADS_USER_ID", "").strip()
 
-          if not token:
+          if not token or not expected_id:
               raise SystemExit("THREADS_TOKEN tiada.")
 
           query = urllib.parse.urlencode({
@@ -86,6 +88,8 @@ jobs:
 
           if profile.get("username", "").lower() != "qalesyanawra":
               raise SystemExit("Akaun Threads tidak sepadan. Posting dihentikan.")
+          if str(profile.get("id", "")) != expected_id:
+              raise SystemExit("THREADS_USER_ID tidak sepadan dengan token. Posting dihentikan.")
           PY
 
       - name: Publish one scheduled Threads post
@@ -96,30 +100,14 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DRY_RUN: "false"
           ENABLE_AUTO_POST: "true"
-          ENABLE_PUBLIC_COMMENTS: "true"
           ENABLE_OWN_REPLIES: "true"
+          GEMINI_MODEL: "gemini-3.5-flash-lite"
           GEMINI_RETRIES: "3"
           GEMINI_TIMEOUT: "120"
-          TARGET_AFFILIATE: "5"
-          TARGET_COMMUNITY: "3"
+          TARGET_AFFILIATE: "10"
+          TARGET_COMMUNITY: "10"
+          MIN_POST_INTERVAL_SECONDS: "2700"
         run: python post.py
-
-      - name: Discover public posts and prepare suggestions
-        if: always()
-        env:
-          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
-          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
-          THREADS_USERNAME: qalesyanawra
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          THREADS_KEYWORDS: Malaysia,kerja,gajet,keluarga,beli online
-          DRY_RUN: "false"
-          ENABLE_AUTO_POST: "true"
-          ENABLE_PUBLIC_COMMENTS: "true"
-          ENABLE_OWN_REPLIES: "true"
-          MAX_PUBLIC_COMMENTS_PER_RUN: "1"
-          GEMINI_RETRIES: "3"
-          GEMINI_TIMEOUT: "120"
-        run: python engage.py
 
       - name: Review replies on own posts
         if: always()
@@ -130,8 +118,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DRY_RUN: "false"
           ENABLE_AUTO_POST: "true"
-          ENABLE_PUBLIC_COMMENTS: "true"
           ENABLE_OWN_REPLIES: "true"
+          GEMINI_MODEL: "gemini-3.5-flash-lite"
           MAX_OWN_REPLIES_PER_RUN: "2"
           GEMINI_RETRIES: "3"
           GEMINI_TIMEOUT: "120"

@@ -1,67 +1,61 @@
-# Threads AI Autopilot — V1 Extreme Affiliate Test
+# Threads AI Autopilot — V1 AI
 
-Versi ujian intensif untuk akaun Threads **qalesyanawra**.
+Versi V1 AI yang dikekalkan sebelum perubahan V2. Sistem menggunakan Gemini untuk menulis post, menganalisis sampel awam dan menggubal balasan yang kontekstual. Ia tidak menggunakan teks post atau komen siap-sedia sebagai pengganti apabila AI gagal.
 
-## Mod ujian LIVE
+## Sasaran harian
 
-Semua fungsi utama diaktifkan. Kandungan dan interaksi boleh diterbitkan secara awam pada akaun Threads.
+- **10 post affiliate** — dijana Gemini berdasarkan produk yang layak dalam `products.csv`.
+- **10 post biasa** — dijana Gemini dengan input corak pembelajaran awam dan prestasi akaun sendiri.
+- **Sehingga 100 komen AI** pada post awam akaun lain — maksimum 3 setiap sesi 30 minit, maksimum 1 komen kepada setiap pencipta sehari, dan sekurang-kurangnya 60 saat antara komen yang dihantar.
+- Balasan AI kepada komen pada post sendiri: maksimum 2 setiap sesi autopilot.
+- Post diterbitkan maksimum satu setiap 45 minit; sasaran 20 post memerlukan run berjadual yang berjaya.
 
-- Auto-publish post affiliate dan komuniti: **ON**
-- Auto-comment pada post awam: **ON**
-- Auto-reply pada komen di post sendiri: **ON**
-- DRY_RUN: **OFF**
-- Autopilot berjalan setiap 3 jam (8 sesi sehari).
-- Had harian: sasaran **5 post affiliate + 3 post komuniti**.
-- Komen awam: maksimum 1 setiap sesi, 5 sehari.
-- Balasan pada komen post sendiri: maksimum 2 setiap sesi.
-- Kedua-dua modul learning berjalan setiap 4 jam: **6 sesi sehari**.
-- Pembelajaran umum: maksimum **6 analisis Gemini sehari**.
-- Pembelajaran affiliate: maksimum **6 analisis Gemini sehari**.
-- Jumlah maksimum pembelajaran: **12 panggilan Gemini sehari**, jika ada sampel baharu.
-- Carian affiliate dilakukan setiap sesi learning (dengan sela minimum 2 jam). Post akaun sendiri ditapis daripada inbox creator luar.
+Angka ini ialah had sasaran, bukan jaminan. Post dan komen hanya dikira selepas Threads mengesahkan ID penerbitan. Jika tiada sampel awam yang sesuai, sistem tidak mereka interaksi.
 
-> PENTING: Ini mod LIVE. Post, komen dan balasan yang berjaya dihantar akan kelihatan kepada pengguna Threads lain. Semak kandungan dan akaun secara berkala sepanjang ujian.
+## AI sebenar, bukan teks template
 
-## Apa yang V1 buat
+- Model lalai: `gemini-3.5-flash-lite`.
+- Gemini menjana setiap caption affiliate, post biasa dan komen.
+- Jika Gemini gagal, respons kosong atau draf gagal semakan, operasi itu **gagal dengan jelas**. Tiada caption template tempatan diterbitkan.
+- Kandungan awam yang dipelajari digunakan sebagai corak umum sahaja; sistem tidak menyalin ayat atau meniru identiti pencipta lain.
+- AI tidak boleh mereka pengalaman, pembelian, testimoni, harga, stok atau angka.
+- Persona Qalesya&Nawra mesti jujur bahawa ia AI jika ditanya.
 
-1. Menjana dan menerbitkan kandungan affiliate/komuniti daripada data produk dan memori.
-2. Mengumpul post awam Threads melalui carian keyword rasmi.
-3. Mempelajari corak kandungan dan affiliate secara berkumpulan dengan had kredit.
-4. Mencari post awam yang sesuai untuk interaksi dan menerbitkan komen AI mengikut had.
-5. Membaca komen pada post sendiri dan menghantar balasan AI mengikut had.
-6. Mengumpul metrik post sendiri apabila permission Threads membenarkannya.
-7. Menyimpan state ke GitHub supaya data berterusan antara runner.
+## Workflow
 
-Carian komuniti mungkin menghasilkan sifar sampel. Itu bukan bukti tiada komuniti; endpoint carian dan keyword semasa mungkin tidak memulangkan hasil yang layak.
+- `Threads AI Autopilot`: setiap jam, satu percubaan post, metrik, analytics dan balasan kepada komen pada post sendiri.
+- `Threads AI Public Commenter`: setiap 30 minit, mencari post akaun lain dan menjana komen dengan Gemini.
+- `Threads AI Learning`: setiap 4 jam, belajar daripada post awam umum dan komuniti affiliate.
+- Ketiga-tiga workflow berkongsi concurrency group untuk mengelakkan penulisan state serentak.
 
-## Cara uji
+## Keperluan Meta yang penting
 
-Biarkan V1 berjalan selama 3–5 hari. Jangan ubah kod semasa tempoh ini supaya keputusan boleh dibandingkan.
+Carian post akaun lain bergantung pada permission **`threads_keyword_search` Advanced Access**. Tanpa akses itu, Meta boleh memulangkan post akaun sendiri sahaja. Dalam keadaan tersebut:
 
-Semak:
-- GitHub Actions: workflow selesai dengan status **success**.
-- post_state.json: beza bilangan published dan preview.
-- engagement_state.json: status komen yang dihantar atau dilangkau.
-- own_reply_state.json: balasan yang dihantar atau dilangkau.
-- learning_state.json dan affiliate_learning_state.json: sesi dan sampel pembelajaran.
-- learning_budget.json: maksimum 6 panggilan bagi setiap modul sehari (12 jumlah).
-- analytics_history.json: laporan prestasi.
+- Sistem akan menapis post sendiri.
+- Pembelajaran awam dan komen pada post orang lain tidak akan berjalan.
+- Log akan menyatakan `ACCESS BLOCKED`; sistem tidak akan menganggap sifar hasil sebagai komen berjaya.
+- Selepas Advanced Access diluluskan, sahkan semula/reauthorize token supaya permission itu wujud pada token semasa.
 
-Jika kandungan yang diterbitkan tidak sesuai, hentikan workflow Autopilot melalui tab Actions atau matikan workflow tersebut sementara. Jangan kongsi token/API key dalam log atau mesej.
+Kod tidak boleh memberikan kelulusan Meta atau memintas permission API.
 
-## GitHub Secrets
+## GitHub Actions Secrets
 
-Simpan rahsia hanya dalam GitHub Actions Secrets:
-- THREADS_TOKEN
-- THREADS_USER_ID
-- GEMINI_API_KEY
+Simpan hanya dalam GitHub Actions Secrets:
 
-Jangan masukkan token atau API key ke dalam fail kod.
+- `THREADS_TOKEN`
+- `THREADS_USER_ID`
+- `GEMINI_API_KEY`
 
-## Nota teknikal
+Autopilot mengesahkan username dan ID akaun sebelum menerbitkan post. Jangan tampal token atau API key dalam kod, isu GitHub atau log.
 
-- Menggunakan Python standard library dan Threads Graph API rasmi.
-- Jadual GitHub Actions menggunakan UTC; autopilot setiap 3 jam dan learning setiap 4 jam waktu Malaysia.
-- GitHub Actions boleh memulakan scheduled run lewat ketika beban tinggi.
-- Kedua-dua workflow berkongsi concurrency group untuk mengurangkan konflik penulisan state.
-- Learning dan Autopilot menyimpan fail state masing-masing untuk mengurangkan konflik Git.
+## Semakan operasi
+
+Periksa:
+- `post_state.json`: kiraan affiliate/community yang benar-benar diterbitkan.
+- `engagement_state.json`: post awam yang ditemui, komen AI dan status penerbitan.
+- `learning_state.json` dan `affiliate_learning_state.json`: sampel luar dan analisis Gemini.
+- `memory.json`: sejarah post, komen, topik dan prestasi.
+- `analytics_history.json`: metrik serta laporan akaun sendiri.
+
+Status GitHub Actions `success` hanya bermaksud job tamat tanpa ralat yang tidak dikendalikan. Sahkan juga log bahawa Gemini menjana kandungan dan Threads memulangkan ID post/komen.

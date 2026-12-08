@@ -1,0 +1,105 @@
+name: Threads AI Public Commenter
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/30 * * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: threads-main-writer
+  cancel-in-progress: false
+
+jobs:
+  public-commenter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install requirements
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Check Python syntax and unit tests
+        run: |
+          python -m py_compile config.py threads_api.py ai_brain.py memory.py engage.py
+          python -m unittest discover -s tests -v
+
+      - name: Verify Threads account
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_USERNAME: qalesyanawra
+        run: |
+          python - <<'PY'
+          import os
+          from threads_api import ThreadsAPI
+          profile = ThreadsAPI().get_profile()
+          expected_id = os.environ["THREADS_USER_ID"].strip()
+          if profile.get("username", "").lower() != "qalesyanawra":
+              raise SystemExit("Username Threads tidak sepadan.")
+          if str(profile.get("id", "")) != expected_id:
+              raise SystemExit("THREADS_USER_ID tidak sepadan dengan token.")
+          print("Akaun disahkan:", profile.get("username"), "| ID sepadan.")
+          PY
+
+      - name: Find external public posts and write comments with Gemini
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_USERNAME: qalesyanawra
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: "gemini-3.5-flash-lite"
+          THREADS_KEYWORDS: Malaysia,kerja,resepi,gajet,baju,barang rumah,affiliate,beli online
+          DRY_RUN: "false"
+          ENABLE_AUTO_POST: "false"
+          ENABLE_PUBLIC_COMMENTS: "true"
+          ENABLE_OWN_REPLIES: "false"
+          MAX_PUBLIC_COMMENTS_PER_RUN: "3"
+          MAX_PUBLIC_COMMENTS_PER_DAY: "100"
+          COMMENT_COOLDOWN_SECONDS: "60"
+          GEMINI_RETRIES: "3"
+          GEMINI_TIMEOUT: "120"
+        run: python engage.py
+
+      - name: Save public engagement state and memory
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f engagement_state.json memory.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Save V1 AI public comment state [skip ci]"
+            pushed=false
+            for attempt in 1 2 3; do
+              git fetch origin main
+              if ! git rebase origin/main; then
+                echo "::error::State rebase conflict; remote was not overwritten."
+                git rebase --abort || true
+                exit 1
+              fi
+              if git push origin HEAD:main; then
+                pushed=true
+                break
+              fi
+              sleep $((attempt * 2))
+            done
+            if [ "$pushed" != "true" ]; then
+              echo "::error::Could not save public comment state after 3 attempts."
+              exit 1
+            fi
+          else
+            echo "No public comment state changes."
+          fi

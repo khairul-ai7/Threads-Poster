@@ -54,8 +54,9 @@ class Settings:
     ).strip().lower()
 
     # Posting
-    target_affiliate: int = env_int("TARGET_AFFILIATE", 5, 0)
-    target_community: int = env_int("TARGET_COMMUNITY", 3, 0)
+    target_affiliate: int = env_int("TARGET_AFFILIATE", 10, 0)
+    target_community: int = env_int("TARGET_COMMUNITY", 10, 0)
+    min_post_interval_seconds: int = env_int("MIN_POST_INTERVAL_SECONDS", 2700, 0)
     dry_run: bool = env_bool("DRY_RUN", True)
     enable_auto_post: bool = env_bool("ENABLE_AUTO_POST", False)
 
@@ -67,13 +68,16 @@ class Settings:
         "ENABLE_OWN_REPLIES", False
     )
     max_comments_per_run: int = env_int(
-        "MAX_PUBLIC_COMMENTS_PER_RUN", 2, 0
+        "MAX_PUBLIC_COMMENTS_PER_RUN", 3, 0
+    )
+    max_comments_per_day: int = env_int(
+        "MAX_PUBLIC_COMMENTS_PER_DAY", 100, 0
     )
     max_replies_per_run: int = env_int(
         "MAX_OWN_REPLIES_PER_RUN", 5, 0
     )
     comment_cooldown_seconds: int = env_int(
-        "COMMENT_COOLDOWN_SECONDS", 180, 0
+        "COMMENT_COOLDOWN_SECONDS", 60, 0
     )
 
     # AI

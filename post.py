@@ -20,7 +20,7 @@ from threads_api import ThreadsAPI, ThreadsAPIError
 from memory import memory
 
 
-VERSION = "V1-TEST"
+VERSION = "V1-AI"
 MY_TZ = timezone(timedelta(hours=8))
 
 DATABASE = settings.database
@@ -112,6 +112,8 @@ def load_state():
     if not isinstance(state, dict):
         state = {}
 
+    previous_last_published_at = str(state.get("last_published_at") or "")
+
     if state.get("date") != today:
         state = {
             "date": today,
@@ -128,6 +130,7 @@ def load_state():
                 "community": [],
             },
             "published_ids": [],
+            "last_published_at": previous_last_published_at,
         }
 
     for group in ("published", "preview"):
@@ -153,6 +156,7 @@ def load_state():
     if not isinstance(state.get("published_ids"), list):
         state["published_ids"] = []
 
+    state.setdefault("last_published_at", previous_last_published_at)
     return state
 
 
@@ -551,95 +555,48 @@ def build_context(mode, recent):
     return json.dumps(context, ensure_ascii=False)
 
 
-def fallback_caption(mode, product, topic, recent, limit):
-    """Build a short, factual caption without depending on the AI service."""
-    if mode == "affiliate":
-        name = re.sub(r"[^\w\s&+.,()/-]", " ", product.get("name", ""))
-        name = " ".join(name.split()).strip(" -,.")
-        if len(name) > 105:
-            name = name[:102].rsplit(" ", 1)[0].rstrip(" -,.") + "..."
-        candidates = [
-            f"Tengah cari {name}? Semak variasi dan spesifikasi dulu sebelum checkout.",
-            f"{name} nampak menarik? Bandingkan pilihan dan pilih ikut keperluan.",
-            f"Nak pilih {name}? Pastikan saiz dan fungsinya sesuai dengan kegunaan.",
-        ]
-    else:
-        candidates = [
-            f"{topic}: semak keperluan dan bajet sebelum checkout.",
-            "Sebelum checkout, bandingkan harga dan kos penghantaran dulu.",
-            "Beli ikut keperluan, bukan sebab nampak menarik semata-mata.",
-        ]
-
-    for candidate in candidates:
-        candidate = candidate.strip()
-        if len(candidate) > limit:
-            candidate = candidate[:limit].rsplit(" ", 1)[0].rstrip(" ,;:-") + "."
-        reason = validate_caption(candidate, recent, limit)
-        if reason is None:
-            return candidate
-
-    # Final unique, short neutral fallback if recent hooks overlap.
-    final = "Semak keperluan dan bajet dulu sebelum checkout."
-    if len(final) <= limit and validate_caption(final, recent, limit) is None:
-        return final
-    raise RuntimeError("Caption sandaran tidak melepasi semakan kandungan.")
-
-
 def generate_caption(brain, mode, product, recent):
+    """Generate every caption with Gemini; never replace an AI failure with canned text."""
     topic = make_topic(mode, product)
     context = build_context(mode, recent)
 
     product_data = None
     if mode == "affiliate":
-        product_data = {
-            "name": product["name"],
-            "price_from_database": product["price"],
-        }
-        suffix = f"\n\n{AFFILIATE_CTA} {product['link']}"
+        product_data = {"name": product["name"], "price_from_database": product["price"]}
+        suffix = "\n\n" + AFFILIATE_CTA + " " + product["link"]
     else:
         suffix = ""
 
-    # Keep the actual post short and leave room for the affiliate link
-    # plus the topic hashtags appended later.
     limit = min(180, 420 - len(suffix))
     if limit < 60:
-        raise RuntimeError("Pautan/disclosure terlalu panjang untuk ruang caption.")
+        raise RuntimeError("Pautan affiliate terlalu panjang untuk ruang caption.")
 
-    # Try Gemini once. API errors or invalid drafts fall back locally.
-    try:
-        draft = brain.draft_post(
-            topic=topic,
-            context=(
-                context
-                + f"\n\nWAJIB: Maksimum {limit} aksara. "
-                + "Sasarkan 80 hingga 150 aksara sahaja. "
-                + "Utamakan satu ayat ringkas; maksimum dua ayat pendek. "
-                + "Jangan masukkan CTA, URL atau disclosure."
-            ),
-            affiliate_product=product_data,
-        ).strip()
-        caption = brain.clean_text(draft)
+    draft = brain.draft_post(
+        topic=topic,
+        context=(
+            context
+            + f"\n\nWAJIB: Maksimum {limit} aksara. "
+            + "Sasarkan 80 hingga 150 aksara sahaja. "
+            + "Utamakan satu ayat ringkas; maksimum dua ayat pendek. "
+            + "Jangan masukkan CTA, URL, hashtag atau disclosure dalam teks AI."
+        ),
+        affiliate_product=product_data,
+    ).strip()
+    caption = brain.clean_text(draft)
 
-        if mode == "affiliate":
-            caption = re.sub(r"https?://\S+", "", caption).strip()
-            caption = re.sub(
-                r"Dapatkan\s+Disini\s*:?", "", caption, flags=re.I
-            ).strip()
+    if mode == "affiliate":
+        caption = re.sub(r"https?://\S+", "", caption).strip()
+        caption = re.sub(r"Dapatkan\s+Disini\s*:?", "", caption, flags=re.I).strip()
 
-        reason = validate_caption(caption, recent, limit)
-        if reason is None and len(caption + suffix) <= 500:
-            print("[Caption] Gemini berjaya; semakan lulus.")
-            return caption + suffix, topic
+    reason = validate_caption(caption, recent, limit)
+    if reason:
+        raise GeminiError(f"Draf Gemini ditolak oleh semakan kandungan: {reason}")
 
-        print("[Caption] Draf Gemini ditolak:", reason or "melebihi had Threads.")
-    except GeminiError as exc:
-        print("[Caption] Gemini tidak tersedia; guna caption sandaran:", str(exc)[:240])
-
-    caption = fallback_caption(mode, product, topic, recent, limit)
     final_text = caption + suffix
     if len(final_text) > 500:
-        raise RuntimeError("Caption sandaran melebihi had 500 aksara.")
-    print("[Caption] Sandaran tempatan berjaya; panjang:", len(final_text), "/ 500")
+        raise GeminiError("Draf Gemini bersama pautan melebihi had Threads 500 aksara.")
+
+    print("[Caption] Kandungan dijana Gemini dan semua semakan lulus.")
     return final_text, topic
 
 def select_topic_and_hashtags(mode, product, topic):
@@ -677,6 +634,8 @@ def select_topic_and_hashtags(mode, product, topic):
 
 def record_published(state, mode, product, post_id, caption, topic):
     state["published"][mode] += 1
+    published_at = now_local().isoformat(timespec="seconds")
+    state["last_published_at"] = published_at
 
     if product:
         used = state["used_products"]["affiliate"]
@@ -702,9 +661,7 @@ def record_published(state, mode, product, post_id, caption, topic):
             "text": caption,
             "status": "published",
             "product_id": product["id"] if product else None,
-            "created_at": now_local().isoformat(
-                timespec="seconds"
-            ),
+            "created_at": published_at,
         },
     )
 
@@ -748,9 +705,20 @@ def main():
 
     state = load_state()
 
+    if live_posting_allowed() and state.get("last_published_at"):
+        try:
+            last_published = datetime.fromisoformat(state["last_published_at"])
+            elapsed = (now_local() - last_published).total_seconds()
+            remaining = settings.min_post_interval_seconds - elapsed
+            if remaining > 0:
+                print("[COOLDOWN] Post terakhir baru diterbitkan. "
+                      f"Cuba semula dalam kira-kira {int(remaining)} saat.")
+                return
+        except (TypeError, ValueError):
+            print("[WARN] Timestamp post terakhir tidak sah; cooldown diabaikan.")
+
     print(
-        "Rekod post hari ini:",
-        json.dumps(state["published"], ensure_ascii=False),
+        "Rekod post hari ini:",        json.dumps(state["published"], ensure_ascii=False),
     )
 
     mode = choose_mode(state)
@@ -809,21 +777,19 @@ def main():
         recent,
     )
 
-    topic_tag, hashtags = select_topic_and_hashtags(
+    topic_tag, _hashtags = select_topic_and_hashtags(
         mode,
         product,
         topic,
     )
-    caption = caption.rstrip() + chr(10) + chr(10) + " ".join(hashtags)
 
     if len(caption) > 500:
-        raise RuntimeError("Caption bersama hashtag melebihi had 500 aksara.")
+        raise RuntimeError("Caption melebihi had 500 aksara.")
 
     print("\n========== KANDUNGAN ==========")
     print(caption)
     print("================================")
     print("Tag topik:", topic_tag)
-    print("Hashtag:", " ".join(hashtags))
     print("Panjang:", len(caption), "/ 500")
 
     if live_mode:

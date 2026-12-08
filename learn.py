@@ -58,6 +58,11 @@ def extract_json(text):
         return json.loads(match.group(0), strict=False)
 
 
+def is_external_post(post, account_username):
+    author = str(post.get("username") or "").strip().lstrip("@").casefold()
+    own_username = str(account_username or "").strip().lstrip("@").casefold()
+    return bool(author) and author != own_username
+
 def run_learning():
     now = datetime.now(MY_TZ)
     slot = "08:00" if now.hour < 12 else ("14:00" if now.hour < 18 else "20:00")
@@ -67,6 +72,8 @@ def run_learning():
     api = ThreadsAPI()
     keywords = list(settings.keywords)[:MAX_KEYWORDS]
     collected = {}
+    own_result_count = 0
+    external_result_count = 0
 
     for keyword in keywords:
         try:
@@ -80,13 +87,19 @@ def run_learning():
         for post in results:
             pid = str(post.get("id") or "").strip()
             body = str(post.get("text") or "").strip()
-            if not pid or len(body) < 30 or post.get("is_reply") is True:
+            author = str(post.get("username") or "").strip()
+            if author and not is_external_post(post, settings.account_username):
+                own_result_count += 1
+                continue
+            if is_external_post(post, settings.account_username):
+                external_result_count += 1
+            if not pid or len(body) < 30 or not author or post.get("is_reply") is True:
                 continue
             if pid not in collected:
                 collected[pid] = {
                     "id": pid,
                     "text": body[:1200],
-                    "author": str(post.get("username") or "")[:100],
+                    "author": author[:100],
                     "permalink": post.get("permalink"),
                     "timestamp": post.get("timestamp"),
                     "keywords": [keyword],
@@ -97,8 +110,18 @@ def run_learning():
     posts = list(collected.values())[:MAX_POSTS]
     print("Post unik untuk dianalisis:", len(posts))
     if not posts:
-        memory.log("public_post_learning", "no_results", f"slot={slot}")
-        print("Tiada post awam diterima; tiada panggilan Gemini digunakan.")
+        if own_result_count and not external_result_count:
+            status = "external_access_missing"
+            print(
+                "[ACCESS BLOCKED] Meta hanya memulangkan post akaun sendiri. "
+                "Pembelajaran daripada post awam orang lain memerlukan "
+                "Advanced Access threads_keyword_search dan token yang "
+                "dibenarkan semula selepas kelulusan."
+            )
+        else:
+            status = "no_external_results"
+            print("Tiada post awam luar diterima; tiada panggilan Gemini digunakan.")
+        memory.log("public_post_learning", status, f"slot={slot}; own_results={own_result_count}")
         return
 
     # Exclude previously analyzed posts from the prompt.

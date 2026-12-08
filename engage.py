@@ -21,8 +21,8 @@ KEYWORDS = list(settings.keywords)
 
 DRY_RUN = settings.dry_run
 ENABLE_PUBLIC_COMMENTS = settings.enable_public_comments
-MAX_PER_RUN = min(settings.max_comments_per_run, 1)
-MAX_PER_DAY = 5
+MAX_PER_RUN = min(settings.max_comments_per_run, 3)
+MAX_PER_DAY = settings.max_comments_per_day
 COOLDOWN = settings.comment_cooldown_seconds
 
 BLOCK_TERMS = (
@@ -101,48 +101,58 @@ def is_safe_candidate(post):
     return True
 
 
+def is_external_author(author, account_username):
+    author_key = str(author or "").strip().lstrip("@").casefold()
+    own_key = str(account_username or "").strip().lstrip("@").casefold()
+    return bool(author_key) and author_key != own_key
+
+
 def run_engagement():
-    print("THREADS ENGAGEMENT ASSISTANT")
+    print("THREADS AI PUBLIC COMMENTER")
     print("Akaun:", settings.account_username)
     print("DRY_RUN:", DRY_RUN)
     print("ENABLE_PUBLIC_COMMENTS:", ENABLE_PUBLIC_COMMENTS)
     live_commenting = public_commenting_allowed()
-    print("Mod:", "LIVE — komen pada post awam" if live_commenting else "cadangan sahaja")
+    print("Mod:", "LIVE — hanya post awam akaun lain" if live_commenting else "cadangan sahaja")
 
     api = ThreadsAPI()
     brain = AIBrain()
     state = load_state()
+    own_username = settings.account_username.strip().lstrip("@").casefold()
 
     if not KEYWORDS:
         print("Tiada keyword ditetapkan. Tamat.")
         return
 
     candidates_by_id = {}
+    own_result_count = 0
+    external_result_count = 0
+    search_errors = 0
 
     for keyword in KEYWORDS[:8]:
         try:
-            results = api.keyword_search(
-                keyword,
-                limit=25,
-                search_type="TOP",
-            )
+            results = api.keyword_search(keyword, limit=25, search_type="TOP")
             print(f"Keyword '{keyword}': {len(results)} hasil diterima.")
-
         except (ThreadsAPIError, ValueError) as exc:
+            search_errors += 1
             print(f"[WARN] Carian '{keyword}' gagal: {exc}")
             continue
 
         for post in results:
-            post_id = str(post.get("id") or "")
-
-            if not post_id or post_id in state["seen"]:
+            author = str(post.get("username") or "").strip()
+            if not is_external_author(author, own_username):
+                if author:
+                    own_result_count += 1
                 continue
 
+            external_result_count += 1
+            post_id = str(post.get("id") or "").strip()
+            if not post_id or post_id in state["seen"]:
+                continue
             if not is_safe_candidate(post):
                 continue
 
             existing = candidates_by_id.get(post_id)
-
             if existing is None:
                 post["_matched_keywords"] = [keyword]
                 candidates_by_id[post_id] = post
@@ -150,57 +160,94 @@ def run_engagement():
                 existing["_matched_keywords"].append(keyword)
 
     candidates = list(candidates_by_id.values())
+    print("Calon post awam daripada akaun lain:", len(candidates))
 
-    # Kekalkan susunan TOP yang dipulangkan Threads. Ini ranking carian,
-    # bukan jumlah views atau komen yang disahkan.
+    if not candidates and own_result_count and not external_result_count:
+        print(
+            "[ACCESS BLOCKED] Meta hanya memulangkan post akaun sendiri. "
+            "Carian post awam akaun lain memerlukan Advanced Access "
+            "untuk permission threads_keyword_search dan token perlu "
+            "dibenarkan semula selepas kelulusan."
+        )
+    elif not candidates and not external_result_count and search_errors:
+        print("[WARN] Carian gagal atau tiada hasil; komen awam tidak dihantar.")
+    elif not candidates:
+        print("[INFO] Tiada post awam luar yang layak ditemui; komen tidak dihantar.")
 
-    print("Calon unik:", len(candidates))
-
-    author_seen = set()
-    suggestions = 0
-    skipped = 0
-    failed = 0
-    sent = 0
-    attempted_live = 0
     today = datetime.now(ZoneInfo("Asia/Kuala_Lumpur")).date().isoformat()
     daily_counts = state["daily_public_comments"]
     if daily_counts.get("date") != today:
         daily_counts.clear()
         daily_counts["date"] = today
         daily_counts["count"] = 0
-    sent_today = int(daily_counts.get("count", 0) or 0)
+        daily_counts["authors"] = []
+    if not isinstance(daily_counts.get("authors"), list):
+        daily_counts["authors"] = []
+
+    sent_today = max(0, int(daily_counts.get("count", 0) or 0))
+    authors_today = {
+        str(author).strip().lstrip("@").casefold()
+        for author in daily_counts["authors"]
+        if str(author).strip()
+    }
     remaining_today = max(0, MAX_PER_DAY - sent_today)
-    run_limit = min(MAX_PER_RUN, remaining_today) if live_commenting else 0
-    if live_commenting:
-        print(f"Had komen: {run_limit} run ini; baki hari ini: {remaining_today}")
+    run_limit = min(MAX_PER_RUN, remaining_today) if live_commenting else MAX_PER_RUN
 
-    for post in candidates[:20]:
-        if live_commenting and attempted_live >= run_limit:
+    print(
+        f"Had komen AI: maksimum {MAX_PER_RUN} bagi setiap sesi; "
+        f"baki had harian {remaining_today}/{MAX_PER_DAY}."
+    )
+
+    author_seen = set()
+    suggestions = 0
+    skipped = 0
+    failed = 0
+    sent = 0
+    processed = 0
+
+    for post in candidates[:100]:
+        if processed >= run_limit:
             break
-        post_id = str(post["id"])
-        author = str(post.get("username") or "").strip()
+        if live_commenting and sent_today + sent >= MAX_PER_DAY:
+            break
 
-        if author.casefold() in author_seen:
+        post_id = str(post.get("id") or "").strip()
+        author = str(post.get("username") or "").strip()
+        author_key = author.lstrip("@").casefold()
+
+        if not post_id or not is_external_author(author, own_username):
+            continue
+        if author_key in authors_today:
+            state["seen"][post_id] = {
+                "author": author,
+                "status": "daily_author_limit",
+                "checked_at": time.time(),
+            }
+            continue
+        if author_key in author_seen:
             continue
 
-        author_seen.add(author.casefold())
+        author_seen.add(author_key)
+        processed += 1
 
         try:
             suggestion = brain.draft_reply(
                 post.get("text", ""),
                 author=author,
                 context=(
-                    "Anda menyertai perbualan awam yang ditemui melalui carian TOP Threads. "
-                    "Tulis secara santai dan ringkas, spesifik pada isi post. "
-                    "Beri reaksi atau pandangan berguna; tanya soalan hanya jika natural. "
-                    "Elakkan ayat generik, jangan paksa promosi dan jangan dakwa pengalaman sendiri. "
-                    "Jika ditanya identiti, jujur bahawa anda AI Qalesya&Nawra."
+                    "Anda menyertai perbualan awam Threads Malaysia. "
+                    "Baca keseluruhan teks post dan jawab isi khusus yang benar-benar disebut. "
+                    "Tulis Bahasa Melayu Malaysia yang santai, bernilai dan natural. "
+                    "Jangan guna komen generik, jangan promosi, jangan minta follow, "
+                    "jangan salin komen orang lain dan jangan dakwa pengalaman sendiri. "
+                    "Jika ditanya identiti, jujur bahawa Qalesya&Nawra ialah AI. "
+                    "Jika post sensitif, mengelirukan, tidak cukup konteks atau tidak sesuai "
+                    "untuk balasan awam, pulangkan tepat-tepat SKIP."
                 ),
             ).strip()
-
         except GeminiError as exc:
             failed += 1
-            print(f"[WARN] Gemini gagal untuk post {post_id}: {exc}")
+            print(f"[WARN] Gemini gagal untuk post {post_id}; akan cuba semula pada sesi lain: {exc}")
             continue
 
         record = {
@@ -214,76 +261,85 @@ def run_engagement():
         if not suggestion or suggestion.upper() == "SKIP":
             state["seen"][post_id] = record
             skipped += 1
+            save_json(STATE_FILE, state)
             continue
 
         record["status"] = "suggestion_ready"
-        record["suggested_reply"] = suggestion
-
-        memory.record(
-            "discovered_posts",
-            post_id,
-            {
-                "author": author,
-                "permalink": post.get("permalink"),
-                "keywords": post.get("_matched_keywords", []),
-            },
-        )
+        record["suggested_reply"] = suggestion[:500]
+        memory.record("discovered_posts", post_id, {
+            "author": author,
+            "permalink": post.get("permalink"),
+            "keywords": post.get("_matched_keywords", []),
+        })
 
         print(json.dumps({
             "post_id": post_id,
             "author": author,
             "permalink": post.get("permalink"),
-            "matched_keywords": post.get("_matched_keywords", []),
-            "post_text": post.get("text", ""),
-            "suggested_reply": suggestion,
+            "post_text": str(post.get("text") or "")[:1200],
+            "ai_comment": suggestion,
         }, ensure_ascii=False))
-
         suggestions += 1
 
-        if live_commenting and run_limit > 0:
-            attempted_live += 1
+        if live_commenting and sent < run_limit:
+            last_comment = float(state.get("last_comment_at", 0) or 0)
+            wait_seconds = max(0, COOLDOWN - (time.time() - last_comment))
+            if wait_seconds > 0:
+                print(f"[COOLDOWN] Menunggu {int(wait_seconds)} saat sebelum komen seterusnya.")
+                time.sleep(wait_seconds)
+
             try:
                 published = api.create_reply(post_id, suggestion)
+                published_id = str(published.get("id") or "")
+                if not published_id:
+                    raise ThreadsAPIError("Threads tidak mengesahkan ID balasan.")
+
                 record["status"] = "published"
-                record["published_reply_id"] = str(published.get("id") or "")
+                record["published_reply_id"] = published_id
                 sent += 1
                 daily_counts["count"] = sent_today + sent
+                daily_counts["authors"].append(author_key)
+                authors_today.add(author_key)
                 state["last_comment_at"] = time.time()
-                print(f"[LIVE] Komen dihantar pada post @{author} ({post_id}).")
+
+                memory.record("commented_posts", post_id, {
+                    "author": author,
+                    "permalink": post.get("permalink"),
+                    "reply_id": published_id,
+                    "status": "published",
+                })
+                print(f"[LIVE] Komen AI berjaya dihantar kepada @{author} pada post {post_id}.")
             except (ThreadsAPIError, ValueError) as exc:
                 record["status"] = "send_failed_no_retry"
                 record["send_error"] = str(exc)[:500]
                 failed += 1
                 print(f"[WARN] Komen gagal dihantar pada post {post_id}: {exc}")
-        else:
-            record["status"] = "suggestion_ready"
 
         state["seen"][post_id] = record
-
-    if len(state["seen"]) > 3000:
-        state["seen"] = dict(list(state["seen"].items())[-2000:])
+        save_json(STATE_FILE, state)
 
     save_json(STATE_FILE, state)
-
     memory.log(
         "public_post_discovery",
-        "completed",
+        "external_access_missing" if not candidates and own_result_count and not external_result_count else "completed",
         (
-            f"keywords={len(KEYWORDS)}; candidates={len(candidates)}; "
-            f"suggestions={suggestions}; skipped={skipped}; failed={failed}"
+            f"keywords={len(KEYWORDS)}; own_results={own_result_count}; "
+            f"external_results={external_result_count}; candidates={len(candidates)}; "
+            f"suggestions={suggestions}; sent={sent}; skipped={skipped}; failed={failed}"
         ),
     )
 
     print("--------------------------------")
-    print("ENGAGEMENT SELESAI")
-    print("Calon post:", len(candidates))
-    print("Cadangan komen:", suggestions)
+    print("PUBLIC COMMENTER SELESAI")
+    print("Post luar diterima:", external_result_count)
+    print("Calon layak:", len(candidates))
+    print("Cadangan Gemini:", suggestions)
     print("Dilangkau:", skipped)
     print("Gagal:", failed)
-    print("Komen dihantar:", sent)
+    print("Komen berjaya dihantar:", sent)
+    print("Jumlah komen hari ini:", sent_today + sent, "/", MAX_PER_DAY)
     print("Status:", "LIVE" if live_commenting else "cadangan sahaja")
     print("--------------------------------")
-
 
 if __name__ == "__main__":
     run_engagement()
