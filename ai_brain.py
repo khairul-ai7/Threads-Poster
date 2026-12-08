@@ -97,7 +97,7 @@ class AIBrain:
 
     def _reserve_daily_call(self):
         """Reserve one shared Gemini call from the Malaysia-time daily budget."""
-        limit = max(0, int(os.getenv("MAX_GEMINI_CALLS_PER_DAY", "20")))
+        limit = max(0, int(os.getenv("MAX_GEMINI_CALLS_PER_DAY", "48")))
         if limit == 0:
             raise GeminiError("Had panggilan Gemini harian ditetapkan kepada 0.")
 
