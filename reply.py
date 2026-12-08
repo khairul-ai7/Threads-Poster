@@ -21,7 +21,7 @@ SUGGESTION_FILE = Path("own_reply_suggestions.json")
 DRY_RUN = settings.dry_run
 ENABLE_OWN_REPLIES = settings.enable_own_replies
 MAX_PER_RUN = min(settings.max_replies_per_run, 2)
-MAX_PER_DAY = 15
+MAX_PER_DAY = 100  # hard cap: actual replies published per Malaysia day
 # Safe by default: require an explicit environment override before live replies.
 # Live replies require the workflow to explicitly set OWN_REPLY_PREVIEW_ONLY=false.
 PREVIEW_ONLY = os.getenv("OWN_REPLY_PREVIEW_ONLY", "true").strip().lower() not in {"0", "false", "no", "off"}
