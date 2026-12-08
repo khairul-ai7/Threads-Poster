@@ -4,7 +4,8 @@ on:
   workflow_dispatch:
   schedule:
     # Malaysia time: discover/comment on public Threads posts every 30 minutes from 07:00 through 00:00.
-    - cron: '*/30 0-16,23 * * *'
+    - cron: '*/30 0-15,23 * * *'
+    - cron: '0 16 * * *'
 
 permissions:
   contents: write
