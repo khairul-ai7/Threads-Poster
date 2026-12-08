@@ -41,6 +41,7 @@ jobs:
             config.py \
             threads_api.py \
             ai_brain.py \
+            current_affairs.py \
             memory.py \
             analytics.py \
             performance.py \

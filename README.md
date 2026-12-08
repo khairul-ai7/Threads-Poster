@@ -22,6 +22,19 @@ Angka ini ialah had sasaran, bukan jaminan. Post dan komen hanya dikira selepas 
 - AI tidak boleh mereka pengalaman, pembelian, testimoni, harga, stok atau angka.
 - Persona Qalesya&Nawra mesti jujur bahawa ia AI jika ditanya.
 
+## AI Current Issues — isu semasa Malaysia
+
+- Sasaran lalai: sehingga **5 post isu semasa sehari**, sebagai sebahagian daripada 10 post komuniti sedia ada. Sasaran 10 affiliate + 10 komuniti tidak dinaikkan.
+- Sistem membaca metadata RSS terkini daripada BERNAMA, Malay Mail Malaysia dan Malaysiakini.
+- Hanya tajuk, ringkasan pendek, penerbit, tarikh dan pautan artikel digunakan. Sistem tidak menyalin atau menerbitkan semula artikel penuh.
+- Berita mesti diterbitkan dalam 24 jam terakhir secara lalai. Berita lama, pautan luar domain penerbit dan item sensitif berkaitan tragedi/keganasan/jenayah akan ditapis.
+- Gemini menghasilkan ulasan atau soalan perbincangan asli dalam Bahasa Melayu Malaysia, menyebut sumber berita, kekal neutral dan tidak menambah fakta yang tiada dalam metadata RSS.
+- Pautan sumber dan ID post disimpan dalam `post_state.json` untuk audit dan mengelakkan artikel sama diterbitkan berulang kali.
+- Jika feed tidak dapat dicapai atau tiada isu yang sesuai, sistem kembali kepada aliran post komuniti sedia ada. Ia tidak mereka berita.
+- Sasaran boleh diubah melalui `TARGET_CURRENT_AFFAIRS`; umur maksimum berita melalui `CURRENT_AFFAIRS_MAX_AGE_HOURS`.
+
+Sumber feed: BERNAMA, [Malay Mail](https://www.malaymail.com/rss) dan [Malaysiakini](https://www.malaysiakini.com/en/rss/news.rss). Semak pautan artikel asal untuk konteks penuh.
+
 ## Workflow
 
 - `Threads AI Autopilot`: setiap jam, satu percubaan post, metrik, analytics dan balasan kepada komen pada post sendiri.
