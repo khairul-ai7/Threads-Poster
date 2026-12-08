@@ -2,6 +2,16 @@
 
 Versi ujian intensif untuk akaun Threads **qalesyanawra**.
 
+## Mod operasi tanpa Advanced Access Threads
+
+Jika Meta belum meluluskan `threads_keyword_search`, API rasmi mungkin hanya memulangkan post akaun sendiri. Sistem tidak menggunakan scraping atau kaedah pintasan untuk mendapatkan post creator luar.
+
+- Autopost affiliate dan komuniti terus menggunakan API rasmi, Gemini dan produk yang layak.
+- Post biasa/organik boleh menggunakan corak daripada insight terukur akaun sendiri melalui `own_threads_insights`. Jika data itu belum mencukupi, kategori organik ditangguhkan dan tidak direka sebagai kejayaan.
+- Pembelajaran creator luar dan komen pada post awam hanya aktif apabila carian awam benar-benar memulangkan post luar.
+- Dashboard perlu membezakan `own_posts_only`, `no_external_results` dan `public_results_available`; keputusan kosong bukan bukti bahawa komen berjaya.
+- Standard Access masih terhad kepada pengguna yang mempunyai role pada aplikasi. Advanced Access dan kelulusan Meta diperlukan untuk fungsi carian awam bagi pengguna umum.
+
 ## Mod ujian LIVE
 
 Semua fungsi utama diaktifkan. Kandungan dan interaksi boleh diterbitkan secara awam pada akaun Threads.
