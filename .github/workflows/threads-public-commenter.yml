@@ -2,6 +2,12 @@ name: Threads AI Public Commenter
 
 on:
   workflow_dispatch:
+    inputs:
+      live_comments:
+        description: "Benarkan komen sebenar pada post awam untuk manual run ini"
+        required: false
+        type: boolean
+        default: false
   schedule:
     # Malaysia time: discover/comment on public Threads posts every 30 minutes from 07:00 through 00:00.
     - cron: '*/30 0-15,23 * * *'
@@ -51,8 +57,8 @@ jobs:
           THREADS_USERNAME: qalesyanawra
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           THREADS_KEYWORDS: Malaysia,kerja,gajet,keluarga,beli online,affiliate,TikTok affiliate,Shopee affiliate,review produk,barang viral,bisnes kecil,content creator,produk Malaysia,jualan online,tips bajet,resepi,telefon,Kedah,Penang
-          DRY_RUN: "false"
-          ENABLE_PUBLIC_COMMENTS: "true"
+          DRY_RUN: ${{ !(github.event_name == 'schedule' || inputs.live_comments) }}
+          ENABLE_PUBLIC_COMMENTS: ${{ github.event_name == 'schedule' || inputs.live_comments }}
           ENABLE_AUTO_POST: "false"
           ENABLE_OWN_REPLIES: "false"
           MAX_PUBLIC_COMMENTS_PER_RUN: "1"
