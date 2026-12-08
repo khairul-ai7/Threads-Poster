@@ -5,6 +5,25 @@ from pathlib import Path
 from unittest import mock
 
 import live_runner
+import post
+
+
+class FakeContentBrain:
+    def clean_text(self, value):
+        return str(value).strip()
+
+    def plan_content(self, **kwargs):
+        return {
+            "topic": "Rutin pagi",
+            "threads_topic": "daily-topic",
+            "caption": "Korang biasanya sarapan di rumah atau singgah kedai sebelum mula kerja?",
+            "hashtags": ["#RutinPagi", "#BorakSantai", "#rutinpagi"],
+            "product_type": "community",
+            "product_purpose": "start conversation",
+            "content_angle": "daily routine",
+            "confidence": "high",
+            "reasoning": "Open question",
+        }
 
 
 class LiveRunnerTests(unittest.TestCase):
@@ -24,6 +43,25 @@ class LiveRunnerTests(unittest.TestCase):
         ):
             self.assertNotIn(secret, cleaned)
         self.assertIn("[REDACTED]", cleaned)
+
+
+    def test_generate_content_plan_returns_hashtags_for_live_post_step(self):
+        brain = FakeContentBrain()
+        with mock.patch.object(post, "build_context", return_value="{}"):
+            result = post.generate_content_plan(
+                brain=brain,
+                mode="community",
+                product=None,
+                recent=[],
+            )
+
+        self.assertEqual(len(result), 5)
+        caption, topic, topic_tag, plan, hashtags = result
+        self.assertEqual(topic, "Rutin pagi")
+        self.assertEqual(topic_tag, "daily-topic")
+        self.assertEqual(hashtags, ["#RutinPagi", "#BorakSantai"])
+        self.assertIn("#RutinPagi #BorakSantai", caption)
+        self.assertEqual(plan["product_type"], "community")
 
     def test_snapshot_includes_global_gemini_budget(self):
         with tempfile.TemporaryDirectory() as temp_dir:
