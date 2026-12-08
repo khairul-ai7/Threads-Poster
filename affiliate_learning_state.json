@@ -7,7 +7,7 @@
     "external_results": 0,
     "successful_searches": 0,
     "search_errors": 0,
-    "checked_at": "2026-12-08T22:22:43+08:00"
+    "checked_at": "2026-12-08T22:26:23+08:00"
   },
   "activity": [
     {
@@ -19,6 +19,11 @@
       "status": "no_new_posts",
       "details": "results=0; own=0; external=0",
       "created_at": "2026-12-08T22:22:43+08:00"
+    },
+    {
+      "status": "no_new_posts",
+      "details": "results=0; own=0; external=0",
+      "created_at": "2026-12-08T22:26:23+08:00"
     }
   ]
 }
