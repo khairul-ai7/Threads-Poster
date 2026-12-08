@@ -165,5 +165,6 @@
   "daily_public_comments": {
     "date": "2026-12-08",
     "count": 4
-  }
+  },
+  "keyword_cursor": 8
 }
