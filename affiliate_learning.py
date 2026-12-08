@@ -277,7 +277,7 @@ POST:
     memory.log("affiliate_community_learning", "completed",
                f"analyzed={len(fresh)}; gemini_calls=1")
     print(json.dumps(session, ensure_ascii=False, indent=2))
-    print("Analisis affiliate Gemini hari ini:", module_calls + 1, "/ 6; tiada komen, follow atau post dihantar.")
+    print("Analisis affiliate Gemini hari ini:", module_calls + 1, "/ 24; tiada komen, follow atau post dihantar.")
 
 
 if __name__ == "__main__":
