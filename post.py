@@ -175,6 +175,14 @@ def get_hook(text):
     return ""
 
 
+def sanitize_topic_tag(value):
+    """Normalize a Gemini topic label to the Threads API constraints."""
+    tag = str(value or "").strip()
+    tag = re.sub(r"[.&]", " ", tag)
+    tag = re.sub(r"\\s+", " ", tag).strip()
+    return tag[:50].strip()
+
+
 def load_products():
     if not DATABASE.exists():
         raise RuntimeError("products.csv tidak dijumpai.")
@@ -563,7 +571,7 @@ def generate_content_plan(brain, mode, product, recent):
         ) from None
 
     topic = str(plan.get("topic") or "").strip()[:180]
-    topic_tag = str(plan.get("threads_topic") or "").strip()[:40]
+    topic_tag = sanitize_topic_tag(plan.get("threads_topic")) or sanitize_topic_tag(topic)
     caption = brain.clean_text(str(plan.get("caption") or ""))
     raw_hashtags = plan.get("hashtags", [])
     if not isinstance(raw_hashtags, list):
@@ -578,10 +586,10 @@ def generate_content_plan(brain, mode, product, recent):
         if len(hashtags) >= 4:
             break
 
-    if not topic or not topic_tag or not caption or len(hashtags) < 2:
-        raise RuntimeError("Pelan AI tidak lengkap: topik, label, caption dan sekurang-kurangnya 2 hashtag diperlukan.")
-    if "." in topic_tag or "&" in topic_tag:
-        raise RuntimeError("Label topik AI mengandungi aksara yang tidak diterima Threads.")
+    if not topic or not caption or len(hashtags) < 2:
+        raise RuntimeError("Pelan AI tidak lengkap: topik, caption dan sekurang-kurangnya 2 hashtag diperlukan.")
+    if not topic_tag:
+        print("[AI Strategy] Label topik tidak tersedia selepas sanitasi; post akan diterbitkan tanpa topic tag.")
     if len(caption) > max_chars:
         raise RuntimeError("Caption AI melebihi had aksara.")
     reason = validate_caption(caption, recent, max_chars)
