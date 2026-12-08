@@ -50,7 +50,13 @@ function render(){
  $('postingMetrics').innerHTML=card('Published affiliate',n(affiliate),'Sebenar dihantar')+card('Published community',n(community),'Sebenar dihantar')+card('Affiliate preview',n(pre.affiliate),'Belum diterbitkan')+card('Community preview',n(pre.community),'Belum diterbitkan');
  const used=obj(p.used_products);$('postHistory').innerHTML=metricTable([['Tarikh state',p.date||'—'],['Post IDs diterbitkan',arr(p.published_ids).length],['Produk affiliate digunakan',arr(used.affiliate).length],['Produk komuniti digunakan',arr(used.community).length],['Target affiliate',targetA],['Target komuniti',targetC]])+list(posts.slice(-30).reverse(),x=>block((x.mode||'post')+' · '+(x.topic||'No topic'),esc(x.text||x.hook||''),x.created_at||x.time||'' ));
  $('engagementMetrics').innerHTML=card('Public posts seen',n(Object.keys(seen).length),'Keyword discovery')+card('Reviewed',n(statusCounts.reviewed||0),'Disemak / ditapis')+card('Suggestions ready',n(statusCounts.suggestion_ready||0),'Cadangan komen AI')+card('Comments published',n(statusCounts.published||0),'Komen awam dihantar');
- $('publicDiscovery').innerHTML=list(Object.entries(seen).slice(-30).reverse(),([id,x])=>block('@'+(x.author||'unknown')+' · '+(x.status||'reviewed'),esc(x.suggested_reply||x.keyword||arr(x.keywords).join(', ')||'Post telah diproses'),x.permalink||id));
+ const searchAccess=obj(eng.search_access);
+ const accessBanner=searchAccess.status==='own_posts_only'
+  ? '<div class="empty">Carian awam disekat: Threads API hanya memulangkan post akaun sendiri. Aktifkan kebenaran Meta <b>threads_keyword_search</b> untuk mencari post creator lain. Bot tidak akan komen pada post sendiri.</div>'
+  : searchAccess.status==='public_results_available'
+   ? '<div class="empty">Carian awam aktif · '+n(searchAccess.external_authors||0)+' akaun luar ditemui dalam semakan terakhir.</div>'
+   : '';
+ $('publicDiscovery').innerHTML=accessBanner+list(Object.entries(seen).slice(-30).reverse(),([id,x])=>block('@'+(x.author||'unknown')+' · '+(x.status||'reviewed'),esc(x.suggested_reply||x.keyword||arr(x.keywords).join(', ')||'Post telah diproses'),x.permalink||id));
  const suggestions=obj(snapshot.own_reply_suggestions);$('ownReplies').innerHTML=list(Object.values(suggestions).slice(-30).reverse(),x=>block('@'+(x.author||'user')+' · '+(x.status||''),'<b>Komen:</b> '+esc(x.original_comment||'')+'\n\n<b>Cadangan:</b> '+esc(x.suggested_reply||''),x.on_post_id||''));
  const sessions=arr(learn.sessions),asessions=arr(aff.sessions);
  $('learningMetrics').innerHTML=card('General sessions',n(sessions.length),'learning_state.json')+card('Affiliate sessions',n(asessions.length),'affiliate_learning_state.json')+card('Gemini calls today',n(budget.calls_today||0),'Had 12 maksimum jika kedua modul penuh')+card('Learned posts',n(sessions.reduce((s,x)=>s+Number(x.posts_analyzed||0),0)+asessions.reduce((s,x)=>s+Number(x.posts_analyzed||0),0)),'Sampel dianalisis');
