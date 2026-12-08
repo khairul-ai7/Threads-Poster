@@ -80,6 +80,8 @@ def publish_snapshot() -> None:
         "engagement_state": ("engagement_state.json", {}),
         "own_reply_state": ("own_reply_state.json", {}),
         "own_reply_suggestions": ("own_reply_suggestions.json", {}),
+        "external_conversation_state": ("conversation_reply_state.json", {}),
+        "external_conversation_suggestions": ("conversation_reply_suggestions.json", {}),
         "analytics_history": ("analytics_history.json", []),
         "memory": ("memory.json", {}),
         "learning_state": ("learning_state.json", {}),
