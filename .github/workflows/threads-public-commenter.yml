@@ -1,0 +1,91 @@
+name: Threads AI Public Commenter
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Discover relevant public Threads posts twice per hour.
+    - cron: '*/30 * * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: threads-main-writer
+  cancel-in-progress: false
+
+jobs:
+  public-commenter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      MAX_GEMINI_CALLS_PER_DAY: "20"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install requirements
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Check Python syntax
+        run: python -m py_compile config.py threads_api.py ai_brain.py memory.py engage.py live_runner.py
+
+      - name: Discover relevant public posts and comment with Gemini
+        env:
+          LIVE_STAGE: engage.py
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_USERNAME: qalesyanawra
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          THREADS_KEYWORDS: Malaysia,kerja,gajet,keluarga,beli online
+          DRY_RUN: "false"
+          ENABLE_PUBLIC_COMMENTS: "true"
+          ENABLE_AUTO_POST: "false"
+          ENABLE_OWN_REPLIES: "false"
+          MAX_PUBLIC_COMMENTS_PER_RUN: "1"
+          COMMENT_COOLDOWN_SECONDS: "180"
+          GEMINI_RETRIES: "3"
+          GEMINI_TIMEOUT: "120"
+        run: python live_runner.py engage.py
+
+      - name: Save public engagement state
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for file in engagement_state.json memory.json gemini_budget.json; do
+            if [ -f "$file" ]; then git add -f "$file"; fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "Save Threads AI public comment state [skip ci]"
+            pushed=false
+            for attempt in 1 2 3; do
+              git fetch origin main
+              if ! git rebase origin/main; then
+                git rebase --abort || true
+                exit 1
+              fi
+              if git push origin HEAD:main; then
+                pushed=true
+                break
+              fi
+              sleep $((attempt * 2))
+            done
+            if [ "$pushed" != "true" ]; then
+              echo "::error::Could not save public engagement state."
+              exit 1
+            fi
+          else
+            echo "No public engagement state changes."
+          fi
