@@ -22,7 +22,7 @@ KEYWORDS = list(settings.keywords)
 DRY_RUN = settings.dry_run
 ENABLE_PUBLIC_COMMENTS = settings.enable_public_comments
 MAX_PER_RUN = min(settings.max_comments_per_run, 1)
-MAX_PER_DAY = 5  # actual public comments published per Malaysia day
+MAX_PER_DAY = 100  # hard cap: actual public comments published per Malaysia day
 MAX_REVIEWED_PER_DAY = 100  # unique public posts analysed / comment suggestions considered
 COOLDOWN = settings.comment_cooldown_seconds
 
