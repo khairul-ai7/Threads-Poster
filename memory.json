@@ -1,7 +1,7 @@
 {
   "version": 2,
   "created_at": "2026-12-07T18:12:48+08:00",
-  "updated_at": "2026-12-08T19:29:35+08:00",
+  "updated_at": "2026-12-08T22:14:54+08:00",
   "posts": [
     {
       "id": "18120269234115840",
@@ -92,6 +92,16 @@
       "status": "published",
       "product_id": "12855869293",
       "created_at": "2026-12-08T19:28:22+08:00"
+    },
+    {
+      "id": "18125382773070260",
+      "time": "2026-12-08T22:14:31+08:00",
+      "mode": "community",
+      "topic": "Isu semasa Malaysia: Police arrest 143 suspected gang members under Sosma, highest in three years",
+      "text": "Ramai betul depa angkut kut, sampai 143 orang kena tahan bawah Sosma setakat tiga tahun ni ikut laporan Malaysiakini. Awat sampai jadi lagu ni hangpa rasa?",
+      "status": "published",
+      "product_id": null,
+      "created_at": "2026-12-08T22:14:31+08:00"
     }
   ],
   "discovered_posts": [
@@ -176,6 +186,13 @@
       "id": "18093094988286543",
       "time": "2026-12-08T19:28:36+08:00",
       "post_id": "17920615086501151",
+      "author": "nazatul_ayda",
+      "status": "published"
+    },
+    {
+      "id": "18107268530048504",
+      "time": "2026-12-08T22:14:47+08:00",
+      "post_id": "17926035306452109",
       "author": "nazatul_ayda",
       "status": "published"
     }
@@ -606,6 +623,18 @@
       "status": "external_access_missing",
       "details": "keywords=8; own_results=27; external_results=0; candidates=0; suggestions=0; sent=0; skipped=0; failed=0",
       "time": "2026-12-08T19:29:35+08:00"
+    },
+    {
+      "action": "post_publish",
+      "status": "success",
+      "details": "mode=community; post_id=18125382773070260; topic=Isu semasa Malaysia: Police arrest 143 suspected gang members under Sosma, highest in three years",
+      "time": "2026-12-08T22:14:31+08:00"
+    },
+    {
+      "action": "own_reply_review",
+      "status": "completed",
+      "details": "generated=1; skipped=1; failed=0; processed=2",
+      "time": "2026-12-08T22:14:47+08:00"
     }
   ],
   "performance": [
@@ -623,7 +652,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-08T19:28:41+08:00",
+      "updated_at": "2026-12-08T22:14:53+08:00",
       "topic": "Pilihan praktikal untuk kegunaan harian",
       "created_at": "2026-12-07T22:18:11+08:00"
     },
@@ -632,7 +661,7 @@
       "category": "community",
       "hook": "Korang jenis simpan barang ikut kategori atau main sumbat je dalam laci?",
       "metrics": {
-        "views": 9,
+        "views": 10,
         "likes": 0,
         "replies": 1,
         "reposts": 0,
@@ -640,8 +669,8 @@
         "shares": 0
       },
       "weighted_engagements": 2,
-      "engagement_rate": 0.2222222222222222,
-      "updated_at": "2026-12-08T19:28:41+08:00",
+      "engagement_rate": 0.2,
+      "updated_at": "2026-12-08T22:14:53+08:00",
       "topic": "",
       "created_at": "2026-12-07T14:14:42+0000"
     },
@@ -659,7 +688,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.4,
-      "updated_at": "2026-12-08T19:28:42+08:00",
+      "updated_at": "2026-12-08T22:14:53+08:00",
       "topic": "PERFUME WANITA EDP (PALING LARIS 2025)",
       "created_at": "2026-12-07T21:59:37+08:00"
     },
@@ -677,7 +706,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-08T19:28:42+08:00",
+      "updated_at": "2026-12-08T22:14:54+08:00",
       "topic": "Montigo Ace Bottle Mega (950ml/32oz) - Durable Stainless Steel, Temperature Retention, Leakproof",
       "created_at": "2026-12-07T21:40:04+08:00"
     },
@@ -1075,7 +1104,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 1.0,
-      "updated_at": "2026-12-08T19:28:41+08:00"
+      "updated_at": "2026-12-08T22:14:53+08:00"
     },
     {
       "id": "18131037763804524",
@@ -1084,7 +1113,7 @@
       "topic": "《Mega Deal》M-5XL Men Short Pants Sport Shorts Beach Shorts Casual Fashion Men Pants Seluar Pendek Lelaki Men's Pant",
       "created_at": "2026-12-08T19:28:22+08:00",
       "metrics": {
-        "views": 0,
+        "views": 3,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -1092,8 +1121,8 @@
         "shares": 0
       },
       "weighted_engagements": 0,
-      "engagement_rate": null,
-      "updated_at": "2026-12-08T19:28:37+08:00"
+      "engagement_rate": 0.0,
+      "updated_at": "2026-12-08T22:14:48+08:00"
     },
     {
       "id": "18124457668748746",
@@ -1102,7 +1131,7 @@
       "topic": "",
       "created_at": "2026-12-08T11:09:01+0000",
       "metrics": {
-        "views": 0,
+        "views": 4,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -1110,8 +1139,8 @@
         "shares": 0
       },
       "weighted_engagements": 0,
-      "engagement_rate": null,
-      "updated_at": "2026-12-08T19:28:37+08:00"
+      "engagement_rate": 0.0,
+      "updated_at": "2026-12-08T22:14:48+08:00"
     },
     {
       "id": "18114638927351033",
@@ -1129,7 +1158,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-08T19:28:37+08:00"
+      "updated_at": "2026-12-08T22:14:48+08:00"
     },
     {
       "id": "18020157695752765",
@@ -1147,7 +1176,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-08T19:28:37+08:00"
+      "updated_at": "2026-12-08T22:14:49+08:00"
     },
     {
       "id": "17876774517640889",
@@ -1165,7 +1194,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-08T19:28:38+08:00"
+      "updated_at": "2026-12-08T22:14:49+08:00"
     },
     {
       "id": "18125998327822565",
@@ -1183,7 +1212,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-08T19:28:38+08:00"
+      "updated_at": "2026-12-08T22:14:49+08:00"
     },
     {
       "id": "17920990812499253",
@@ -1201,7 +1230,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-08T19:28:38+08:00"
+      "updated_at": "2026-12-08T22:14:49+08:00"
     },
     {
       "id": "18504078724105507",
@@ -1219,7 +1248,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-08T19:28:39+08:00"
+      "updated_at": "2026-12-08T22:14:50+08:00"
     },
     {
       "id": "18039465512901993",
@@ -1237,7 +1266,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-08T19:28:39+08:00"
+      "updated_at": "2026-12-08T22:14:50+08:00"
     },
     {
       "id": "18191592727412814",
@@ -1255,7 +1284,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 1.3333333333333333,
-      "updated_at": "2026-12-08T19:28:39+08:00"
+      "updated_at": "2026-12-08T22:14:50+08:00"
     },
     {
       "id": "18648640441044608",
@@ -1273,7 +1302,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.4,
-      "updated_at": "2026-12-08T19:28:39+08:00"
+      "updated_at": "2026-12-08T22:14:50+08:00"
     },
     {
       "id": "17920615086501151",
@@ -1291,7 +1320,7 @@
       },
       "weighted_engagements": 6,
       "engagement_rate": 1.0,
-      "updated_at": "2026-12-08T19:28:40+08:00"
+      "updated_at": "2026-12-08T22:14:51+08:00"
     },
     {
       "id": "18023443442973069",
@@ -1300,7 +1329,7 @@
       "topic": "",
       "created_at": "2026-12-08T00:38:23+0000",
       "metrics": {
-        "views": 16,
+        "views": 17,
         "likes": 1,
         "replies": 6,
         "reposts": 0,
@@ -1308,8 +1337,8 @@
         "shares": 0
       },
       "weighted_engagements": 13,
-      "engagement_rate": 0.8125,
-      "updated_at": "2026-12-08T19:28:40+08:00"
+      "engagement_rate": 0.7647058823529411,
+      "updated_at": "2026-12-08T22:14:51+08:00"
     },
     {
       "id": "18104855270541653",
@@ -1327,7 +1356,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-08T19:28:40+08:00"
+      "updated_at": "2026-12-08T22:14:51+08:00"
     },
     {
       "id": "17926035306452109",
@@ -1338,14 +1367,14 @@
       "metrics": {
         "views": 12,
         "likes": 0,
-        "replies": 3,
+        "replies": 5,
         "reposts": 0,
         "quotes": 0,
         "shares": 0
       },
-      "weighted_engagements": 6,
-      "engagement_rate": 0.5,
-      "updated_at": "2026-12-08T19:28:40+08:00"
+      "weighted_engagements": 10,
+      "engagement_rate": 0.8333333333333334,
+      "updated_at": "2026-12-08T22:14:51+08:00"
     },
     {
       "id": "17968542105203293",
@@ -1363,7 +1392,7 @@
       },
       "weighted_engagements": 5,
       "engagement_rate": 1.25,
-      "updated_at": "2026-12-08T19:28:40+08:00"
+      "updated_at": "2026-12-08T22:14:52+08:00"
     },
     {
       "id": "18120404465083137",
@@ -1381,7 +1410,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 0.36363636363636365,
-      "updated_at": "2026-12-08T19:28:41+08:00"
+      "updated_at": "2026-12-08T22:14:52+08:00"
     },
     {
       "id": "17886205872631116",
@@ -1399,7 +1428,43 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.6666666666666666,
-      "updated_at": "2026-12-08T19:28:41+08:00"
+      "updated_at": "2026-12-08T22:14:52+08:00"
+    },
+    {
+      "id": "18125382773070260",
+      "category": "community",
+      "hook": "Ramai betul depa angkut kut, sampai 143 orang kena tahan bawah Sosma setakat tiga tahun ni ikut laporan Malaysiakini. Awat sampai jadi lagu ni hangpa rasa?",
+      "topic": "Isu semasa Malaysia: Police arrest 143 suspected gang members under Sosma, highest in three years",
+      "created_at": "2026-12-08T22:14:31+08:00",
+      "metrics": {
+        "views": 0,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 0,
+      "engagement_rate": null,
+      "updated_at": "2026-12-08T22:14:47+08:00"
+    },
+    {
+      "id": "18645748672008585",
+      "category": "community",
+      "hook": "Korang jenis simpan barang dalam bekas telus pandang atau kotak bertutup tak tembus pandang untuk susun dapur?",
+      "topic": "",
+      "created_at": "2026-12-08T12:58:33+0000",
+      "metrics": {
+        "views": 1,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 0,
+      "engagement_rate": 0.0,
+      "updated_at": "2026-12-08T22:14:48+08:00"
     }
   ],
   "learning": {
@@ -1408,25 +1473,25 @@
         "hook": "Kenapa saya post langsung tak ada view??",
         "score": 0.13894324853228962,
         "category": "community",
-        "time": "2026-12-08T19:28:42+08:00"
+        "time": "2026-12-08T22:14:54+08:00"
       },
       {
         "hook": "🔥 GXBank tengah bagi reward sehingga RM225! Rugi kalau tak tahu!",
         "score": 0.13333333333333333,
         "category": "community",
-        "time": "2026-12-08T19:28:42+08:00"
+        "time": "2026-12-08T22:14:54+08:00"
       },
       {
         "hook": "Nanti bila korang dah famous, jangan lupa aku yang ajak mutual masa follower kita ciput ni 😂🤝",
         "score": 0.08955223880597014,
         "category": "community",
-        "time": "2026-12-08T19:28:42+08:00"
+        "time": "2026-12-08T22:14:54+08:00"
       },
       {
         "hook": "Bila dah cuba-cuba jadi developer, kena siapkan juga, walaupun pening kepala.. #app #developer",
         "score": 0.042105263157894736,
         "category": "community",
-        "time": "2026-12-08T19:28:42+08:00"
+        "time": "2026-12-08T22:14:54+08:00"
       }
     ],
     "topic_scores": {},
