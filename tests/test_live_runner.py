@@ -59,6 +59,59 @@ class LiveRunnerTests(unittest.TestCase):
         self.assertEqual(mode, "organic")
         self.assertIsInstance(mode, str)
 
+    def test_choose_mode_skips_organic_when_external_learning_is_unavailable(self):
+        state = {
+            "published": {
+                "affiliate": 7,
+                "community": 4,
+                "organic": 0,
+            }
+        }
+        with mock.patch.object(post, "TARGET_AFFILIATE", 10), \\
+             mock.patch.object(post, "TARGET_COMMUNITY", 5), \\
+             mock.patch.object(post, "TARGET_ORGANIC", 10):
+            mode = post.choose_mode(state, unavailable_categories={"organic"})
+
+        # Affiliate has the lower completion ratio and must continue instead
+        # of allowing an unavailable organic category to block the queue.
+        self.assertEqual(mode, "affiliate")
+
+    def test_choose_mode_can_continue_community_when_organic_is_deferred(self):
+        state = {
+            "published": {
+                "affiliate": 10,
+                "community": 4,
+                "organic": 0,
+            }
+        }
+        with mock.patch.object(post, "TARGET_AFFILIATE", 10), \\
+             mock.patch.object(post, "TARGET_COMMUNITY", 5), \\
+             mock.patch.object(post, "TARGET_ORGANIC", 10):
+            mode = post.choose_mode(state, unavailable_categories={"organic"})
+
+        self.assertEqual(mode, "community")
+
+    def test_has_public_creator_learning_requires_external_public_session(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            state_path = Path(temp_dir) / "learning_state.json"
+            state_path.write_text(json.dumps({
+                "sessions": [{
+                    "source": "own_threads_insights",
+                    "posts_analyzed": 8,
+                    "themes": ["Topik akaun sendiri"],
+                }]
+            }), encoding="utf-8")
+            self.assertFalse(post.has_public_creator_learning(state_path))
+
+            state_path.write_text(json.dumps({
+                "sessions": [{
+                    "source": "public_threads",
+                    "posts_analyzed": 2,
+                    "hook_patterns": ["Soalan pilihan ringkas"],
+                }]
+            }), encoding="utf-8")
+            self.assertTrue(post.has_public_creator_learning(state_path))
+
     def test_choose_mode_returns_none_when_all_targets_are_met(self):
         state = {
             "published": {
@@ -154,7 +207,16 @@ class LiveRunnerTests(unittest.TestCase):
         self.assertIn("cron: '0,30 0-15,23 * * *'", autopilot)
         self.assertIn("cron: '0 16 * * *'", autopilot)
         self.assertIn('TARGET_ORGANIC: "10"', autopilot)
-        self.assertIn("MAX_REVIEWED_PER_DAY = 100", (root / "engage.py").read_text(encoding="utf-8"))
+        engage = (root / "engage.py").read_text(encoding="utf-8")
+        self.assertIn("MAX_REVIEWED_PER_DAY = 100", engage)
+        self.assertIn('"required_permission": "threads_keyword_search"', engage)
+        self.assertIn("Meta hanya pulangkan post sendiri", engage)
+        self.assertIn("live_publish:", autopilot)
+        self.assertIn("github.event_name == 'schedule' || inputs.live_publish", autopilot)
+        self.assertIn("live_comments:", commenter)
+        self.assertIn("github.event_name == 'schedule' || inputs.live_comments", commenter)
+        self.assertIn("live_replies:", auto_reply)
+        self.assertIn("github.event_name == 'schedule' || inputs.live_replies", auto_reply)
         self.assertIn("TARGET_ORGANIC", (root / "post.py").read_text(encoding="utf-8"))
         self.assertIn("cron: '*/30 0-15,23 * * *'", commenter)
         self.assertIn("cron: '0 16 * * *'", commenter)
