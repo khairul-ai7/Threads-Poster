@@ -3,6 +3,12 @@ name: Threads AI Autopilot
 
 on:
   workflow_dispatch:
+    inputs:
+      live_publish:
+        description: "Benarkan post sebenar ke Threads untuk manual run ini"
+        required: false
+        type: boolean
+        default: false
   schedule:
     # Malaysia time: run every 30 minutes from 07:00 through 00:00.
     - cron: '0,30 0-15,23 * * *'
@@ -119,8 +125,8 @@ jobs:
           LIVE_STAGE: post.py
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           MAX_GEMINI_CALLS_PER_DAY: "48"
-          DRY_RUN: "false"
-          ENABLE_AUTO_POST: "true"
+          DRY_RUN: ${{ !(github.event_name == 'schedule' || inputs.live_publish) }}
+          ENABLE_AUTO_POST: ${{ github.event_name == 'schedule' || inputs.live_publish }}
           ENABLE_PUBLIC_COMMENTS: "false"
           ENABLE_OWN_REPLIES: "false"
           GEMINI_RETRIES: "3"
