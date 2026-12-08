@@ -15,8 +15,9 @@ Semua fungsi utama diaktifkan. Kandungan dan interaksi boleh diterbitkan secara 
 - Komen awam: maksimum 1 setiap sesi, 5 sehari; workflow komen berjalan setiap 30 minit dari 7:00 pagi hingga 12:00 tengah malam waktu Malaysia.
 - Balasan pada komen post sendiri: workflow berasingan setiap 15 minit dari 7:00 pagi hingga 12:00 tengah malam; maksimum 2 setiap sesi dan 15 sehari.
 - Modul Gemini Continuous Learning dijadualkan setiap 30 minit sepanjang 24 jam (48 kitaran sehari; tidak terikat pada waktu post/komen, tertakluk kepada had GitHub Actions dan ketersediaan data).
-- Pembelajaran umum: maksimum **24 panggilan Gemini sehari**.
-- Pembelajaran affiliate: maksimum **24 panggilan Gemini sehari**.
+- Pembelajaran umum: maksimum **6 panggilan Gemini sehari**.
+- Pembelajaran affiliate: maksimum **6 panggilan Gemini sehari**.
+- Learning tetap mengumpul sampel setiap 30 minit sepanjang 24 jam; Gemini menganalisis sampel secara berkumpulan sehingga 6 kali bagi setiap modul sehari.
 - Had global Gemini: **48 panggilan sehari** untuk semua modul (post, balasan dan pembelajaran). Had dikongsi dan dikira mengikut tarikh Malaysia.
 - Carian affiliate dilakukan dengan sela minimum 2 jam. Pembelajaran umum turut menyasarkan teknologi AI, bisnes, pemasaran digital, teknologi, content creator dan pengetahuan umum melalui sampel Threads awam yang dapat dicapai. Post akaun sendiri ditapis daripada inbox creator luar.
 
@@ -55,7 +56,7 @@ Jika kandungan yang diterbitkan tidak sesuai, hentikan workflow Autopilot melalu
 - Public commenter: `engagement_state.json`.
 - Auto-reply: `own_reply_state.json` dan `own_reply_suggestions.json`.
 - Learning: `learning_state.json`, `affiliate_learning_state.json` dan `learning_budget.json`.
-- `gemini_budget.json` dikongsi merentas workflow di bawah concurrency queue untuk mengekalkan had global.
+- `gemini_budget.json` dikongsi merentas workflow di bawah concurrency queue untuk mengekalkan had global. Bajet pembelajaran dihadkan kepada 12 panggilan sehari (6 umum + 6 affiliate), meninggalkan ruang sehingga 36 panggilan untuk 15 post, sehingga 5 komen awam dan sehingga 15 balasan sendiri.
 
 ## GitHub Secrets
 
