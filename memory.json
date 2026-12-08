@@ -1,7 +1,7 @@
 {
   "version": 2,
   "created_at": "2026-12-07T18:12:48+08:00",
-  "updated_at": "2026-12-08T14:33:02+08:00",
+  "updated_at": "2026-12-08T14:39:28+08:00",
   "posts": [
     {
       "id": "18120269234115840",
@@ -325,6 +325,13 @@
       "time": "2026-12-08T13:31:19+08:00",
       "post_id": "18023443442973069",
       "author": "nazatul_ayda",
+      "status": "published"
+    },
+    {
+      "id": "18161164720507012",
+      "time": "2026-12-08T14:39:27+08:00",
+      "post_id": "17924383368222882",
+      "author": "afai5544",
       "status": "published"
     }
   ],
@@ -988,6 +995,12 @@
       "status": "completed",
       "details": "generated=2; skipped=2; failed=0; processed=2",
       "time": "2026-12-08T14:32:51+08:00"
+    },
+    {
+      "action": "own_reply_review",
+      "status": "completed",
+      "details": "generated=1; skipped=9; failed=0; processed=1",
+      "time": "2026-12-08T14:39:28+08:00"
     }
   ],
   "performance": [
