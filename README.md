@@ -52,10 +52,11 @@ Jika kandungan yang diterbitkan tidak sesuai, hentikan workflow Autopilot melalu
 
 ## Pemilikan fail state
 
-- Autopilot: `post_state.json`, `memory.json`, `analytics_history.json` dan konfigurasi dashboard.
+- Autopilot: `post_state.json`, `memory.json`, `analytics_history.json`, `learning_state.json` (insight analitik post sendiri) dan konfigurasi dashboard.
 - Public commenter: `engagement_state.json`.
 - Auto-reply: `own_reply_state.json` dan `own_reply_suggestions.json`.
-- Learning: `learning_state.json`, `affiliate_learning_state.json` dan `learning_budget.json`.
+- Learning: `learning_state.json` (sesi pembelajaran umum), `affiliate_learning_state.json` dan `learning_budget.json`.
+- `learning_state.json` dikemas kini oleh Autopilot dan Learning untuk sumber data berbeza; semua writer berjalan dalam concurrency queue yang sama.
 - `gemini_budget.json` dikongsi merentas workflow di bawah concurrency queue untuk mengekalkan had global. Bajet pembelajaran dihadkan kepada 12 panggilan sehari (6 umum + 6 affiliate), meninggalkan ruang sehingga 36 panggilan untuk 15 post, sehingga 5 komen awam dan sehingga 15 balasan sendiri.
 
 ## GitHub Secrets
@@ -73,7 +74,7 @@ Untuk dashboard, jalankan SQL dalam `dashboard/supabase.sql` di Supabase SQL Edi
 ## Nota teknikal
 
 - Menggunakan Python standard library dan Threads Graph API rasmi.
-- Jadual GitHub Actions menggunakan UTC: autopilot post setiap 1 jam, public commenter setiap 30 minit dan auto-reply komen sendiri setiap 15 minit; ketiga-tiganya hanya dari 7:00 pagi hingga 12:00 tengah malam waktu Malaysia. Continuous learning berjalan setiap 30 minit sepanjang 24 jam. Setiap workflow mempunyai pemilikan fail state tersendiri supaya `memory.json`, rekod komen dan rekod balasan tidak bertembung ketika commit. Workflow berkongsi concurrency queue dan had Gemini global 48 panggilan sehari. GitHub masih boleh melambatkan run; slot berjadual bukan jaminan semua analisis atau interaksi berjaya.
+- Jadual GitHub Actions menggunakan UTC: autopilot post setiap 1 jam, public commenter setiap 30 minit dan auto-reply komen sendiri setiap 15 minit; ketiga-tiganya hanya dari 7:00 pagi hingga 12:00 tengah malam waktu Malaysia. Continuous learning berjalan setiap 30 minit sepanjang 24 jam. Fail state mempunyai writer yang ditetapkan; `learning_state.json` dikemas kini oleh Autopilot dan Learning dalam concurrency queue yang sama supaya perubahan kedua-dua sumber tidak bertembung. Workflow turut berkongsi had Gemini global 48 panggilan sehari. GitHub masih boleh melambatkan run; slot berjadual bukan jaminan semua analisis atau interaksi berjaya.
 - GitHub Actions boleh memulakan scheduled run lewat ketika beban tinggi.
 - Semua workflow yang menulis state atau dashboard config berkongsi concurrency group yang sama; run beratur dan dijalankan satu demi satu untuk mengelakkan konflik fail.
-- Learning dan Autopilot menyimpan fail state masing-masing untuk mengurangkan konflik Git.
+- Semua writer state berkongsi concurrency queue; Autopilot menyimpan juga `learning_state.json` kerana `analytics.py` menambah insight post sendiri ke fail tersebut.
