@@ -311,7 +311,7 @@
       "created_at": "2026-12-08T08:56:24+08:00"
     },
     {
-      "generated_at": "2026-12-08T14:43:53+08:00",
+      "generated_at": "2026-12-08T14:47:05+08:00",
       "source": "own_threads_insights",
       "hook_patterns": [
         {
@@ -354,7 +354,7 @@
         }
       ],
       "qualified_posts": 4,
-      "measured_posts": 35
+      "measured_posts": 36
     },
     {
       "date": "2026-12-08",
