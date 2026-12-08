@@ -166,12 +166,12 @@
     "date": "2026-12-08",
     "count": 4
   },
-  "keyword_cursor": 4,
+  "keyword_cursor": 12,
   "search_access": {
     "status": "own_posts_only",
-    "checked_at": "2026-12-08T18:05:42+08:00",
-    "results": 23,
-    "own_account_results": 23,
+    "checked_at": "2026-12-08T18:13:24+08:00",
+    "results": 8,
+    "own_account_results": 8,
     "external_authors": 0,
     "required_permission": "threads_keyword_search",
     "next_action": "Perlu kelulusan Advanced Access threads_keyword_search dan token baharu yang di-authorize semula."
