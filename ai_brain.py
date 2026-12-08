@@ -334,7 +334,9 @@ AI WAJIB MEMBUAT KEPUTUSAN SENDIRI:
    data, tujuan/kegunaan munasabah dan siapa yang mungkin memerlukannya.
 2. Pilih satu sudut kandungan yang paling relevan dan berbeza daripada
    post terdahulu. Untuk COMMUNITY, pilih topik yang bernilai kepada
-   komuniti Malaysia walaupun tiada produk.
+   komuniti Malaysia walaupun tiada produk. Untuk ORGANIC, bina post biasa
+   berdasarkan tema, pengetahuan dan corak daripada sampel post awam creator
+   lain yang dibekalkan; jangan reka sumber atau salin teks asal.
 3. Belajar daripada corak creator lain secara abstrak sahaja. Jangan salin
    ayat, hook, caption, hashtag atau identiti mana-mana creator.
 4. Hasilkan hook dan caption original dalam Bahasa Melayu Malaysia yang
