@@ -3,8 +3,8 @@ name: Threads AI Auto Reply
 on:
   workflow_dispatch:
   schedule:
-    # Check for new comments every 15 minutes (GitHub may delay scheduled runs).
-    - cron: '*/15 * * * *'
+    # Malaysia time: check own-post replies every 15 minutes from 07:00 through 00:00.
+    - cron: '*/15 0-16,23 * * *'
 
 permissions:
   contents: write
@@ -63,7 +63,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for file in own_reply_state.json own_reply_suggestions.json memory.json gemini_budget.json; do
+          for file in own_reply_state.json own_reply_suggestions.json gemini_budget.json; do
             if [ -f "$file" ]; then git add -f "$file"; fi
           done
           if ! git diff --cached --quiet; then
