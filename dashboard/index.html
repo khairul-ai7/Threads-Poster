@@ -228,7 +228,7 @@ const fmtShort=value=>{if(!value)return '—';const d=new Date(value);return Num
 const cell=(label,value)=>'<div class="detail-cell"><span class="label">'+esc(label)+'</span><div class="value">'+esc(value===undefined||value===null||value===''?'—':value)+'</div></div>';
 const metric=(label,value)=>'<div class="mini-metric"><b>'+esc(value===undefined||value===null?'—':n(value))+'</b><span>'+esc(label)+'</span></div>';
 const statusTag=status=>{const s=String(status||'recorded');const cls=['published','success','completed'].includes(s)?'good':['send_failed_no_retry','failed','error'].includes(s)?'bad':['preview_ready','suggestion_ready','observed','suggestion_skipped','skipped_no_reply'].includes(s)?'warn':'';return '<span class="tag '+cls+'">'+esc(s.replaceAll('_',' '))+'</span>'};
-const copyBtn=(value,label)=>'<button class="ghost-btn" data-copy="'+esc(value)+'">Copy '+esc(label||'')</button>';
+const copyBtn=(value,label)=>'<button class="ghost-btn" data-copy="'+esc(value)+'">Copy '+esc(label||'')+'</button>';
 const postMap=()=>{
  const mem=obj(snapshot.memory),map=new Map();
  for(const p of arr(mem.posts)){const id=String(p.id||'');if(id)map.set(id,{...p,metrics:{}});}
