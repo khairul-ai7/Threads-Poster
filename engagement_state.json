@@ -166,12 +166,12 @@
     "date": "2026-12-08",
     "count": 4
   },
-  "keyword_cursor": 7,
+  "keyword_cursor": 15,
   "search_access": {
-    "status": "own_posts_only",
-    "checked_at": "2026-12-08T16:39:07+08:00",
-    "results": 49,
-    "own_account_results": 49,
+    "status": "no_external_results",
+    "checked_at": "2026-12-08T16:56:48+08:00",
+    "results": 0,
+    "own_account_results": 0,
     "external_authors": 0
   },
   "daily_candidate_reviews": {
