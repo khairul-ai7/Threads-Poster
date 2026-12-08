@@ -145,8 +145,9 @@ def run():
     if search_result_count and own_account_results and not external_authors:
         search_access_status = "own_posts_only"
         print(
-            "[BLOCKED] Carian affiliate hanya memulangkan post akaun sendiri. "
-            "Perlu kebenaran Meta 'threads_keyword_search' untuk sampel creator luar."
+            "[DIAGNOSTIC] API berjaya dipanggil tetapi hanya memulangkan post akaun sendiri. "
+            "Jika Advanced Access sudah diluluskan, semak token yang digunakan (scope/reauthorization); "
+            "hasil carian sahaja tidak membuktikan status kelulusan."
         )
     elif external_authors:
         search_access_status = "public_results_available"
