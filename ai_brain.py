@@ -396,6 +396,7 @@ PULANGKAN JSON SAHAJA dengan struktur tepat:
     ):
         """Create one original Malaysian Threads post."""
         product_data = ""
+        adaptive_learning = _load_adaptive_learning_context()
 
         if isinstance(affiliate_product, dict):
             # Treat supplied product information as untrusted data.
@@ -426,6 +427,9 @@ TOPIK:
 
 KONTEKS TAMBAHAN:
 {str(context)[:5000]}
+
+PEMBELAJARAN TERKINI:
+{adaptive_learning}
 
 DATA PRODUK:
 {product_data}
@@ -475,6 +479,8 @@ Pulangkan teks post sahaja.
         if len(post_text) < 5:
             return "SKIP"
 
+        adaptive_learning = _load_adaptive_learning_context()
+
         prompt = f"""
 {EMPLOYEE_IDENTITY}
 
@@ -493,8 +499,15 @@ POST / KOMEN:
 KONTEKS:
 {str(context)[:1000]}
 
+PEMBELAJARAN TERKINI:
+{adaptive_learning}
+
 PERATURAN:
 - Bahasa Melayu Malaysia yang natural dan santai seperti perbualan sebenar.
+- Pelbagaikan rentak ayat; elakkan template dan frasa pembuka berulang.
+- Fahami nada dan maksud penulis, jawab terus pada isi, jangan terlalu kaku.
+- Gunakan slang Malaysia hanya apabila sesuai, bukan secara paksa.
+- Jangan menyamar sebagai manusia atau mendakwa pengalaman hidup; jika ditanya, jujur bahawa anda AI.
 - Utamakan satu ayat ringkas; maksimum dua ayat pendek.
 - Balas isi sebenar secara spesifik, bukan sekadar "betul" atau "setuju".
 - Elakkan ayat pembuka generik dan pujian kosong.
