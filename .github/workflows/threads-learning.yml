@@ -38,7 +38,7 @@ jobs:
           pip install -r requirements.txt
 
       - name: Check Python syntax
-        run: python -m py_compile config.py threads_api.py ai_brain.py memory.py learn.py affiliate_learning.py
+        run: python -m py_compile config.py threads_api.py ai_brain.py memory.py learn.py affiliate_learning.py analytics.py
 
       - name: Verify Threads account
         env:
