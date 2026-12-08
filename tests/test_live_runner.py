@@ -67,8 +67,8 @@ class LiveRunnerTests(unittest.TestCase):
                 "organic": 0,
             }
         }
-        with mock.patch.object(post, "TARGET_AFFILIATE", 10), \\
-             mock.patch.object(post, "TARGET_COMMUNITY", 5), \\
+        with mock.patch.object(post, "TARGET_AFFILIATE", 10), \
+             mock.patch.object(post, "TARGET_COMMUNITY", 5), \
              mock.patch.object(post, "TARGET_ORGANIC", 10):
             mode = post.choose_mode(state, unavailable_categories={"organic"})
 
@@ -84,8 +84,8 @@ class LiveRunnerTests(unittest.TestCase):
                 "organic": 0,
             }
         }
-        with mock.patch.object(post, "TARGET_AFFILIATE", 10), \\
-             mock.patch.object(post, "TARGET_COMMUNITY", 5), \\
+        with mock.patch.object(post, "TARGET_AFFILIATE", 10), \
+             mock.patch.object(post, "TARGET_COMMUNITY", 5), \
              mock.patch.object(post, "TARGET_ORGANIC", 10):
             mode = post.choose_mode(state, unavailable_categories={"organic"})
 
