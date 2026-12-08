@@ -35,6 +35,20 @@ Angka ini ialah had sasaran, bukan jaminan. Post dan komen hanya dikira selepas 
 
 Sumber feed: BERNAMA, [Malay Mail](https://www.malaymail.com/rss) dan [Malaysiakini](https://www.malaysiakini.com/en/rss/news.rss). Semak pautan artikel asal untuk konteks penuh.
 
+## AI Life / Cerita Kehidupan
+
+- Post komuniti yang bukan berita semasa akan menggunakan kategori Life / Cerita Kehidupan.
+- Topik meliputi kerja, keluarga, kawan, duit, komitmen, hubungan, kejiranan, rutin harian, penat, impian dan perubahan hidup bila makin dewasa.
+- Sistem memilih topik daripada senarai pelbagai dan mengelakkan topik yang baru digunakan. Jika tiada berita semasa yang sesuai, slot komuniti bertukar kepada Life; sasaran asal 10 post komuniti tidak berubah.
+- AI tidak boleh mereka pengalaman peribadi atau kisah benar. Ia menulis pemerhatian umum dan soalan yang mengundang perbualan.
+
+## Gaya Bahasa Seluruh Sistem
+
+- Semua kandungan yang dijana AI — affiliate, post biasa, Life, isu semasa, komen dan balasan — menggunakan Bahasa Melayu Malaysia harian yang natural.
+- Ada rasa Utara (Penang/Kedah/Perlis) secara ringan: perkataan seperti hang, depa, mai, awat dan sat digunakan hanya bila sesuai, bukan dipaksa dalam setiap ayat.
+- Elakkan Bahasa Melayu baku, gaya karangan, ayat korporat, terjemahan literal dan campuran Inggeris yang tidak perlu. Nama produk, jenama dan istilah rasmi boleh dikekalkan.
+- Berita kekal neutral dan tepat; loghat hanya mengubah cara penyampaian, bukan fakta.
+
 ## Workflow
 
 - `Threads AI Autopilot`: setiap jam, satu percubaan post, metrik, analytics dan balasan kepada komen pada post sendiri.
