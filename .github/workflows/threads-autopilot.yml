@@ -120,49 +120,13 @@ jobs:
           MAX_GEMINI_CALLS_PER_DAY: "48"
           DRY_RUN: "false"
           ENABLE_AUTO_POST: "true"
-          ENABLE_PUBLIC_COMMENTS: "true"
-          ENABLE_OWN_REPLIES: "true"
+          ENABLE_PUBLIC_COMMENTS: "false"
+          ENABLE_OWN_REPLIES: "false"
           GEMINI_RETRIES: "3"
           GEMINI_TIMEOUT: "120"
           TARGET_AFFILIATE: "10"
           TARGET_COMMUNITY: "5"
         run: python live_runner.py post.py
-
-      - name: Discover public posts and prepare suggestions
-        if: always()
-        env:
-          LIVE_STAGE: engage.py
-          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
-          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
-          THREADS_USERNAME: qalesyanawra
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          THREADS_KEYWORDS: Malaysia,kerja,gajet,keluarga,beli online,affiliate,TikTok affiliate,Shopee affiliate,review produk,barang viral,bisnes kecil,content creator,produk Malaysia,jualan online,tips bajet,resepi,telefon,Kedah,Penang
-          DRY_RUN: "false"
-          ENABLE_AUTO_POST: "true"
-          ENABLE_PUBLIC_COMMENTS: "true"
-          ENABLE_OWN_REPLIES: "true"
-          MAX_PUBLIC_COMMENTS_PER_RUN: "1"
-          GEMINI_RETRIES: "3"
-          GEMINI_TIMEOUT: "120"
-        run: python live_runner.py engage.py
-
-      - name: Review replies on own posts
-        if: always()
-        env:
-          LIVE_STAGE: reply.py
-          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
-          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
-          THREADS_USERNAME: qalesyanawra
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          DRY_RUN: "false"
-          ENABLE_AUTO_POST: "true"
-          ENABLE_PUBLIC_COMMENTS: "true"
-          ENABLE_OWN_REPLIES: "true"
-          OWN_REPLY_PREVIEW_ONLY: "false"
-          MAX_OWN_REPLIES_PER_RUN: "2"
-          GEMINI_RETRIES: "3"
-          GEMINI_TIMEOUT: "120"
-        run: python live_runner.py reply.py
 
       - name: Collect performance insights from own posts
         if: always()
@@ -188,11 +152,7 @@ jobs:
           for file in \
             post_state.json \
             memory.json \
-            engagement_state.json \
-            own_reply_state.json \
-            own_reply_suggestions.json \
             analytics_history.json \
-            learning_state.json \
             gemini_budget.json \
             dashboard/config.js; do
 
