@@ -2,5 +2,62 @@
   "daily_date": "2026-12-08",
   "daily_sent": 0,
   "handled": [],
-  "pending_preview_count": 0
+  "pending_preview_count": 0,
+  "blocked_targets": {
+    "18445579777197139": {
+      "comment_id": "18445579777197139",
+      "post_id": "17987287301897967",
+      "author": "qalesyanawra",
+      "permalink": "https://www.threads.com/@qalesyanawra/post/DgpkrnGmwNO",
+      "status": "blocked_access",
+      "read_error": "Threads API HTTP 400: {\"error\":{\"message\":\"Unsupported get request. Object with ID '18445579777197139' does not exist, cannot be loaded due to missing permissions, or does not support this operation\",\"code\":100,\"type\":\"THApiException\",\"error_subcode\":33,\"fbtrace_id\":\"AEbcxQS9OpaYFqB7y8MzHKf\"}}",
+      "checked_at": "2026-12-08T18:23:18+08:00",
+      "checked_at_epoch": 1796725398.346002,
+      "next_check_hours": 6
+    },
+    "18119180711161489": {
+      "comment_id": "18119180711161489",
+      "post_id": "17999987364113937",
+      "author": "qalesyanawra",
+      "permalink": "https://www.threads.com/@qalesyanawra/post/DgplZWgm7Gv",
+      "status": "blocked_access",
+      "read_error": "Threads API HTTP 400: {\"error\":{\"message\":\"Unsupported get request. Object with ID '18119180711161489' does not exist, cannot be loaded due to missing permissions, or does not support this operation\",\"code\":100,\"type\":\"THApiException\",\"error_subcode\":33,\"fbtrace_id\":\"A4MPc5r7hMBrOHxBBt_l4-2\"}}",
+      "checked_at": "2026-12-08T18:23:18+08:00",
+      "checked_at_epoch": 1796725398.592432,
+      "next_check_hours": 6
+    },
+    "18161231041519171": {
+      "comment_id": "18161231041519171",
+      "post_id": "18379752301214814",
+      "author": "qalesyanawra",
+      "permalink": "https://www.threads.com/@qalesyanawra/post/Dgpl6OoloMR",
+      "status": "blocked_access",
+      "read_error": "Threads API HTTP 400: {\"error\":{\"message\":\"Unsupported get request. Object with ID '18161231041519171' does not exist, cannot be loaded due to missing permissions, or does not support this operation\",\"code\":100,\"type\":\"THApiException\",\"error_subcode\":33,\"fbtrace_id\":\"AwIjehQ1SiAv3tr9CMArDEd\"}}",
+      "checked_at": "2026-12-08T18:23:18+08:00",
+      "checked_at_epoch": 1796725398.818505,
+      "next_check_hours": 6
+    },
+    "17913596343666334": {
+      "comment_id": "17913596343666334",
+      "post_id": "17959655460277885",
+      "author": "qalesyanawra",
+      "permalink": "https://www.threads.com/@qalesyanawra/post/DgpsGfGlohn",
+      "status": "blocked_access",
+      "read_error": "Threads API HTTP 400: {\"error\":{\"message\":\"Unsupported get request. Object with ID '17913596343666334' does not exist, cannot be loaded due to missing permissions, or does not support this operation\",\"code\":100,\"type\":\"THApiException\",\"error_subcode\":33,\"fbtrace_id\":\"AqYSz40nFhgFcz6ZyqWMI-o\"}}",
+      "checked_at": "2026-12-08T18:23:19+08:00",
+      "checked_at_epoch": 1796725399.076191,
+      "next_check_hours": 6
+    },
+    "18647114809059445": {
+      "comment_id": "18647114809059445",
+      "post_id": "17926035306452109",
+      "author": "qalesyanawra",
+      "permalink": "https://www.threads.com/@qalesyanawra/post/DgqcN-UoyZZ",
+      "status": "blocked_access",
+      "read_error": "Threads API HTTP 400: {\"error\":{\"message\":\"Unsupported get request. Object with ID '18647114809059445' does not exist, cannot be loaded due to missing permissions, or does not support this operation\",\"code\":100,\"type\":\"THApiException\",\"error_subcode\":33,\"fbtrace_id\":\"Am5KLD468l4_cM9bpU7gTqe\"}}",
+      "checked_at": "2026-12-08T18:23:19+08:00",
+      "checked_at_epoch": 1796725399.581663,
+      "next_check_hours": 6
+    }
+  }
 }
