@@ -186,6 +186,11 @@ th{color:var(--muted);font-weight:700}
    <div class="section" id="legacyCommentIds"></div>
   </div>
   <div class="section card">
+   <div class="section-head"><div><h2>External conversation replies</h2><p>Balasan kepada komen awam akaun kita pada post creator lain. Sekatan API dan cadangan yang berjaya dibaca dipaparkan berasingan.</p></div><span class="tag dark" id="externalReplyCount">0 records</span></div>
+   <div class="grid" id="externalReplyMetrics"></div>
+   <div class="record-list" id="externalReplies"></div>
+  </div>
+  <div class="section card">
    <div class="section-head"><div><h2>Discovered Threads posts</h2><p>Rekod post yang ditemui, keyword, teks asal (jika disimpan), cadangan komen dan hasilnya.</p></div><span class="tag" id="discoveredCount">0 records</span></div>
    <div class="toolbar"><input class="search" id="discoverySearch" type="search" placeholder="Cari post discovery, creator, keyword atau ID…"><select class="select" id="discoveryStatus"><option value="all">All statuses</option><option value="published">Published</option><option value="suggestion_ready">Suggestion ready</option><option value="suggestion_skipped">Skipped</option><option value="send_failed_no_retry">Failed</option></select></div>
    <div class="record-list" id="publicDiscovery"></div>
@@ -229,7 +234,7 @@ const fmtDate=value=>{if(!value)return 'Masa tidak direkodkan';const d=new Date(
 const fmtShort=value=>{if(!value)return '—';const d=new Date(value);return Number.isNaN(d.getTime())?String(value):d.toLocaleString('en-MY',{timeZone:'Asia/Kuala_Lumpur',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hour12:false})};
 const cell=(label,value)=>'<div class="detail-cell"><span class="label">'+esc(label)+'</span><div class="value">'+esc(value===undefined||value===null||value===''?'—':value)+'</div></div>';
 const metric=(label,value)=>'<div class="mini-metric"><b>'+esc(value===undefined||value===null?'—':n(value))+'</b><span>'+esc(label)+'</span></div>';
-const statusTag=status=>{const s=String(status||'recorded');const cls=['published','success','completed'].includes(s)?'good':['send_failed_no_retry','failed','error'].includes(s)?'bad':['preview_ready','suggestion_ready','observed','suggestion_skipped','skipped_no_reply'].includes(s)?'warn':'';return '<span class="tag '+cls+'">'+esc(s.replaceAll('_',' '))+'</span>'};
+const statusTag=status=>{const s=String(status||'recorded');const cls=['published','success','completed'].includes(s)?'good':['send_failed_no_retry','failed','error','blocked_access','blocked_permission'].includes(s)?'bad':['preview_ready','suggestion_ready','observed','suggestion_skipped','skipped_no_reply'].includes(s)?'warn':'';return '<span class="tag '+cls+'">'+esc(s.replaceAll('_',' '))+'</span>'};
 const copyBtn=(value,label)=>'<button class="ghost-btn" data-copy="'+esc(value)+'">Copy '+esc(label||'')+'</button>';
 const postMap=()=>{
  const mem=obj(snapshot.memory),map=new Map();
@@ -289,6 +294,25 @@ function renderOwnReplies(){
  const handled=arr(obj(snapshot.own_reply_state).handled).map(String),stored=new Set(rows.map(x=>String(x.reply_id))),legacy=handled.filter(id=>!stored.has(id)).reverse();
  $('legacyCommentIds').innerHTML=legacy.length?'<details class="detail"><summary>Legacy handled comment IDs · '+n(legacy.length)+' records without saved text</summary><div class="note" style="margin-top:10px">Worker versi lama hanya menyimpan ID untuk rekod ini. Teks asal, username, post induk dan balasan tidak boleh dipulihkan daripada ID sahaja melalui snapshot ini. Rekod dipaparkan supaya tiada ID yang disembunyikan.</div><div class="pillrow" style="margin-top:10px">'+legacy.map(id=>'<span class="tag">'+esc(id)+'</span>').join('')+'</div></details>':'';
 }
+function allExternalReplies(){
+ const rows=obj(snapshot.external_conversation_suggestions);
+ return Object.entries(rows).map(([id,x])=>({...obj(x),reply_id:String(obj(x).reply_id||id)}))
+  .sort((a,b)=>new Date(b.observed_at||0)-new Date(a.observed_at||0));
+}
+function renderExternalReplies(){
+ const rows=allExternalReplies(),state=obj(snapshot.external_conversation_state),blocked=obj(state.blocked_targets);
+ const pending=rows.filter(x=>x.status==='preview_ready').length;
+ const published=rows.filter(x=>x.status==='published').length;
+ const failed=Object.keys(blocked).length+rows.filter(x=>['blocked_access','failed','send_failed_no_retry'].includes(x.status)).length;
+ $('externalReplyCount').textContent=n(rows.length+Object.keys(blocked).length)+' records';
+ $('externalReplyMetrics').innerHTML=card('Pending suggestions',n(pending),'Menunggu tindakan / kebenaran API')+card('Published replies',n(published),'Balasan yang disahkan diterbitkan')+card('Blocked targets',n(failed),'Akses bacaan / permission perlu diperiksa')+card('Daily replies',n(state.daily_sent||0)+' / 100','Had harian external conversation');
+ const blockedRows=Object.entries(blocked).map(([id,x])=>({...obj(x),reply_id:String(obj(x).comment_id||id),status:obj(x).status||'blocked_access',blocked:true}));
+ const all=[...rows,...blockedRows];
+ $('externalReplies').innerHTML=all.length?all.map(x=>{
+  const url=safeLink(x.permalink),error=x.read_error||x.error||x.send_error||'';
+  return '<article class="record"><div class="record-head"><div class="record-kicker">'+statusTag(x.status||'recorded')+'<b class="record-title">@'+esc(x.author||'unknown')+'</b><span class="tag">Reply ID '+esc(x.reply_id||'—')+'</span></div><div class="record-date">'+esc(fmtDate(x.observed_at||x.checked_at||''))+'</div></div>'+(x.original_comment?'<div class="reply-block"><div class="label">Incoming comment</div><div class="content">'+esc(x.original_comment)+'</div></div>':'')+(x.suggested_reply?'<div class="reply-block"><div class="label">AI reply suggestion</div><div class="content">'+esc(x.suggested_reply)+'</div></div>':'')+(error?'<div class="reply-block"><div class="label">API diagnostic</div><div class="content">'+esc(error)+'</div></div>':'')+'<div class="detail-grid">'+cell('Parent comment ID',x.parent_comment_id||x.reply_id||'—')+cell('Original post ID',x.post_id||'—')+cell('Status',x.status||'—')+cell('Published reply ID',x.published_reply_id||'Not published')+'</div><div class="record-actions">'+copyBtn(x.reply_id||'','reply ID')+(url?'<a class="ghost-btn" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Open original post ↗</a>':'')+'</div></article>';
+ }).join(''):'<div class="empty">Belum ada balasan luaran yang dapat dibaca. Jika API menyekat bacaan, sasaran akan muncul di sini sebagai blocked — bukan dianggap berjaya.</div>';
+}
 function renderDiscovery(){
  const rows=allDiscovery(),q=($('discoverySearch')?.value||'').trim().toLowerCase(),status=$('discoveryStatus')?.value||'all';
  const filtered=rows.filter(x=>(status==='all'||String(x.status||'')===status)&&(!q||[x.author,x.post_text,x.text,x.suggested_reply,x.id,x.permalink,arr(x.keywords).join(' '),arr(x.search_sources).join(' ')].join(' ').toLowerCase().includes(q)));
@@ -310,7 +334,7 @@ function render(){
  $('postingMetrics').innerHTML=card('Affiliate published today',n(pub.affiliate||0),'Target 10 · Post live dihantar')+card('Community published today',n(pub.community||0),'Target 5 · Post live dihantar')+card('Organic published today',n(pub.organic||0),'Target 10 · Based on public Threads learning')+card('Total daily target',n(25),'10 affiliate + 5 community + 10 organic');
  renderPosts();
  $('engagementMetrics').innerHTML=card('Public posts reviewed today',n(obj(snapshot.engagement_state).daily_candidate_reviews?.count||0),'Target 100 unique posts/day')+card('Comments with details',n(ownComments.length),'Original + AI response')+card('Public comments published today',n(obj(snapshot.engagement_state).daily_public_comments?.count||0),'Live cap 5/day')+card('Replies published',n(ownComments.filter(x=>x.recorded_status==='published').length),'Own-post reply records')+card('Handled IDs',n(arr(obj(snapshot.own_reply_state).handled).length),'All IDs tracked')+card('Discovery records',n(discovery.length),'Posts found / reviewed');
- renderOwnReplies();renderDiscovery();
+ renderOwnReplies();renderExternalReplies();renderDiscovery();
  const sessions=arr(learn.sessions),asessions=arr(aff.sessions),todayMY=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kuala_Lumpur'}).format(new Date()),geminiCalls=geminiBudget.date===todayMY?Number(geminiBudget.calls||0):0,geminiLimit=Number(geminiBudget.daily_limit||48);
  $('learningMetrics').innerHTML=card('General sessions',n(sessions.length),'learning_state.json')+card('Affiliate sessions',n(asessions.length),'affiliate_learning_state.json')+card('Gemini API calls today',n(geminiCalls)+' / '+n(geminiLimit),'Global daily limit')+card('Posts analysed',n(sessions.reduce((s,x)=>s+Number(x.posts_analyzed||0),0)+asessions.reduce((s,x)=>s+Number(x.posts_analyzed||0),0)),'Total learning sample');
  function learningHtml(s,keys){if(!s.length)return '<div class="empty">Belum ada sesi pembelajaran.</div>';const x=s[s.length-1];return '<p class="muted small">Latest session · '+esc(fmtDate(x.created_at||x.generated_at||x.date||''))+' · '+n(x.posts_analyzed||0)+' posts</p>'+keys.map(k=>'<h3 class="small" style="margin:14px 0 6px;text-transform:uppercase">'+esc(k.replaceAll('_',' '))+'</h3><div class="pillrow">'+arr(x[k]).map(v=>'<span class="tag">'+esc(typeof v==='object'?JSON.stringify(v):v)+'</span>').join('')+'</div>').join('')}
@@ -331,7 +355,7 @@ function render(){
  }).join(''):'<div class="empty">Belum ada laporan analytics.</div>';
  $('systemMetrics').innerHTML=card('Memory posts',n(posts.length),'Full text available for these entries')+card('Discovered posts',n(discovery.length),'Discovery & review records')+card('Activity records',n(arr(mem.activity).length),'AI / system events')+card('Topics saved',n(arr(mem.topic_history).length),'Topic history');
  const lm=obj(mem.learning);$('memorySummary').innerHTML=metricTable([['Memory version',mem.version||'—'],['Created',mem.created_at||'—'],['Updated',mem.updated_at||'—'],['Successful hooks',arr(lm.successful_hooks).length],['Topic score entries',Object.keys(obj(lm.topic_scores)).length],['Format score entries',Object.keys(obj(lm.format_scores)).length],['Promoted products',arr(mem.promoted_products).length],['Posts stored',posts.length],['Performance rows',perf.length]]);
- $('systemConfig').innerHTML=metricTable([['Account','@qalesyanawra'],['Timezone','Asia/Kuala_Lumpur (UTC+8)'],['Autopilot cadence','Every 1 hour · 07:00–00:00 · 18 slots/day'],['Public commenter','Every 30 minutes · 07:00–00:00 · max 1/run, 5/day'],['Own replies','Every 15 minutes · 07:00–00:00 · max 2/run, 15/day'],['Learning cadence','Every 30 minutes · 24 hours/day'],['Affiliate discovery','Every 2 hours when due'],['Daily post target','10 affiliate + 5 community + 10 organic (25 total)'],['Data source','Threads Graph API + Gemini + GitHub Actions'],['Credentials','Not displayed in dashboard']]);
+ $('systemConfig').innerHTML=metricTable([['Account','@qalesyanawra'],['Timezone','Asia/Kuala_Lumpur (UTC+8)'],['Autopilot cadence','Every 1 hour · 07:00–00:00 · 18 slots/day'],['Public commenter','Every 30 minutes · 07:00–00:00 · max 1/run, 100/day'],['Own replies','Every 15 minutes · 07:00–00:00 · max 2/run, 100/day'],['Learning cadence','Every 30 minutes · 24 hours/day'],['Affiliate discovery','Every 2 hours when due'],['Daily post target','10 affiliate + 5 community + 10 organic (25 total)'],['Data source','Threads Graph API + Gemini + GitHub Actions'],['Credentials','Not displayed in dashboard']]);
  $('systemDataCoverage').innerHTML='<div class="note"><strong>Available detail:</strong> '+n(posts.length)+' posts with saved text; '+n(perf.length)+' performance entries; '+n(ownComments.length)+' own-post comment records; '+n(arr(obj(snapshot.own_reply_state).handled).length)+' handled comment IDs; '+n(discovery.length)+' discovery entries.<br><br><strong>Historical gaps:</strong> '+n(Math.max(0,arr(obj(snapshot.own_reply_state).handled).length-ownComments.length))+' handled IDs have no original text/reply record in the current snapshot. Discovery records that do not contain post_text cannot show the original body. These fields will be captured more fully by the updated worker on future runs; old records cannot be reconstructed from IDs alone.</div>';
  renderLogs();
  const updated=snapshot.updated_at||snapshot._updated_at||'';
