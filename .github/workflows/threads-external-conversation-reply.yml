@@ -1,0 +1,89 @@
+name: Threads AI External Conversation Reply
+
+on:
+  workflow_dispatch:
+    inputs:
+      live_external_replies:
+        description: "LIVE hanya selepas Meta mengesahkan akses reply pada komen luar"
+        required: false
+        type: boolean
+        default: false
+  schedule:
+    - cron: '*/15 0-15,23 * * *'
+    - cron: '0 16 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: threads-main-writer
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  external-conversation-reply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      MAX_GEMINI_CALLS_PER_DAY: "48"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install requirements
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Syntax check
+        run: python -m py_compile config.py threads_api.py ai_brain.py conversation_reply.py
+      - name: Read replies to our public comments
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_USERNAME: qalesyanawra
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DRY_RUN: ${{ !(github.event_name == 'workflow_dispatch' && inputs.live_external_replies) }}
+          ENABLE_EXTERNAL_REPLIES: ${{ github.event_name == 'workflow_dispatch' && inputs.live_external_replies }}
+          EXTERNAL_REPLY_PREVIEW_ONLY: ${{ !(github.event_name == 'workflow_dispatch' && inputs.live_external_replies) }}
+          MAX_EXTERNAL_REPLIES_PER_RUN: "2"
+          MAX_GEMINI_CALLS_PER_DAY: "48"
+          GEMINI_RETRIES: "3"
+          GEMINI_TIMEOUT: "120"
+        run: python conversation_reply.py
+      - name: Save external conversation state
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for file in conversation_reply_state.json conversation_reply_suggestions.json gemini_budget.json; do
+            if [ -f "$file" ]; then git add -f "$file"; fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "Save external conversation reply state [skip ci]"
+            pushed=false
+            for attempt in 1 2 3; do
+              git fetch origin main
+              if ! git rebase origin/main; then
+                git rebase --abort || true
+                exit 1
+              fi
+              if git push origin HEAD:main; then
+                pushed=true
+                break
+              fi
+              sleep $((attempt * 2))
+            done
+            if [ "$pushed" != "true" ]; then
+              echo "::error::Could not save external conversation reply state."
+              exit 1
+            fi
+          else
+            echo "No external conversation state changes."
+          fi
