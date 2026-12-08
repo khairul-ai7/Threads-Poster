@@ -64,7 +64,7 @@ Untuk dashboard, jalankan SQL dalam `dashboard/supabase.sql` di Supabase SQL Edi
 ## Nota teknikal
 
 - Menggunakan Python standard library dan Threads Graph API rasmi.
-- Jadual GitHub Actions menggunakan UTC: autopilot setiap 3 jam, auto-reply setiap 15 minit, public commenter setiap 30 minit dan continuous learning setiap 30 minit. GitHub boleh melambatkan atau menggugurkan run berjadual apabila concurrency/kapasiti sibuk; 48 slot pembelajaran ialah jadual, bukan jaminan 48 analisis berjaya.
+- Jadual GitHub Actions menggunakan UTC: autopilot setiap 3 jam, auto-reply setiap 15 minit, public commenter setiap 30 minit dan continuous learning setiap 30 minit. Empat workflow utama berkongsi concurrency queue beratur maksimum 100 run supaya run pending tidak diganti setiap kali ada jadual baharu. GitHub masih boleh melambatkan run; 48 slot pembelajaran ialah jadual, bukan jaminan 48 analisis berjaya.
 - GitHub Actions boleh memulakan scheduled run lewat ketika beban tinggi.
 - Kedua-dua workflow berkongsi concurrency group untuk mengurangkan konflik penulisan state.
 - Learning dan Autopilot menyimpan fail state masing-masing untuk mengurangkan konflik Git.
