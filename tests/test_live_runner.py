@@ -26,6 +26,21 @@ class FakeContentBrain:
         }
 
 
+class InvalidTopicBrain(FakeContentBrain):
+    def plan_content(self, **kwargs):
+        result = super().plan_content(**kwargs)
+        result["threads_topic"] = "Daily & Routine.2026"
+        return result
+
+
+class EmptyTopicBrain(FakeContentBrain):
+    def plan_content(self, **kwargs):
+        result = super().plan_content(**kwargs)
+        result["threads_topic"] = "... &&"
+        result["topic"] = "Daily Routine 2026"
+        return result
+
+
 class LiveRunnerTests(unittest.TestCase):
     def test_safe_message_redacts_named_secrets_and_bearer_tokens(self):
         raw = (
@@ -62,6 +77,20 @@ class LiveRunnerTests(unittest.TestCase):
         self.assertEqual(hashtags, ["#RutinPagi", "#BorakSantai"])
         self.assertIn("#RutinPagi #BorakSantai", caption)
         self.assertEqual(plan["product_type"], "community")
+
+    def test_generate_content_plan_sanitizes_threads_topic_tag(self):
+        with mock.patch.object(post, "build_context", return_value="{}"):
+            result = post.generate_content_plan(
+                brain=InvalidTopicBrain(), mode="community", product=None, recent=[]
+            )
+        self.assertEqual(result[2], "Daily Routine 2026")
+
+    def test_generate_content_plan_falls_back_to_topic_when_ai_label_is_invalid(self):
+        with mock.patch.object(post, "build_context", return_value="{}"):
+            result = post.generate_content_plan(
+                brain=EmptyTopicBrain(), mode="community", product=None, recent=[]
+            )
+        self.assertEqual(result[2], "Daily Routine 2026")
 
     def test_snapshot_includes_global_gemini_budget(self):
         with tempfile.TemporaryDirectory() as temp_dir:
