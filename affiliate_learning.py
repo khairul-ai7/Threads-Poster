@@ -7,6 +7,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 from ai_brain import AIBrain, GeminiError
+from config import settings
 from memory import memory
 from threads_api import ThreadsAPI, ThreadsAPIError
 
