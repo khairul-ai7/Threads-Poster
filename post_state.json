@@ -2,11 +2,13 @@
   "date": "2026-12-08",
   "published": {
     "affiliate": 7,
-    "community": 4
+    "community": 4,
+    "organic": 1
   },
   "preview": {
     "affiliate": 0,
-    "community": 0
+    "community": 0,
+    "organic": 0
   },
   "used_products": {
     "affiliate": [
@@ -31,6 +33,7 @@
     "18191592727412814",
     "18039465512901993",
     "17920990812499253",
-    "17876774517640889"
+    "17876774517640889",
+    "18020157695752765"
   ]
 }
