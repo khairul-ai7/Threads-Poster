@@ -2,8 +2,8 @@
   "date": "2026-12-09",
   "published": {
     "affiliate": 1,
-    "community": 0,
-    "current_affairs": 0,
+    "community": 1,
+    "current_affairs": 1,
     "life": 0
   },
   "preview": {
@@ -19,9 +19,10 @@
     "community": []
   },
   "published_ids": [
-    "18604788034069636"
+    "18604788034069636",
+    "18107110775168300"
   ],
-  "last_published_at": "2026-12-09T01:50:24+08:00",
+  "last_published_at": "2026-12-09T02:46:50+08:00",
   "current_affairs_history": [
     {
       "title": "Police arrest 143 suspected gang members under Sosma, highest in three years",
@@ -30,7 +31,17 @@
       "published_at": "2026-12-08T12:17:30+00:00",
       "threads_post_id": "18125382773070260",
       "posted_at": "2026-12-08T22:14:31+08:00"
+    },
+    {
+      "title": "DAP: Agong's decree recognises Loke's role in Madani govt",
+      "publisher": "Malaysiakini",
+      "url": "https://www.malaysiakini.com/news/890772-dap-agongs-decree-recognises-lokes-role-in-madani-govt",
+      "published_at": "2026-12-08T10:29:23+00:00",
+      "threads_post_id": "18107110775168300",
+      "posted_at": "2026-12-09T02:46:50+08:00"
     }
   ],
-  "used_topics": []
+  "used_topics": [
+    "Isu semasa Malaysia: DAP: Agong's decree recognises Loke's role in Madani govt"
+  ]
 }
