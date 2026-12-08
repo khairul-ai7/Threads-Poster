@@ -79,26 +79,34 @@ def load_state():
     return data
 
 
-def is_safe_candidate(post):
+def candidate_rejection_reason(post, own_username):
     if not isinstance(post, dict):
-        return False
+        return "invalid_item"
 
     text = str(post.get("text") or "").strip()
     post_id = str(post.get("id") or "").strip()
     author = str(post.get("username") or "").strip()
 
-    if len(text) < 20 or not post_id or not author:
-        return False
-
+    if not post_id:
+        return "missing_id"
+    if not author:
+        return "missing_username"
+    if author.casefold() == own_username.casefold():
+        return "own_account"
+    if len(text) < 12:
+        return "text_too_short"
     if post.get("is_reply") is True:
-        return False
+        return "is_reply"
 
     lowered = text.casefold()
-
     if any(term in lowered for term in BLOCK_TERMS):
-        return False
+        return "sensitive_or_unsafe_topic"
 
-    return True
+    return None
+
+
+def is_safe_candidate(post, own_username=""):
+    return candidate_rejection_reason(post, own_username) is None
 
 
 def run_engagement():
@@ -118,41 +126,62 @@ def run_engagement():
         return
 
     candidates_by_id = {}
+    rejection_counts = {}
+    own_username = settings.account_username.casefold()
 
+    # RECENT membantu mencari perbualan yang masih aktif; TOP digunakan
+    # sebagai sumber tambahan. ID yang sama digabungkan tanpa pendua.
     for keyword in KEYWORDS[:8]:
-        try:
-            results = api.keyword_search(
-                keyword,
-                limit=25,
-                search_type="TOP",
-            )
-            print(f"Keyword '{keyword}': {len(results)} hasil diterima.")
+        for search_type in ("RECENT", "TOP"):
+            try:
+                results = api.keyword_search(
+                    keyword,
+                    limit=25,
+                    search_type=search_type,
+                )
+                print(
+                    f"Keyword '{keyword}' ({search_type}): "
+                    f"{len(results)} hasil diterima."
+                )
 
-        except (ThreadsAPIError, ValueError) as exc:
-            print(f"[WARN] Carian '{keyword}' gagal: {exc}")
-            continue
-
-        for post in results:
-            post_id = str(post.get("id") or "")
-
-            if not post_id or post_id in state["seen"]:
+            except (ThreadsAPIError, ValueError) as exc:
+                print(f"[WARN] Carian '{keyword}' ({search_type}) gagal: {exc}")
                 continue
 
-            if not is_safe_candidate(post):
-                continue
+            for post in results:
+                post_id = str(post.get("id") or "").strip()
 
-            existing = candidates_by_id.get(post_id)
+                if not post_id:
+                    rejection_counts["missing_id"] = rejection_counts.get("missing_id", 0) + 1
+                    continue
+                if post_id in state["seen"]:
+                    rejection_counts["already_seen"] = rejection_counts.get("already_seen", 0) + 1
+                    continue
 
-            if existing is None:
-                post["_matched_keywords"] = [keyword]
-                candidates_by_id[post_id] = post
-            elif keyword not in existing["_matched_keywords"]:
-                existing["_matched_keywords"].append(keyword)
+                reason = candidate_rejection_reason(post, own_username)
+                if reason:
+                    rejection_counts[reason] = rejection_counts.get(reason, 0) + 1
+                    continue
+
+                existing = candidates_by_id.get(post_id)
+                if existing is None:
+                    post["_matched_keywords"] = [keyword]
+                    post["_search_sources"] = [search_type]
+                    candidates_by_id[post_id] = post
+                else:
+                    if keyword not in existing["_matched_keywords"]:
+                        existing["_matched_keywords"].append(keyword)
+                    if search_type not in existing["_search_sources"]:
+                        existing["_search_sources"].append(search_type)
 
     candidates = list(candidates_by_id.values())
 
-    # Kekalkan susunan TOP yang dipulangkan Threads. Ini ranking carian,
-    # bukan jumlah views atau komen yang disahkan.
+    # Utamakan post terbaru apabila timestamp disediakan oleh Threads.
+    candidates.sort(
+        key=lambda item: str(item.get("timestamp") or ""),
+        reverse=True,
+    )
+    print("Sebab ditolak:", json.dumps(rejection_counts, ensure_ascii=False))
 
     print("Calon unik:", len(candidates))
 
@@ -277,6 +306,7 @@ def run_engagement():
     print("--------------------------------")
     print("ENGAGEMENT SELESAI")
     print("Calon post:", len(candidates))
+    print("Sebab ditolak:", json.dumps(rejection_counts, ensure_ascii=False))
     print("Cadangan komen:", suggestions)
     print("Dilangkau:", skipped)
     print("Gagal:", failed)
