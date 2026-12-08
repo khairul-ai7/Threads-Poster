@@ -1,9 +1,9 @@
-name: Threads AI Learning (Six Sessions Daily — Extreme Test)
+name: Threads AI Continuous Learning (Every 30 Minutes)
 
 on:
   schedule:
-    # Every four hours: 8am, noon, 4pm, 8pm, midnight and 4am Malaysia time.
-    - cron: '0 */4 * * *'
+    # Every 30 minutes (48 scheduled learning cycles per Malaysia day).
+    - cron: '*/30 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -20,7 +20,7 @@ jobs:
     env:
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-      MAX_GEMINI_CALLS_PER_DAY: "20"
+      MAX_GEMINI_CALLS_PER_DAY: "48"
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -55,13 +55,13 @@ jobs:
               raise SystemExit("Akaun Threads tidak sepadan.")
           PY
 
-      - name: Learn from public Threads posts (up to six daily analyses)
+      - name: Learn from public Threads posts (up to 24 daily analyses)
         env:
           LIVE_STAGE: learn.py
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
           THREADS_USERNAME: qalesyanawra
-          THREADS_KEYWORDS: Malaysia,kerja,gajet,keluarga,beli online
+          THREADS_KEYWORDS: teknologi AI,artificial intelligence,bisnes Malaysia,pemasaran digital,marketing,pengetahuan umum,teknologi,content creator
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_RETRIES: "2"
           GEMINI_TIMEOUT: "90"
@@ -71,7 +71,7 @@ jobs:
           ENABLE_OWN_REPLIES: "false"
         run: python live_runner.py learn.py
 
-      - name: Learn from affiliate communities and creators (up to six daily analyses)
+      - name: Learn from affiliate communities and creators (up to 24 daily analyses)
         env:
           LIVE_STAGE: affiliate_learning.py
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
