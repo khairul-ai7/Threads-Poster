@@ -119,14 +119,34 @@ def run_replies():
 
     stop_due_to_gemini = False
 
+    stored_memory_posts = memory.load().get("posts", [])
+    memory_posts_by_id = {
+        str(item.get("id")): item
+        for item in stored_memory_posts
+        if isinstance(item, dict) and item.get("id")
+    }
+
     for own_post in own_posts:
-        if processed_this_run >= MAX_PER_RUN or sent_today + sent >= MAX_PER_DAY:
-            break
-
         post_id = str(own_post.get("id") or "")
-
         if not post_id:
             continue
+
+        root_memory = memory_posts_by_id.get(post_id, {})
+        root_text = str(own_post.get("text") or root_memory.get("text") or "").strip()
+        root_timestamp = (
+            own_post.get("timestamp")
+            or own_post.get("created_at")
+            or root_memory.get("created_at")
+            or root_memory.get("time")
+            or ""
+        )
+        root_permalink = str(
+            own_post.get("permalink")
+            or root_memory.get("permalink")
+            or ""
+        )
+        root_topic = str(root_memory.get("topic") or own_post.get("topic") or "")
+        root_mode = str(root_memory.get("mode") or own_post.get("mode") or "")
 
         try:
             # /conversation includes nested replies; /replies only returns the first level.
@@ -146,12 +166,44 @@ def run_replies():
             failed += 1
             continue
 
+        # Archive every non-own comment returned by this conversation before
+        # applying the AI drafting limit. This gives the dashboard a complete
+        # record of the comments actually read, without increasing reply volume.
         for item in replies:
-            if processed_this_run >= MAX_PER_RUN or sent_today + sent >= MAX_PER_DAY:
-                break
+            reply_id = str(item.get("id") or "").strip()
+            author = str(item.get("username") or "").strip()
+            comment = str(item.get("text") or "").strip()
 
-            reply_id = str(item.get("id") or "")
+            if not reply_id or not comment:
+                continue
+            if author.casefold() == ACCOUNT_USERNAME:
+                continue
 
+            existing = suggestions.get(reply_id, {})
+            if not isinstance(existing, dict):
+                existing = {}
+
+            existing.update({
+                "reply_id": reply_id,
+                "on_post_id": post_id,
+                "author": author or "unknown",
+                "original_comment": comment[:1500],
+                "comment_timestamp": str(item.get("timestamp") or existing.get("comment_timestamp") or ""),
+                "comment_permalink": str(item.get("permalink") or existing.get("comment_permalink") or ""),
+                "root_post_text": root_text[:1500],
+                "root_post_timestamp": str(root_timestamp),
+                "root_post_permalink": root_permalink,
+                "root_post_topic": root_topic,
+                "root_post_mode": root_mode,
+                "observed_at": datetime.now(ZoneInfo("Asia/Kuala_Lumpur")).isoformat(timespec="seconds"),
+            })
+            existing.setdefault("status", "observed")
+            suggestions[reply_id] = existing
+
+        # Drafting and publishing remain capped at MAX_PER_RUN / MAX_PER_DAY.
+        # Records over that limit stay archived as "observed" for the next run.
+        for item in replies:
+            reply_id = str(item.get("id") or "").strip()
             if not reply_id or reply_id in handled:
                 continue
 
@@ -164,11 +216,16 @@ def run_replies():
                 continue
 
             existing = suggestions.get(reply_id, {})
+            if not isinstance(existing, dict):
+                existing = {}
 
             # Never publish a comment twice, including comments already attempted.
             if existing.get("status") in {"published", "send_failed_no_retry"}:
                 handled.add(reply_id)
                 skipped += 1
+                continue
+
+            if processed_this_run >= MAX_PER_RUN or sent_today + sent >= MAX_PER_DAY:
                 continue
 
             suggestion = str(existing.get("suggested_reply") or "").strip()
@@ -177,7 +234,6 @@ def run_replies():
                 reused += 1
             else:
                 try:
-                    root_text = str(own_post.get("text") or "").strip()
                     reply_context = (
                         "Ini ialah komen pada post akaun sendiri. "
                         "Konteks post asal: " + (root_text[:1200] or "(teks post tiada)") + ". "
@@ -206,18 +262,22 @@ def run_replies():
             processed_this_run += 1
 
             if not suggestion or suggestion.upper() == "SKIP":
+                existing["status"] = "skipped_no_reply"
+                existing["skip_reason"] = "AI determined that no reply was needed."
+                suggestions[reply_id] = existing
                 handled.add(reply_id)
                 skipped += 1
                 continue
 
-            record = {
+            record = dict(existing)
+            record.update({
                 "reply_id": reply_id,
                 "on_post_id": post_id,
-                "author": author,
+                "author": author or "unknown",
                 "original_comment": comment[:1500],
                 "suggested_reply": suggestion,
                 "status": "preview_ready",
-            }
+            })
 
             if live_replying:
                 try:
@@ -230,7 +290,7 @@ def run_replies():
                     state['daily_reply_count'] = sent_today + sent
                     print(
                         f"[LIVE] Balasan berjaya dihantar terus kepada "
-                        f"komen @{author} (comment ID: {reply_id}) " 
+                        f"komen @{author} (comment ID: {reply_id}) "
                         f"pada post {post_id}."
                     )
                 except (ThreadsAPIError, ValueError) as exc:
@@ -251,6 +311,7 @@ def run_replies():
                     "post_id": post_id,
                     "author": author,
                     "status": record["status"],
+                    "comment_timestamp": record.get("comment_timestamp", ""),
                 },
             )
 
