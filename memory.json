@@ -1,7 +1,7 @@
 {
   "version": 2,
   "created_at": "2026-12-07T18:12:48+08:00",
-  "updated_at": "2026-12-08T12:44:48+08:00",
+  "updated_at": "2026-12-08T12:48:59+08:00",
   "posts": [
     {
       "id": "18120269234115840",
@@ -945,6 +945,12 @@
       "status": "completed",
       "details": "generated=2; skipped=2; failed=0; processed=2",
       "time": "2026-12-08T12:44:26+08:00"
+    },
+    {
+      "action": "public_post_discovery",
+      "status": "completed",
+      "details": "keywords=5; candidates=0; suggestions=0; skipped=0; failed=0",
+      "time": "2026-12-08T12:48:59+08:00"
     }
   ],
   "performance": [
