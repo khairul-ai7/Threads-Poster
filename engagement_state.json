@@ -119,7 +119,7 @@
   },
   "last_comment_at": 1796655239.6902761,
   "daily_public_comments": {
-    "date": "2026-12-08",
+    "date": "2026-12-09",
     "count": 0,
     "authors": []
   },
@@ -145,6 +145,11 @@
       "status": "external_access_missing",
       "details": "own=28; external=0; candidates=0; suggestions=0; published=0; errors=0",
       "time": 1796744044.273274
+    },
+    {
+      "status": "external_access_missing",
+      "details": "own=28; external=0; candidates=0; suggestions=0; published=0; errors=0",
+      "time": 1796749443.382817
     }
   ],
   "last_search": {
@@ -157,6 +162,6 @@
     "eligible_candidates": 0,
     "suggestions": 0,
     "comments_published": 0,
-    "checked_at": "2026-12-08T23:34:04+08:00"
+    "checked_at": "2026-12-09T01:04:03+08:00"
   }
 }
