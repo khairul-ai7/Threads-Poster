@@ -93,39 +93,15 @@ jobs:
 
       - name: Save learning memory
         if: always()
+        env:
+          STATE_COMMIT_MESSAGE: "Save Threads learning state [skip ci]"
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # Learning owns only its own JSON state files; memory.json belongs to Autopilot.
-          for file in learning_state.json affiliate_learning_state.json learning_budget.json; do
-            if [ -f "$file" ]; then git add -f "$file"; fi
-          done
-          echo "Status sebelum simpan:"
-          git status --short
-          if ! git diff --cached --quiet; then
-            git commit -m "Save Threads learning state [skip ci]"
-            pushed=false
-            for attempt in 1 2 3; do
-              echo "Cuba simpan learning state: $attempt/3"
-              git fetch origin main
-              if ! git rebase origin/main; then
-                echo "::error::Rebase learning state gagal; tiada remote ditindih."
-                git rebase --abort || true
-                exit 1
-              fi
-              if git push origin HEAD:main; then
-                pushed=true
-                break
-              fi
-              sleep $((attempt * 2))
-            done
-            if [ "$pushed" != "true" ]; then
-              echo "::error::Learning state gagal disimpan selepas 3 cubaan."
-              exit 1
-            fi
-          else
-            echo "Tiada perubahan untuk disimpan."
-          fi
+          # Learning owns these files; memory.json belongs to Autopilot.
+          bash .github/scripts/save-state.sh \
+            learning_state.json \
+            affiliate_learning_state.json \
+            learning_budget.json
+
       - name: Report learning step failures
         if: always()
         env:
@@ -133,6 +109,6 @@ jobs:
           AFFILIATE_OUTCOME: ${{ steps.affiliate-learning.outcome }}
         run: |
           if [ "$PUBLIC_OUTCOME" != "success" ] || [ "$AFFILIATE_OUTCOME" != "success" ]; then
-            echo "::error::Learning tidak selesai dengan sempurna. Semak status kedua-dua langkah dan last_search dalam fail state."
+            echo "::error::Learning encountered a real API or AI failure. Read the warning and last_search state above."
             exit 1
           fi
