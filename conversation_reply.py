@@ -69,6 +69,11 @@ def _parent_id(item):
     return str(item.get("reply_to_id") or "")
 
 
+def _unsupported_read_error(exc):
+    message = str(exc).lower()
+    return "http 400" in message and ('"code":100' in message or "subcode 33" in message or "subcode":33' in message)
+
+
 def run_conversation_replies(api=None, brain=None):
     print("THREADS EXTERNAL CONVERSATION REPLY")
     print("Mod:", "LIVE" if LIVE_ENABLED else "PREVIEW — tiada balasan dihantar")
@@ -81,6 +86,9 @@ def run_conversation_replies(api=None, brain=None):
     state = _load(STATE_FILE, {})
     suggestions = _load(SUGGESTION_FILE, {})
     handled = set(str(x) for x in state.get("handled", []))
+    blocked_targets = state.get("blocked_targets", {})
+    if not isinstance(blocked_targets, dict):
+        blocked_targets = {}
     today = datetime.now(ZoneInfo("Asia/Kuala_Lumpur")).date().isoformat()
     if state.get("daily_date") != today:
         state["daily_date"] = today
@@ -103,18 +111,40 @@ def run_conversation_replies(api=None, brain=None):
                 "permalink": record.get("permalink") or "",
             })
 
-    generated = sent = skipped = failed = 0
+    generated = sent = skipped = failed = blocked = 0
     remaining = max(0, min(MAX_PER_RUN, MAX_PER_DAY - sent_today))
     for target in targets:
         if remaining <= 0:
             break
+        previous_block = blocked_targets.get(target["comment_id"], {})
+        if isinstance(previous_block, dict):
+            checked = float(previous_block.get("checked_at_epoch", 0) or 0)
+            if checked and (datetime.now().timestamp() - checked) < 21600:
+                blocked += 1
+                continue
         try:
-            # Read replies on our own published comment, not the creator's root post.
-            # This avoids assuming permission to read another account's full conversation.
+            # This endpoint is attempted only for our own published comment ID.
             conversation = api.get_post_replies(target["comment_id"], limit=100)
+            blocked_targets.pop(target["comment_id"], None)
         except ThreadsAPIError as exc:
-            failed += 1
-            print(f"[WARN] Conversation {target['post_id']} gagal dibaca: {exc}")
+            message = str(exc)[:700]
+            if _unsupported_read_error(exc):
+                blocked += 1
+                blocked_targets[target["comment_id"]] = {
+                    "comment_id": target["comment_id"],
+                    "post_id": target["post_id"],
+                    "author": target["author"],
+                    "permalink": target["permalink"],
+                    "status": "blocked_access",
+                    "read_error": message,
+                    "checked_at": datetime.now(ZoneInfo("Asia/Kuala_Lumpur")).isoformat(timespec="seconds"),
+                    "checked_at_epoch": datetime.now().timestamp(),
+                    "next_check_hours": 6,
+                }
+                print(f"[BLOCKED] Threads tidak membenarkan bacaan reply ID {target['comment_id']}; disimpan untuk diagnosis dan dicuba semula selepas 6 jam.")
+            else:
+                failed += 1
+                print(f"[WARN] Conversation {target['post_id']} gagal dibaca sementara: {message}")
             continue
 
         for item in conversation:
@@ -200,6 +230,7 @@ def run_conversation_replies(api=None, brain=None):
             print(json.dumps(record, ensure_ascii=False))
 
     state["handled"] = sorted(handled)[-5000:]
+    state["blocked_targets"] = dict(list(blocked_targets.items())[-5000:])
     if len(suggestions) > 5000:
         suggestions = dict(list(suggestions.items())[-5000:])
     state["pending_preview_count"] = sum(
@@ -209,7 +240,7 @@ def run_conversation_replies(api=None, brain=None):
     state["daily_sent"] = sent_today
     _save(STATE_FILE, state)
     _save(SUGGESTION_FILE, suggestions)
-    print(f"SELESAI: generated={generated}; sent={sent}; skipped={skipped}; failed={failed}; daily={sent_today}/{MAX_PER_DAY}")
+    print(f"SELESAI: generated={generated}; sent={sent}; skipped={skipped}; blocked={blocked}; failed={failed}; daily={sent_today}/{MAX_PER_DAY}")
 
 
 if __name__ == "__main__":
