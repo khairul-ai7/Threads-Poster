@@ -1,0 +1,89 @@
+name: Threads AI Auto Reply
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Check for new comments every 15 minutes (GitHub may delay scheduled runs).
+    - cron: '*/15 * * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: threads-main-writer
+  cancel-in-progress: false
+
+jobs:
+  auto-reply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      MAX_GEMINI_CALLS_PER_DAY: "20"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install requirements
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Check Python syntax
+        run: python -m py_compile config.py threads_api.py ai_brain.py memory.py reply.py live_runner.py
+
+      - name: Auto-reply to new comments on own posts
+        env:
+          LIVE_STAGE: reply.py
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_USERNAME: qalesyanawra
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DRY_RUN: "false"
+          ENABLE_OWN_REPLIES: "true"
+          OWN_REPLY_PREVIEW_ONLY: "false"
+          MAX_OWN_REPLIES_PER_RUN: "2"
+          MAX_GEMINI_CALLS_PER_DAY: "20"
+          GEMINI_RETRIES: "3"
+          GEMINI_TIMEOUT: "120"
+        run: python live_runner.py reply.py
+
+      - name: Save reply state
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for file in own_reply_state.json own_reply_suggestions.json memory.json gemini_budget.json; do
+            if [ -f "$file" ]; then git add -f "$file"; fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "Save Threads AI auto-reply state [skip ci]"
+            pushed=false
+            for attempt in 1 2 3; do
+              git fetch origin main
+              if ! git rebase origin/main; then
+                git rebase --abort || true
+                exit 1
+              fi
+              if git push origin HEAD:main; then
+                pushed=true
+                break
+              fi
+              sleep $((attempt * 2))
+            done
+            if [ "$pushed" != "true" ]; then
+              echo "::error::Could not save auto-reply state."
+              exit 1
+            fi
+          else
+            echo "No reply state changes."
+          fi
