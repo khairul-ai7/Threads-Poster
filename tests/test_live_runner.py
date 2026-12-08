@@ -121,8 +121,10 @@ class LiveRunnerTests(unittest.TestCase):
         dashboard = (root / "dashboard/index.html").read_text(encoding="utf-8")
 
         self.assertIn("cron: '0 0-16,23 * * *'", autopilot)
-        self.assertIn("cron: '*/30 0-16,23 * * *'", commenter)
-        self.assertIn("cron: '*/15 0-16,23 * * *'", auto_reply)
+        self.assertIn("cron: '*/30 0-15,23 * * *'", commenter)
+        self.assertIn("cron: '0 16 * * *'", commenter)
+        self.assertIn("cron: '*/15 0-15,23 * * *'", auto_reply)
+        self.assertIn("cron: '0 16 * * *'", auto_reply)
         self.assertIn("cron: '*/30 * * * *'", learning)
         autopilot_save = autopilot.split("- name: Save AI memory and state", 1)[1]
         self.assertIn("learning_state.json", autopilot_save)
