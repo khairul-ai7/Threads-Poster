@@ -175,6 +175,87 @@ class V1AIRegressionTests(unittest.TestCase):
         self.assertIn("reauthorize", guide)
         self.assertIn("THREADS_TOKEN", guide)
 
+    def test_current_affairs_parser_accepts_fresh_malaysia_rss_items(self):
+        from datetime import datetime, timezone
+        from current_affairs import parse_feed
+
+        now = datetime(2026, 12, 8, 5, 0, tzinfo=timezone.utc)
+        xml = b"""<?xml version="1.0"?>
+        <rss version="2.0"><channel><item>
+          <title>Perubahan jadual pengangkutan awam diumumkan</title>
+          <description>Maklumat perkhidmatan untuk pengguna Malaysia.</description>
+          <link>https://www.bernama.com/en/news.php?id=123</link>
+          <pubDate>Tue, 08 Dec 2026 04:00:00 GMT</pubDate>
+        </item></channel></rss>"""
+        items = parse_feed(
+            xml, "BERNAMA", "https://www.bernama.com/en/rssfeed.php/",
+            ("bernama.com",), now=now, max_age_hours=24,
+        )
+
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]["publisher"], "BERNAMA")
+        self.assertIn("Perubahan jadual", items[0]["title"])
+
+    def test_current_affairs_parser_rejects_old_and_sensitive_items(self):
+        from datetime import datetime, timezone
+        from current_affairs import parse_feed
+
+        now = datetime(2026, 12, 8, 5, 0, tzinfo=timezone.utc)
+        xml = b"""<?xml version="1.0"?>
+        <rss version="2.0"><channel>
+          <item>
+            <title>Old public transport announcement</title>
+            <link>https://www.bernama.com/en/news.php?id=old</link>
+            <pubDate>Mon, 01 Dec 2026 04:00:00 GMT</pubDate>
+          </item>
+          <item>
+            <title>Fatal crash reported on highway</title>
+            <link>https://www.bernama.com/en/news.php?id=sensitive</link>
+            <pubDate>Tue, 08 Dec 2026 04:00:00 GMT</pubDate>
+          </item>
+        </channel></rss>"""
+        items = parse_feed(
+            xml, "BERNAMA", "https://www.bernama.com/en/rssfeed.php/",
+            ("bernama.com",), now=now, max_age_hours=24,
+        )
+
+        self.assertEqual(items, [])
+
+    def test_current_affairs_topic_is_used_for_community_post(self):
+        issue = {
+            "title": "Isu perkhidmatan awam terkini",
+            "publisher": "BERNAMA",
+        }
+        topic = make_topic("community", None, current_issue=issue)
+        self.assertEqual(topic, "Isu semasa Malaysia: Isu perkhidmatan awam terkini")
+
+    def test_gemini_current_affairs_prompt_attributes_source_and_stays_neutral(self):
+        brain = AIBrain(api_key="unit-test-key")
+        captured = {}
+
+        def fake_generate(prompt, temperature=0.7, max_tokens=900):
+            captured["prompt"] = prompt
+            return "Menurut BERNAMA, perubahan ini membuka ruang perbincangan tentang kemudahan rakyat."
+
+        brain.generate = fake_generate
+        issue = {
+            "title": "Perubahan perkhidmatan awam",
+            "summary": "Maklumat ringkas daripada sumber berita.",
+            "publisher": "BERNAMA",
+            "published_at": "2026-12-08T04:00:00+00:00",
+            "url": "https://www.bernama.com/en/news.php?id=123",
+        }
+        result = brain.draft_post(
+            "Isu semasa Malaysia: Perubahan perkhidmatan awam",
+            current_issue=issue,
+        )
+
+        self.assertTrue(result)
+        self.assertIn("Menurut BERNAMA", captured["prompt"])
+        self.assertIn("nada neutral dan seimbang", captured["prompt"])
+        self.assertIn("Jangan tambah angka", captured["prompt"])
+        self.assertIn("DATA LUAR", captured["prompt"])
+
 
 if __name__ == "__main__":
     unittest.main()
