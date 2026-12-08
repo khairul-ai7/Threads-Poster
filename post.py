@@ -699,6 +699,9 @@ def select_topic_and_hashtags(mode, product, topic):
         (("kereta", "motor", "car", "automotif", "dashcam", "tayar"), "Automotif", ["#Automotif", "#AksesoriKereta", "#Malaysia"]),
     ]
 
+    if mode == "community" and "isu semasa malaysia:" in source:
+        return "Isu Semasa", ["#IsuSemasa", "#Malaysia", "#BualSemasa"]
+
     for keywords, topic_tag, hashtags in topic_rules:
         if any(word in source for word in keywords):
             return topic_tag, hashtags
