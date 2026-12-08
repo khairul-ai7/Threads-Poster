@@ -88,7 +88,10 @@ def run():
     state = load_state()
     analyzed = set(str(x) for x in state.get("analyzed_ids", []))
     found = {}
-    own_username = os.environ.get("THREADS_USERNAME", "qalesyanawra").strip().lstrip("@").lower()
+    own_username = settings.account_username.strip().lstrip("@").casefold()
+    search_result_count = 0
+    own_account_results = 0
+    external_authors = set()
 
     # Carian affiliate dibuat setiap 2 jam untuk ujian intensif.
     search_due = True
@@ -113,15 +116,18 @@ def run():
             continue
 
         for post in results:
+            search_result_count += 1
             pid = str(post.get("id") or "").strip()
             body = str(post.get("text") or "").strip()
             author = str(post.get("username") or "").strip()
-            if not pid or len(body) < 35 or not author or post.get("is_reply") is True:
-                continue
-            # Affiliate discovery must learn from other public creators,
-            # not count this account's own affiliate posts as community finds.
-            if author.lstrip("@").lower() == own_username:
+            author_key = author.lstrip("@").casefold()
+            if author_key == own_username:
+                own_account_results += 1
                 print(f"[SKIP] Post sendiri @{author}; bukan sampel komuniti.")
+                continue
+            if author_key:
+                external_authors.add(author_key)
+            if not pid or len(body) < 35 or not author or post.get("is_reply") is True:
                 continue
             if pid not in found:
                 found[pid] = {
@@ -134,6 +140,24 @@ def run():
 
     if search_due:
         state["last_search_at"] = now.isoformat(timespec="seconds")
+
+    if search_result_count and own_account_results and not external_authors:
+        search_access_status = "own_posts_only"
+        print(
+            "[BLOCKED] Carian affiliate hanya memulangkan post akaun sendiri. "
+            "Perlu kebenaran Meta 'threads_keyword_search' untuk sampel creator luar."
+        )
+    elif external_authors:
+        search_access_status = "public_results_available"
+    else:
+        search_access_status = "no_external_results"
+    state["search_access"] = {
+        "status": search_access_status,
+        "checked_at": now.isoformat(timespec="seconds"),
+        "results": search_result_count,
+        "own_account_results": own_account_results,
+        "external_authors": len(external_authors),
+    }
 
     pending = state.get("pending_posts", [])
     if not isinstance(pending, list):
