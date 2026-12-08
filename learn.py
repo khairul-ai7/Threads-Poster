@@ -263,6 +263,8 @@ POST UNTUK DIANALISIS:
         "formats": result.get("formats", [])[:8],
         "lessons": result.get("lessons", [])[:8],
         "avoid": result.get("avoid", [])[:8],
+        "knowledge_notes": result.get("knowledge_notes", [])[:8],
+        "follow_up_questions": result.get("follow_up_questions", [])[:8],
         "created_at": now.isoformat(timespec="seconds"),
     })
     state["sessions"] = history[-90:]
