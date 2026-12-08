@@ -1,7 +1,7 @@
 {
   "version": 2,
   "created_at": "2026-12-07T18:12:48+08:00",
-  "updated_at": "2026-12-07T22:56:54+08:00",
+  "updated_at": "2026-12-08T19:28:42+08:00",
   "posts": [
     {
       "id": "18120269234115840",
@@ -82,6 +82,16 @@
       "status": "published",
       "product_id": "29370375574",
       "created_at": "2026-12-07T22:53:44+08:00"
+    },
+    {
+      "id": "18131037763804524",
+      "time": "2026-12-08T19:28:22+08:00",
+      "mode": "affiliate",
+      "topic": "《Mega Deal》M-5XL Men Short Pants Sport Shorts Beach Shorts Casual Fashion Men Pants Seluar Pendek Lelaki Men's Pant",
+      "text": "Seluar pendek longgar saiz M sampai 5XL ni memang senang nak pakai buat santai kat rumah atau jalan-jalan petang.\n\nDapatkan Disini: https://s.shopee.com.my/9AQlxnNy2G",
+      "status": "published",
+      "product_id": "12855869293",
+      "created_at": "2026-12-08T19:28:22+08:00"
     }
   ],
   "discovered_posts": [
@@ -161,7 +171,15 @@
     }
   ],
   "commented_posts": [],
-  "replied_posts": [],
+  "replied_posts": [
+    {
+      "id": "18093094988286543",
+      "time": "2026-12-08T19:28:36+08:00",
+      "post_id": "17920615086501151",
+      "author": "nazatul_ayda",
+      "status": "published"
+    }
+  ],
   "promoted_products": [
     {
       "id": "5745472646",
@@ -202,6 +220,14 @@
       "link": "https://s.shopee.com.my/8VB5Adrtsl",
       "status": "published",
       "post_id": "17959655460277885"
+    },
+    {
+      "id": "12855869293",
+      "time": "2026-12-08T19:28:22+08:00",
+      "name": "《Mega Deal》M-5XL Men Short Pants Sport Shorts Beach Shorts Casual Fashion Men Pants Seluar Pendek Lelaki Men's Pant",
+      "link": "https://s.shopee.com.my/9AQlxnNy2G",
+      "status": "published",
+      "post_id": "18131037763804524"
     }
   ],
   "topic_history": [
@@ -562,6 +588,18 @@
       "status": "completed",
       "details": "generated=0; skipped=0; failed=0; processed=0",
       "time": "2026-12-07T22:56:46+08:00"
+    },
+    {
+      "action": "post_publish",
+      "status": "success",
+      "details": "mode=affiliate; post_id=18131037763804524; topic=《Mega Deal》M-5XL Men Short Pants Sport Shorts Beach Shorts Casual Fashion Men Pants Seluar Pendek Lelaki Men's Pant",
+      "time": "2026-12-08T19:28:22+08:00"
+    },
+    {
+      "action": "own_reply_review",
+      "status": "completed",
+      "details": "generated=1; skipped=3; failed=0; processed=2",
+      "time": "2026-12-08T19:28:36+08:00"
     }
   ],
   "performance": [
@@ -570,7 +608,7 @@
       "category": "community",
       "hook": "Pilihan praktikal untuk kegunaan harian: semak keperluan dan bajet sebelum checkout.",
       "metrics": {
-        "views": 0,
+        "views": 1,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -578,8 +616,8 @@
         "shares": 0
       },
       "weighted_engagements": 0,
-      "engagement_rate": null,
-      "updated_at": "2026-12-07T22:56:47+08:00",
+      "engagement_rate": 0.0,
+      "updated_at": "2026-12-08T19:28:41+08:00",
       "topic": "Pilihan praktikal untuk kegunaan harian",
       "created_at": "2026-12-07T22:18:11+08:00"
     },
@@ -588,7 +626,7 @@
       "category": "community",
       "hook": "Korang jenis simpan barang ikut kategori atau main sumbat je dalam laci?",
       "metrics": {
-        "views": 1,
+        "views": 9,
         "likes": 0,
         "replies": 1,
         "reposts": 0,
@@ -596,8 +634,8 @@
         "shares": 0
       },
       "weighted_engagements": 2,
-      "engagement_rate": 2.0,
-      "updated_at": "2026-12-07T22:56:47+08:00",
+      "engagement_rate": 0.2222222222222222,
+      "updated_at": "2026-12-08T19:28:41+08:00",
       "topic": "",
       "created_at": "2026-12-07T14:14:42+0000"
     },
@@ -606,7 +644,7 @@
       "category": "affiliate",
       "hook": "Patutlah sekeliling lif wangi semacam je pagi ni, rupa-rupanya ramai dah tukar ke EDP paling laris 2025 ni pada harga RM14.36.",
       "metrics": {
-        "views": 2,
+        "views": 5,
         "likes": 0,
         "replies": 1,
         "reposts": 0,
@@ -614,8 +652,8 @@
         "shares": 0
       },
       "weighted_engagements": 2,
-      "engagement_rate": 1.0,
-      "updated_at": "2026-12-07T22:56:47+08:00",
+      "engagement_rate": 0.4,
+      "updated_at": "2026-12-08T19:28:42+08:00",
       "topic": "PERFUME WANITA EDP (PALING LARIS 2025)",
       "created_at": "2026-12-07T21:59:37+08:00"
     },
@@ -624,7 +662,7 @@
       "category": "affiliate",
       "hook": "Tanda botol air yang 'survive' dalam beg kerja:",
       "metrics": {
-        "views": 11,
+        "views": 16,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -633,7 +671,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-07T22:56:48+08:00",
+      "updated_at": "2026-12-08T19:28:42+08:00",
       "topic": "Montigo Ace Bottle Mega (950ml/32oz) - Durable Stainless Steel, Temperature Retention, Leakproof",
       "created_at": "2026-12-07T21:40:04+08:00"
     },
@@ -642,7 +680,7 @@
       "category": "community",
       "hook": "Bajet membeli-belah keluarga: sebelum checkout, semak dulu sama ada barang itu memang diperlukan. Bandingkan harga keseluruhan, kos penghantaran dan pilihan yang ada. Beli ikut bajet, bukan ikut impul",
       "metrics": {
-        "views": 1,
+        "views": 2,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -651,7 +689,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-07T22:56:48+08:00",
+      "updated_at": "2026-12-08T19:28:42+08:00",
       "topic": "Bajet membeli-belah keluarga",
       "created_at": "2026-12-07T21:29:43+08:00"
     },
@@ -669,7 +707,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-07T22:56:48+08:00",
+      "updated_at": "2026-12-08T19:28:42+08:00",
       "topic": "",
       "created_at": "2026-12-07T04:47:01+0000"
     },
@@ -1022,7 +1060,7 @@
       "topic": "【NO.1】Sea Makeup Stayput Prime & Set Setting Spray Long Lasting Waterproof Oil Control Velvet Matte Finish 100ML",
       "created_at": "2026-12-07T22:53:44+08:00",
       "metrics": {
-        "views": 0,
+        "views": 2,
         "likes": 0,
         "replies": 1,
         "reposts": 0,
@@ -1030,8 +1068,332 @@
         "shares": 0
       },
       "weighted_engagements": 2,
+      "engagement_rate": 1.0,
+      "updated_at": "2026-12-08T19:28:41+08:00"
+    },
+    {
+      "id": "18131037763804524",
+      "category": "affiliate",
+      "hook": "Seluar pendek longgar saiz M sampai 5XL ni memang senang nak pakai buat santai kat rumah atau jalan-jalan petang.",
+      "topic": "《Mega Deal》M-5XL Men Short Pants Sport Shorts Beach Shorts Casual Fashion Men Pants Seluar Pendek Lelaki Men's Pant",
+      "created_at": "2026-12-08T19:28:22+08:00",
+      "metrics": {
+        "views": 0,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 0,
       "engagement_rate": null,
-      "updated_at": "2026-12-07T22:56:46+08:00"
+      "updated_at": "2026-12-08T19:28:37+08:00"
+    },
+    {
+      "id": "18124457668748746",
+      "category": "community",
+      "hook": "Kenapa post saya tak ada view?",
+      "topic": "",
+      "created_at": "2026-12-08T11:09:01+0000",
+      "metrics": {
+        "views": 0,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 0,
+      "engagement_rate": null,
+      "updated_at": "2026-12-08T19:28:37+08:00"
+    },
+    {
+      "id": "18114638927351033",
+      "category": "community",
+      "hook": "Korang jenis yang kalau dah sampai rumah terus tukar baju selesa atau suka lepak dulu kejap?",
+      "topic": "",
+      "created_at": "2026-12-08T10:14:38+0000",
+      "metrics": {
+        "views": 1,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 0,
+      "engagement_rate": 0.0,
+      "updated_at": "2026-12-08T19:28:37+08:00"
+    },
+    {
+      "id": "18020157695752765",
+      "category": "community",
+      "hook": "Korang jenis yang kalau masa rehat tengah hari lebih suka zohor terus tidur sebentar atau keluar cari makan santai?",
+      "topic": "",
+      "created_at": "2026-12-08T10:02:43+0000",
+      "metrics": {
+        "views": 1,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 0,
+      "engagement_rate": 0.0,
+      "updated_at": "2026-12-08T19:28:37+08:00"
+    },
+    {
+      "id": "17876774517640889",
+      "category": "community",
+      "hook": "Korang jenis yang kalau balik rumah terus lelapkan mata sekejap atau sambung mengemas dulu?",
+      "topic": "",
+      "created_at": "2026-12-08T08:31:16+0000",
+      "metrics": {
+        "views": 1,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 0,
+      "engagement_rate": 0.0,
+      "updated_at": "2026-12-08T19:28:38+08:00"
+    },
+    {
+      "id": "18125998327822565",
+      "category": "community",
+      "hook": "Assalammualaikum dan Selamat Pentang Semua▓, Tengah buat apa tu??",
+      "topic": "",
+      "created_at": "2026-12-08T08:15:32+0000",
+      "metrics": {
+        "views": 1,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 0,
+      "engagement_rate": 0.0,
+      "updated_at": "2026-12-08T19:28:38+08:00"
+    },
+    {
+      "id": "17920990812499253",
+      "category": "affiliate",
+      "hook": "Korang jenis yang lebih suka lampu warna putih terang atau kuning malap untuk ruang tamu?",
+      "topic": "",
+      "created_at": "2026-12-08T07:50:09+0000",
+      "metrics": {
+        "views": 1,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 0,
+      "engagement_rate": 0.0,
+      "updated_at": "2026-12-08T19:28:38+08:00"
+    },
+    {
+      "id": "18504078724105507",
+      "category": "affiliate",
+      "hook": "Korang jenis yang lebih selesa pakai seluar potongan lurus atau ikut fesyen semasa keluar bekerja?",
+      "topic": "",
+      "created_at": "2026-12-08T07:22:47+0000",
+      "metrics": {
+        "views": 1,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 0,
+      "engagement_rate": 0.0,
+      "updated_at": "2026-12-08T19:28:39+08:00"
+    },
+    {
+      "id": "18039465512901993",
+      "category": "affiliate",
+      "hook": "Ibu bapa dekat rumah, jenis seluar pull-up atau pelekat biasa yang lebih senang dipakaikan dekat anak?",
+      "topic": "",
+      "created_at": "2026-12-08T06:46:19+0000",
+      "metrics": {
+        "views": 1,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 0,
+      "engagement_rate": 0.0,
+      "updated_at": "2026-12-08T19:28:39+08:00"
+    },
+    {
+      "id": "18191592727412814",
+      "category": "affiliate",
+      "hook": "Kapasiti 890ml dengan pemegang dan straw, cukup untuk pastikan hidrasi harian lebih teratur tanpa perlu kerap ulang-alik isi air.",
+      "topic": "",
+      "created_at": "2026-12-08T04:22:56+0000",
+      "metrics": {
+        "views": 3,
+        "likes": 0,
+        "replies": 2,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 4,
+      "engagement_rate": 1.3333333333333333,
+      "updated_at": "2026-12-08T19:28:39+08:00"
+    },
+    {
+      "id": "18648640441044608",
+      "category": "community",
+      "hook": "Korang jenis yang kalau kerja bertimbun, selesa siapkan satu-satu sampai habis atau suka buat multitasking serentak?",
+      "topic": "",
+      "created_at": "2026-12-08T04:00:31+0000",
+      "metrics": {
+        "views": 5,
+        "likes": 0,
+        "replies": 1,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 2,
+      "engagement_rate": 0.4,
+      "updated_at": "2026-12-08T19:28:39+08:00"
+    },
+    {
+      "id": "17920615086501151",
+      "category": "affiliate",
+      "hook": "Ibu bapa dekat rumah, jenis seluar pull-up atau pelekat biasa yang jadi pilihan utama untuk anak kecil?",
+      "topic": "",
+      "created_at": "2026-12-08T01:08:21+0000",
+      "metrics": {
+        "views": 6,
+        "likes": 0,
+        "replies": 3,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 6,
+      "engagement_rate": 1.0,
+      "updated_at": "2026-12-08T19:28:40+08:00"
+    },
+    {
+      "id": "18023443442973069",
+      "category": "community",
+      "hook": "Morning Semua Warga Thread▓",
+      "topic": "",
+      "created_at": "2026-12-08T00:38:23+0000",
+      "metrics": {
+        "views": 16,
+        "likes": 1,
+        "replies": 6,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 13,
+      "engagement_rate": 0.8125,
+      "updated_at": "2026-12-08T19:28:40+08:00"
+    },
+    {
+      "id": "18104855270541653",
+      "category": "affiliate",
+      "hook": "Siapa dekat sini yang setiap petang wajib luang masa bungkus parcel order customer?",
+      "topic": "",
+      "created_at": "2026-12-07T21:57:25+0000",
+      "metrics": {
+        "views": 7,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 0,
+      "engagement_rate": 0.0,
+      "updated_at": "2026-12-08T19:28:40+08:00"
+    },
+    {
+      "id": "17926035306452109",
+      "category": "community",
+      "hook": "Korang jenis yang kalau siapkan kerja terus tutup laptop atau suka scroll phone dulu lepaskan penat?",
+      "topic": "",
+      "created_at": "2026-12-07T21:54:08+0000",
+      "metrics": {
+        "views": 12,
+        "likes": 0,
+        "replies": 3,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 6,
+      "engagement_rate": 0.5,
+      "updated_at": "2026-12-08T19:28:40+08:00"
+    },
+    {
+      "id": "17968542105203293",
+      "category": "affiliate",
+      "hook": "Ibu bapa yang ada anak kecil, biasanya jenis saiz apa yang paling kerap habis stok dekat rumah?",
+      "topic": "",
+      "created_at": "2026-12-07T21:22:52+0000",
+      "metrics": {
+        "views": 4,
+        "likes": 1,
+        "replies": 2,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 5,
+      "engagement_rate": 1.25,
+      "updated_at": "2026-12-08T19:28:40+08:00"
+    },
+    {
+      "id": "18120404465083137",
+      "category": "community",
+      "hook": "Korang kalau bangun pagi terus check phone atau minum air dulu?",
+      "topic": "",
+      "created_at": "2026-12-07T21:04:49+0000",
+      "metrics": {
+        "views": 11,
+        "likes": 0,
+        "replies": 2,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 4,
+      "engagement_rate": 0.36363636363636365,
+      "updated_at": "2026-12-08T19:28:41+08:00"
+    },
+    {
+      "id": "17886205872631116",
+      "category": "affiliate",
+      "hook": "Pilihan saiz tumbler TYESO Roam ni memang banyak dari 600ml sampai 1200ml mengikut kesesuaian harian.",
+      "topic": "",
+      "created_at": "2026-12-07T19:06:42+0000",
+      "metrics": {
+        "views": 3,
+        "likes": 0,
+        "replies": 1,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 2,
+      "engagement_rate": 0.6666666666666666,
+      "updated_at": "2026-12-08T19:28:41+08:00"
     }
   ],
   "learning": {
@@ -1040,25 +1402,25 @@
         "hook": "Kenapa saya post langsung tak ada view??",
         "score": 0.13894324853228962,
         "category": "community",
-        "time": "2026-12-07T22:56:54+08:00"
+        "time": "2026-12-08T19:28:42+08:00"
       },
       {
         "hook": "🔥 GXBank tengah bagi reward sehingga RM225! Rugi kalau tak tahu!",
         "score": 0.13333333333333333,
         "category": "community",
-        "time": "2026-12-07T22:56:54+08:00"
+        "time": "2026-12-08T19:28:42+08:00"
       },
       {
         "hook": "Nanti bila korang dah famous, jangan lupa aku yang ajak mutual masa follower kita ciput ni 😂🤝",
         "score": 0.08955223880597014,
         "category": "community",
-        "time": "2026-12-07T22:56:54+08:00"
+        "time": "2026-12-08T19:28:42+08:00"
       },
       {
         "hook": "Bila dah cuba-cuba jadi developer, kena siapkan juga, walaupun pening kepala.. #app #developer",
         "score": 0.042105263157894736,
         "category": "community",
-        "time": "2026-12-07T22:56:54+08:00"
+        "time": "2026-12-08T19:28:42+08:00"
       }
     ],
     "topic_scores": {},

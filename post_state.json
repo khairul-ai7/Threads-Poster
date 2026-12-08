@@ -1,36 +1,21 @@
 {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "published": {
-    "affiliate": 5,
-    "community": 3
+    "affiliate": 1,
+    "community": 0
   },
   "preview": {
-    "affiliate": 14,
-    "community": 3
+    "affiliate": 0,
+    "community": 0
   },
   "used_products": {
     "affiliate": [
-      "https://s.shopee.com.my/1154Emt3bw",
-      "https://s.shopee.com.my/30q8cadGJe",
-      "https://s.shopee.com.my/30q8cQ2T0O",
-      "https://s.shopee.com.my/6L6aaXpmED",
-      "https://s.shopee.com.my/9AQlxnNy2G",
-      "https://s.shopee.com.my/4qHmo0U2XH",
-      "https://s.shopee.com.my/gSDqRGwUj",
-      "https://s.shopee.com.my/8AYEm1tAXc",
-      "https://s.shopee.com.my/1154EkA53g",
-      "https://s.shopee.com.my/8VB5Adrtsl"
+      "https://s.shopee.com.my/9AQlxnNy2G"
     ],
     "community": []
   },
   "published_ids": [
-    "18120269234115840",
-    "18114595838227949",
-    "18018266603764410",
-    "17987287301897967",
-    "17999987364113937",
-    "18379752301214814",
-    "18122770790327825",
-    "17959655460277885"
-  ]
+    "18131037763804524"
+  ],
+  "last_published_at": "2026-12-08T19:28:22+08:00"
 }

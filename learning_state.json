@@ -116,6 +116,52 @@
         "Mengabaikan aspek interaksi dengan pembaca melalui soalan atau persoalan menarik"
       ],
       "created_at": "2026-12-07T23:02:13+08:00"
+    },
+    {
+      "generated_at": "2026-12-08T19:28:42+08:00",
+      "source": "own_threads_insights",
+      "hook_patterns": [
+        {
+          "category": "community",
+          "hook_reference": "Kenapa saya post langsung tak ada view??",
+          "views": 511,
+          "engagement_rate": 0.13894
+        },
+        {
+          "category": "community",
+          "hook_reference": "🔥 GXBank tengah bagi reward sehingga RM225! Rugi kalau tak tahu!",
+          "views": 30,
+          "engagement_rate": 0.13333
+        },
+        {
+          "category": "community",
+          "hook_reference": "Nanti bila korang dah famous, jangan lupa aku yang ajak mutual masa follower kita ciput ni 😂🤝",
+          "views": 67,
+          "engagement_rate": 0.08955
+        },
+        {
+          "category": "community",
+          "hook_reference": "Bila dah cuba-cuba jadi developer, kena siapkan juga, walaupun pening kepala.. #app #developer",
+          "views": 95,
+          "engagement_rate": 0.04211
+        }
+      ],
+      "lessons": [
+        "Utamakan pembukaan yang ringkas dan jelas; post terbaik setakat ini mencatat kadar engagement berwajaran 13.9% daripada 511 views.",
+        "Kategori community mempunyai lebih banyak post yang melepasi ambang prestasi dalam sampel semasa."
+      ],
+      "formats": [],
+      "themes": [],
+      "posting_windows": [
+        {
+          "hour": 10,
+          "posts": 3,
+          "average_engagement_rate": 0.07617,
+          "total_views": 598
+        }
+      ],
+      "qualified_posts": 4,
+      "measured_posts": 44
     }
   ],
   "analyzed_ids": [
