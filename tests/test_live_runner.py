@@ -112,6 +112,8 @@ class LiveRunnerTests(unittest.TestCase):
         self.assertIn("git restore --worktree -- memory.json", auto_reply)
         self.assertIn("targetA=10,targetC=5", dashboard)
         self.assertIn("10 affiliate + 5 community", dashboard)
+        self.assertIn("MAX_DAILY_GEMINI_CALLS = 6", (root / "learn.py").read_text(encoding="utf-8"))
+        self.assertIn("MAX_DAILY_GEMINI_CALLS = 6", (root / "affiliate_learning.py").read_text(encoding="utf-8"))
 
     def test_snapshot_includes_global_gemini_budget(self):
         with tempfile.TemporaryDirectory() as temp_dir:
