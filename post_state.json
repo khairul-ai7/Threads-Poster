@@ -1,7 +1,7 @@
 {
   "date": "2026-12-09",
   "published": {
-    "affiliate": 1,
+    "affiliate": 2,
     "community": 1,
     "current_affairs": 1,
     "life": 0
@@ -14,15 +14,17 @@
   },
   "used_products": {
     "affiliate": [
-      "https://s.shopee.com.my/2qWiNrFrYF"
+      "https://s.shopee.com.my/2qWiNrFrYF",
+      "https://s.shopee.com.my/40ifoZ4FjZ"
     ],
     "community": []
   },
   "published_ids": [
     "18604788034069636",
-    "18107110775168300"
+    "18107110775168300",
+    "18207479707381680"
   ],
-  "last_published_at": "2026-12-09T02:46:50+08:00",
+  "last_published_at": "2026-12-09T03:56:21+08:00",
   "current_affairs_history": [
     {
       "title": "Police arrest 143 suspected gang members under Sosma, highest in three years",
