@@ -166,5 +166,12 @@
     "date": "2026-12-08",
     "count": 4
   },
-  "keyword_cursor": 8
+  "keyword_cursor": 16,
+  "search_access": {
+    "status": "no_external_results",
+    "checked_at": "2026-12-08T13:58:47+08:00",
+    "results": 0,
+    "own_account_results": 0,
+    "external_authors": 0
+  }
 }
