@@ -71,7 +71,7 @@ def _parent_id(item):
 
 def _unsupported_read_error(exc):
     message = str(exc).lower()
-    return "http 400" in message and ('"code":100' in message or "subcode 33" in message or "subcode":33' in message)
+    return "http 400" in message and ('"code":100' in message or '"subcode":33' in message or "subcode 33" in message)
 
 
 def run_conversation_replies(api=None, brain=None):
