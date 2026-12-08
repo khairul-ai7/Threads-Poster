@@ -104,6 +104,9 @@ class LiveRunnerTests(unittest.TestCase):
         self.assertIn("cron: '*/30 0-16,23 * * *'", commenter)
         self.assertIn("cron: '*/15 0-16,23 * * *'", auto_reply)
         self.assertIn("cron: '*/30 * * * *'", learning)
+        autopilot_save = autopilot.split("- name: Save AI memory and state", 1)[1]
+        self.assertIn("learning_state.json", autopilot_save)
+        self.assertIn("git status --short", autopilot_save)
         self.assertNotIn("name: Discover public posts and prepare suggestions", autopilot)
         self.assertNotIn("name: Review replies on own posts", autopilot)
         self.assertIn("for file in engagement_state.json gemini_budget.json; do", commenter)
