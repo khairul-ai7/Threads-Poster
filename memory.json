@@ -1,7 +1,7 @@
 {
   "version": 2,
   "created_at": "2026-12-07T18:12:48+08:00",
-  "updated_at": "2026-12-08T19:28:42+08:00",
+  "updated_at": "2026-12-08T19:29:35+08:00",
   "posts": [
     {
       "id": "18120269234115840",
@@ -600,6 +600,12 @@
       "status": "completed",
       "details": "generated=1; skipped=3; failed=0; processed=2",
       "time": "2026-12-08T19:28:36+08:00"
+    },
+    {
+      "action": "public_post_discovery",
+      "status": "external_access_missing",
+      "details": "keywords=8; own_results=27; external_results=0; candidates=0; suggestions=0; sent=0; skipped=0; failed=0",
+      "time": "2026-12-08T19:29:35+08:00"
     }
   ],
   "performance": [
