@@ -32,6 +32,50 @@ Jangan dakwa mempunyai perasaan, kehidupan atau pengalaman manusia sebenar.
 """
 
 
+def _load_adaptive_learning_context():
+    """Load recent reusable lessons and account metrics; never copy creators."""
+    sections = []
+    sources = (
+        ("learning_state.json", ("themes", "hook_patterns", "formats", "lessons", "avoid")),
+        ("affiliate_learning_state.json", ("topics", "hook_formulas", "content_methods",
+                                           "affiliate_lessons", "pitfalls", "open_questions")),
+    )
+    for filename, keys in sources:
+        try:
+            data = json.loads(Path(filename).read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        sessions = data.get("sessions", []) if isinstance(data, dict) else []
+        if not isinstance(sessions, list):
+            continue
+        for session in sessions[-3:]:
+            if not isinstance(session, dict):
+                continue
+            for key in keys:
+                values = session.get(key, [])
+                if isinstance(values, list):
+                    clean = [str(v).strip()[:220] for v in values[:6] if str(v).strip()]
+                    if clean:
+                        sections.append(f"{key}: " + " | ".join(clean))
+    try:
+        data = json.loads(Path("memory.json").read_text(encoding="utf-8"))
+        performance = data.get("performance", []) if isinstance(data, dict) else []
+        valid = [x for x in performance if isinstance(x, dict)
+                 and isinstance(x.get("engagement_rate"), (int, float))]
+        valid.sort(key=lambda x: x.get("engagement_rate", 0), reverse=True)
+        for item in valid[:3]:
+            metrics = item.get("metrics", {})
+            sections.append(
+                f"Prestasi akaun sendiri: kategori={item.get('category', 'unknown')}; "
+                f"engagement_rate={item.get('engagement_rate')}; "
+                f"likes={metrics.get('likes')}; replies={metrics.get('replies')}; "
+                f"views={metrics.get('views')}"
+            )
+    except (OSError, json.JSONDecodeError, TypeError):
+        pass
+    return "\\n".join(sections)[:4500] or "Data pembelajaran belum mencukupi; jangan buat dakwaan prestasi."
+
+
 class GeminiError(RuntimeError):
     """Raised when Gemini cannot produce a usable response."""
 
@@ -259,6 +303,7 @@ class AIBrain:
         product_json = json.dumps(
             product_data or {}, ensure_ascii=False
         )[:2200]
+        adaptive_learning = _load_adaptive_learning_context()
         prompt = f"""
 {EMPLOYEE_IDENTITY}
 
