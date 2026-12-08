@@ -83,7 +83,8 @@ Deno.serve(async (req: Request) => {
   const identity = [topic, targetId ?? "", String(value.id ?? ""), eventTime].join("|");
   const eventKey = await sha256(identity === "||||" ? rawBody : identity);
 
-  const endpoint = supabaseUrl.replace(/\/$/, "") + "/rest/v1/threads_webhook_events";
+  const endpoint = supabaseUrl.replace(/\/$/, "") +
+    "/rest/v1/threads_webhook_events?on_conflict=event_key";
   const response = await fetch(endpoint, {
     method: "POST",
     headers: {
@@ -99,6 +100,16 @@ Deno.serve(async (req: Request) => {
       payload,
     }),
   });
+
+  // Meta may retry the same webhook event. A duplicate event is already
+  // safely stored and must be acknowledged rather than returned as 503.
+  if (response.status === 409) {
+    console.log("Duplicate webhook event acknowledged", eventKey);
+    return new Response("EVENT_ALREADY_RECEIVED", {
+      status: 200,
+      headers: { "content-type": "text/plain" },
+    });
+  }
 
   if (!response.ok) {
     const detail = (await response.text()).slice(0, 500);
