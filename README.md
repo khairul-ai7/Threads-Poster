@@ -14,11 +14,11 @@ Semua fungsi utama diaktifkan. Kandungan dan interaksi boleh diterbitkan secara 
 - Had harian: sasaran **5 post affiliate + 3 post komuniti**.
 - Komen awam: maksimum 1 setiap sesi, 5 sehari.
 - Balasan pada komen post sendiri: maksimum 2 setiap sesi.
-- Kedua-dua modul learning berjalan setiap 4 jam: **6 sesi sehari**.
-- Pembelajaran umum: maksimum **6 analisis Gemini sehari**.
-- Pembelajaran affiliate: maksimum **6 analisis Gemini sehari**.
-- Had global Gemini: **20 panggilan sehari** untuk semua modul (post, balasan dan pembelajaran). Had dikongsi dan dikira mengikut tarikh Malaysia.
-- Carian affiliate dilakukan setiap sesi learning (dengan sela minimum 2 jam). Post akaun sendiri ditapis daripada inbox creator luar.
+- Modul Gemini Continuous Learning dijadualkan setiap 30 minit (48 kitaran sehari; tertakluk kepada had GitHub Actions dan ketersediaan data).
+- Pembelajaran umum: maksimum **24 panggilan Gemini sehari**.
+- Pembelajaran affiliate: maksimum **24 panggilan Gemini sehari**.
+- Had global Gemini: **48 panggilan sehari** untuk semua modul (post, balasan dan pembelajaran). Had dikongsi dan dikira mengikut tarikh Malaysia.
+- Carian affiliate dilakukan dengan sela minimum 2 jam. Pembelajaran umum turut menyasarkan teknologi AI, bisnes, pemasaran digital, teknologi, content creator dan pengetahuan umum melalui sampel Threads awam yang dapat dicapai. Post akaun sendiri ditapis daripada inbox creator luar.
 
 > PENTING: Ini mod LIVE. Post, komen dan balasan yang berjaya dihantar akan kelihatan kepada pengguna Threads lain. Semak kandungan dan akaun secara berkala sepanjang ujian.
 
