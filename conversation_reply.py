@@ -22,10 +22,14 @@ SUGGESTION_FILE = Path("conversation_reply_suggestions.json")
 MAX_PER_RUN = max(0, min(int(os.getenv("MAX_EXTERNAL_REPLIES_PER_RUN", "2")), 5))
 MAX_PER_DAY = 100
 PREVIEW_ONLY = os.getenv("EXTERNAL_REPLY_PREVIEW_ONLY", "true").strip().lower() not in {"0", "false", "no", "off"}
+READ_PERMISSION_CONFIRMED = os.getenv("EXTERNAL_REPLY_READ_PERMISSION_CONFIRMED", "false").strip().lower() in {"1", "true", "yes", "on"}
+PUBLISH_PERMISSION_CONFIRMED = os.getenv("EXTERNAL_REPLY_PUBLISH_PERMISSION_CONFIRMED", "false").strip().lower() in {"1", "true", "yes", "on"}
 LIVE_ENABLED = (
     not settings.dry_run
     and os.getenv("ENABLE_EXTERNAL_REPLIES", "false").strip().lower() in {"1", "true", "yes", "on"}
     and not PREVIEW_ONLY
+    and READ_PERMISSION_CONFIRMED
+    and PUBLISH_PERMISSION_CONFIRMED
 )
 ACCOUNT_USERNAME = settings.account_username.casefold()
 
@@ -68,6 +72,10 @@ def _parent_id(item):
 def run_conversation_replies(api=None, brain=None):
     print("THREADS EXTERNAL CONVERSATION REPLY")
     print("Mod:", "LIVE" if LIVE_ENABLED else "PREVIEW — tiada balasan dihantar")
+    if not READ_PERMISSION_CONFIRMED:
+        print("[BLOCKED] Sahkan threads_read_replies dahulu sebelum membaca balasan.")
+    if not PUBLISH_PERMISSION_CONFIRMED:
+        print("[BLOCKED] Sahkan threads_manage_replies dan threads_content_publish sebelum LIVE.")
     api = api or ThreadsAPI()
     brain = brain or AIBrain()
     state = _load(STATE_FILE, {})
@@ -101,7 +109,9 @@ def run_conversation_replies(api=None, brain=None):
         if remaining <= 0:
             break
         try:
-            conversation = api.get_post_conversation(target["post_id"], limit=100)
+            # Read replies on our own published comment, not the creator's root post.
+            # This avoids assuming permission to read another account's full conversation.
+            conversation = api.get_post_replies(target["comment_id"], limit=100)
         except ThreadsAPIError as exc:
             failed += 1
             print(f"[WARN] Conversation {target['post_id']} gagal dibaca: {exc}")
@@ -115,7 +125,10 @@ def run_conversation_replies(api=None, brain=None):
                 continue
             if author.casefold() == ACCOUNT_USERNAME:
                 continue
-            if _parent_id(item) != target["comment_id"]:
+            parent_id = _parent_id(item)
+            # The /{comment-id}/replies edge is already scoped to this parent.
+            # Validate the explicit parent when Meta includes it.
+            if parent_id and parent_id != target["comment_id"]:
                 continue
 
             existing = suggestions.get(reply_id, {})
@@ -124,22 +137,31 @@ def run_conversation_replies(api=None, brain=None):
                 skipped += 1
                 continue
 
-            try:
-                draft = brain.draft_reply(
-                    comment,
-                    author=author,
-                    context=(
-                        "Ini ialah balasan pengguna kepada komen awam yang ditulis oleh akaun kami "
-                        "pada post creator lain. Post asal: " + target["post_text"][:900] +
-                        ". Komen asal kami: " + str(seen[target["post_id"]].get("suggested_reply") or "")[:500] +
-                        ". Balas secara natural, relevan dan sambung perbualan. Jangan promosi, "
-                        "jangan dakwa pengalaman sendiri dan skip jika konteks tidak jelas."
-                    ),
-                ).strip()
-            except GeminiError as exc:
-                failed += 1
-                print(f"[WARN] Gemini gagal untuk {reply_id}: {exc}")
-                continue
+            # Reuse saved previews. Scheduled runs must not regenerate identical
+            # suggestions or consume Gemini budget for the same reply repeatedly.
+            if isinstance(existing, dict) and existing.get("status") == "preview_ready" and existing.get("suggested_reply"):
+                if not LIVE_ENABLED:
+                    skipped += 1
+                    print(f"[PENDING] Cadangan sedia ada dikekalkan untuk reply {reply_id}; tiada Gemini call baharu.")
+                    continue
+                draft = str(existing["suggested_reply"]).strip()
+            else:
+                try:
+                    draft = brain.draft_reply(
+                        comment,
+                        author=author,
+                        context=(
+                            "Ini ialah balasan pengguna kepada komen awam yang ditulis oleh akaun kami "
+                            "pada post creator lain. Post asal: " + target["post_text"][:900] +
+                            ". Komen asal kami: " + str(seen[target["post_id"]].get("suggested_reply") or "")[:500] +
+                            ". Balas secara natural, relevan dan sambung perbualan. Jangan promosi, "
+                            "jangan dakwa pengalaman sendiri dan skip jika konteks tidak jelas."
+                        ),
+                    ).strip()
+                except GeminiError as exc:
+                    failed += 1
+                    print(f"[WARN] Gemini gagal untuk {reply_id}: {exc}")
+                    continue
 
             record = {
                 "reply_id": reply_id,
@@ -178,6 +200,12 @@ def run_conversation_replies(api=None, brain=None):
             print(json.dumps(record, ensure_ascii=False))
 
     state["handled"] = sorted(handled)[-5000:]
+    if len(suggestions) > 5000:
+        suggestions = dict(list(suggestions.items())[-5000:])
+    state["pending_preview_count"] = sum(
+        1 for value in suggestions.values()
+        if isinstance(value, dict) and value.get("status") == "preview_ready"
+    )
     state["daily_sent"] = sent_today
     _save(STATE_FILE, state)
     _save(SUGGESTION_FILE, suggestions)
