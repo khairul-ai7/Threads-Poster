@@ -464,7 +464,7 @@ def run_engagement():
         final_status = f"LIVE — {sent} komen berjaya diterbitkan"
     elif search_access_status == "own_posts_only":
         final_status = (
-            "TERHALANG OLEH AKSES META — carian hanya memulangkan post sendiri; "
+            "TERHALANG OLEH AKSES META — Meta hanya pulangkan post sendiri; "
             "komen awam tidak boleh berjalan tanpa Advanced Access threads_keyword_search"
         )
     elif search_access_status == "no_external_results" and not candidates:
