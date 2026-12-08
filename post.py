@@ -62,6 +62,27 @@ def safe_int(value):
 
 TARGET_CURRENT_AFFAIRS = safe_int(os.getenv("TARGET_CURRENT_AFFAIRS", "5"))
 
+LIFE_TOPICS = [
+    "Bila dah dewasa, tanggungjawab makin banyak tapi masa untuk diri sendiri makin kurang",
+    "Kawan lama, circle makin kecil dan hubungan yang berubah bila masing-masing sibuk",
+    "Kerja, penat balik kerja dan cara jaga masa untuk diri sendiri",
+    "Duit gaji, komitmen bulanan dan belajar bezakan keperluan dengan kehendak",
+    "Hubungan keluarga, menghargai mak ayah dan masa bersama orang tersayang",
+    "Persahabatan yang matang, batas diri dan belajar cakap tidak",
+    "Rutin harian, rumah, tanggungjawab dan benda kecil yang selalu orang tak nampak",
+    "Keyakinan diri, banding hidup dengan orang lain dan perjalanan masing-masing",
+    "Rehat tanpa rasa bersalah dan belajar perlahan-lahan bila hidup terasa sibuk",
+    "Pengalaman umum tentang kecewa, harapan dan mula semula tanpa mendakwa pengalaman sendiri",
+    "Jiran, komuniti, adab dan perkara kecil yang buat hidup berjiran lebih mudah",
+    "Perubahan hidup selepas umur meningkat dan cara fikir yang makin matang",
+]
+
+
+def choose_life_topic(state):
+    used = {normalize(item) for item in state.get("used_topics", [])}
+    available = [topic for topic in LIFE_TOPICS if normalize(topic) not in used]
+    return random.choice(available or LIFE_TOPICS)
+
 
 def save_json(path, data):
     path = Path(path)
@@ -113,11 +134,13 @@ def load_state():
                 "affiliate": 0,
                 "community": 0,
                 "current_affairs": 0,
+                "life": 0,
             },
             "preview": {
                 "affiliate": 0,
                 "community": 0,
                 "current_affairs": 0,
+                "life": 0,
             },
             "used_products": {
                 "affiliate": [],
@@ -141,6 +164,7 @@ def load_state():
         state[group]["current_affairs"] = safe_int(
             state[group].get("current_affairs")
         )
+        state[group]["life"] = safe_int(state[group].get("life"))
 
     if not isinstance(state.get("used_products"), dict):
         state["used_products"] = {}
@@ -446,12 +470,14 @@ def validate_caption(caption, recent, limit):
     return None
 
 
-def make_topic(mode, product, current_issue=None):
+def make_topic(mode, product, current_issue=None, life_topic=None):
     if mode == "affiliate":
         return product["name"]
 
     if isinstance(current_issue, dict) and current_issue.get("title"):
         return "Isu semasa Malaysia: " + str(current_issue["title"])[:300]
+    if life_topic:
+        return "Life / Cerita Kehidupan: " + str(life_topic)[:300]
 
     # Community topics may also come from recent analysis of external public posts.
     learned_topics = []
@@ -629,9 +655,9 @@ def build_context(mode, recent):
     return json.dumps(context, ensure_ascii=False)
 
 
-def generate_caption(brain, mode, product, recent, current_issue=None):
+def generate_caption(brain, mode, product, recent, current_issue=None, life_topic=None):
     """Generate every caption with Gemini; never replace an AI failure with canned text."""
-    topic = make_topic(mode, product, current_issue=current_issue)
+    topic = make_topic(mode, product, current_issue=current_issue, life_topic=life_topic)
     context = build_context(mode, recent)
     if current_issue:
         context += (
@@ -662,6 +688,7 @@ def generate_caption(brain, mode, product, recent, current_issue=None):
         ),
         affiliate_product=product_data,
         current_issue=current_issue,
+        life_topic=life_topic,
     ).strip()
     caption = brain.clean_text(draft)
 
@@ -739,6 +766,8 @@ def record_published(state, mode, product, post_id, caption, topic, current_issu
             "posted_at": now_local().isoformat(timespec="seconds"),
         })
         state["current_affairs_history"] = history[-300:]
+    elif mode == "community" and str(topic).startswith("Life / Cerita Kehidupan:"):
+        state["published"]["life"] = safe_int(state["published"].get("life")) + 1
     published_at = now_local().isoformat(timespec="seconds")
     state["last_published_at"] = published_at
 
@@ -879,6 +908,7 @@ def main():
         print("ID produk:", product["id"])
 
     current_issue = None
+    life_topic = None
     if (
         mode == "community"
         and TARGET_CURRENT_AFFAIRS > 0
@@ -897,7 +927,11 @@ def main():
                 "| Diterbitkan:", current_issue["published_at"],
             )
         else:
-            print("[CURRENT-AFFAIRS] Tiada berita Malaysia yang cukup baharu dan sesuai; guna topik komuniti biasa.")
+            print("[CURRENT-AFFAIRS] Tiada berita Malaysia yang cukup baharu dan sesuai; tukar kepada Life.")
+
+    if mode == "community" and current_issue is None:
+        life_topic = choose_life_topic(state)
+        print("[LIFE] Topik dipilih:", life_topic)
 
     print("Jenis post:", mode.upper())
 
@@ -907,6 +941,7 @@ def main():
         product,
         recent,
         current_issue=current_issue,
+        life_topic=life_topic,
     )
 
     topic_tag, _hashtags = select_topic_and_hashtags(
@@ -941,6 +976,8 @@ def main():
             state["preview"]["current_affairs"] = safe_int(
                 state["preview"].get("current_affairs")
             ) + 1
+        elif life_topic:
+            state["preview"]["life"] = safe_int(state["preview"].get("life")) + 1
         save_json(STATE_FILE, state)
         print("\nDRY-RUN BERJAYA: caption disediakan, tiada post dihantar.")
     print(
