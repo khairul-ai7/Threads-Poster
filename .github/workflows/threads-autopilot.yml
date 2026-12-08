@@ -153,6 +153,7 @@ jobs:
             post_state.json \
             memory.json \
             analytics_history.json \
+            learning_state.json \
             gemini_budget.json \
             dashboard/config.js; do
 
@@ -162,7 +163,16 @@ jobs:
           done
 
           if ! git diff --cached --quiet; then
+            echo "Status sebelum commit state:"
+            git status --short
             git commit -m "Save Threads AI state [skip ci]"
+
+            # Catch tracked output omitted from the explicit state-file allowlist.
+            if ! git diff --quiet || ! git diff --cached --quiet; then
+              echo "::error::Masih ada perubahan tracked yang belum disimpan selepas commit state:"
+              git status --short
+              exit 1
+            fi
 
             # Another workflow or a manual merge may update main while this
             # runner is working. Rebase our state commit onto the latest main
@@ -173,7 +183,7 @@ jobs:
               git fetch origin main
 
               if ! git rebase origin/main; then
-                echo "::error::Rebase state gagal kerana konflik. Tiada perubahan remote ditindih."
+                echo "::error::Rebase state gagal. Semak status dan konflik Git di atas; tiada perubahan remote ditindih."
                 git rebase --abort || true
                 exit 1
               fi
