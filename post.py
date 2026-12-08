@@ -135,23 +135,53 @@ def load_state():
     return state
 
 
-def choose_mode(state):
-    """Choose the most under-filled publishing category using target progress."""
+def has_public_creator_learning(path="learning_state.json"):
+    """Return True only when usable learning from external public Threads exists."""
+    try:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return False
+
+    sessions = data.get("sessions", []) if isinstance(data, dict) else []
+    if not isinstance(sessions, list):
+        return False
+
+    for session in reversed(sessions):
+        if not isinstance(session, dict):
+            continue
+        if session.get("source") != "public_threads":
+            continue
+        if safe_int(session.get("posts_analyzed")) <= 0:
+            continue
+        if any(
+            isinstance(session.get(key), list) and session.get(key)
+            for key in ("themes", "hook_patterns", "formats", "lessons")
+        ):
+            return True
+    return False
+
+
+def choose_mode(state, unavailable_categories=None):
+    """Choose the most under-filled available category using target progress."""
     targets = {
         "affiliate": TARGET_AFFILIATE,
         "community": TARGET_COMMUNITY,
         "organic": TARGET_ORGANIC,
     }
+    unavailable = {
+        str(value).strip().lower()
+        for value in (unavailable_categories or ())
+    }
     counts = state["published"]
     pending = [
         (category, counts.get(category, 0) / target)
         for category, target in targets.items()
-        if target > 0 and counts.get(category, 0) < target
+        if category not in unavailable
+        and target > 0
+        and counts.get(category, 0) < target
     ]
     if not pending:
         return None
-    # main() and the publishing helpers consume a category string, not
-    # the (category, progress_ratio) pair used internally for ranking.
     selected = min(
         pending,
         key=lambda item: (item[1], list(targets).index(item[0])),
@@ -715,15 +745,36 @@ def main():
         json.dumps(state["published"], ensure_ascii=False),
     )
 
-    mode = choose_mode(state)
+    unavailable_categories = set()
+    organic_remaining = (
+        TARGET_ORGANIC > safe_int(state["published"].get("organic"))
+    )
+    if organic_remaining and not has_public_creator_learning():
+        unavailable_categories.add("organic")
+        print(
+            "[DEFER] Sasaran post biasa ditangguhkan: tiada sampel pembelajaran "
+            "creator luar yang sah. Sasaran affiliate dan komuniti akan diteruskan."
+        )
+
+    mode = choose_mode(
+        state,
+        unavailable_categories=unavailable_categories,
+    )
 
     if mode is None:
-        print(
-            "SASARAN SELESAI: "
-            f"{TARGET_AFFILIATE} affiliate + "
-            f"{TARGET_COMMUNITY} komuniti + "
-            f"{TARGET_ORGANIC} post biasa."
-        )
+        if unavailable_categories:
+            print(
+                "TIADA KATEGORI LAIN UNTUK DITERBITKAN. "
+                "Post biasa kekal ditangguhkan sehingga pembelajaran creator luar tersedia "
+                f"({safe_int(state['published'].get('organic'))}/{TARGET_ORGANIC})."
+            )
+        else:
+            print(
+                "SASARAN SELESAI: "
+                f"{TARGET_AFFILIATE} affiliate + "
+                f"{TARGET_COMMUNITY} komuniti + "
+                f"{TARGET_ORGANIC} post biasa."
+            )
         return
 
     api = ThreadsAPI()
