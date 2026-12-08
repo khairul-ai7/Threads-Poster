@@ -1,9 +1,9 @@
 {
   "date": "2026-12-08",
   "calls_by_module": {
-    "learn.py": 1
+    "learn.py": 2
   },
-  "calls_today": 1,
+  "calls_today": 2,
   "last_module": "learn.py",
   "status": "reserved"
 }
