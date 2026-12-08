@@ -20,7 +20,7 @@ jobs:
     env:
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-      MAX_GEMINI_CALLS_PER_DAY: "20"
+      MAX_GEMINI_CALLS_PER_DAY: "48"
 
     steps:
       - name: Checkout repository
@@ -52,7 +52,7 @@ jobs:
           ENABLE_OWN_REPLIES: "true"
           OWN_REPLY_PREVIEW_ONLY: "false"
           MAX_OWN_REPLIES_PER_RUN: "2"
-          MAX_GEMINI_CALLS_PER_DAY: "20"
+          MAX_GEMINI_CALLS_PER_DAY: "48"
           GEMINI_RETRIES: "3"
           GEMINI_TIMEOUT: "120"
         run: python live_runner.py reply.py
