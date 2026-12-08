@@ -73,7 +73,7 @@ def _load_adaptive_learning_context():
             )
     except (OSError, json.JSONDecodeError, TypeError):
         pass
-    return "\\n".join(sections)[:4500] or "Data pembelajaran belum mencukupi; jangan buat dakwaan prestasi."
+    return "\n".join(sections)[:4500] or "Data pembelajaran belum mencukupi; jangan buat dakwaan prestasi."
 
 
 class GeminiError(RuntimeError):
