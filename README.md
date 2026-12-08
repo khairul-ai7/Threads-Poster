@@ -32,7 +32,7 @@ Semua fungsi utama diaktifkan. Kandungan dan interaksi boleh diterbitkan secara 
 6. Mengumpul metrik post sendiri apabila permission Threads membenarkannya.
 7. Menyimpan state ke GitHub supaya data berterusan antara runner.
 
-Carian komuniti mungkin menghasilkan sifar sampel. Itu bukan bukti tiada komuniti; endpoint carian dan keyword semasa mungkin tidak memulangkan hasil yang layak.
+Carian komuniti mungkin menghasilkan sifar sampel kerana keyword tidak sepadan atau akses carian awam belum diluluskan. Untuk membaca post creator lain melalui API rasmi, aplikasi Meta perlu mendapat Advanced Access bagi permission `threads_keyword_search`; tanpa permission yang diluluskan, carian boleh terhad kepada post akaun sendiri. Selepas kelulusan, pastikan token di-authorize semula dengan permission tersebut. Kod tidak boleh menggantikan kelulusan Meta.
 
 ## Cara uji
 
@@ -44,7 +44,7 @@ Semak:
 - engagement_state.json: status komen yang dihantar atau dilangkau.
 - own_reply_state.json: balasan yang dihantar atau dilangkau.
 - learning_state.json dan affiliate_learning_state.json: sesi dan sampel pembelajaran.
-- gemini_budget.json: maksimum 20 panggilan Gemini keseluruhan sehari.
+- gemini_budget.json: had global maksimum 48 panggilan Gemini sehari, dikongsi oleh post, komen, balasan dan pembelajaran.
 - analytics_history.json: laporan prestasi.
 
 Jika kandungan yang diterbitkan tidak sesuai, hentikan workflow Autopilot melalui tab Actions atau matikan workflow tersebut sementara. Jangan kongsi token/API key dalam log atau mesej.
@@ -55,13 +55,16 @@ Simpan rahsia hanya dalam GitHub Actions Secrets:
 - THREADS_TOKEN
 - THREADS_USER_ID
 - GEMINI_API_KEY
+- SUPABASE_URL
+- SUPABASE_SERVICE_ROLE_KEY
+- SUPABASE_PUBLISHABLE_KEY
 
-Jangan masukkan token atau API key ke dalam fail kod.
+Untuk dashboard, jalankan SQL dalam `dashboard/supabase.sql` di Supabase SQL Editor. `SUPABASE_SERVICE_ROLE_KEY` hanya digunakan oleh GitHub Actions dan tidak boleh dimasukkan ke dalam dashboard/browser. Dashboard menggunakan `SUPABASE_PUBLISHABLE_KEY`, yang memang public-facing. Jangan masukkan token/API key rahsia ke dalam fail kod.
 
 ## Nota teknikal
 
 - Menggunakan Python standard library dan Threads Graph API rasmi.
-- Jadual GitHub Actions menggunakan UTC; autopilot setiap 3 jam dan learning setiap 4 jam waktu Malaysia.
+- Jadual GitHub Actions menggunakan UTC: autopilot setiap 3 jam, auto-reply setiap 15 minit, public commenter setiap 30 minit dan continuous learning setiap 30 minit. GitHub boleh melambatkan atau menggugurkan run berjadual apabila concurrency/kapasiti sibuk; 48 slot pembelajaran ialah jadual, bukan jaminan 48 analisis berjaya.
 - GitHub Actions boleh memulakan scheduled run lewat ketika beban tinggi.
 - Kedua-dua workflow berkongsi concurrency group untuk mengurangkan konflik penulisan state.
 - Learning dan Autopilot menyimpan fail state masing-masing untuk mengurangkan konflik Git.
