@@ -4,8 +4,8 @@ name: Threads AI Autopilot
 on:
   workflow_dispatch:
   schedule:
-    # Spread one post per hour; daily targets are 10 affiliate + 5 community.
-    - cron: '0 * * * *'
+    # Malaysia time: run hourly from 07:00 through 00:00 (UTC 23:00 and 00:00-16:00).
+    - cron: '0 0-16,23 * * *'
 
 permissions:
   contents: write
