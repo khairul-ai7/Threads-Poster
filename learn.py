@@ -67,6 +67,10 @@ def run_learning():
     api = ThreadsAPI()
     keywords = list(settings.keywords)[:MAX_KEYWORDS]
     collected = {}
+    own_username = settings.account_username.strip().lstrip("@").casefold()
+    search_result_count = 0
+    own_account_results = 0
+    external_authors = set()
 
     for keyword in keywords:
         try:
@@ -78,15 +82,23 @@ def run_learning():
             continue
 
         for post in results:
+            search_result_count += 1
             pid = str(post.get("id") or "").strip()
             body = str(post.get("text") or "").strip()
-            if not pid or len(body) < 30 or post.get("is_reply") is True:
+            author = str(post.get("username") or "").strip().lstrip("@")
+            author_key = author.casefold()
+            if author_key == own_username:
+                own_account_results += 1
+                continue
+            if author_key:
+                external_authors.add(author_key)
+            if not pid or not author or len(body) < 30 or post.get("is_reply") is True:
                 continue
             if pid not in collected:
                 collected[pid] = {
                     "id": pid,
                     "text": body[:1200],
-                    "author": str(post.get("username") or "")[:100],
+                    "author": author[:100],
                     "permalink": post.get("permalink"),
                     "timestamp": post.get("timestamp"),
                     "keywords": [keyword],
@@ -95,25 +107,53 @@ def run_learning():
                 collected[pid]["keywords"].append(keyword)
 
     posts = list(collected.values())[:MAX_POSTS]
-    print("Post unik untuk dianalisis:", len(posts))
-    if not posts:
-        memory.log("public_post_learning", "no_results", f"slot={slot}")
-        print("Tiada post awam diterima; tiada panggilan Gemini digunakan.")
-        return
+    print("Post luar yang unik untuk dianalisis:", len(posts))
 
-    # Exclude previously analyzed posts from the prompt.
+    # Keep the search-access diagnosis in the dashboard state.
     state = {}
     try:
         state = json.loads(STATE_FILE.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         state = {}
+    if not isinstance(state, dict):
+        state = {}
+    if search_result_count and own_account_results and not external_authors:
+        search_access_status = "own_posts_only"
+        print(
+            "[BLOCKED] API hanya memulangkan post akaun sendiri. "
+            "Perlu kebenaran Meta 'threads_keyword_search' untuk belajar daripada komuniti."
+        )
+    elif external_authors:
+        search_access_status = "public_results_available"
+    else:
+        search_access_status = "no_external_results"
+    state["search_access"] = {
+        "status": search_access_status,
+        "checked_at": now.isoformat(timespec="seconds"),
+        "results": search_result_count,
+        "own_account_results": own_account_results,
+        "external_authors": len(external_authors),
+    }
+    if not posts:
+        save_state(state)
+        memory.log(
+            "public_post_learning",
+            search_access_status,
+            f"slot={slot}; results={search_result_count}; own={own_account_results}"
+        )
+        print("Tiada post awam daripada akaun luar; tiada panggilan Gemini digunakan.")
+        return
+
+    # Exclude previously analyzed posts from the prompt.
     # Simpan sampel baharu secara lokal setiap sesi; Gemini tidak diperlukan untuk kutipan.
     pending = state.get("pending_posts", [])
     if not isinstance(pending, list):
         pending = []
     pending_by_id = {
         str(item.get("id")): item for item in pending
-        if isinstance(item, dict) and item.get("id")
+        if isinstance(item, dict)
+        and item.get("id")
+        and str(item.get("author") or "").strip().lstrip("@").casefold() not in {"", own_username}
     }
     for item in posts:
         pending_by_id.setdefault(item["id"], item)
