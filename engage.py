@@ -22,7 +22,8 @@ KEYWORDS = list(settings.keywords)
 DRY_RUN = settings.dry_run
 ENABLE_PUBLIC_COMMENTS = settings.enable_public_comments
 MAX_PER_RUN = min(settings.max_comments_per_run, 1)
-MAX_PER_DAY = 5
+MAX_PER_DAY = 5  # actual public comments published per Malaysia day
+MAX_REVIEWED_PER_DAY = 100  # unique public posts analysed / comment suggestions considered
 COOLDOWN = settings.comment_cooldown_seconds
 
 BLOCK_TERMS = (
@@ -74,6 +75,9 @@ def load_state():
 
     data.setdefault("last_comment_at", 0)
     data.setdefault("daily_public_comments", {})
+    data.setdefault("daily_candidate_reviews", {})
+    if not isinstance(data["daily_candidate_reviews"], dict):
+        data["daily_candidate_reviews"] = {}
     if not isinstance(data["daily_public_comments"], dict):
         data["daily_public_comments"] = {}
     return data
@@ -273,6 +277,18 @@ def run_engagement():
     sent_today = int(daily_counts.get("count", 0) or 0)
     remaining_today = max(0, MAX_PER_DAY - sent_today)
 
+    review_counts = state["daily_candidate_reviews"]
+    if review_counts.get("date") != today:
+        review_counts.clear()
+        review_counts["date"] = today
+        review_counts["count"] = 0
+    reviewed_today = int(review_counts.get("count", 0) or 0)
+    remaining_reviews = max(0, MAX_REVIEWED_PER_DAY - reviewed_today)
+    print(
+        f"Had analisis post awam: {remaining_reviews} baki daripada "
+        f"{MAX_REVIEWED_PER_DAY} sehari."
+    )
+
     try:
         last_comment_at = float(state.get("last_comment_at", 0) or 0)
     except (TypeError, ValueError):
@@ -293,9 +309,10 @@ def run_engagement():
             print(f"Cooldown aktif: tunggu {cooldown_remaining}s sebelum komen seterusnya.")
 
     for post in candidates[:20]:
-        if live_commenting and attempted_live >= run_limit:
+        if review_counts["count"] >= MAX_REVIEWED_PER_DAY:
             break
         post_id = str(post["id"])
+        review_counts["count"] = int(review_counts.get("count", 0) or 0) + 1
         author = str(post.get("username") or "").strip()
 
         if author.casefold() in author_seen:
@@ -366,7 +383,7 @@ def run_engagement():
 
         suggestions += 1
 
-        if live_commenting and run_limit > 0:
+        if live_commenting and run_limit > 0 and attempted_live < run_limit:
             attempted_live += 1
             try:
                 published = api.create_reply(post_id, suggestion)
@@ -424,7 +441,8 @@ def run_engagement():
     print("Cadangan komen:", suggestions)
     print("Dilangkau:", skipped)
     print("Gagal:", failed)
-    print("Komen dihantar:", sent)
+    print("Post awam dianalisis hari ini:", review_counts.get("count", 0), "/", MAX_REVIEWED_PER_DAY)
+    print("Komen dihantar:", sent, "/", MAX_PER_DAY, "had harian")
     print("Status:", "LIVE" if live_commenting else "cadangan sahaja")
     print("--------------------------------")
 
