@@ -120,7 +120,11 @@ class LiveRunnerTests(unittest.TestCase):
         learning = (root / ".github/workflows/threads-learning.yml").read_text(encoding="utf-8")
         dashboard = (root / "dashboard/index.html").read_text(encoding="utf-8")
 
-        self.assertIn("cron: '0 0-16,23 * * *'", autopilot)
+        self.assertIn("cron: '0,30 0-15,23 * * *'", autopilot)
+        self.assertIn("cron: '0 16 * * *'", autopilot)
+        self.assertIn('TARGET_ORGANIC: "10"', autopilot)
+        self.assertIn("MAX_REVIEWED_PER_DAY = 100", (root / "engage.py").read_text(encoding="utf-8"))
+        self.assertIn("TARGET_ORGANIC", (root / "post.py").read_text(encoding="utf-8"))
         self.assertIn("cron: '*/30 0-15,23 * * *'", commenter)
         self.assertIn("cron: '0 16 * * *'", commenter)
         self.assertIn("cron: '*/15 0-15,23 * * *'", auto_reply)
