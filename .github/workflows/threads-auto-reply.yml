@@ -63,6 +63,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # This worker may log to memory.json in-process, but Autopilot owns that shared file.
+          if git ls-files --error-unmatch memory.json >/dev/null 2>&1; then
+            git restore --worktree -- memory.json
+          fi
           for file in own_reply_state.json own_reply_suggestions.json gemini_budget.json; do
             if [ -f "$file" ]; then git add -f "$file"; fi
           done
