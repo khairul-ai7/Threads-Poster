@@ -12,7 +12,7 @@ Semua fungsi utama diaktifkan. Kandungan dan interaksi boleh diterbitkan secara 
 - DRY_RUN: **OFF**
 - Autopilot dijadualkan setiap 30 minit dari **7:00 pagi hingga 12:00 tengah malam waktu Malaysia** (36 slot sehari; maksimum 25 post mengikut sasaran kategori).
 - Had harian: sasaran **10 post affiliate + 5 post komuniti + 10 post biasa/organic** (25 post keseluruhan). Post organic hanya diterbitkan jika sesi pembelajaran `public_threads` daripada post creator lain tersedia; jika tiada sampel, post organic dihentikan (fail closed).
-- Komen awam: semakan sehingga 100 post unik sehari dan simpan rekod/cadangan mengikut bajet Gemini; komen sebenar kekal maksimum 1 setiap sesi dan 5 sehari. Workflow berjalan setiap 30 minit.
+- Komen awam: semakan sehingga 100 post unik sehari dan simpan rekod/cadangan mengikut bajet Gemini; komen sebenar dihadkan kepada maksimum 1 setiap sesi dan 5 sehari. 100 ialah had semakan post, bukan 100 komen yang diterbitkan. Workflow berjalan setiap 30 minit.
 - Balasan pada komen post sendiri: workflow berasingan setiap 15 minit dari 7:00 pagi hingga 12:00 tengah malam; maksimum 2 setiap sesi dan 15 sehari.
 - Modul Gemini Continuous Learning dijadualkan setiap 30 minit sepanjang 24 jam (48 kitaran sehari; tidak terikat pada waktu post/komen, tertakluk kepada had GitHub Actions dan ketersediaan data).
 - Pembelajaran umum: maksimum **6 panggilan Gemini sehari**.
@@ -21,7 +21,7 @@ Semua fungsi utama diaktifkan. Kandungan dan interaksi boleh diterbitkan secara 
 - Had global Gemini: **48 panggilan sehari** untuk semua modul (post, balasan dan pembelajaran). Had dikongsi dan dikira mengikut tarikh Malaysia.
 - Carian affiliate dilakukan dengan sela minimum 2 jam. Pembelajaran umum turut menyasarkan teknologi AI, bisnes, pemasaran digital, teknologi, content creator dan pengetahuan umum melalui sampel Threads awam yang dapat dicapai. Post akaun sendiri ditapis daripada inbox creator luar.
 
-> PENTING: Ini mod LIVE. Post, komen dan balasan yang berjaya dihantar akan kelihatan kepada pengguna Threads lain. Semak kandungan dan akaun secara berkala sepanjang ujian.
+> PENTING: Run berjadual ialah LIVE. Manual run GitHub Actions kini PREVIEW secara lalai supaya ujian tidak menghantar post, komen atau balasan tanpa sengaja. Untuk manual run yang benar-benar mahu diterbitkan, aktifkan input live yang berkaitan secara jelas. Post, komen dan balasan LIVE akan kelihatan kepada pengguna Threads lain.
 
 ## Apa yang V1 buat
 
@@ -33,7 +33,7 @@ Semua fungsi utama diaktifkan. Kandungan dan interaksi boleh diterbitkan secara 
 6. Mengumpul metrik post sendiri apabila permission Threads membenarkannya.
 7. Menyimpan state ke GitHub supaya data berterusan antara runner.
 
-Carian komuniti mungkin menghasilkan sifar sampel kerana keyword tidak sepadan atau akses carian awam belum diluluskan. Untuk membaca post creator lain melalui API rasmi, aplikasi Meta perlu mendapat Advanced Access bagi permission `threads_keyword_search`; tanpa permission yang diluluskan, carian boleh terhad kepada post akaun sendiri. Selepas kelulusan, pastikan token di-authorize semula dengan permission tersebut. Kod tidak boleh menggantikan kelulusan Meta.
+Carian komuniti mungkin menghasilkan sifar sampel kerana keyword tidak sepadan atau akses carian awam belum diluluskan. Untuk membaca post creator lain melalui API rasmi, aplikasi Meta perlu mendapat Advanced Access bagi permission `threads_keyword_search`; tanpa permission yang diluluskan, carian boleh terhad kepada post akaun sendiri. Selepas kelulusan, pastikan token di-authorize semula dengan permission tersebut. Kod tidak boleh menggantikan kelulusan Meta. Jika data creator luar belum tersedia, sasaran post organic akan ditangguhkan sementara; sasaran affiliate dan komuniti tetap diteruskan.
 
 ## Cara uji
 
