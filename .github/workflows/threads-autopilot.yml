@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: threads-main-writer
+  group: threads-autopilot
   cancel-in-progress: false
 
 jobs:
@@ -146,11 +146,9 @@ jobs:
           for file in \
             post_state.json \
             memory.json \
-            engagement_state.json \
             own_reply_state.json \
             own_reply_suggestions.json \
-            analytics_history.json \
-            learning_state.json; do
+            analytics_history.json; do
 
             if [ -f "$file" ]; then
               git add -f "$file"

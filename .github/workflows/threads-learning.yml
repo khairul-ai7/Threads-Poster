@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: threads-main-writer
+  group: threads-learning
   cancel-in-progress: false
 
 jobs:
@@ -46,12 +46,19 @@ jobs:
           import os
           from threads_api import ThreadsAPI
           profile = ThreadsAPI().get_profile()
+          expected_username = os.environ.get("THREADS_USERNAME", "qalesyanawra").strip().lstrip("@").lower()
+          expected_id = os.environ.get("THREADS_USER_ID", "").strip()
           print("Threads username:", profile.get("username"))
-          if str(profile.get("username", "")).lower() != "qalesyanawra":
+          print("Threads ID:", profile.get("id"))
+          if str(profile.get("username", "")).lower() != expected_username:
               raise SystemExit("Akaun Threads tidak sepadan.")
+          if not expected_id or str(profile.get("id", "")) != expected_id:
+              raise SystemExit("THREADS_USER_ID tidak sepadan dengan token.")
           PY
 
       - name: Learn from public Threads posts (up to six daily analyses)
+        id: public-learning
+        continue-on-error: true
         env:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
@@ -68,6 +75,8 @@ jobs:
         run: python learn.py
 
       - name: Learn from affiliate communities and creators (up to six daily analyses)
+        id: affiliate-learning
+        continue-on-error: true
         env:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
@@ -87,15 +96,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # Learning owns these state files. memory.json belongs to Autopilot;
-          # learning scripts may touch it through memory.log(), so discard that
-          # runner-local change rather than mixing ownership or blocking rebase.
+          # Learning owns only its own JSON state files; memory.json belongs to Autopilot.
           for file in learning_state.json affiliate_learning_state.json learning_budget.json; do
             if [ -f "$file" ]; then git add -f "$file"; fi
           done
-          if git ls-files --error-unmatch memory.json >/dev/null 2>&1; then
-            git restore --worktree -- memory.json
-          fi
           echo "Status sebelum simpan:"
           git status --short
           if ! git diff --cached --quiet; then
@@ -121,4 +125,14 @@ jobs:
             fi
           else
             echo "Tiada perubahan untuk disimpan."
+          fi
+      - name: Report learning step failures
+        if: always()
+        env:
+          PUBLIC_OUTCOME: ${{ steps.public-learning.outcome }}
+          AFFILIATE_OUTCOME: ${{ steps.affiliate-learning.outcome }}
+        run: |
+          if [ "$PUBLIC_OUTCOME" != "success" ] || [ "$AFFILIATE_OUTCOME" != "success" ]; then
+            echo "::error::Learning tidak selesai dengan sempurna. Semak status kedua-dua langkah dan last_search dalam fail state."
+            exit 1
           fi

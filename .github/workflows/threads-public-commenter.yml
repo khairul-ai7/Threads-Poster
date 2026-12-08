@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: threads-main-writer
+  group: threads-public-commenter
   cancel-in-progress: false
 
 jobs:
@@ -74,12 +74,12 @@ jobs:
           GEMINI_TIMEOUT: "120"
         run: python engage.py
 
-      - name: Save public engagement state and memory
+      - name: Save public engagement state
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f engagement_state.json memory.json
+          git add -f engagement_state.json
           if ! git diff --cached --quiet; then
             git commit -m "Save V1 AI public comment state [skip ci]"
             pushed=false

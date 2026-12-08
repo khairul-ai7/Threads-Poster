@@ -16,6 +16,7 @@ Angka ini ialah had sasaran, bukan jaminan. Post dan komen hanya dikira selepas 
 
 - Model lalai: `gemini-3.5-flash-lite`.
 - Gemini menjana setiap caption affiliate, post biasa dan komen.
+- Topik post biasa dipilih daripada tema pembelajaran post awam pencipta luar yang dianalisis dalam 7 hari terakhir; jika tiada data pembelajaran yang masih segar, penerbitan post biasa ditangguhkan dan bukannya menggunakan topik rawak.
 - Jika Gemini gagal, respons kosong atau draf gagal semakan, operasi itu **gagal dengan jelas**. Tiada caption template tempatan diterbitkan.
 - Kandungan awam yang dipelajari digunakan sebagai corak umum sahaja; sistem tidak menyalin ayat atau meniru identiti pencipta lain.
 - AI tidak boleh mereka pengalaman, pembelian, testimoni, harga, stok atau angka.
@@ -26,7 +27,9 @@ Angka ini ialah had sasaran, bukan jaminan. Post dan komen hanya dikira selepas 
 - `Threads AI Autopilot`: setiap jam, satu percubaan post, metrik, analytics dan balasan kepada komen pada post sendiri.
 - `Threads AI Public Commenter`: setiap 30 minit, mencari post akaun lain dan menjana komen dengan Gemini.
 - `Threads AI Learning`: setiap 4 jam, belajar daripada post awam umum dan komuniti affiliate.
-- Ketiga-tiga workflow berkongsi concurrency group untuk mengelakkan penulisan state serentak.
+- Setiap workflow menggunakan concurrency group berasingan supaya run Learning tidak dibatalkan oleh jadual Autopilot atau Public Commenter.
+- Fail state dimiliki secara berasingan: Autopilot menulis `memory.json` dan `post_state.json`; Public Commenter menulis `engagement_state.json`; Learning menulis `learning_state.json`, `affiliate_learning_state.json` dan `learning_budget.json`.
+- Pembelajaran dan engagement tidak lagi menulis serentak ke `memory.json`.
 
 ## Keperluan Meta yang penting
 
@@ -58,4 +61,4 @@ Periksa:
 - `memory.json`: sejarah post, komen, topik dan prestasi.
 - `analytics_history.json`: metrik serta laporan akaun sendiri.
 
-Status GitHub Actions `success` hanya bermaksud job tamat tanpa ralat yang tidak dikendalikan. Sahkan juga log bahawa Gemini menjana kandungan dan Threads memulangkan ID post/komen.
+Jika akses carian awam disekat, skrip kini menamatkan langkah berkaitan dengan status gagal yang jelas selepas menyimpan diagnostik. Status `success` tetap perlu disahkan dengan ID post/komen yang diterbitkan.

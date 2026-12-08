@@ -13,7 +13,6 @@ from zoneinfo import ZoneInfo
 from ai_brain import AIBrain, GeminiError
 from threads_api import ThreadsAPI, ThreadsAPIError
 from config import settings, public_commenting_allowed
-from memory import memory
 
 
 STATE_FILE = Path(settings.engagement_state_file)
@@ -76,6 +75,11 @@ def load_state():
     data.setdefault("daily_public_comments", {})
     if not isinstance(data["daily_public_comments"], dict):
         data["daily_public_comments"] = {}
+    for key in ("discovered_posts", "commented_posts", "activity"):
+        if not isinstance(data.get(key), list):
+            data[key] = []
+    if not isinstance(data.get("last_search"), dict):
+        data["last_search"] = {}
     return data
 
 
@@ -107,6 +111,22 @@ def is_external_author(author, account_username):
     return bool(author_key) and author_key != own_key
 
 
+def append_record(state, key, item, limit=3000):
+    records = state.setdefault(key, [])
+    if not isinstance(records, list):
+        records = []
+    records.append(item)
+    state[key] = records[-limit:]
+
+
+def add_activity(state, status, details=""):
+    append_record(state, "activity", {
+        "status": str(status)[:60],
+        "details": str(details)[:500],
+        "time": time.time(),
+    }, limit=300)
+
+
 def run_engagement():
     print("THREADS AI PUBLIC COMMENTER")
     print("Akaun:", settings.account_username)
@@ -128,10 +148,12 @@ def run_engagement():
     own_result_count = 0
     external_result_count = 0
     search_errors = 0
+    search_success_count = 0
 
     for keyword in KEYWORDS[:8]:
         try:
             results = api.keyword_search(keyword, limit=25, search_type="TOP")
+            search_success_count += 1
             print(f"Keyword '{keyword}': {len(results)} hasil diterima.")
         except (ThreadsAPIError, ValueError) as exc:
             search_errors += 1
@@ -162,15 +184,22 @@ def run_engagement():
     candidates = list(candidates_by_id.values())
     print("Calon post awam daripada akaun lain:", len(candidates))
 
-    if not candidates and own_result_count and not external_result_count:
+    access_blocked = (
+        not candidates
+        and own_result_count > 0
+        and external_result_count == 0
+    )
+    search_failed = search_success_count == 0 and search_errors > 0
+
+    if access_blocked:
         print(
             "[ACCESS BLOCKED] Meta hanya memulangkan post akaun sendiri. "
             "Carian post awam akaun lain memerlukan Advanced Access "
             "untuk permission threads_keyword_search dan token perlu "
             "dibenarkan semula selepas kelulusan."
         )
-    elif not candidates and not external_result_count and search_errors:
-        print("[WARN] Carian gagal atau tiada hasil; komen awam tidak dihantar.")
+    elif search_failed:
+        print("[ERROR] Semua carian Threads gagal; tiada komen dihantar.")
     elif not candidates:
         print("[INFO] Tiada post awam luar yang layak ditemui; komen tidak dihantar.")
 
@@ -266,10 +295,12 @@ def run_engagement():
 
         record["status"] = "suggestion_ready"
         record["suggested_reply"] = suggestion[:500]
-        memory.record("discovered_posts", post_id, {
+        append_record(state, "discovered_posts", {
+            "id": post_id,
             "author": author,
             "permalink": post.get("permalink"),
             "keywords": post.get("_matched_keywords", []),
+            "time": time.time(),
         })
 
         print(json.dumps({
@@ -302,11 +333,13 @@ def run_engagement():
                 authors_today.add(author_key)
                 state["last_comment_at"] = time.time()
 
-                memory.record("commented_posts", post_id, {
+                append_record(state, "commented_posts", {
+                    "id": post_id,
                     "author": author,
                     "permalink": post.get("permalink"),
                     "reply_id": published_id,
                     "status": "published",
+                    "time": time.time(),
                 })
                 print(f"[LIVE] Komen AI berjaya dihantar kepada @{author} pada post {post_id}.")
             except (ThreadsAPIError, ValueError) as exc:
@@ -318,16 +351,32 @@ def run_engagement():
         state["seen"][post_id] = record
         save_json(STATE_FILE, state)
 
-    save_json(STATE_FILE, state)
-    memory.log(
-        "public_post_discovery",
-        "external_access_missing" if not candidates and own_result_count and not external_result_count else "completed",
-        (
-            f"keywords={len(KEYWORDS)}; own_results={own_result_count}; "
-            f"external_results={external_result_count}; candidates={len(candidates)}; "
-            f"suggestions={suggestions}; sent={sent}; skipped={skipped}; failed={failed}"
-        ),
+    status = (
+        "external_access_missing" if access_blocked
+        else "search_failed" if search_failed
+        else "no_external_results" if not candidates and external_result_count == 0
+        else "completed"
     )
+    state["last_search"] = {
+        "status": status,
+        "keywords_checked": min(len(KEYWORDS), 8),
+        "successful_searches": search_success_count,
+        "search_errors": search_errors,
+        "own_results": own_result_count,
+        "external_results": external_result_count,
+        "eligible_candidates": len(candidates),
+        "suggestions": suggestions,
+        "comments_published": sent,
+        "checked_at": datetime.now(ZoneInfo("Asia/Kuala_Lumpur")).isoformat(timespec="seconds"),
+    }
+    add_activity(
+        state,
+        status,
+        f"own={own_result_count}; external={external_result_count}; "
+        f"candidates={len(candidates)}; suggestions={suggestions}; "
+        f"published={sent}; errors={search_errors}",
+    )
+    save_json(STATE_FILE, state)
 
     print("--------------------------------")
     print("PUBLIC COMMENTER SELESAI")
@@ -340,6 +389,10 @@ def run_engagement():
     print("Jumlah komen hari ini:", sent_today + sent, "/", MAX_PER_DAY)
     print("Status:", "LIVE" if live_commenting else "cadangan sahaja")
     print("--------------------------------")
+    return status
+
 
 if __name__ == "__main__":
-    run_engagement()
+    result = run_engagement()
+    if result in {"external_access_missing", "search_failed"}:
+        raise SystemExit("Public commenter tidak lengkap: " + result)

@@ -15,7 +15,6 @@ from pathlib import Path
 
 from ai_brain import AIBrain, GeminiError
 from config import settings
-from memory import memory
 from threads_api import ThreadsAPI, ThreadsAPIError
 
 MY_TZ = timezone(timedelta(hours=8))
@@ -50,30 +49,55 @@ def extract_json(text):
     text = re.sub(r"^\x60{3}(?:json)?\s*", "", text, flags=re.I)
     text = re.sub(r"\s*\x60{3}$", "", text)
     try:
-        return json.loads(text, strict=False)
+        result = json.loads(text, strict=False)
     except json.JSONDecodeError:
         match = re.search(r"\{.*\}", text, re.S)
         if not match:
             raise
-        return json.loads(match.group(0), strict=False)
-
+        result = json.loads(match.group(0), strict=False)
+    if not isinstance(result, dict):
+        raise ValueError("Gemini mesti memulangkan objek JSON.")
+    return result
 
 def is_external_post(post, account_username):
     author = str(post.get("username") or "").strip().lstrip("@").casefold()
     own_username = str(account_username or "").strip().lstrip("@").casefold()
     return bool(author) and author != own_username
 
+def append_activity(state, status, details=""):
+    activity = state.setdefault("activity", [])
+    if not isinstance(activity, list):
+        activity = []
+    activity.append({
+        "status": str(status)[:60],
+        "details": str(details)[:500],
+        "created_at": datetime.now(MY_TZ).isoformat(timespec="seconds"),
+    })
+    state["activity"] = activity[-300:]
+
+
+def load_state():
+    try:
+        data = json.loads(STATE_FILE.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        data = {}
+    return data if isinstance(data, dict) else {}
+
+
 def run_learning():
     now = datetime.now(MY_TZ)
-    slot = "08:00" if now.hour < 12 else ("14:00" if now.hour < 18 else "20:00")
+    slot = now.strftime("%H:00")
     print("THREADS BATCH LEARNING")
     print("Tarikh Malaysia:", now.date(), "| Sesi:", slot)
 
+    state = load_state()
     api = ThreadsAPI()
     keywords = list(settings.keywords)[:MAX_KEYWORDS]
     collected = {}
     own_result_count = 0
     external_result_count = 0
+    search_errors = 0
+    search_success_count = 0
 
     for keyword in keywords:
         try:
@@ -81,9 +105,11 @@ def run_learning():
             results = api.keyword_search(keyword, limit=10, search_type="TOP")
             print(f"Keyword '{keyword}': {len(results)} hasil.")
         except (ThreadsAPIError, ValueError) as exc:
+            search_errors += 1
             print(f"[WARN] Carian '{keyword}' gagal: {exc}")
             continue
 
+        search_success_count += 1
         for post in results:
             pid = str(post.get("id") or "").strip()
             body = str(post.get("text") or "").strip()
@@ -118,18 +144,36 @@ def run_learning():
                 "Advanced Access threads_keyword_search dan token yang "
                 "dibenarkan semula selepas kelulusan."
             )
+        elif search_success_count == 0 and search_errors:
+            status = "search_failed"
+            print("[ERROR] Semua carian Threads gagal; pembelajaran tidak dijalankan.")
         else:
             status = "no_external_results"
             print("Tiada post awam luar diterima; tiada panggilan Gemini digunakan.")
-        memory.log("public_post_learning", status, f"slot={slot}; own_results={own_result_count}")
-        return
+        state["last_search"] = {
+            "status": status,
+            "slot": slot,
+            "own_results": own_result_count,
+            "external_results": external_result_count,
+            "successful_searches": search_success_count,
+            "search_errors": search_errors,
+            "checked_at": now.isoformat(timespec="seconds"),
+        }
+        append_activity(state, status, f"slot={slot}; own={own_result_count}; external={external_result_count}")
+        save_state(state)
+        return status
+
+    state["last_search"] = {
+        "status": "completed",
+        "slot": slot,
+        "own_results": own_result_count,
+        "external_results": external_result_count,
+        "successful_searches": search_success_count,
+        "search_errors": search_errors,
+        "checked_at": now.isoformat(timespec="seconds"),
+    }
 
     # Exclude previously analyzed posts from the prompt.
-    state = {}
-    try:
-        state = json.loads(STATE_FILE.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        state = {}
     # Simpan sampel baharu secara lokal setiap sesi; Gemini tidak diperlukan untuk kutipan.
     pending = state.get("pending_posts", [])
     if not isinstance(pending, list):
@@ -159,11 +203,14 @@ def run_learning():
     module_calls = int(calls_by_module.get("learn.py", 0) or 0)
     if module_calls >= 6:
         print("Had pembelajaran umum dicapai: 6 analisis Gemini hari ini. Sampel disimpan.")
-        return
+        append_activity(state, "daily_budget_reached", f"slot={slot}")
+        save_state(state)
+        return "daily_budget_reached"
     if not fresh:
-        memory.log("public_post_learning", "no_new_posts", f"slot={slot}")
+        append_activity(state, "no_new_posts", f"slot={slot}")
+        save_state(state)
         print("Tiada sampel baharu; tiada panggilan Gemini.")
-        return
+        return "no_new_posts"
 
     # Reserve this module's daily allowance BEFORE the request.
     # Failed or malformed responses still consume one of its six daily calls.
@@ -211,16 +258,32 @@ POST UNTUK DIANALISIS:
             prompt, temperature=0.35, max_tokens=1000
         ))
     except (GeminiError, json.JSONDecodeError, TypeError, ValueError) as exc:
-        memory.log("public_post_learning", "gemini_failed", f"slot={slot}; {exc}")
+        append_activity(state, "gemini_failed", f"slot={slot}; {exc}")
+        save_state(state)
         print("[WARN] Analisis gagal:", exc)
-        return
+        return "gemini_failed"
 
+    topic_history = state.setdefault("topic_history", [])
+    if not isinstance(topic_history, list):
+        topic_history = []
     for theme in result.get("themes", [])[:8]:
-        memory.record_topic(str(theme), category="public_learning")
+        topic_history.append({
+            "topic": str(theme)[:200],
+            "category": "public_learning",
+            "created_at": now.isoformat(timespec="seconds"),
+        })
+    state["topic_history"] = topic_history[-1000:]
+
+    successful_hooks = state.setdefault("successful_hooks", [])
+    if not isinstance(successful_hooks, list):
+        successful_hooks = []
     for hook in result.get("hook_patterns", [])[:8]:
-        memory.record_successful_hook(
-            str(hook), score=None, category="public_pattern"
-        )
+        successful_hooks.append({
+            "hook": str(hook)[:200],
+            "category": "public_pattern",
+            "created_at": now.isoformat(timespec="seconds"),
+        })
+    state["successful_hooks"] = successful_hooks[-500:]
 
     history = state.get("sessions", [])
     history.append({
@@ -241,14 +304,14 @@ POST UNTUK DIANALISIS:
         item for item in state.get("pending_posts", [])
         if str(item.get("id")) not in learned_ids
     ][-500:]
+    append_activity(state, "completed", f"slot={slot}; analyzed={len(fresh)}; gemini_calls=1")
     save_state(state)
-    memory.log(
-        "public_post_learning", "completed",
-        f"slot={slot}; analyzed={len(fresh)}; gemini_calls=1"
-    )
     print(json.dumps(history[-1], ensure_ascii=False, indent=2))
     print("Gemini digunakan hari ini untuk pembelajaran umum:", module_calls + 1, "/ 6")
+    return "completed"
 
 
 if __name__ == "__main__":
-    run_learning()
+    result = run_learning()
+    if result in {"external_access_missing", "search_failed", "gemini_failed"}:
+        raise SystemExit("Learning tidak lengkap: " + result)

@@ -277,7 +277,7 @@ Pulangkan teks post sahaja.
         author="",
         context=""
     ):
-        """Draft a relevant reply. Never publishes it."""
+        """Generate a safe reply draft; the calling workflow decides whether to publish it."""
         post_text = str(post_text or "").strip()
 
         if len(post_text) < 5:
@@ -289,8 +289,10 @@ Pulangkan teks post sahaja.
 Anda ialah {EMPLOYEE_NAME}, pekerja AI yang mengurus komuniti Threads Malaysia.
 
 TUGAS:
-Cadangkan satu balasan yang relevan terhadap teks di bawah.
-Ini hanya cadangan untuk semakan manusia.
+Tulis satu balasan yang relevan terhadap teks di bawah.
+Balasan ini mungkin diterbitkan secara automatik oleh aplikasi hanya selepas
+semua penapis keselamatan dan had penerbitan diluluskan. Jangan mendakwa
+draf ini telah disemak atau diluluskan oleh manusia.
 
 PENULIS:
 @{str(author)[:100]}
@@ -321,7 +323,7 @@ PERATURAN:
 - Maksimum 2 ayat dan 300 aksara.
 - Jangan sertakan label, tanda petikan atau penjelasan AI.
 
-Pulangkan cadangan balasan sahaja atau SKIP.
+Pulangkan teks balasan yang sesuai untuk penerbitan automatik atau SKIP.
 """
 
         result = self.clean_text(

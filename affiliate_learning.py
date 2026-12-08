@@ -7,7 +7,6 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 from ai_brain import AIBrain, GeminiError
-from memory import memory
 from threads_api import ThreadsAPI, ThreadsAPIError
 
 TZ = timezone(timedelta(hours=8))
@@ -88,7 +87,11 @@ def run():
     state = load_state()
     analyzed = set(str(x) for x in state.get("analyzed_ids", []))
     found = {}
-    own_username = os.environ.get("THREADS_USERNAME", "qalesyanawra").strip().lstrip("@").lower()
+    own_username = os.environ.get("THREADS_USERNAME", "qalesyanawra").strip().lstrip("@").casefold()
+    own_result_count = 0
+    external_result_count = 0
+    search_errors = 0
+    search_success_count = 0
 
     # Carian affiliate dibuat setiap 2 jam untuk ujian intensif.
     search_due = True
@@ -109,19 +112,23 @@ def run():
             results = api.keyword_search(term, limit=8, search_type="TOP")
             print(f"Carian '{term}': {len(results)} hasil.")
         except (ThreadsAPIError, ValueError) as exc:
+            search_errors += 1
             print(f"[WARN] Carian '{term}' gagal: {exc}")
             continue
 
+        search_success_count += 1
         for post in results:
             pid = str(post.get("id") or "").strip()
             body = str(post.get("text") or "").strip()
             author = str(post.get("username") or "").strip()
-            if not pid or len(body) < 35 or not author or post.get("is_reply") is True:
-                continue
-            # Affiliate discovery must learn from other public creators,
-            # not count this account's own affiliate posts as community finds.
-            if author.lstrip("@").lower() == own_username:
+            # Affiliate discovery must learn only from other public creators.
+            if author and author.lstrip("@").casefold() == own_username:
+                own_result_count += 1
                 print(f"[SKIP] Post sendiri @{author}; bukan sampel komuniti.")
+                continue
+            if author:
+                external_result_count += 1
+            if not pid or len(body) < 35 or not author or post.get("is_reply") is True:
                 continue
             if pid not in found:
                 found[pid] = {
@@ -134,6 +141,28 @@ def run():
 
     if search_due:
         state["last_search_at"] = now.isoformat(timespec="seconds")
+
+    access_blocked = bool(
+        search_due and not found
+        and own_result_count > 0 and external_result_count == 0
+    )
+    search_failed = bool(
+        search_due and search_success_count == 0 and search_errors > 0
+    )
+    search_status = (
+        "external_access_missing" if access_blocked
+        else "search_failed" if search_failed
+        else "completed" if external_result_count
+        else "no_external_results"
+    )
+    state["last_search"] = {
+        "status": search_status,
+        "own_results": own_result_count,
+        "external_results": external_result_count,
+        "successful_searches": search_success_count,
+        "search_errors": search_errors,
+        "checked_at": now.isoformat(timespec="seconds"),
+    }
 
     pending = state.get("pending_posts", [])
     if not isinstance(pending, list):
@@ -166,11 +195,27 @@ def run():
     module_calls = int(calls_by_module.get("affiliate_learning.py", 0) or 0)
     if module_calls >= 6:
         print("Had pembelajaran affiliate dicapai: 6 analisis Gemini hari ini. Sampel disimpan.")
-        return
+        save_state(state)
+        if access_blocked:
+            return "external_access_missing"
+        if search_failed:
+            return "search_failed"
+        return "daily_budget_reached"
     if not fresh:
-        memory.log("affiliate_community_learning", "no_new_posts", f"results={len(found)}")
+        state.setdefault("activity", []).append({
+            "status": search_status if (access_blocked or search_failed) else "no_new_posts",
+            "details": f"results={len(found)}; own={own_result_count}; external={external_result_count}",
+            "created_at": now.isoformat(timespec="seconds"),
+        })
+        state["activity"] = state["activity"][-300:]
+        save_state(state)
         print("Tiada post baharu untuk dianalisis.")
-        return
+        if access_blocked:
+            print("[ACCESS BLOCKED] Permission threads_keyword_search memerlukan Advanced Access dan token reauthorization.")
+            return "external_access_missing"
+        if search_failed:
+            return "search_failed"
+        return "no_new_posts"
 
     # Reserve this module's daily allowance BEFORE the request.
     # Failed or malformed responses still consume one of its six daily calls.
@@ -213,18 +258,39 @@ POST:
     try:
         result = parse_json(AIBrain().generate(prompt, temperature=0.25, max_tokens=1400))
     except (GeminiError, json.JSONDecodeError, TypeError, ValueError) as exc:
-        memory.log("affiliate_community_learning", "analysis_failed", str(exc)[:400])
+        state.setdefault("activity", []).append({
+            "status": "gemini_failed",
+            "details": str(exc)[:400],
+            "created_at": now.isoformat(timespec="seconds"),
+        })
+        state["activity"] = state["activity"][-300:]
+        save_state(state)
         print("[WARN] Analisis gagal:", exc)
-        return
+        return "gemini_failed"
 
     learned = {key: items(result.get(key)) for key in (
         "topics", "hook_formulas", "content_methods", "affiliate_lessons",
         "metrics_to_understand", "pitfalls", "open_questions"
     )}
-    for topic in learned["topics"]:
-        memory.record_topic(topic, category="affiliate_learning")
-    for hook in learned["hook_formulas"]:
-        memory.record_successful_hook(hook, score=None, category="affiliate_learning")
+    topic_history = state.setdefault("topic_history", [])
+    if not isinstance(topic_history, list):
+        topic_history = []
+    topic_history.extend({
+        "topic": topic,
+        "category": "affiliate_learning",
+        "created_at": now.isoformat(timespec="seconds"),
+    } for topic in learned["topics"])
+    state["topic_history"] = topic_history[-1000:]
+
+    successful_hooks = state.setdefault("successful_hooks", [])
+    if not isinstance(successful_hooks, list):
+        successful_hooks = []
+    successful_hooks.extend({
+        "hook": hook,
+        "category": "affiliate_learning",
+        "created_at": now.isoformat(timespec="seconds"),
+    } for hook in learned["hook_formulas"])
+    state["successful_hooks"] = successful_hooks[-500:]
 
     session = {
         "date": now.date().isoformat(),
@@ -247,12 +313,24 @@ POST:
         item for item in state.get("pending_posts", [])
         if str(item.get("id")) not in learned_ids
     ][-500:]
+    state.setdefault("activity", []).append({
+        "status": "completed",
+        "details": f"analyzed={len(fresh)}; gemini_calls=1",
+        "created_at": now.isoformat(timespec="seconds"),
+    })
+    state["activity"] = state["activity"][-300:]
     save_state(state)
-    memory.log("affiliate_community_learning", "completed",
-               f"analyzed={len(fresh)}; gemini_calls=1")
     print(json.dumps(session, ensure_ascii=False, indent=2))
     print("Analisis affiliate Gemini hari ini:", module_calls + 1, "/ 6; tiada komen, follow atau post dihantar.")
+    if access_blocked:
+        print("[ACCESS BLOCKED] Tiada data baharu dari pencipta luar; semak Advanced Access threads_keyword_search.")
+        return "external_access_missing"
+    if search_failed:
+        return "search_failed"
+    return "completed"
 
 
 if __name__ == "__main__":
-    run()
+    result = run()
+    if result in {"external_access_missing", "search_failed", "gemini_failed"}:
+        raise SystemExit("Affiliate learning tidak lengkap: " + result)

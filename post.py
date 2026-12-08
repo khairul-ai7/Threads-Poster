@@ -32,21 +32,6 @@ TARGET_COMMUNITY = settings.target_community
 AFFILIATE_CTA = "Dapatkan Disini:"
 AFFILIATE_DISCLOSURE = ""
 
-COMMUNITY_TOPICS = [
-    "Tip semak variasi produk sebelum checkout",
-    "Bajet membeli-belah keluarga",
-    "Kebiasaan membeli-belah online",
-    "Tip menyusun barangan rumah",
-    "Pilihan praktikal untuk kegunaan harian",
-    "Perkara yang patut disemak sebelum membeli",
-    "Cara membandingkan kos penghantaran",
-    "Tip mengelakkan pembelian impulsif",
-    "Barang rumah yang memudahkan rutin harian",
-    "Cara memilih barang mengikut keperluan",
-    "Pengalaman umum membeli-belah online",
-    "Perkara kecil yang boleh menjimatkan masa",
-]
-
 STRATEGIES = [
     "Pemerhatian santai yang relatable",
     "Tip ringkas yang boleh terus digunakan",
@@ -152,6 +137,9 @@ def load_state():
             state["used_products"].get(category), list
         ):
             state["used_products"][category] = []
+
+    if not isinstance(state.get("used_topics"), list):
+        state["used_topics"] = []
 
     if not isinstance(state.get("published_ids"), list):
         state["published_ids"] = []
@@ -447,23 +435,54 @@ def make_topic(mode, product):
     if mode == "affiliate":
         return product["name"]
 
-    recent_topics = memory.recent_topics(
-        limit=50,
-        category="community",
-    )
+    # Community topics must come from recent analysis of external public posts.
+    learned_topics = []
+    for filename, field in (
+        ("learning_state.json", "themes"),
+        ("affiliate_learning_state.json", "topics"),
+    ):
+        try:
+            data = json.loads(Path(filename).read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            data = {}
+        sessions = data.get("sessions", []) if isinstance(data, dict) else []
+        for session in reversed(sessions if isinstance(sessions, list) else []):
+            if not isinstance(session, dict):
+                continue
+            stamp = str(session.get("created_at") or session.get("date") or "")
+            try:
+                learned_at = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+                if learned_at.tzinfo is None:
+                    learned_at = learned_at.replace(tzinfo=MY_TZ)
+                if now_local() - learned_at.astimezone(MY_TZ) > timedelta(days=7):
+                    continue
+            except ValueError:
+                continue
+            values = session.get(field, [])
+            if isinstance(values, list):
+                learned_topics.extend(
+                    str(value).strip()
+                    for value in values
+                    if str(value).strip()
+                )
+            if learned_topics:
+                break
 
-    used = {
-        normalize(item)
-        for item in recent_topics
-    }
+    unique_topics = list(dict.fromkeys(learned_topics))
+    if not unique_topics:
+        raise RuntimeError(
+            "Tiada tema pembelajaran awam daripada pencipta luar dalam 7 hari terakhir. "
+            "Post komuniti ditangguhkan sehingga Learning berjaya mengumpul sampel."
+        )
 
+    state = load_state()
+    used = {normalize(item) for item in state.get("used_topics", [])}
     available = [
-        topic for topic in COMMUNITY_TOPICS
+        topic for topic in unique_topics
         if normalize(topic) not in used
     ]
-
     if not available:
-        available = COMMUNITY_TOPICS[:]
+        available = unique_topics
 
     return random.choice(available)
 
@@ -508,7 +527,35 @@ def build_context(mode, recent):
     except (OSError, json.JSONDecodeError):
         learned = {}
     sessions = learned.get("sessions", []) if isinstance(learned, dict) else []
-    latest_learning = sessions[-1] if sessions and isinstance(sessions[-1], dict) else {}
+    public_sessions = [
+        item for item in sessions
+        if isinstance(item, dict)
+        and int(item.get("posts_analyzed", 0) or 0) > 0
+    ]
+    latest_learning = public_sessions[-1] if public_sessions else {}
+    own_sessions = [
+        item for item in sessions
+        if isinstance(item, dict)
+        and item.get("source") == "own_threads_insights"
+    ]
+    latest_own_learning = own_sessions[-1] if own_sessions else {}
+
+    affiliate_learning = {}
+    try:
+        affiliate_learning = json.loads(
+            Path("affiliate_learning_state.json").read_text(encoding="utf-8")
+        )
+    except (OSError, json.JSONDecodeError):
+        affiliate_learning = {}
+    affiliate_sessions = (
+        affiliate_learning.get("sessions", [])
+        if isinstance(affiliate_learning, dict) else []
+    )
+    latest_affiliate_learning = (
+        affiliate_sessions[-1]
+        if affiliate_sessions and isinstance(affiliate_sessions[-1], dict)
+        else {}
+    )
 
     previous_hooks = [
         get_hook(item)
@@ -521,11 +568,19 @@ def build_context(mode, recent):
         "writing_strategy": random.choice(STRATEGIES),
         "previous_hooks_to_avoid": previous_hooks,
         "successful_hooks_from_own_memory": successful_hooks[:10],
-        "own_learning_patterns": latest_learning.get("hook_patterns", [])[:8],
-        "own_learning_lessons": latest_learning.get("lessons", [])[:8],
-        "own_learning_formats": latest_learning.get("formats", [])[:8],
-        "own_learning_themes": latest_learning.get("themes", [])[:8],
-        "own_learning_posting_windows": latest_learning.get("posting_windows", [])[:5],
+        "public_learning_patterns": latest_learning.get("hook_patterns", [])[:8],
+        "public_learning_lessons": latest_learning.get("lessons", [])[:8],
+        "public_learning_formats": latest_learning.get("formats", [])[:8],
+        "public_learning_themes": latest_learning.get("themes", [])[:8],
+        "own_learning_patterns": latest_own_learning.get("hook_patterns", [])[:8],
+        "own_learning_lessons": latest_own_learning.get("lessons", [])[:8],
+        "own_learning_formats": latest_own_learning.get("formats", [])[:8],
+        "own_learning_posting_windows": latest_own_learning.get("posting_windows", [])[:5],
+        "affiliate_learning_topics": latest_affiliate_learning.get("topics", [])[:8],
+        "affiliate_learning_hook_formulas": latest_affiliate_learning.get("hook_formulas", [])[:8],
+        "affiliate_content_methods": latest_affiliate_learning.get("content_methods", [])[:8],
+        "affiliate_learning_lessons": latest_affiliate_learning.get("affiliate_lessons", [])[:8],
+        "affiliate_metrics_to_understand": latest_affiliate_learning.get("metrics_to_understand", [])[:8],
         "best_performing_own_posts": top_posts,
         "time_in_malaysia": now_local().strftime(
             "%A, %d %B %Y, %I:%M %p"
@@ -545,7 +600,8 @@ def build_context(mode, recent):
             "Jangan masukkan URL.",
             "Jangan gunakan gaya bahasa buku.",
             "Utamakan topik dan format yang menunjukkan interaksi baik dalam data post sendiri.",
-            "Gunakan corak pembelajaran awam sebagai inspirasi sahaja; hasilkan ayat dan idea sendiri.",
+            "Gunakan corak pembelajaran awam dan affiliate sebagai inspirasi sahaja; hasilkan ayat dan idea sendiri.",
+            "Gunakan dapatan affiliate sebagai idea ujian kandungan, bukan bukti jualan, komisen atau keberkesanan.",
             "Jangan salin hook atau caption post lama; cipta variasi baru.",
             "Gunakan waktu prestasi hanya sebagai petunjuk analitik; jangan dakwa waktu terbaik jika sampel tidak mencukupi.",
             "Jangan buat dakwaan yang tiada dalam maklumat produk.",
@@ -644,6 +700,11 @@ def record_published(state, mode, product, post_id, caption, topic):
             used.append(product["link"])
 
         state["used_products"]["affiliate"] = used[-200:]
+
+    if mode == "community":
+        used_topics = state.setdefault("used_topics", [])
+        used_topics.append(str(topic)[:200])
+        state["used_topics"] = used_topics[-100:]
 
     if post_id not in state["published_ids"]:
         state["published_ids"].append(post_id)
