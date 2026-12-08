@@ -150,10 +150,13 @@ def choose_mode(state):
     ]
     if not pending:
         return None
-    return min(
+    # main() and the publishing helpers consume a category string, not
+    # the (category, progress_ratio) pair used internally for ranking.
+    selected = min(
         pending,
         key=lambda item: (item[1], list(targets).index(item[0])),
     )
+    return selected[0]
 
 
 def normalize(value):
