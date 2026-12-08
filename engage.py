@@ -225,8 +225,9 @@ def run_engagement():
     if search_result_count and own_account_results and not external_authors:
         search_access_status = "own_posts_only"
         print(
-            "[BLOCKED] Carian keyword hanya memulangkan post akaun sendiri. "
-            "Akses Meta 'threads_keyword_search' diperlukan untuk post awam."
+            "[DIAGNOSTIC] API berjaya dipanggil tetapi hanya memulangkan post akaun sendiri. "
+            "Jika Advanced Access sudah diluluskan, semak token yang digunakan (scope/reauthorization); "
+            "kod tidak boleh mengesahkan status kelulusan daripada hasil carian sahaja."
         )
     elif external_authors:
         search_access_status = "public_results_available"
