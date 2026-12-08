@@ -355,24 +355,55 @@
       ],
       "qualified_posts": 4,
       "measured_posts": 35
+    },
+    {
+      "date": "2026-12-08",
+      "slot": "14:00",
+      "posts_analyzed": 2,
+      "themes": [
+        "Gaya hidup dan hidrasi",
+        "Produktiviti di tempat kerja",
+        "Rutin harian",
+        "Cadangan produk praktikal"
+      ],
+      "hook_patterns": [
+        "Pernyataan manfaat produk secara langsung pada awal ayat",
+        "Soalan pilihan gaya hidup atau tabiat kerja kepada pembaca"
+      ],
+      "formats": [
+        "Post promosi produk berserta pautan afiliasi dan tanda pagar",
+        "Post berbentuk soalan interaktif untuk mencetuskan perbualan"
+      ],
+      "lessons": [
+        "Nyatakan kapasiti atau spesifikasi praktikal sesuatu produk dengan jelas untuk menarik minat pembeli",
+        "Gunakan soalan 'ini atau itu' yang dekat dengan situasi harian pembaca untuk meningkatkan interaksi",
+        "Sertakan tanda pagar yang relevan bagi memudahkan capaian topik"
+      ],
+      "avoid": [
+        "Ayat promosi yang terlalu meleret tanpa menyatakan fungsi asas produk",
+        "Soalan yang terlalu abstrak dan sukar diasses oleh pembaca"
+      ],
+      "created_at": "2026-12-08T12:58:48+08:00"
     }
   ],
   "analyzed_ids": [
-    "18114979081587379",
-    "18018266603764410",
-    "17987287301897967",
-    "18033485951857358",
-    "18379752301214814",
-    "18028647266937913",
-    "17911899363270183",
-    "17926035306452109",
-    "17954382231335736",
-    "17999987364113937",
-    "17959655460277885",
-    "18122770790327825",
     "17886205872631116",
+    "18028647266937913",
     "18114595838227949",
-    "18160310440460423"
+    "17999987364113937",
+    "17926035306452109",
+    "17911899363270183",
+    "17987287301897967",
+    "17954382231335736",
+    "18379752301214814",
+    "18648640441044608",
+    "17959655460277885",
+    "18160310440460423",
+    "18191592727412814",
+    "18018266603764410",
+    "18114979081587379",
+    "18033485951857358",
+    "18122770790327825"
   ],
   "pending_posts": [
     {
@@ -475,6 +506,16 @@
       "timestamp": "2026-12-07T19:06:42+0000",
       "keywords": [
         "Malaysia"
+      ]
+    },
+    {
+      "id": "17926035306452109",
+      "text": "Korang jenis yang kalau siapkan kerja terus tutup laptop atau suka scroll phone dulu lepaskan penat?\n\n#SembangSantai #RutinHarian",
+      "author": "qalesyanawra",
+      "permalink": "https://www.threads.com/@qalesyanawra/post/DgqcN-UoyZZ",
+      "timestamp": "2026-12-07T21:54:08+0000",
+      "keywords": [
+        "kerja"
       ]
     }
   ]
