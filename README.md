@@ -10,7 +10,7 @@ Semua fungsi utama diaktifkan. Kandungan dan interaksi boleh diterbitkan secara 
 - Auto-comment pada post awam: **ON**
 - Auto-reply pada komen di post sendiri: **ON**
 - DRY_RUN: **OFF**
-- Autopilot dijadualkan setiap 1 jam (24 slot sehari; GitHub boleh melambatkan scheduled run).
+- Autopilot dijadualkan setiap 1 jam dari **7:00 pagi hingga 12:00 tengah malam waktu Malaysia** (18 slot sehari; cron UTC: 23:00 dan 00:00–16:00).
 - Had harian: sasaran **10 post affiliate + 5 post komuniti** (15 post keseluruhan).
 - Komen awam: maksimum 1 setiap sesi, 5 sehari.
 - Balasan pada komen post sendiri: maksimum 2 setiap sesi.
