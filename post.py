@@ -521,13 +521,35 @@ def build_context(mode, recent):
     except (OSError, json.JSONDecodeError):
         learned = {}
     sessions = learned.get("sessions", []) if isinstance(learned, dict) else []
+    def usable_learning_session(item):
+        if not isinstance(item, dict):
+            return False
+        source = item.get("source")
+        if source == "public_threads":
+            sample_count = safe_int(item.get("posts_analyzed"))
+        elif source == "own_threads_insights":
+            sample_count = max(
+                safe_int(item.get("measured_posts")),
+                safe_int(item.get("qualified_posts")),
+            )
+        else:
+            return False
+        return sample_count > 0 and any(
+            isinstance(item.get(key), list) and item.get(key)
+            for key in ("themes", "hook_patterns", "formats", "lessons")
+        )
+
     public_sessions = [
         item for item in sessions
-        if isinstance(item, dict) and item.get("source") == "public_threads"
+        if isinstance(item, dict)
+        and item.get("source") == "public_threads"
+        and usable_learning_session(item)
     ]
     own_sessions = [
         item for item in sessions
-        if isinstance(item, dict) and item.get("source") == "own_threads_insights"
+        if isinstance(item, dict)
+        and item.get("source") == "own_threads_insights"
+        and usable_learning_session(item)
     ]
     # Prefer public creator patterns when Meta access is available. Otherwise
     # use measured first-party insights; never pretend they came from creators.
