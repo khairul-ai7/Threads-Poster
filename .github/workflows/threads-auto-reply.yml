@@ -4,7 +4,8 @@ on:
   workflow_dispatch:
   schedule:
     # Malaysia time: check own-post replies every 15 minutes from 07:00 through 00:00.
-    - cron: '*/15 0-16,23 * * *'
+    - cron: '*/15 0-15,23 * * *'
+    - cron: '0 16 * * *'
 
 permissions:
   contents: write
