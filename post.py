@@ -160,6 +160,39 @@ def has_public_creator_learning(path="learning_state.json"):
             return True
     return False
 
+def has_usable_organic_learning(path="learning_state.json"):
+    """Allow original posts to learn from public creators OR measured own-account insights."""
+    try:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return False
+
+    sessions = data.get("sessions", []) if isinstance(data, dict) else []
+    if not isinstance(sessions, list):
+        return False
+
+    for session in reversed(sessions):
+        if not isinstance(session, dict):
+            continue
+        source = session.get("source")
+        if source == "public_threads":
+            sample_count = safe_int(session.get("posts_analyzed"))
+        elif source == "own_threads_insights":
+            sample_count = max(
+                safe_int(session.get("measured_posts")),
+                safe_int(session.get("qualified_posts")),
+            )
+        else:
+            continue
+        if sample_count <= 0:
+            continue
+        if any(
+            isinstance(session.get(key), list) and session.get(key)
+            for key in ("themes", "hook_patterns", "formats", "lessons")
+        ):
+            return True
+    return False
+
 
 def choose_mode(state, unavailable_categories=None):
     """Choose the most under-filled available category using target progress."""
@@ -492,7 +525,17 @@ def build_context(mode, recent):
         item for item in sessions
         if isinstance(item, dict) and item.get("source") == "public_threads"
     ]
-    latest_learning = public_sessions[-1] if public_sessions else {}
+    own_sessions = [
+        item for item in sessions
+        if isinstance(item, dict) and item.get("source") == "own_threads_insights"
+    ]
+    # Prefer public creator patterns when Meta access is available. Otherwise
+    # use measured first-party insights; never pretend they came from creators.
+    latest_learning = (
+        public_sessions[-1] if public_sessions
+        else own_sessions[-1] if own_sessions
+        else {}
+    )
     affiliate_learned = {}
     try:
         affiliate_learned = json.loads(
@@ -532,6 +575,8 @@ def build_context(mode, recent):
             "source": latest_learning.get("source", ""),
             "date": latest_learning.get("date", ""),
             "posts_analyzed": latest_learning.get("posts_analyzed", 0),
+            "measured_posts": latest_learning.get("measured_posts", 0),
+            "qualified_posts": latest_learning.get("qualified_posts", 0),
             "slot": latest_learning.get("slot", ""),
         },
         "affiliate_creator_learning": {
@@ -583,18 +628,29 @@ def generate_content_plan(brain, mode, product, recent):
         learning = json.loads(context)
         source = learning.get("public_creator_learning_source", {})
         patterns = learning.get("public_creator_learning", {})
+        source_type = source.get("source")
+        sample_count = (
+            safe_int(source.get("posts_analyzed"))
+            if source_type == "public_threads"
+            else max(
+                safe_int(source.get("measured_posts")),
+                safe_int(source.get("qualified_posts")),
+            )
+            if source_type == "own_threads_insights"
+            else 0
+        )
         if (
-            source.get("source") != "public_threads"
-            or safe_int(source.get("posts_analyzed")) <= 0
+            sample_count <= 0
             or not any(patterns.get(key) for key in ("themes", "hook_patterns", "formats", "lessons"))
         ):
             raise RuntimeError(
-                "Post biasa dibatalkan: tiada sampel pembelajaran post awam creator lain "
-                "yang sah. Sistem tidak akan menggantikan sumber dengan idea rawak."
+                "Post biasa dibatalkan: tiada data pembelajaran yang sah daripada "
+                "creator awam atau insight terukur akaun sendiri."
             )
         print(
-            "[Organic Learning] Sumber: public_threads | "
-            f"tarikh={source.get('date')} | sampel={source.get('posts_analyzed')}"
+            f"[Organic Learning] Sumber: {source_type} | "
+            f"tarikh={source.get('date') or source.get('generated_at', '')} | "
+            f"sampel={sample_count}"
         )
     if mode == "affiliate":
         product_data = {
@@ -749,11 +805,11 @@ def main():
     organic_remaining = (
         TARGET_ORGANIC > safe_int(state["published"].get("organic"))
     )
-    if organic_remaining and not has_public_creator_learning():
+    if organic_remaining and not has_usable_organic_learning():
         unavailable_categories.add("organic")
         print(
             "[DEFER] Sasaran post biasa ditangguhkan: tiada sampel pembelajaran "
-            "creator luar yang sah. Sasaran affiliate dan komuniti akan diteruskan."
+            "creator awam atau insight akaun sendiri yang sah. Sasaran lain diteruskan."
         )
 
     mode = choose_mode(
@@ -765,7 +821,7 @@ def main():
         if unavailable_categories:
             print(
                 "TIADA KATEGORI LAIN UNTUK DITERBITKAN. "
-                "Post biasa kekal ditangguhkan sehingga pembelajaran creator luar tersedia "
+                "Post biasa kekal ditangguhkan sehingga data pembelajaran yang sah tersedia "
                 f"({safe_int(state['published'].get('organic'))}/{TARGET_ORGANIC})."
             )
         else:
