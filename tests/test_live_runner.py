@@ -43,6 +43,37 @@ class EmptyTopicBrain(FakeContentBrain):
 
 
 class LiveRunnerTests(unittest.TestCase):
+    def test_choose_mode_returns_category_string_for_least_filled_target(self):
+        state = {
+            "published": {
+                "affiliate": 7,
+                "community": 4,
+                "organic": 0,
+            }
+        }
+        with mock.patch.object(post, "TARGET_AFFILIATE", 10), \
+             mock.patch.object(post, "TARGET_COMMUNITY", 5), \
+             mock.patch.object(post, "TARGET_ORGANIC", 10):
+            mode = post.choose_mode(state)
+
+        self.assertEqual(mode, "organic")
+        self.assertIsInstance(mode, str)
+
+    def test_choose_mode_returns_none_when_all_targets_are_met(self):
+        state = {
+            "published": {
+                "affiliate": 10,
+                "community": 5,
+                "organic": 10,
+            }
+        }
+        with mock.patch.object(post, "TARGET_AFFILIATE", 10), \
+             mock.patch.object(post, "TARGET_COMMUNITY", 5), \
+             mock.patch.object(post, "TARGET_ORGANIC", 10):
+            mode = post.choose_mode(state)
+
+        self.assertIsNone(mode)
+
     def test_safe_message_redacts_named_secrets_and_bearer_tokens(self):
         raw = (
             "THREADS_TOKEN=threads-secret-123 "
