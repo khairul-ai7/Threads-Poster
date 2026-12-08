@@ -36,7 +36,7 @@ def _load_adaptive_learning_context():
     """Load recent reusable lessons and account metrics; never copy creators."""
     sections = []
     sources = (
-        ("learning_state.json", ("themes", "hook_patterns", "formats", "lessons", "avoid")),
+        ("learning_state.json", ("themes", "hook_patterns", "formats", "lessons", "avoid", "knowledge_notes", "follow_up_questions")),
         ("affiliate_learning_state.json", ("topics", "hook_formulas", "content_methods",
                                            "affiliate_lessons", "pitfalls", "open_questions")),
     )
