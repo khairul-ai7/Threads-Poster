@@ -5,6 +5,7 @@ from pathlib import Path
 from unittest import mock
 
 import live_runner
+import learn
 import post
 
 
@@ -91,6 +92,25 @@ class LiveRunnerTests(unittest.TestCase):
                 brain=EmptyTopicBrain(), mode="community", product=None, recent=[]
             )
         self.assertEqual(result[2], "Daily Routine 2026")
+
+    def test_public_search_reset_preserves_own_insight_sessions(self):
+        state = {
+            "sessions": [
+                {"source": "own_threads_insights", "lessons": ["Keep this"]},
+                {"source": "public_threads", "lessons": ["Remove this"]},
+                {"lessons": ["Legacy public learning; remove this"]},
+            ],
+            "pending_posts": [{"id": "public-post-1"}],
+        }
+
+        removed = learn.clear_external_learning_sessions(state)
+
+        self.assertEqual(removed, 2)
+        self.assertEqual(
+            state["sessions"],
+            [{"source": "own_threads_insights", "lessons": ["Keep this"]}],
+        )
+        self.assertEqual(state["pending_posts"], [])
 
     def test_workflow_schedules_and_state_ownership_are_consistent(self):
         root = Path(__file__).resolve().parents[1]
