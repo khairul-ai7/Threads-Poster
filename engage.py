@@ -109,6 +109,33 @@ def is_safe_candidate(post, own_username=""):
     return candidate_rejection_reason(post, own_username) is None
 
 
+
+def select_search_keywords(keywords, state, limit=8):
+    """Return a rotating, de-duplicated slice of search terms."""
+    unique = []
+    known = set()
+    for value in keywords:
+        keyword = str(value or "").strip()
+        marker = keyword.casefold()
+        if keyword and marker not in known:
+            unique.append(keyword)
+            known.add(marker)
+
+    if not unique:
+        state["keyword_cursor"] = 0
+        return []
+
+    try:
+        cursor = int(state.get("keyword_cursor", 0) or 0) % len(unique)
+    except (TypeError, ValueError):
+        cursor = 0
+
+    count = min(max(1, int(limit)), len(unique))
+    selected = [unique[(cursor + offset) % len(unique)] for offset in range(count)]
+    state["keyword_cursor"] = (cursor + count) % len(unique)
+    return selected
+
+
 def run_engagement():
     print("THREADS ENGAGEMENT ASSISTANT")
     print("Akaun:", settings.account_username)
@@ -129,10 +156,16 @@ def run_engagement():
     rejection_counts = {}
     own_username = settings.account_username.casefold()
 
-    # RECENT membantu mencari perbualan yang masih aktif; TOP digunakan
-    # sebagai sumber tambahan. ID yang sama digabungkan tanpa pendua.
-    for keyword in KEYWORDS[:8]:
-        for search_type in ("RECENT", "TOP"):
+    # Rotate through a wider set of Malaysian community and affiliate terms.
+    # This avoids searching the same five broad terms on every scheduled run.
+    search_keywords = select_search_keywords(KEYWORDS, state, limit=8)
+    print("Keyword pusingan ini:", ", ".join(search_keywords) or "(tiada)")
+
+    for index, keyword in enumerate(search_keywords):
+        # RECENT is used for every term. TOP is an additional source for the
+        # first three terms, limiting redundant API calls and stale results.
+        search_types = ("RECENT", "TOP") if index < 3 else ("RECENT",)
+        for search_type in search_types:
             try:
                 results = api.keyword_search(
                     keyword,
@@ -199,9 +232,25 @@ def run_engagement():
         daily_counts["count"] = 0
     sent_today = int(daily_counts.get("count", 0) or 0)
     remaining_today = max(0, MAX_PER_DAY - sent_today)
-    run_limit = min(MAX_PER_RUN, remaining_today) if live_commenting else 0
+
+    try:
+        last_comment_at = float(state.get("last_comment_at", 0) or 0)
+    except (TypeError, ValueError):
+        last_comment_at = 0.0
+    cooldown_remaining = max(
+        0,
+        int(COOLDOWN - max(0.0, time.time() - last_comment_at)),
+    )
+
+    run_limit = (
+        min(MAX_PER_RUN, remaining_today)
+        if live_commenting and cooldown_remaining == 0
+        else 0
+    )
     if live_commenting:
         print(f"Had komen: {run_limit} run ini; baki hari ini: {remaining_today}")
+        if cooldown_remaining:
+            print(f"Cooldown aktif: tunggu {cooldown_remaining}s sebelum komen seterusnya.")
 
     for post in candidates[:20]:
         if live_commenting and attempted_live >= run_limit:
@@ -219,7 +268,7 @@ def run_engagement():
                 post.get("text", ""),
                 author=author,
                 context=(
-                    "Anda menyertai perbualan awam yang ditemui melalui carian TOP Threads. "
+                    "Anda menyertai perbualan awam Malaysia yang ditemui melalui carian Threads. "
                     "Tulis secara santai dan ringkas, spesifik pada isi post. "
                     "Beri reaksi atau pandangan berguna; tanya soalan hanya jika natural. "
                     "Elakkan ayat generik, jangan paksa promosi dan jangan dakwa pengalaman sendiri. "
