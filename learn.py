@@ -46,6 +46,25 @@ def save_state(data):
         raise
 
 
+def clear_external_learning_sessions(state):
+    """Clear only public-search learning when Meta returned account-owned posts."""
+    sessions = state.get("sessions", []) if isinstance(state, dict) else []
+    if not isinstance(sessions, list):
+        sessions = []
+
+    # analytics.py stores first-party performance insights in this same file.
+    # Keep those sessions; only remove sessions learned from public search.
+    preserved = [
+        item for item in sessions
+        if isinstance(item, dict)
+        and item.get("source") == "own_threads_insights"
+    ]
+    removed = len(sessions) - len(preserved)
+    state["sessions"] = preserved
+    state["pending_posts"] = []
+    return removed
+
+
 def extract_json(text):
     text = (text or "").strip()
     text = re.sub(r"^\x60{3}(?:json)?\s*", "", text, flags=re.I)
@@ -141,9 +160,11 @@ def run_learning():
             # Earlier runs could have learned from our own posts while Meta
             # returned only account-owned search results. Remove those sessions
             # so they are not mistaken for external community learning.
-            state["sessions"] = []
-            state["pending_posts"] = []
-            print("[RESET] Sesi pembelajaran lama dibuang kerana sampel bukan daripada creator luar.")
+            removed_sessions = clear_external_learning_sessions(state)
+            print(
+                "[RESET] Sesi pembelajaran carian luar dibuang: "
+                f"{removed_sessions}; insight analitik post sendiri dikekalkan."
+            )
         save_state(state)
         memory.log(
             "public_post_learning",
@@ -256,6 +277,7 @@ POST UNTUK DIANALISIS:
 
     history = state.get("sessions", [])
     history.append({
+        "source": "public_threads",
         "date": now.date().isoformat(),
         "slot": slot,
         "posts_analyzed": len(fresh),
