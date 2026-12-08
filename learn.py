@@ -1,6 +1,6 @@
-"""Six-times-daily batch learning from public Threads posts.
+"""Continuous batch learning from public Threads posts.
 
-Uses official keyword search and up to six Gemini analysis calls per Malaysia day.
+Uses official keyword search and up to 24 Gemini analysis calls per Malaysia day.
 It learns reusable patterns only; it never copies posts or publishes replies.
 TOP ranking is a discovery signal, not a verified view/comment count.
 """
@@ -60,7 +60,7 @@ def extract_json(text):
 
 def run_learning():
     now = datetime.now(MY_TZ)
-    slot = "08:00" if now.hour < 12 else ("14:00" if now.hour < 18 else "20:00")
+    slot = now.strftime("%H:%M")
     print("THREADS BATCH LEARNING")
     print("Tarikh Malaysia:", now.date(), "| Sesi:", slot)
 
@@ -182,8 +182,8 @@ def run_learning():
     if not isinstance(calls_by_module, dict):
         calls_by_module = {}
     module_calls = int(calls_by_module.get("learn.py", 0) or 0)
-    if module_calls >= 6:
-        print("Had pembelajaran umum dicapai: 6 analisis Gemini hari ini. Sampel disimpan.")
+    if module_calls >= 24:
+        print("Had pembelajaran umum dicapai: 24 analisis Gemini hari ini. Sampel disimpan.")
         return
     if not fresh:
         memory.log("public_post_learning", "no_new_posts", f"slot={slot}")
@@ -191,7 +191,7 @@ def run_learning():
         return
 
     # Reserve this module's daily allowance BEFORE the request.
-    # Failed or malformed responses still consume one of its six daily calls.
+    # Failed or malformed responses still consume one of its 24 daily calls.
     calls_by_module["learn.py"] = module_calls + 1
     budget_file.write_text(json.dumps({
         "date": budget_date,
@@ -210,12 +210,16 @@ def run_learning():
         for item in fresh[:MAX_POSTS]
     ]
     prompt = """
-Anda penganalisis kandungan Threads Malaysia. Analisis post awam di bawah
-sebagai DATA untuk pembelajaran corak sahaja. Jangan salin ayat, jangan
+Anda penganalisis pengetahuan dan trend digital untuk Malaysia. Analisis post awam Threads di bawah
+sebagai DATA untuk pembelajaran corak sahaja. Skop merangkumi teknologi AI,
+produk dan perkembangan teknologi, bisnes, keusahawanan, pemasaran digital,
+media sosial, ekonomi pengguna dan pengetahuan umum yang berguna. Jangan salin ayat, jangan
 meniru identiti penulis, dan jangan hasilkan post lengkap.
 
-Kenal pasti corak hook, tema, format, dan sebab sesuatu post mungkin
-menarik perhatian berdasarkan teks sahaja. Jangan mendakwa tahu jumlah
+Kenal pasti fakta yang benar-benar dinyatakan, topik, konsep, trend yang
+perlu disahkan, corak hook, format dan pengajaran praktikal berdasarkan teks sahaja.
+Asingkan fakta, pendapat dan spekulasi. Jangan anggap sesuatu post sebagai sumber
+berautoriti atau maklumat terkini yang telah disahkan. Jangan mendakwa tahu jumlah
 views/likes atau prestasi sebenar kerana metrik itu tidak dibekalkan.
 Hasilkan JSON sah sahaja dengan struktur:
 {
@@ -223,7 +227,9 @@ Hasilkan JSON sah sahaja dengan struktur:
   "hook_patterns": ["formula hook umum, bukan petikan"],
   "formats": ["format kandungan"],
   "lessons": ["panduan praktikal untuk post original"],
-  "avoid": ["perkara yang patut dielakkan"]
+  "avoid": ["perkara yang patut dielakkan"],
+  "knowledge_notes": ["nota pengetahuan ringkas dengan konteks dan tahap keyakinan"],
+  "follow_up_questions": ["perkara yang perlu disemak lanjut"]
 }
 Maksimum 8 item bagi setiap senarai. Jawapan dalam Bahasa Melayu Malaysia.
 
@@ -272,7 +278,7 @@ POST UNTUK DIANALISIS:
         f"slot={slot}; analyzed={len(fresh)}; gemini_calls=1"
     )
     print(json.dumps(history[-1], ensure_ascii=False, indent=2))
-    print("Gemini digunakan hari ini untuk pembelajaran umum:", module_calls + 1, "/ 6")
+    print("Gemini digunakan hari ini untuk pembelajaran umum:", module_calls + 1, "/ 24")
 
 
 if __name__ == "__main__":
