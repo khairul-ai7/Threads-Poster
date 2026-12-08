@@ -190,8 +190,8 @@ def run():
     if not isinstance(calls_by_module, dict):
         calls_by_module = {}
     module_calls = int(calls_by_module.get("affiliate_learning.py", 0) or 0)
-    if module_calls >= 6:
-        print("Had pembelajaran affiliate dicapai: 6 analisis Gemini hari ini. Sampel disimpan.")
+    if module_calls >= 24:
+        print("Had pembelajaran affiliate dicapai: 24 analisis Gemini hari ini. Sampel disimpan.")
         return
     if not fresh:
         memory.log("affiliate_community_learning", "no_new_posts", f"results={len(found)}")
@@ -199,7 +199,7 @@ def run():
         return
 
     # Reserve this module's daily allowance BEFORE the request.
-    # Failed or malformed responses still consume one of its six daily calls.
+    # Failed or malformed responses still consume one of its 24 daily calls.
     calls_by_module["affiliate_learning.py"] = module_calls + 1
     budget_file.write_text(json.dumps({
         "date": budget_date,
