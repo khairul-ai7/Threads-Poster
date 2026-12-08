@@ -54,8 +54,8 @@ class Settings:
     ).strip().lower()
 
     # Posting
-    target_affiliate: int = env_int("TARGET_AFFILIATE", 5, 0)
-    target_community: int = env_int("TARGET_COMMUNITY", 3, 0)
+    target_affiliate: int = env_int("TARGET_AFFILIATE", 10, 0)
+    target_community: int = env_int("TARGET_COMMUNITY", 5, 0)
     dry_run: bool = env_bool("DRY_RUN", True)
     enable_auto_post: bool = env_bool("ENABLE_AUTO_POST", False)
 
