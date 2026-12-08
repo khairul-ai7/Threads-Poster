@@ -665,6 +665,13 @@ def generate_caption(brain, mode, product, recent, current_issue=None):
     ).strip()
     caption = brain.clean_text(draft)
 
+    if current_issue:
+        publisher = str(current_issue.get("publisher") or "").strip()
+        if publisher and publisher.casefold() not in caption.casefold():
+            raise GeminiError(
+                "Draf isu semasa ditolak: nama sumber berita tidak dinyatakan."
+            )
+
     if mode == "affiliate":
         caption = re.sub(r"https?://\S+", "", caption).strip()
         caption = re.sub(r"Dapatkan\s+Disini\s*:?", "", caption, flags=re.I).strip()
