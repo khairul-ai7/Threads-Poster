@@ -234,6 +234,12 @@ def run_engagement():
         print(f"[OK] Post daripada {len(external_authors)} akaun luar ditemui.")
     else:
         search_access_status = "no_external_results"
+        print(
+            "[DIAGNOSTIC] Carian Threads tidak memulangkan post daripada creator luar. "
+            "Semak padanan keyword, Advanced Access Meta untuk threads_keyword_search "
+            "dan pastikan THREADS_TOKEN telah di-authorize semula selepas permission diluluskan. "
+            "Kod tidak boleh meluluskan permission Meta."
+        )
 
     state["search_access"] = {
         "status": search_access_status,
