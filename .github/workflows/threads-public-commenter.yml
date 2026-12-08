@@ -20,7 +20,7 @@ jobs:
     env:
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-      MAX_GEMINI_CALLS_PER_DAY: "20"
+      MAX_GEMINI_CALLS_PER_DAY: "48"
 
     steps:
       - name: Checkout repository
