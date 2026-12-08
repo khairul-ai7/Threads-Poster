@@ -12,19 +12,33 @@ RUN_ID = os.getenv("GITHUB_RUN_ID", "local")
 STAGE = os.getenv("LIVE_STAGE", "worker")
 ROOT = Path(__file__).resolve().parent
 SECRET_PATTERNS = [
-    (re.compile(r"(?i)(access_token|api[_-]?key|authorization|bearer)\s*[:=]\s*[^\s,;]+"), r"\1=[REDACTED]"),
+    (re.compile(
+        r"(?i)\b(THREADS_TOKEN|THREADS_USER_ID|GEMINI_API_KEY|"
+        r"SUPABASE_SERVICE_ROLE_KEY|SUPABASE_PUBLISHABLE_KEY|"
+        r"access_token|api[_-]?key|authorization)\b\s*[:=]\s*"
+        r"(?:Bearer\s+)?['\"]?([^\s,;'\"]+)"
+    ), r"\1=[REDACTED]"),
+    (re.compile(r"(?i)\bBearer\s+[A-Za-z0-9._~+/=-]+"), "Bearer [REDACTED]"),
     (re.compile(r"\b(?:sk-[A-Za-z0-9_-]{16,}|AIza[A-Za-z0-9_-]{20,})\b"), "[REDACTED_KEY]"),
 ]
-
 def safe_message(line: str) -> str:
     value = line.rstrip()[:1200]
     for pattern, replacement in SECRET_PATTERNS:
         value = pattern.sub(replacement, value)
     return value
 
-def request_json(path: str, payload: dict, method: str = "POST", prefer: str = "return=minimal") -> None:
+def request_json(path: str, payload: dict, method: str = "POST", prefer: str = "return=minimal") -> bool:
+    global _SUPABASE_WARNING_SHOWN
     if not URL or not KEY:
-        return
+        if not _SUPABASE_WARNING_SHOWN:
+            print(
+                "[LIVE-DASHBOARD] Supabase disabled: set SUPABASE_URL and "
+                "SUPABASE_SERVICE_ROLE_KEY in GitHub Actions Secrets.",
+                file=sys.stderr,
+            )
+            _SUPABASE_WARNING_SHOWN = True
+        return False
+
     body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
     request = Request(URL + path, data=body, headers={
         "apikey": KEY, "Authorization": "Bearer " + KEY,
@@ -32,9 +46,19 @@ def request_json(path: str, payload: dict, method: str = "POST", prefer: str = "
     }, method=method)
     try:
         with urlopen(request, timeout=12):
-            pass
+            return True
     except (HTTPError, URLError, TimeoutError, OSError) as exc:
-        print("[LIVE-DASHBOARD] Supabase delivery unavailable:", type(exc).__name__, file=sys.stderr)
+        if not _SUPABASE_WARNING_SHOWN:
+            print(
+                "[LIVE-DASHBOARD] Supabase delivery failed:",
+                type(exc).__name__,
+                file=sys.stderr,
+            )
+            _SUPABASE_WARNING_SHOWN = True
+        return False
+
+
+_SUPABASE_WARNING_SHOWN = False
 
 def send_event(message: str, level: str = "info") -> None:
     request_json("/rest/v1/live_events", {
@@ -61,6 +85,7 @@ def publish_snapshot() -> None:
         "learning_state": ("learning_state.json", {}),
         "affiliate_learning_state": ("affiliate_learning_state.json", {}),
         "learning_budget": ("learning_budget.json", {}),
+        "gemini_budget": ("gemini_budget.json", {}),
     }
     data = {key: read_json(filename, fallback) for key, (filename, fallback) in names.items()}
     request_json("/rest/v1/live_snapshots?on_conflict=id", {
