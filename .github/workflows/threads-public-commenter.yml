@@ -76,30 +76,7 @@ jobs:
 
       - name: Save public engagement state
         if: always()
+        env:
+          STATE_COMMIT_MESSAGE: "Save public engagement state [skip ci]"
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f engagement_state.json
-          if ! git diff --cached --quiet; then
-            git commit -m "Save V1 AI public comment state [skip ci]"
-            pushed=false
-            for attempt in 1 2 3; do
-              git fetch origin main
-              if ! git rebase origin/main; then
-                echo "::error::State rebase conflict; remote was not overwritten."
-                git rebase --abort || true
-                exit 1
-              fi
-              if git push origin HEAD:main; then
-                pushed=true
-                break
-              fi
-              sleep $((attempt * 2))
-            done
-            if [ "$pushed" != "true" ]; then
-              echo "::error::Could not save public comment state after 3 attempts."
-              exit 1
-            fi
-          else
-            echo "No public comment state changes."
-          fi
+          bash .github/scripts/save-state.sh engagement_state.json
