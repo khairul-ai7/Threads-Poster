@@ -94,7 +94,7 @@ class Settings:
         item.strip()
         for item in os.getenv(
             "THREADS_KEYWORDS",
-            "Malaysia,kerja,gajet,keluarga,beli online"
+            "Malaysia,kerja,gajet,keluarga,beli online,affiliate,TikTok affiliate,Shopee affiliate,review produk,barang viral,bisnes kecil,content creator,produk Malaysia,jualan online,tips bajet,resepi,telefon,Kedah,Penang"
         ).split(",")
         if item.strip()
     )
