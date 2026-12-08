@@ -154,7 +154,10 @@ def run_engagement():
 
     candidates_by_id = {}
     rejection_counts = {}
-    own_username = settings.account_username.casefold()
+    own_username = settings.account_username.strip().lstrip("@").casefold()
+    search_result_count = 0
+    own_account_results = 0
+    external_authors = set()
 
     # Rotate through a wider set of Malaysian community and affiliate terms.
     # This avoids searching the same five broad terms on every scheduled run.
@@ -182,11 +185,21 @@ def run_engagement():
                 continue
 
             for post in results:
+                search_result_count += 1
                 post_id = str(post.get("id") or "").strip()
 
                 if not post_id:
                     rejection_counts["missing_id"] = rejection_counts.get("missing_id", 0) + 1
                     continue
+
+                author_key = str(post.get("username") or "").strip().lstrip("@").casefold()
+                if author_key == own_username:
+                    own_account_results += 1
+                    rejection_counts["own_account"] = rejection_counts.get("own_account", 0) + 1
+                    continue
+                if author_key:
+                    external_authors.add(author_key)
+
                 if post_id in state["seen"]:
                     rejection_counts["already_seen"] = rejection_counts.get("already_seen", 0) + 1
                     continue
@@ -208,6 +221,26 @@ def run_engagement():
                         existing["_search_sources"].append(search_type)
 
     candidates = list(candidates_by_id.values())
+
+    if search_result_count and own_account_results and not external_authors:
+        search_access_status = "own_posts_only"
+        print(
+            "[BLOCKED] Carian keyword hanya memulangkan post akaun sendiri. "
+            "Akses Meta 'threads_keyword_search' diperlukan untuk post awam."
+        )
+    elif external_authors:
+        search_access_status = "public_results_available"
+        print(f"[OK] Post daripada {len(external_authors)} akaun luar ditemui.")
+    else:
+        search_access_status = "no_external_results"
+
+    state["search_access"] = {
+        "status": search_access_status,
+        "checked_at": datetime.now(ZoneInfo("Asia/Kuala_Lumpur")).isoformat(timespec="seconds"),
+        "results": search_result_count,
+        "own_account_results": own_account_results,
+        "external_authors": len(external_authors),
+    }
 
     # Utamakan post terbaru apabila timestamp disediakan oleh Threads.
     candidates.sort(
@@ -347,8 +380,10 @@ def run_engagement():
         "public_post_discovery",
         "completed",
         (
-            f"keywords={len(KEYWORDS)}; candidates={len(candidates)}; "
-            f"suggestions={suggestions}; skipped={skipped}; failed={failed}"
+            f"keywords={len(KEYWORDS)}; search_access={search_access_status}; "
+            f"results={search_result_count}; external_authors={len(external_authors)}; "
+            f"candidates={len(candidates)}; suggestions={suggestions}; "
+            f"skipped={skipped}; failed={failed}"
         ),
     )
 
