@@ -322,8 +322,13 @@ def run_engagement():
             continue
 
         record = {
+            "post_id": post_id,
             "author": author,
+            "username": author,
+            "post_text": str(post.get("text") or "")[:2000],
+            "post_timestamp": str(post.get("timestamp") or ""),
             "keywords": post.get("_matched_keywords", []),
+            "search_sources": post.get("_search_sources", []),
             "permalink": post.get("permalink"),
             "status": "suggestion_skipped",
             "checked_at": time.time(),
@@ -331,21 +336,24 @@ def run_engagement():
 
         if not suggestion or suggestion.upper() == "SKIP":
             state["seen"][post_id] = record
+            memory.record(
+                "discovered_posts",
+                post_id,
+                {
+                    "author": author,
+                    "permalink": post.get("permalink"),
+                    "text": record["post_text"],
+                    "timestamp": record["post_timestamp"],
+                    "keywords": record["keywords"],
+                    "search_sources": record["search_sources"],
+                    "status": record["status"],
+                },
+            )
             skipped += 1
             continue
 
         record["status"] = "suggestion_ready"
         record["suggested_reply"] = suggestion
-
-        memory.record(
-            "discovered_posts",
-            post_id,
-            {
-                "author": author,
-                "permalink": post.get("permalink"),
-                "keywords": post.get("_matched_keywords", []),
-            },
-        )
 
         print(json.dumps({
             "post_id": post_id,
@@ -377,6 +385,21 @@ def run_engagement():
             record["status"] = "suggestion_ready"
 
         state["seen"][post_id] = record
+        memory.record(
+            "discovered_posts",
+            post_id,
+            {
+                "author": author,
+                "permalink": post.get("permalink"),
+                "text": record["post_text"],
+                "timestamp": record["post_timestamp"],
+                "keywords": record["keywords"],
+                "search_sources": record["search_sources"],
+                "suggested_reply": record.get("suggested_reply", ""),
+                "status": record["status"],
+                "published_reply_id": record.get("published_reply_id", ""),
+            },
+        )
 
     if len(state["seen"]) > 3000:
         state["seen"] = dict(list(state["seen"].items())[-2000:])
