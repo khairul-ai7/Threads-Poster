@@ -60,6 +60,41 @@ class ThreadsAICompanyTests(unittest.TestCase):
         self.assertEqual(len(workers["content"].calls), 1)
         self.assertEqual(len(workers["growth"].calls), 1)
 
+    def test_onboarding_resets_active_context_but_preserves_old_history(self):
+        with tempfile.TemporaryDirectory() as folder:
+            store = CompanyStateStore(Path(folder) / "company_state.json")
+            store.save({
+                "meetings": [{"id": "old-meeting"}],
+                "lessons": [{"lesson": "STALE_INSTRUCTION_SHOULD_NOT_ENTER_ONBOARDING"}],
+                "decisions": [{"decision": "OLD_DECISION"}],
+                "worker_scores": {},
+            })
+            workers = {role: FakeBrain(role) for role in ROLE_ORDER}
+            company = ThreadsAICompany(workers, store)
+            result = company.run_onboarding_meeting(
+                metrics={"availability": "no_verified_analytics_yet"},
+                audience_context={"followers_goal": 10000},
+            )
+            saved = store.load()
+
+        self.assertEqual(result["meeting_type"], "staff_onboarding_and_context_reset")
+        self.assertEqual(result["status"], "onboarding_complete_plan_only")
+        self.assertTrue(result["context_reset"]["active_context_replaced"])
+        self.assertTrue(result["context_reset"]["legacy_history_preserved"])
+        self.assertEqual(len(saved["meetings"]), 2)
+        self.assertEqual(saved["meetings"][0]["id"], "old-meeting")
+        self.assertEqual(saved["lessons"][0]["lesson"], "STALE_INSTRUCTION_SHOULD_NOT_ENTER_ONBOARDING")
+        self.assertEqual(saved["decisions"][0]["decision"], "OLD_DECISION")
+        self.assertEqual(saved["active_charter"]["priority_order"][0], "views_and_discovery")
+        self.assertEqual(len(workers["ceo"].calls), 2)
+        self.assertEqual(len(workers["manager"].calls), 1)
+        self.assertEqual(len(workers["content"].calls), 1)
+        self.assertEqual(len(workers["growth"].calls), 2)
+        for role in ROLE_ORDER:
+            combined_prompts = "\\n".join(workers[role].calls)
+            self.assertNotIn("STALE_INSTRUCTION_SHOULD_NOT_ENTER_ONBOARDING", combined_prompts)
+            self.assertIn("views_and_discovery", combined_prompts)
+
     def test_latest_analytics_loads_real_report_and_missing_data_is_not_zero(self):
         from company_ai import load_latest_analytics
         with tempfile.TemporaryDirectory() as folder:

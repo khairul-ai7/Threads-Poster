@@ -57,6 +57,32 @@ ROLE_MISSION = {
 }
 
 
+COMPANY_CHARTER = {
+    "version": 1,
+    "objective": "Grow a genuine Malaysian Threads audience toward 10,000 followers, prioritizing discovery and views, then followers, meaningful engagement, and affiliate conversion.",
+    "priority_order": ["views_and_discovery", "genuine_followers", "meaningful_engagement", "affiliate_conversion"],
+    "roles": {
+        "ceo": {"title": ROLE_TITLES["ceo"], "owns": ["strategy", "company_goals", "KPI", "final_approval", "risk_and_policy"], "must": "Set direction, resolve disagreements, approve or reject plans, and protect the owner's interests."},
+        "manager": {"title": ROLE_TITLES["manager"], "owns": ["coordination", "work_assignment", "calendar_and_capacity", "quality_control", "meeting_follow_up"], "must": "Translate CEO strategy into tasks, coordinate the two directors, track delivery, and escalate blockers. Cannot override CEO decisions."},
+        "content": {"title": ROLE_TITLES["content"], "owns": ["original_community_posts", "affiliate_storytelling", "hooks_and_captions", "reply_quality"], "must": "Create varied, original Malaysian Malay content; never copy other creators or invent product claims, purchases, or testimonials."},
+        "growth": {"title": ROLE_TITLES["growth"], "owns": ["audience_research", "verified_analytics", "discovery_and_reach_analysis", "experiments", "performance_feedback"], "must": "Separate measured facts from hypotheses, challenge weak ideas, and recommend measurable experiments."},
+    },
+    "team_rules": [
+        "All four roles share this charter and the same approved company memory.",
+        "Manager coordinates; Content creates; Growth measures and challenges; CEO decides.",
+        "Disagree with evidence and respectful reasoning, not personal preference.",
+        "No role may invent metrics, audience research, product details, prices, sales, or outcomes.",
+        "No current-affairs focus; prioritize evergreen conversation and audience discovery.",
+        "Use natural, casual Malaysian Malay with light English; avoid stiff corporate language.",
+        "Never copy posts, fake engagement, spam, impersonate humans, or fabricate personal experiences.",
+        "Targets are planning ceilings/goals, not guaranteed output: 10 community posts/day, 10 affiliate posts/day, up to 100 comments/day subject to platform limits, quality, safety, and owner settings.",
+        "Never spend on paid API usage without owner approval; stop when free quota is unavailable.",
+        "This company meeting creates plans only. Publishing remains under the separate guarded Threads workflow and owner controls.",
+        "Keep previous meeting records and useful lessons as history, but this current charter overrides any conflicting legacy instruction.",
+    ],
+}
+
+
 def now_iso() -> str:
     return datetime.now(MY_TZ).isoformat(timespec="seconds")
 
@@ -212,12 +238,118 @@ PULANGKAN JSON OBJECT SAHAJA. Jangan guna Markdown fence.
         )
         return _parse_json_object(response, stage)
 
+
+    def run_onboarding_meeting(self, metrics: dict | None = None, audience_context: dict | None = None) -> dict:
+        """Reset active staff context to the canonical charter, then run a cross-role orientation."""
+        state = self.store.load()
+        # Do not inject old lessons or decisions into onboarding. Keep them intact for audit.
+        context = {
+            "meeting_type": "fresh_team_onboarding",
+            "context_reset": {
+                "active_context_replaced": True,
+                "legacy_lessons_and_decisions_injected": False,
+                "historical_records_deleted": False,
+                "instruction": "Treat the supplied charter as the sole current source of role, strategy, and collaboration instructions. Ignore conflicting legacy assumptions.",
+            },
+            "company_charter": COMPANY_CHARTER,
+            "verified_metrics": metrics or {"availability": "no_verified_analytics_supplied"},
+            "audience_context": audience_context or {},
+            "owner_guardrails": {
+                "followers_goal": 10000,
+                "priority_order": ["views_and_discovery", "genuine_followers", "meaningful_engagement", "affiliate_conversion"],
+                "no_current_affairs": True,
+                "no_copying_or_fake_engagement": True,
+                "no_paid_api_without_owner_approval": True,
+                "publishing_not_authorized_by_this_meeting": True,
+            },
+        }
+        kickoff = self._ask(
+            "ceo", "onboarding_kickoff_and_company_direction",
+            {"charter": COMPANY_CHARTER, "context": context,
+             "instruction": "Explain the mission, priority order, authority structure, collaboration rules, and expected conduct to all staff."},
+            max_tokens=2200,
+        )
+        manager_alignment = self._ask(
+            "manager", "staff_onboarding_role_alignment",
+            {"charter": COMPANY_CHARTER, "ceo_kickoff": kickoff,
+             "instruction": "Confirm your own responsibilities, explain how you coordinate Content and Growth, define handoffs, meeting cadence, and escalation to CEO. Identify any ambiguity."},
+            max_tokens=2200,
+        )
+        content_alignment = self._ask(
+            "content", "staff_onboarding_content_alignment",
+            {"charter": COMPANY_CHARTER, "ceo_kickoff": kickoff,
+             "manager_operating_plan": manager_alignment,
+             "instruction": "Confirm your responsibilities and explain exactly what you need from Manager and Growth, and what deliverables/data you return to them."},
+            max_tokens=2200,
+        )
+        growth_alignment = self._ask(
+            "growth", "staff_onboarding_growth_alignment",
+            {"charter": COMPANY_CHARTER, "ceo_kickoff": kickoff,
+             "manager_operating_plan": manager_alignment,
+             "content_operating_plan": content_alignment,
+             "instruction": "Confirm your responsibilities, explain how you research and measure Content work, and state how you challenge ideas without inventing data."},
+            max_tokens=2200,
+        )
+        team_review = self._ask(
+            "growth", "cross_teamwork_review",
+            {"charter": COMPANY_CHARTER, "manager": manager_alignment,
+             "content": content_alignment, "growth": growth_alignment,
+             "instruction": "Identify role overlap, missing handoffs, contradictions, and practical teamwork improvements. Do not rewrite the charter."},
+            max_tokens=1800,
+        )
+        ceo_decision = self._ask(
+            "ceo", "onboarding_final_charter_and_team_decision",
+            {"authoritative_charter": COMPANY_CHARTER, "kickoff": kickoff,
+             "manager_alignment": manager_alignment,
+             "content_alignment": content_alignment,
+             "growth_alignment": growth_alignment,
+             "cross_team_review": team_review,
+             "instruction": "Issue the final staff onboarding decision. Confirm each role, handoffs, meeting rules, current priorities, and what each worker must never do. Return a clear team operating agreement and any unresolved items."},
+            max_tokens=2600,
+        )
+        meeting = {
+            "id": datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ"),
+            "created_at": now_iso(),
+            "meeting_type": "staff_onboarding_and_context_reset",
+            "status": "onboarding_complete_plan_only",
+            "context_reset": {"active_context_replaced": True, "legacy_history_preserved": True},
+            "participants": list(ROLE_ORDER),
+            "charter_version": COMPANY_CHARTER["version"],
+            "ceo_kickoff": kickoff,
+            "manager_alignment": manager_alignment,
+            "content_alignment": content_alignment,
+            "growth_alignment": growth_alignment,
+            "cross_team_review": team_review,
+            "ceo_final_decision": ceo_decision,
+        }
+        state["active_charter"] = COMPANY_CHARTER
+        state.setdefault("onboarding_history", []).append({
+            "meeting_id": meeting["id"], "created_at": meeting["created_at"],
+            "charter_version": COMPANY_CHARTER["version"],
+            "context_reset": meeting["context_reset"],
+        })
+        state["meetings"].append(meeting)
+        state["decisions"].append({
+            "meeting_id": meeting["id"], "created_at": meeting["created_at"],
+            "decision": ceo_decision, "decision_type": "staff_onboarding",
+        })
+        state["lessons"].append({
+            "meeting_id": meeting["id"], "created_at": meeting["created_at"],
+            "lesson": {"active_charter": COMPANY_CHARTER, "ceo_decision": ceo_decision,
+                       "team_review": team_review},
+            "evidence_type": "approved_operating_charter_and_ai_team_review",
+        })
+        self.store.save(state)
+        return meeting
+
     def run_meeting(self, metrics: dict | None = None, audience_context: dict | None = None) -> dict:
         """Run a bounded five-step meeting; returns a plan and never publishes."""
         state = self.store.load()
         context = {
             "measured_metrics": metrics or {},
             "audience_context": audience_context or {},
+            "active_company_charter": state.get("active_charter", COMPANY_CHARTER),
+            "legacy_history_policy": "Active charter overrides any conflicting old lesson or decision; history is context, not authority.",
             "recent_company_lessons": state["lessons"][-20:],
             "recent_decisions": state["decisions"][-10:],
             "guardrails": {
@@ -339,6 +471,7 @@ def dry_run_summary() -> dict:
         },
         "followers": {"baseline": 61, "goal": 10000},
         "publishing_enabled": False,
+        "onboarding_mode": "fresh charter context; historical records retained",
         "api_secrets_required_for_live_meetings": list(ROLE_ENV.values()),
         "api_cost_policy": "Do not call paid APIs; stop when free-tier quota is unavailable.",
     }
@@ -348,7 +481,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Threads AI Company planning engine")
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--dry-run", action="store_true", help="Show company structure without API calls.")
-    group.add_argument("--meeting", action="store_true", help="Run one AI meeting; requires four Gemini API secrets.")
+    group.add_argument("--meeting", action="store_true", help="Run one regular AI planning meeting.")
+    group.add_argument("--onboarding-meeting", action="store_true", help="Reset active staff context to the current charter and run the CEO-led team onboarding.")
     args = parser.parse_args()
 
     if args.dry_run:
@@ -357,10 +491,11 @@ def main() -> int:
 
     company = ThreadsAICompany.from_environment()
     metrics = load_latest_analytics()
-    meeting = company.run_meeting(
-        metrics=metrics,
-        audience_context={"followers_baseline": 61, "followers_goal": 10000},
-    )
+    audience = {"followers_baseline": 61, "followers_goal": 10000}
+    if args.onboarding_meeting:
+        meeting = company.run_onboarding_meeting(metrics=metrics, audience_context=audience)
+    else:
+        meeting = company.run_meeting(metrics=metrics, audience_context=audience)
     print(json.dumps(meeting, ensure_ascii=False, indent=2))
     print("\nNota: keputusan ini ialah pelan sahaja; tiada post atau komen diterbitkan.")
     return 0
