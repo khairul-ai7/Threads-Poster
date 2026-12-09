@@ -699,8 +699,8 @@ def generate_caption(brain, mode, product, recent, life_topic=None):
         ).strip()
         caption = brain.clean_text(draft)
         if mode == "affiliate":
-            caption = re.sub(r"https?://\\S+", "", caption).strip()
-            caption = re.sub(r"Dapatkan\\s+Disini\\s*:?", "", caption, flags=re.I).strip()
+            caption = re.sub(r"https?://\S+", "", caption).strip()
+            caption = re.sub(r"Dapatkan\s+Disini\s*:?", "", caption, flags=re.I).strip()
         reason = validate_caption(caption, recent, limit)
         if not reason:
             return caption, topic
@@ -732,11 +732,11 @@ Syarat:
 Pulangkan teks sahaja.
 """
     text = brain.clean_text(brain.generate(prompt, temperature=0.55, max_tokens=220))
-    text = re.sub(r"https?://\\S+", "", text).strip()
+    text = re.sub(r"https?://\S+", "", text).strip()
     url = str(product.get("link") or "").strip()
     if not url.startswith("https://s.shopee.com.my/"):
         raise RuntimeError("Pautan affiliate produk tidak sah.")
-    reply = f"{text}\\n\\n🔗 {url}\\n\\n{AFFILIATE_DISCLOSURE}".strip()
+    reply = f"{text}\n\n🔗 {url}\n\n{AFFILIATE_DISCLOSURE}".strip()
     if len(reply) > 500:
         raise GeminiError("Reply affiliate bersama link dan disclosure melebihi 500 aksara.")
     return reply
@@ -792,8 +792,7 @@ def complete_pending_affiliate(api, brain, state, pending):
         })
         state["affiliate_threads"] = affiliate_threads[-300:]
         save_json(STATE_FILE, state)
-
-    published_text = page_one_text + "\\n\\n[PAGE 2 REPLY]\\n" + page_two_text
+    published_text = page_one_text + "\n\n[PAGE 2 REPLY]\n" + page_two_text
     record_published(state, "affiliate", product, page_one_id, published_text, topic)
     state["pending_affiliate_threads"] = [
         item for item in state.get("pending_affiliate_threads", [])
