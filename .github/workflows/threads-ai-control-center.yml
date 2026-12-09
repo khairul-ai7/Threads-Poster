@@ -183,6 +183,12 @@ jobs:
           TARGET_AFFILIATE: "10"
           TARGET_COMMUNITY: "10"
           MIN_POST_INTERVAL_SECONDS: "2700"
+          IMAGE_POSTING_ENABLED: "true"
+          GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL || 'gemini-3.1-flash-image' }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          SUPABASE_URL: ${{ vars.SUPABASE_URL || 'https://clrsvlhuaduwelcpsxak.supabase.co' }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          IMAGE_STORAGE_BUCKET: ${{ vars.IMAGE_STORAGE_BUCKET || 'threads-media' }}
         run: python post.py
         continue-on-error: true
 
