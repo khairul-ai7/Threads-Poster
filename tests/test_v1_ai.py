@@ -111,7 +111,7 @@ class V1AIRegressionTests(unittest.TestCase):
 
     def test_community_caption_rejects_more_than_two_explicit_lines(self):
         from post import validate_caption
-        caption = "Baris pertama untuk post biasa.\\nBaris kedua masih okay.\\nBaris ketiga terlalu panjang."
+        caption = "Baris pertama untuk post biasa.\nBaris kedua masih okay.\nBaris ketiga terlalu panjang."
         self.assertIn("dua baris", validate_caption(caption, [], 90))
 
     def test_gemini_failure_does_not_use_local_template(self):
