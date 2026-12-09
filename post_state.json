@@ -1,106 +1,35 @@
 {
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "published": {
-    "affiliate": 7,
-    "community": 7,
-    "current_affairs": 4,
+    "affiliate": 1,
+    "community": 0,
     "life": 0
   },
   "preview": {
     "affiliate": 0,
     "community": 0,
-    "current_affairs": 0,
     "life": 0
   },
   "used_products": {
     "affiliate": [
-      "https://s.shopee.com.my/2qWiNrFrYF",
-      "https://s.shopee.com.my/40ifoZ4FjZ",
-      "https://s.shopee.com.my/30q8cQ2T0O",
-      "https://s.shopee.com.my/9pgSkycS97",
-      "https://s.shopee.com.my/2LaRpVAb6x",
-      "https://s.shopee.com.my/2gDIDvE6h3",
-      "https://s.shopee.com.my/4VewPOVJD7"
+      "https://s.shopee.com.my/5VXTbJyXgD"
     ],
     "community": []
   },
   "published_ids": [
-    "18604788034069636",
-    "18107110775168300",
-    "18207479707381680",
-    "18118937572849921",
-    "18064101905642564",
-    "18077268644771675",
-    "18131911792916936",
-    "17921131920264724",
-    "18119095376146785",
-    "18394152790224581",
-    "17932416741436051",
-    "18123557957053328",
-    "18137082881494218",
-    "18169748950440778"
+    "18101020442128608"
   ],
-  "last_published_at": "2026-12-09T21:39:15+08:00",
-  "current_affairs_history": [
-    {
-      "title": "Police arrest 143 suspected gang members under Sosma, highest in three years",
-      "publisher": "Malaysiakini",
-      "url": "https://www.malaysiakini.com/news/890787-police-arrest-143-suspected-gang-members-under-sosma-highest-in-three-years",
-      "published_at": "2026-12-08T12:17:30+00:00",
-      "threads_post_id": "18125382773070260",
-      "posted_at": "2026-12-08T22:14:31+08:00"
-    },
-    {
-      "title": "DAP: Agong's decree recognises Loke's role in Madani govt",
-      "publisher": "Malaysiakini",
-      "url": "https://www.malaysiakini.com/news/890772-dap-agongs-decree-recognises-lokes-role-in-madani-govt",
-      "published_at": "2026-12-08T10:29:23+00:00",
-      "threads_post_id": "18107110775168300",
-      "posted_at": "2026-12-09T02:46:50+08:00"
-    },
-    {
-      "title": "KL church removes Virgin Mary statue after glass enclosure damaged",
-      "publisher": "Malaysiakini",
-      "url": "https://www.malaysiakini.com/news/890788-kl-church-removes-virgin-mary-statue-after-glass-enclosure-damaged",
-      "published_at": "2026-12-08T12:36:20+00:00",
-      "threads_post_id": "18118937572849921",
-      "posted_at": "2026-12-09T04:44:34+08:00"
-    },
-    {
-      "title": "AG-PP separation bill stalls again as Parliament sitting ends for the year",
-      "publisher": "Malaysiakini",
-      "url": "https://www.malaysiakini.com/news/890759-ag-pp-separation-bill-stalls-again-as-parliament-sitting-ends-for-the-year",
-      "published_at": "2026-12-08T08:22:09+00:00",
-      "threads_post_id": "18077268644771675",
-      "posted_at": "2026-12-09T06:47:23+08:00"
-    },
-    {
-      "title": "Federal Court postpones hearing on Na’imah’s MACC Act challenge",
-      "publisher": "Malaysiakini",
-      "url": "https://www.malaysiakini.com/news/890761-federal-court-postpones-hearing-on-naimahs-macc-act-challenge",
-      "published_at": "2026-12-08T08:35:01+00:00",
-      "threads_post_id": "17921131920264724",
-      "posted_at": "2026-12-09T08:55:00+08:00"
-    }
-  ],
-  "used_topics": [
-    "Isu semasa Malaysia: DAP: Agong's decree recognises Loke's role in Madani govt",
-    "Isu semasa Malaysia: KL church removes Virgin Mary statue after glass enclosure damaged",
-    "Isu semasa Malaysia: AG-PP separation bill stalls again as Parliament sitting ends for the year",
-    "Isu semasa Malaysia: Federal Court postpones hearing on Na’imah’s MACC Act challenge",
-    "Life / Cerita Kehidupan: Perbualan affiliate: apa pengalaman korang dengan barang viral yang akhirnya berbaloi atau mengecewakan?",
-    "Gaya hidup harian",
-    "Kecantikan dan solekan"
-  ],
+  "last_published_at": "2026-12-10T03:02:47+08:00",
   "pending_affiliate_threads": [],
+  "used_topics": [],
   "affiliate_threads": [
     {
-      "product_id": "1477094864",
-      "page_one_id": "18137082881494218",
-      "page_two_id": "18151335793579619",
+      "product_id": "18489575728",
+      "page_one_id": "18101020442128608",
+      "page_two_id": "18040185080891719",
       "link_in_reply": true,
       "media_attached": false,
-      "published_at": "2026-12-09T20:24:08+08:00"
+      "published_at": "2026-12-10T03:02:33+08:00"
     }
   ]
 }
