@@ -1,0 +1,42 @@
+name: Threads Follow-for-Follow Tracker
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/30 * * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: threads-follow-for-follow
+  cancel-in-progress: false
+
+jobs:
+  follow-tracker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify Python
+        run: python -m py_compile config.py threads_api.py follow_for_follow.py
+      - name: Publish daily invitation and detect DONE replies
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_USERNAME: qalesyanawra
+          DRY_RUN: "false"
+          ENABLE_F4F_AUTOMATION: "true"
+        run: python follow_for_follow.py
+      - name: Save follow-for-follow tracker state
+        if: always()
+        env:
+          STATE_COMMIT_MESSAGE: "Save follow-for-follow tracker state [skip ci]"
+        run: bash .github/scripts/save-state.sh follow_for_follow_state.json
