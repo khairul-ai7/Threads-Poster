@@ -79,6 +79,7 @@ LIFE_TOPICS = [
     "Perbualan santai: pilihan A atau B yang mudah orang jawab dan beri sebab",
     "Perbualan santai: tip praktikal rumah, keluarga, kerja dan kehidupan",
     "Perbualan santai: perkara kecil yang orang harap lebih ramai faham",
+    "Follower Threads: cara tambah follower secara organik melalui post yang menarik, perbualan tulen dan komuniti",
 ]
 
 
@@ -515,6 +516,10 @@ def make_topic(mode, product, life_topic=None):
             if learned_topics:
                 break
 
+    # This growth topic is always available alongside themes learned from creators.
+    learned_topics.append(
+        "Follower Threads: cara tambah follower secara organik melalui post yang menarik, perbualan tulen dan komuniti"
+    )
     unique_topics = list(dict.fromkeys(learned_topics))
     if not unique_topics:
         raise RuntimeError(
