@@ -71,6 +71,23 @@ class V1AIRegressionTests(unittest.TestCase):
                 topic=make_topic("community",None)
         self.assertEqual(topic,"Tema hasil pembelajaran luar")
 
+    def test_community_topic_reads_own_analytics_generated_at(self):
+        import json,tempfile
+        from datetime import datetime
+        from pathlib import Path as FilePath
+        with tempfile.TemporaryDirectory() as folder:
+            root=FilePath(folder)
+            (root/"learning_state.json").write_text(json.dumps({"sessions":[{
+                "generated_at":datetime.now().astimezone().isoformat(),
+                "source":"own_threads_insights",
+                "themes":["Tema daripada analytics post sendiri"]
+            }]}),encoding="utf-8")
+            (root/"affiliate_learning_state.json").write_text("{}",encoding="utf-8")
+            def redirected_path(name): return root/name
+            with patch("post.Path",side_effect=redirected_path),patch("post.load_state",return_value={"used_topics":[]}):
+                topic=make_topic("community",None)
+        self.assertEqual(topic,"Tema daripada analytics post sendiri")
+
     def test_caption_retries_after_length_validator_rejects(self):
         too_long="Korang suka kopi atau teh waktu pagi? "+("Topik santai untuk sembang ramai. "*5)
         short="Korang team kopi O atau teh tarik waktu pagi?"
