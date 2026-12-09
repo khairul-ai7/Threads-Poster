@@ -7,7 +7,7 @@
     "external_results": 0,
     "successful_searches": 8,
     "search_errors": 0,
-    "checked_at": "2026-12-09T21:39:13+08:00"
+    "checked_at": "2026-12-09T22:10:41+08:00"
   },
   "activity": [
     {
@@ -54,6 +54,11 @@
       "status": "external_access_missing",
       "details": "results=0; own=7; external=0",
       "created_at": "2026-12-09T21:39:13+08:00"
+    },
+    {
+      "status": "external_access_missing",
+      "details": "results=0; own=7; external=0",
+      "created_at": "2026-12-09T22:10:41+08:00"
     }
   ]
 }
