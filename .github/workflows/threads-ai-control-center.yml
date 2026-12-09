@@ -1,0 +1,375 @@
+name: Threads AI Control Center
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Pilih operasi yang hendak dijalankan"
+        required: true
+        default: all
+        type: choice
+        options:
+          - all
+          - autopilot
+          - learning
+          - public_comments
+          - follow_tracker
+          - onboarding
+          - meeting
+  schedule:
+    # One scheduler owns all timed operations. It prevents separate workflows
+    # from racing to commit shared state files.
+    - cron: '*/30 * * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: threads-ai-control-center
+  cancel-in-progress: false
+
+jobs:
+  control-center:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        id: checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install requirements
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Build execution plan
+        id: plan
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_MODE: ${{ inputs.mode }}
+        run: |
+          set -euo pipefail
+          autopilot=false
+          learning=false
+          public_comments=false
+          follow_tracker=false
+          onboarding=false
+          meeting=false
+
+          if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
+            case "${INPUT_MODE:-all}" in
+              all)
+                autopilot=true
+                learning=true
+                public_comments=true
+                follow_tracker=true
+                ;;
+              autopilot) autopilot=true ;;
+              learning) learning=true ;;
+              public_comments) public_comments=true ;;
+              follow_tracker) follow_tracker=true ;;
+              onboarding) onboarding=true ;;
+              meeting) meeting=true ;;
+              *) echo "::error::Mode tidak dikenali."; exit 2 ;;
+            esac
+          else
+            # Scheduled every 30 minutes (UTC).
+            minute="$(date -u +%M)"
+            hour="$(date -u +%H)"
+            if [[ "$minute" == "00" ]]; then
+              autopilot=true
+              if (( 10#$hour % 4 == 0 )); then learning=true; fi
+              if (( 10#$hour % 6 == 0 )); then follow_tracker=true; fi
+            fi
+            public_comments=true
+          fi
+
+          {
+            echo "autopilot=$autopilot"
+            echo "learning=$learning"
+            echo "public_comments=$public_comments"
+            echo "follow_tracker=$follow_tracker"
+            echo "onboarding=$onboarding"
+            echo "meeting=$meeting"
+          } >> "$GITHUB_OUTPUT"
+
+          echo "Execution plan:"
+          echo "  Autopilot: $autopilot"
+          echo "  Learning: $learning"
+          echo "  Public comments: $public_comments"
+          echo "  Follow tracker: $follow_tracker"
+          echo "  Company onboarding: $onboarding"
+          echo "  Company meeting: $meeting"
+
+      - name: Check Python syntax and regression tests
+        run: |
+          python -m py_compile \
+            config.py threads_api.py ai_brain.py company_ai.py memory.py \
+            analytics.py performance.py post.py engage.py learn.py \
+            affiliate_learning.py reply.py follow_for_follow.py supabase_sync.py
+          bash -n .github/scripts/save-state.sh
+          python -m unittest discover -s tests -v
+
+      - name: Verify Threads account
+        id: account
+        if: ${{ steps.plan.outputs.autopilot == 'true' || steps.plan.outputs.learning == 'true' || steps.plan.outputs.public_comments == 'true' || steps.plan.outputs.follow_tracker == 'true' }}
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_USERNAME: qalesyanawra
+        run: |
+          python - <<'PY'
+          import os
+          from threads_api import ThreadsAPI
+
+          token = os.environ.get("THREADS_TOKEN", "").strip()
+          expected_id = os.environ.get("THREADS_USER_ID", "").strip()
+          expected_username = os.environ.get("THREADS_USERNAME", "qalesyanawra").strip().lower()
+          if not token or not expected_id:
+              raise SystemExit("THREADS_TOKEN atau THREADS_USER_ID belum ditetapkan.")
+
+          profile = ThreadsAPI().get_profile()
+          actual_username = str(profile.get("username", "")).lower()
+          actual_id = str(profile.get("id", ""))
+          print("Threads username:", actual_username)
+          print("Threads ID matched:", actual_id == expected_id)
+          if actual_username != expected_username or actual_id != expected_id:
+              raise SystemExit("Akaun Threads tidak sepadan. Semua operasi penerbitan dihentikan.")
+          PY
+
+      - name: Company staff onboarding (four Gemini workers)
+        id: onboarding
+        if: ${{ steps.plan.outputs.onboarding == 'true' }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_CEO: ${{ secrets.GEMINI_API_KEY_CEO }}
+          GEMINI_API_KEY_MANAGER: ${{ secrets.GEMINI_API_KEY_MANAGER }}
+          GEMINI_API_KEY_CONTENT: ${{ secrets.GEMINI_API_KEY_CONTENT }}
+          GEMINI_API_KEY_GROWTH: ${{ secrets.GEMINI_API_KEY_GROWTH }}
+          GEMINI_MODEL_CEO: ${{ vars.GEMINI_MODEL_CEO || 'gemini-3.5-flash-lite' }}
+          GEMINI_MODEL_MANAGER: ${{ vars.GEMINI_MODEL_MANAGER || 'gemini-3.5-flash-lite' }}
+          GEMINI_MODEL_CONTENT: ${{ vars.GEMINI_MODEL_CONTENT || 'gemini-3.5-flash-lite' }}
+          GEMINI_MODEL_GROWTH: ${{ vars.GEMINI_MODEL_GROWTH || 'gemini-3.5-flash-lite' }}
+        run: python company_ai.py --onboarding-meeting
+        continue-on-error: true
+
+      - name: Company strategy meeting (four Gemini workers)
+        id: company_meeting
+        if: ${{ steps.plan.outputs.meeting == 'true' }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_CEO: ${{ secrets.GEMINI_API_KEY_CEO }}
+          GEMINI_API_KEY_MANAGER: ${{ secrets.GEMINI_API_KEY_MANAGER }}
+          GEMINI_API_KEY_CONTENT: ${{ secrets.GEMINI_API_KEY_CONTENT }}
+          GEMINI_API_KEY_GROWTH: ${{ secrets.GEMINI_API_KEY_GROWTH }}
+          GEMINI_MODEL_CEO: ${{ vars.GEMINI_MODEL_CEO || 'gemini-3.5-flash-lite' }}
+          GEMINI_MODEL_MANAGER: ${{ vars.GEMINI_MODEL_MANAGER || 'gemini-3.5-flash-lite' }}
+          GEMINI_MODEL_CONTENT: ${{ vars.GEMINI_MODEL_CONTENT || 'gemini-3.5-flash-lite' }}
+          GEMINI_MODEL_GROWTH: ${{ vars.GEMINI_MODEL_GROWTH || 'gemini-3.5-flash-lite' }}
+        run: python company_ai.py --meeting
+        continue-on-error: true
+
+      - name: Publish one scheduled Threads post
+        id: autopilot
+        if: ${{ steps.plan.outputs.autopilot == 'true' }}
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_USERNAME: qalesyanawra
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DRY_RUN: "false"
+          ENABLE_AUTO_POST: "true"
+          ENABLE_OWN_REPLIES: "true"
+          GEMINI_MODEL: gemini-3.5-flash-lite
+          GEMINI_RETRIES: "3"
+          GEMINI_TIMEOUT: "120"
+          TARGET_AFFILIATE: "10"
+          TARGET_COMMUNITY: "10"
+          MIN_POST_INTERVAL_SECONDS: "2700"
+        run: python post.py
+        continue-on-error: true
+
+      - name: Reply to comments on own posts
+        id: own_replies
+        if: ${{ steps.plan.outputs.autopilot == 'true' }}
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_USERNAME: qalesyanawra
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DRY_RUN: "false"
+          ENABLE_AUTO_POST: "true"
+          ENABLE_OWN_REPLIES: "true"
+          GEMINI_MODEL: gemini-3.5-flash-lite
+          MAX_OWN_REPLIES_PER_RUN: "2"
+          GEMINI_RETRIES: "3"
+          GEMINI_TIMEOUT: "120"
+        run: python reply.py
+        continue-on-error: true
+
+      - name: Collect performance insights
+        id: performance
+        if: ${{ steps.plan.outputs.autopilot == 'true' }}
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_USERNAME: qalesyanawra
+        run: python performance.py
+        continue-on-error: true
+
+      - name: Generate analytics report
+        id: analytics
+        if: ${{ steps.plan.outputs.autopilot == 'true' }}
+        run: python analytics.py
+        continue-on-error: true
+
+      - name: Learn from public Threads posts
+        id: public_learning
+        if: ${{ steps.plan.outputs.learning == 'true' && vars.THREADS_EXTERNAL_SEARCH_ENABLED == 'true' }}
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_USERNAME: qalesyanawra
+          THREADS_KEYWORDS: Malaysia,kerja,gajet,keluarga,beli online
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-3.5-flash-lite
+          GEMINI_RETRIES: "2"
+          GEMINI_TIMEOUT: "90"
+          DRY_RUN: "true"
+          ENABLE_AUTO_POST: "false"
+          ENABLE_PUBLIC_COMMENTS: "false"
+          ENABLE_OWN_REPLIES: "false"
+        run: python learn.py
+        continue-on-error: true
+
+      - name: Learn from affiliate communities and creators
+        id: affiliate_learning
+        if: ${{ steps.plan.outputs.learning == 'true' && vars.THREADS_EXTERNAL_SEARCH_ENABLED == 'true' }}
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_USERNAME: qalesyanawra
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-3.5-flash-lite
+          GEMINI_RETRIES: "2"
+          GEMINI_TIMEOUT: "90"
+          DRY_RUN: "true"
+          ENABLE_AUTO_POST: "false"
+          ENABLE_PUBLIC_COMMENTS: "false"
+          ENABLE_OWN_REPLIES: "false"
+        run: python affiliate_learning.py
+        continue-on-error: true
+
+      - name: Skip external learning until Meta Advanced Access is enabled
+        if: ${{ steps.plan.outputs.learning == 'true' && vars.THREADS_EXTERNAL_SEARCH_ENABLED != 'true' }}
+        run: echo "::warning::Learning post awam belum dijalankan. Aktifkan THREADS_EXTERNAL_SEARCH_ENABLED selepas Meta meluluskan threads_keyword_search dan token di-authorize semula."
+
+      - name: Comment on relevant public Threads posts
+        id: public_comments
+        if: ${{ steps.plan.outputs.public_comments == 'true' && vars.THREADS_EXTERNAL_SEARCH_ENABLED == 'true' }}
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_USERNAME: qalesyanawra
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-3.5-flash-lite
+          THREADS_KEYWORDS: Malaysia,kerja,resepi,gajet,baju,barang rumah,affiliate,beli online
+          DRY_RUN: "false"
+          ENABLE_AUTO_POST: "false"
+          ENABLE_PUBLIC_COMMENTS: "true"
+          ENABLE_OWN_REPLIES: "false"
+          MAX_PUBLIC_COMMENTS_PER_RUN: "3"
+          MAX_PUBLIC_COMMENTS_PER_DAY: "100"
+          COMMENT_COOLDOWN_SECONDS: "60"
+          GEMINI_RETRIES: "3"
+          GEMINI_TIMEOUT: "120"
+        run: python engage.py
+        continue-on-error: true
+
+      - name: Skip public comments until Meta Advanced Access is enabled
+        if: ${{ steps.plan.outputs.public_comments == 'true' && vars.THREADS_EXTERNAL_SEARCH_ENABLED != 'true' }}
+        run: echo "::warning::Komen pada post awam orang lain dilangkau. Perlukan Meta Advanced Access threads_keyword_search dan token yang telah di-authorize semula."
+
+      - name: Run follow-for-follow invitation tracker
+        id: follow_tracker
+        if: ${{ steps.plan.outputs.follow_tracker == 'true' }}
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_USERNAME: qalesyanawra
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-3.5-flash-lite
+          GEMINI_RETRIES: "3"
+          GEMINI_TIMEOUT: "90"
+          DRY_RUN: "false"
+          ENABLE_F4F_AUTOMATION: "true"
+        run: python follow_for_follow.py
+        continue-on-error: true
+
+      - name: Save all workflow state once
+        id: save_state
+        if: ${{ always() && steps.checkout.outcome == 'success' }}
+        env:
+          STATE_COMMIT_MESSAGE: "Save unified Threads AI state [skip ci]"
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL || 'https://clrsvlhuaduwelcpsxak.supabase.co' }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          bash .github/scripts/save-state.sh \
+            post_state.json \
+            memory.json \
+            own_reply_state.json \
+            own_reply_suggestions.json \
+            analytics_history.json \
+            company_state.json \
+            learning_state.json \
+            affiliate_learning_state.json \
+            learning_budget.json \
+            engagement_state.json \
+            follow_for_follow_state.json
+
+      - name: Summarize stage failures
+        if: ${{ always() }}
+        env:
+          ONBOARDING_OUTCOME: ${{ steps.onboarding.outcome }}
+          COMPANY_OUTCOME: ${{ steps.company_meeting.outcome }}
+          AUTOPILOT_OUTCOME: ${{ steps.autopilot.outcome }}
+          REPLIES_OUTCOME: ${{ steps.own_replies.outcome }}
+          PERFORMANCE_OUTCOME: ${{ steps.performance.outcome }}
+          ANALYTICS_OUTCOME: ${{ steps.analytics.outcome }}
+          LEARNING_OUTCOME: ${{ steps.public_learning.outcome }}
+          AFFILIATE_LEARNING_OUTCOME: ${{ steps.affiliate_learning.outcome }}
+          COMMENTS_OUTCOME: ${{ steps.public_comments.outcome }}
+          FOLLOW_OUTCOME: ${{ steps.follow_tracker.outcome }}
+          SAVE_OUTCOME: ${{ steps.save_state.outcome }}
+        run: |
+          failed=0
+          for pair in \
+            "onboarding:$ONBOARDING_OUTCOME" \
+            "company_meeting:$COMPANY_OUTCOME" \
+            "autopilot:$AUTOPILOT_OUTCOME" \
+            "own_replies:$REPLIES_OUTCOME" \
+            "performance:$PERFORMANCE_OUTCOME" \
+            "analytics:$ANALYTICS_OUTCOME" \
+            "public_learning:$LEARNING_OUTCOME" \
+            "affiliate_learning:$AFFILIATE_LEARNING_OUTCOME" \
+            "public_comments:$COMMENTS_OUTCOME" \
+            "follow_tracker:$FOLLOW_OUTCOME" \
+            "save_state:$SAVE_OUTCOME"; do
+            name="${pair%%:*}"
+            outcome="${pair#*:}"
+            if [[ "$outcome" == "failure" || "$outcome" == "cancelled" ]]; then
+              echo "::error::$name failed ($outcome)"
+              failed=1
+            else
+              echo "$name: ${outcome:-not_run}"
+            fi
+          done
+          exit "$failed"
