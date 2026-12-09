@@ -2,7 +2,7 @@
   "date": "2026-12-09",
   "published": {
     "affiliate": 7,
-    "community": 6,
+    "community": 7,
     "current_affairs": 4,
     "life": 0
   },
@@ -37,9 +37,10 @@
     "18394152790224581",
     "17932416741436051",
     "18123557957053328",
-    "18137082881494218"
+    "18137082881494218",
+    "18169748950440778"
   ],
-  "last_published_at": "2026-12-09T20:24:22+08:00",
+  "last_published_at": "2026-12-09T21:39:15+08:00",
   "current_affairs_history": [
     {
       "title": "Police arrest 143 suspected gang members under Sosma, highest in three years",
@@ -88,7 +89,8 @@
     "Isu semasa Malaysia: AG-PP separation bill stalls again as Parliament sitting ends for the year",
     "Isu semasa Malaysia: Federal Court postpones hearing on Na’imah’s MACC Act challenge",
     "Life / Cerita Kehidupan: Perbualan affiliate: apa pengalaman korang dengan barang viral yang akhirnya berbaloi atau mengecewakan?",
-    "Gaya hidup harian"
+    "Gaya hidup harian",
+    "Kecantikan dan solekan"
   ],
   "pending_affiliate_threads": [],
   "affiliate_threads": [
