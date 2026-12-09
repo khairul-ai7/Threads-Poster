@@ -480,7 +480,7 @@ def make_topic(mode, product, life_topic=None):
     if life_topic:
         return "Life / Cerita Kehidupan: " + str(life_topic)[:300]
 
-    # Community topics may also come from recent analysis of external public posts.
+    # Community topics may come from recent external learning or verified own-post analytics.
     learned_topics = []
     for filename, field in (
         ("learning_state.json", "themes"),
@@ -494,7 +494,7 @@ def make_topic(mode, product, life_topic=None):
         for session in reversed(sessions if isinstance(sessions, list) else []):
             if not isinstance(session, dict):
                 continue
-            stamp = str(session.get("created_at") or session.get("date") or "")
+            stamp = str(session.get("created_at") or session.get("generated_at") or session.get("date") or "")
             try:
                 learned_at = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
                 if learned_at.tzinfo is None:
