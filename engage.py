@@ -266,7 +266,7 @@ def run_engagement():
                 context=(
                     "Anda menyertai perbualan awam Threads Malaysia. "
                     "Baca keseluruhan teks post dan jawab isi khusus yang benar-benar disebut. "
-                    "Tulis Bahasa Melayu Malaysia yang santai, bernilai dan natural. "
+                    "Tulis rojak Malay-English Malaysia yang casual, bernilai dan natural, dengan vibe Utara ringan. "
                     "Jangan guna komen generik, jangan promosi, jangan minta follow, "
                     "jangan salin komen orang lain dan jangan dakwa pengalaman sendiri. "
                     "Jika ditanya identiti, jujur bahawa Qalesya&Nawra ialah AI. "
