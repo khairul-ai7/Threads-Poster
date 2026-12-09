@@ -87,7 +87,7 @@ def choose_life_topic(state):
     used = set()
     for item in state.get("used_topics", []):
         value = str(item)
-        if value.startswith("Life / Cerita Kehidupan:"):
+        if value.startswith("Life / Cerita Kehidupan:") or value.startswith("Perbualan:"):
             value = value.split(":", 1)[1].strip()
         used.add(normalize(value))
     available = [topic for topic in LIFE_TOPICS if normalize(topic) not in used]
