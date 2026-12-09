@@ -103,13 +103,13 @@ def _parse_json_object(text: str, stage: str) -> dict:
         if raw.endswith("```"):
             raw = raw[:-3].strip()
     try:
-        value = json.loads(raw)
+        value = json.loads(raw, strict=False)
     except json.JSONDecodeError:
         start, end = raw.find("{"), raw.rfind("}")
         if start < 0 or end <= start:
             raise GeminiError(f"{stage}: AI tidak memulangkan JSON yang sah.")
         try:
-            value = json.loads(raw[start:end + 1])
+            value = json.loads(raw[start:end + 1], strict=False)
         except json.JSONDecodeError as exc:
             raise GeminiError(f"{stage}: JSON AI tidak sah: {exc}") from None
     if not isinstance(value, dict):
