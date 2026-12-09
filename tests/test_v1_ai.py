@@ -142,6 +142,12 @@ class V1AIRegressionTests(unittest.TestCase):
         self.assertIn("run: python learn.py",external)
         self.assertIn("run: python affiliate_learning.py",external)
         self.assertIn("run: python engage.py",external)
+        self.assertIn("cron: '*/30 * * * *'",external)
+        self.assertIn("minute_number <= 5",external)
+        self.assertIn("steps.access.outputs.enabled == 'true'",external)
+        self.assertIn("enabled=false",external)
+        self.assertIn("continue-on-error: true",external)
+        self.assertIn("always() && steps.checkout.outcome == 'success'",external)
 
     def test_supabase_sync_is_wired_to_unified_state_saver(self):
         from pathlib import Path
@@ -149,8 +155,10 @@ class V1AIRegressionTests(unittest.TestCase):
         source=Path(".github/workflows/threads-ai-control-center.yml").read_text(encoding="utf-8")
         external=Path(".github/workflows/threads-external-access.yml").read_text(encoding="utf-8")
         self.assertIn("SUPABASE_SERVICE_ROLE_KEY",source)
+        self.assertIn("vars.SUPABASE_URL",source)
         self.assertIn("company_state.json",source)
         self.assertIn("follow_for_follow_state.json",source)
+        self.assertIn("vars.SUPABASE_URL",external)
         self.assertIn("learning_state.json",external)
         self.assertIn("engagement_state.json",external)
 
@@ -161,6 +169,12 @@ class V1AIRegressionTests(unittest.TestCase):
             source=Path(filename).read_text(encoding="utf-8").casefold()
             self.assertNotIn("current_affairs.py",source)
             self.assertNotIn("target_current_affairs",source)
+
+    def test_core_scheduler_has_startup_grace_window(self):
+        from pathlib import Path
+        source=Path(".github/workflows/threads-ai-control-center.yml").read_text(encoding="utf-8")
+        self.assertIn("minute_number <= 5",source)
+        self.assertIn("if (( 10#$hour % 6 == 0 ));",source)
 
     def test_operational_workflows_are_split_by_access_requirements(self):
         from pathlib import Path
