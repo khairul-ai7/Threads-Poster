@@ -295,6 +295,29 @@ PULANGKAN JSON OBJECT SAHAJA. Jangan guna Markdown fence.
         return meeting
 
 
+def load_latest_analytics(path: str | Path = ROOT / "analytics_history.json") -> dict:
+    """Load the latest real report; never replace missing metrics with invented zeros."""
+    report_path = Path(path)
+    if not report_path.exists():
+        return {"availability": "no_verified_analytics_yet", "source": str(report_path.name)}
+    try:
+        history = json.loads(report_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {"availability": "analytics_file_unreadable", "source": str(report_path.name)}
+    if not isinstance(history, list) or not history or not isinstance(history[-1], dict):
+        return {"availability": "no_verified_analytics_yet", "source": str(report_path.name)}
+    latest = history[-1]
+    return {
+        "availability": "verified_report_loaded",
+        "source": str(report_path.name),
+        "generated_at": latest.get("generated_at"),
+        "posting": latest.get("posting", {}),
+        "engagement": latest.get("engagement", {}),
+        "learning": latest.get("learning", {}),
+        "notes": latest.get("notes", []),
+    }
+
+
 def dry_run_summary() -> dict:
     """Describe the company without making an API call or publishing anything."""
     return {
@@ -328,7 +351,11 @@ def main() -> int:
         return 0
 
     company = ThreadsAICompany.from_environment()
-    meeting = company.run_meeting()
+    metrics = load_latest_analytics()
+    meeting = company.run_meeting(
+        metrics=metrics,
+        audience_context={"followers_baseline": 61, "followers_goal": 10000},
+    )
     print(json.dumps(meeting, ensure_ascii=False, indent=2))
     print("\nNota: keputusan ini ialah pelan sahaja; tiada post atau komen diterbitkan.")
     return 0
