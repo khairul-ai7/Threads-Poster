@@ -18,7 +18,6 @@ from config import settings, live_posting_allowed
 from ai_brain import AIBrain, GeminiError
 from threads_api import ThreadsAPI, ThreadsAPIError
 from memory import memory
-from current_affairs import fetch_current_issues, choose_current_issue
 
 
 VERSION = "V1-AI"
@@ -63,18 +62,24 @@ def safe_int(value):
 TARGET_CURRENT_AFFAIRS = safe_int(os.getenv("TARGET_CURRENT_AFFAIRS", "5"))
 
 LIFE_TOPICS = [
-    "Bila dah dewasa, tanggungjawab makin banyak tapi masa untuk diri sendiri makin kurang",
-    "Kawan lama, circle makin kecil dan hubungan yang berubah bila masing-masing sibuk",
-    "Kerja, penat balik kerja dan cara jaga masa untuk diri sendiri",
-    "Duit gaji, komitmen bulanan dan belajar bezakan keperluan dengan kehendak",
-    "Hubungan keluarga, menghargai mak ayah dan masa bersama orang tersayang",
-    "Persahabatan yang matang, batas diri dan belajar cakap tidak",
-    "Rutin harian, rumah, tanggungjawab dan benda kecil yang selalu orang tak nampak",
-    "Keyakinan diri, banding hidup dengan orang lain dan perjalanan masing-masing",
-    "Rehat tanpa rasa bersalah dan belajar perlahan-lahan bila hidup terasa sibuk",
-    "Pengalaman umum tentang kecewa, harapan dan mula semula tanpa mendakwa pengalaman sendiri",
-    "Jiran, komuniti, adab dan perkara kecil yang buat hidup berjiran lebih mudah",
-    "Perubahan hidup selepas umur meningkat dan cara fikir yang makin matang",
+    "Perbualan affiliate: apa yang buat orang yakin sebelum beli barang melalui link affiliate?",
+    "Perbualan affiliate: korang lebih percaya review jujur, video demo atau komen pembeli?",
+    "Perbualan affiliate: apa tanda-tanda content review yang nampak terlalu menjual?",
+    "Perbualan affiliate: pernah tak jumpa barang murah tetapi masih ragu-ragu nak checkout?",
+    "Perbualan affiliate: apa maklumat produk yang korang wajib tahu sebelum membeli?",
+    "Perbualan affiliate: korang suka tengok perbandingan beberapa produk atau satu review mendalam?",
+    "Perbualan affiliate: apa pengalaman korang dengan barang viral yang akhirnya berbaloi atau mengecewakan?",
+    "Perbualan affiliate: berapa pentingnya pendedahan komisen dan kejujuran dalam review?",
+    "Perbualan affiliate: apa kategori barang yang korang selalu cari review sebelum beli?",
+    "Perbualan harian: cara orang urus gaji, komitmen dan perbelanjaan kecil",
+    "Perbualan harian: rutin selepas balik kerja dan cara recharge tenaga",
+    "Perbualan harian: pilihan makanan, tempat makan dan tip berjimat",
+    "Perbualan harian: teknologi dan aplikasi yang betul-betul memudahkan hidup",
+    "Perbualan harian: pengalaman membeli-belah online dan tip elak tersalah beli",
+    "Perbualan santai: pendapat berbeza tentang perkara kecil dalam kehidupan",
+    "Perbualan santai: pilihan A atau B yang mudah orang jawab dan beri sebab",
+    "Perbualan santai: tip praktikal rumah, keluarga, kerja dan kehidupan",
+    "Perbualan santai: perkara kecil yang orang harap lebih ramai faham",
 ]
 
 
@@ -631,6 +636,14 @@ def build_context(mode, recent):
         "affiliate_learning_lessons": latest_affiliate_learning.get("affiliate_lessons", [])[:8],
         "affiliate_metrics_to_understand": latest_affiliate_learning.get("metrics_to_understand", [])[:8],
         "best_performing_own_posts": top_posts,
+        "recent_audience_conversations": [
+            {
+                "comment": str(item.get("original_comment") or "")[:400],
+                "reply": str(item.get("suggested_reply") or "")[:300],
+            }
+            for item in memory_data.get("replied_posts", [])[-30:]
+            if isinstance(item, dict) and item.get("original_comment")
+        ],
         "time_in_malaysia": now_local().strftime(
             "%A, %d %B %Y, %I:%M %p"
         ),
@@ -651,6 +664,8 @@ def build_context(mode, recent):
             "Utamakan topik dan format yang menunjukkan interaksi baik dalam data post sendiri.",
             "Gunakan corak pembelajaran awam dan affiliate sebagai inspirasi sahaja; hasilkan ayat dan idea sendiri.",
             "Gunakan dapatan affiliate sebagai idea ujian kandungan, bukan bukti jualan, komisen atau keberkesanan.",
+            "Baca komen audiens yang direkodkan untuk kenal pasti soalan, minat dan keraguan sebenar; gunakan corak umum itu untuk post seterusnya tanpa menyalin komen.",
+            "Untuk post komuniti, utamakan soalan terbuka dan perbualan natural, termasuk topik membeli-belah dan affiliate; jangan jadikan setiap post iklan.",
             "Jangan salin hook atau caption post lama; cipta variasi baru.",
             "Gunakan waktu prestasi hanya sebagai petunjuk analitik; jangan dakwa waktu terbaik jika sampel tidak mencukupi.",
             "Jangan buat dakwaan yang tiada dalam maklumat produk.",
@@ -771,8 +786,8 @@ def record_published(state, mode, product, post_id, caption, topic, current_issu
             "posted_at": now_local().isoformat(timespec="seconds"),
         })
         state["current_affairs_history"] = history[-300:]
-    elif mode == "community" and str(topic).startswith("Life / Cerita Kehidupan:"):
-        state["published"]["life"] = safe_int(state["published"].get("life")) + 1
+    elif mode == "community" and str(topic).startswith("Perbualan:"):
+        state["published"]["conversation"] = safe_int(state["published"].get("conversation")) + 1
     published_at = now_local().isoformat(timespec="seconds")
     state["last_published_at"] = published_at
 
@@ -914,29 +929,9 @@ def main():
 
     current_issue = None
     life_topic = None
-    if (
-        mode == "community"
-        and TARGET_CURRENT_AFFAIRS > 0
-        and state["published"].get("current_affairs", 0) < TARGET_CURRENT_AFFAIRS
-    ):
-        used_issue_urls = [
-            item.get("url") for item in state.get("current_affairs_history", [])
-            if isinstance(item, dict) and item.get("url")
-        ]
-        fresh_issues = fetch_current_issues(exclude_urls=used_issue_urls)
-        current_issue = choose_current_issue(fresh_issues)
-        if current_issue:
-            print(
-                "[CURRENT-AFFAIRS] Isu dipilih:", current_issue["title"],
-                "| Sumber:", current_issue["publisher"],
-                "| Diterbitkan:", current_issue["published_at"],
-            )
-        else:
-            print("[CURRENT-AFFAIRS] Tiada berita Malaysia yang cukup baharu dan sesuai; tukar kepada Life.")
-
-    if mode == "community" and current_issue is None:
+    if mode == "community":
         life_topic = choose_life_topic(state)
-        print("[LIFE] Topik dipilih:", life_topic)
+        print("[CONVERSATION] Topik perbualan dipilih:", life_topic)
 
     print("Jenis post:", mode.upper())
 
