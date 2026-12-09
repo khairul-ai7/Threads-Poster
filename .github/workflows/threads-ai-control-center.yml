@@ -11,8 +11,6 @@ on:
         options:
           - all
           - autopilot
-          - learning
-          - public_comments
           - follow_tracker
           - onboarding
           - meeting
@@ -58,8 +56,6 @@ jobs:
         run: |
           set -euo pipefail
           autopilot=false
-          learning=false
-          public_comments=false
           follow_tracker=false
           onboarding=false
           meeting=false
@@ -68,13 +64,9 @@ jobs:
             case "${INPUT_MODE:-all}" in
               all)
                 autopilot=true
-                learning=true
-                public_comments=true
                 follow_tracker=true
                 ;;
               autopilot) autopilot=true ;;
-              learning) learning=true ;;
-              public_comments) public_comments=true ;;
               follow_tracker) follow_tracker=true ;;
               onboarding) onboarding=true ;;
               meeting) meeting=true ;;
@@ -86,16 +78,12 @@ jobs:
             hour="$(date -u +%H)"
             if [[ "$minute" == "00" ]]; then
               autopilot=true
-              if (( 10#$hour % 4 == 0 )); then learning=true; fi
-              if (( 10#$hour % 6 == 0 )); then follow_tracker=true; fi
+                if (( 10#$hour % 6 == 0 )); then follow_tracker=true; fi
             fi
-            public_comments=true
           fi
 
           {
             echo "autopilot=$autopilot"
-            echo "learning=$learning"
-            echo "public_comments=$public_comments"
             echo "follow_tracker=$follow_tracker"
             echo "onboarding=$onboarding"
             echo "meeting=$meeting"
@@ -103,8 +91,6 @@ jobs:
 
           echo "Execution plan:"
           echo "  Autopilot: $autopilot"
-          echo "  Learning: $learning"
-          echo "  Public comments: $public_comments"
           echo "  Follow tracker: $follow_tracker"
           echo "  Company onboarding: $onboarding"
           echo "  Company meeting: $meeting"
@@ -114,13 +100,13 @@ jobs:
           python -m py_compile \
             config.py threads_api.py ai_brain.py company_ai.py memory.py \
             analytics.py performance.py post.py engage.py learn.py \
-            affiliate_learning.py reply.py follow_for_follow.py supabase_sync.py
+            reply.py follow_for_follow.py supabase_sync.py
           bash -n .github/scripts/save-state.sh
           python -m unittest discover -s tests -v
 
       - name: Verify Threads account
         id: account
-        if: ${{ steps.plan.outputs.autopilot == 'true' || steps.plan.outputs.learning == 'true' || steps.plan.outputs.public_comments == 'true' || steps.plan.outputs.follow_tracker == 'true' }}
+        if: ${{ steps.plan.outputs.autopilot == 'true' || steps.plan.outputs.follow_tracker == 'true' }}
         env:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
@@ -231,73 +217,6 @@ jobs:
         run: python analytics.py
         continue-on-error: true
 
-      - name: Learn from public Threads posts
-        id: public_learning
-        if: ${{ steps.plan.outputs.learning == 'true' && vars.THREADS_EXTERNAL_SEARCH_ENABLED == 'true' }}
-        env:
-          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
-          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
-          THREADS_USERNAME: qalesyanawra
-          THREADS_KEYWORDS: Malaysia,kerja,gajet,keluarga,beli online
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: gemini-3.5-flash-lite
-          GEMINI_RETRIES: "2"
-          GEMINI_TIMEOUT: "90"
-          DRY_RUN: "true"
-          ENABLE_AUTO_POST: "false"
-          ENABLE_PUBLIC_COMMENTS: "false"
-          ENABLE_OWN_REPLIES: "false"
-        run: python learn.py
-        continue-on-error: true
-
-      - name: Learn from affiliate communities and creators
-        id: affiliate_learning
-        if: ${{ steps.plan.outputs.learning == 'true' && vars.THREADS_EXTERNAL_SEARCH_ENABLED == 'true' }}
-        env:
-          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
-          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
-          THREADS_USERNAME: qalesyanawra
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: gemini-3.5-flash-lite
-          GEMINI_RETRIES: "2"
-          GEMINI_TIMEOUT: "90"
-          DRY_RUN: "true"
-          ENABLE_AUTO_POST: "false"
-          ENABLE_PUBLIC_COMMENTS: "false"
-          ENABLE_OWN_REPLIES: "false"
-        run: python affiliate_learning.py
-        continue-on-error: true
-
-      - name: Skip external learning until Meta Advanced Access is enabled
-        if: ${{ steps.plan.outputs.learning == 'true' && vars.THREADS_EXTERNAL_SEARCH_ENABLED != 'true' }}
-        run: echo "::warning::Learning post awam belum dijalankan. Aktifkan THREADS_EXTERNAL_SEARCH_ENABLED selepas Meta meluluskan threads_keyword_search dan token di-authorize semula."
-
-      - name: Comment on relevant public Threads posts
-        id: public_comments
-        if: ${{ steps.plan.outputs.public_comments == 'true' && vars.THREADS_EXTERNAL_SEARCH_ENABLED == 'true' }}
-        env:
-          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
-          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
-          THREADS_USERNAME: qalesyanawra
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: gemini-3.5-flash-lite
-          THREADS_KEYWORDS: Malaysia,kerja,resepi,gajet,baju,barang rumah,affiliate,beli online
-          DRY_RUN: "false"
-          ENABLE_AUTO_POST: "false"
-          ENABLE_PUBLIC_COMMENTS: "true"
-          ENABLE_OWN_REPLIES: "false"
-          MAX_PUBLIC_COMMENTS_PER_RUN: "3"
-          MAX_PUBLIC_COMMENTS_PER_DAY: "100"
-          COMMENT_COOLDOWN_SECONDS: "60"
-          GEMINI_RETRIES: "3"
-          GEMINI_TIMEOUT: "120"
-        run: python engage.py
-        continue-on-error: true
-
-      - name: Skip public comments until Meta Advanced Access is enabled
-        if: ${{ steps.plan.outputs.public_comments == 'true' && vars.THREADS_EXTERNAL_SEARCH_ENABLED != 'true' }}
-        run: echo "::warning::Komen pada post awam orang lain dilangkau. Perlukan Meta Advanced Access threads_keyword_search dan token yang telah di-authorize semula."
-
       - name: Run follow-for-follow invitation tracker
         id: follow_tracker
         if: ${{ steps.plan.outputs.follow_tracker == 'true' }}
@@ -344,9 +263,6 @@ jobs:
           REPLIES_OUTCOME: ${{ steps.own_replies.outcome }}
           PERFORMANCE_OUTCOME: ${{ steps.performance.outcome }}
           ANALYTICS_OUTCOME: ${{ steps.analytics.outcome }}
-          LEARNING_OUTCOME: ${{ steps.public_learning.outcome }}
-          AFFILIATE_LEARNING_OUTCOME: ${{ steps.affiliate_learning.outcome }}
-          COMMENTS_OUTCOME: ${{ steps.public_comments.outcome }}
           FOLLOW_OUTCOME: ${{ steps.follow_tracker.outcome }}
           SAVE_OUTCOME: ${{ steps.save_state.outcome }}
         run: |
@@ -358,9 +274,6 @@ jobs:
             "own_replies:$REPLIES_OUTCOME" \
             "performance:$PERFORMANCE_OUTCOME" \
             "analytics:$ANALYTICS_OUTCOME" \
-            "public_learning:$LEARNING_OUTCOME" \
-            "affiliate_learning:$AFFILIATE_LEARNING_OUTCOME" \
-            "public_comments:$COMMENTS_OUTCOME" \
             "follow_tracker:$FOLLOW_OUTCOME" \
             "save_state:$SAVE_OUTCOME"; do
             name="${pair%%:*}"
