@@ -112,20 +112,30 @@ class V1AIRegressionTests(unittest.TestCase):
             self.assertIn('result == "external_access_missing"',source)
             self.assertIn("raise SystemExit(message)",source)
 
-    def test_external_search_is_gated_in_unified_control_center(self):
+    def test_meta_advanced_access_operations_are_isolated(self):
         from pathlib import Path
-        source=Path(".github/workflows/threads-ai-control-center.yml").read_text(encoding="utf-8")
-        self.assertIn("vars.THREADS_EXTERNAL_SEARCH_ENABLED == 'true'",source)
-        self.assertIn("threads_keyword_search",source)
+        core=Path(".github/workflows/threads-ai-control-center.yml").read_text(encoding="utf-8")
+        external=Path(".github/workflows/threads-external-access.yml").read_text(encoding="utf-8")
+        self.assertNotIn("vars.THREADS_EXTERNAL_SEARCH_ENABLED",core)
+        self.assertNotIn("run: python learn.py",core)
+        self.assertNotIn("run: python affiliate_learning.py",core)
+        self.assertNotIn("run: python engage.py",core)
+        self.assertIn("threads_keyword_search",external)
+        self.assertIn("THREADS_EXTERNAL_SEARCH_ENABLED",external)
+        self.assertIn("run: python learn.py",external)
+        self.assertIn("run: python affiliate_learning.py",external)
+        self.assertIn("run: python engage.py",external)
 
     def test_supabase_sync_is_wired_to_unified_state_saver(self):
         from pathlib import Path
         self.assertIn("python supabase_sync.py",Path(".github/scripts/save-state.sh").read_text(encoding="utf-8"))
         source=Path(".github/workflows/threads-ai-control-center.yml").read_text(encoding="utf-8")
+        external=Path(".github/workflows/threads-external-access.yml").read_text(encoding="utf-8")
         self.assertIn("SUPABASE_SERVICE_ROLE_KEY",source)
         self.assertIn("company_state.json",source)
-        self.assertIn("engagement_state.json",source)
         self.assertIn("follow_for_follow_state.json",source)
+        self.assertIn("learning_state.json",external)
+        self.assertIn("engagement_state.json",external)
 
     def test_news_publishing_module_is_removed(self):
         from pathlib import Path
@@ -135,11 +145,12 @@ class V1AIRegressionTests(unittest.TestCase):
             self.assertNotIn("current_affairs.py",source)
             self.assertNotIn("target_current_affairs",source)
 
-    def test_only_one_operational_workflow_remains(self):
+    def test_operational_workflows_are_split_by_access_requirements(self):
         from pathlib import Path
         workflow_dir=Path(".github/workflows")
         names={path.name for path in workflow_dir.glob("*.yml")}
         self.assertIn("threads-ai-control-center.yml",names)
+        self.assertIn("threads-external-access.yml",names)
         self.assertNotIn("threads-autopilot.yml",names)
         self.assertNotIn("threads-learning.yml",names)
         self.assertNotIn("threads-public-commenter.yml",names)
