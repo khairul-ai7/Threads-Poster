@@ -2,6 +2,15 @@ name: Threads AI Company Meeting
 
 on:
   workflow_dispatch:
+    inputs:
+      meeting_type:
+        description: "Pilih orientasi staff pertama atau meeting strategi biasa"
+        required: true
+        default: onboarding
+        type: choice
+        options:
+          - onboarding
+          - regular
 
 permissions:
   contents: write
@@ -41,7 +50,13 @@ jobs:
           GEMINI_MODEL_MANAGER: ${{ vars.GEMINI_MODEL_MANAGER || 'gemini-3.5-flash-lite' }}
           GEMINI_MODEL_CONTENT: ${{ vars.GEMINI_MODEL_CONTENT || 'gemini-3.5-flash-lite' }}
           GEMINI_MODEL_GROWTH: ${{ vars.GEMINI_MODEL_GROWTH || 'gemini-3.5-flash-lite' }}
-        run: python company_ai.py --meeting
+          MEETING_TYPE: ${{ inputs.meeting_type }}
+        run: |
+          if [ "$MEETING_TYPE" = "onboarding" ]; then
+            python company_ai.py --onboarding-meeting
+          else
+            python company_ai.py --meeting
+          fi
 
       - name: Save shared company memory
         if: always()
