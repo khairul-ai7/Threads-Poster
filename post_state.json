@@ -1,7 +1,7 @@
 {
   "date": "2026-12-09",
   "published": {
-    "affiliate": 6,
+    "affiliate": 7,
     "community": 6,
     "current_affairs": 4,
     "life": 0
@@ -19,7 +19,8 @@
       "https://s.shopee.com.my/30q8cQ2T0O",
       "https://s.shopee.com.my/9pgSkycS97",
       "https://s.shopee.com.my/2LaRpVAb6x",
-      "https://s.shopee.com.my/2gDIDvE6h3"
+      "https://s.shopee.com.my/2gDIDvE6h3",
+      "https://s.shopee.com.my/4VewPOVJD7"
     ],
     "community": []
   },
@@ -35,9 +36,10 @@
     "18119095376146785",
     "18394152790224581",
     "17932416741436051",
-    "18123557957053328"
+    "18123557957053328",
+    "18137082881494218"
   ],
-  "last_published_at": "2026-12-09T18:37:56+08:00",
+  "last_published_at": "2026-12-09T20:24:22+08:00",
   "current_affairs_history": [
     {
       "title": "Police arrest 143 suspected gang members under Sosma, highest in three years",
@@ -88,5 +90,15 @@
     "Life / Cerita Kehidupan: Perbualan affiliate: apa pengalaman korang dengan barang viral yang akhirnya berbaloi atau mengecewakan?",
     "Gaya hidup harian"
   ],
-  "pending_affiliate_threads": []
+  "pending_affiliate_threads": [],
+  "affiliate_threads": [
+    {
+      "product_id": "1477094864",
+      "page_one_id": "18137082881494218",
+      "page_two_id": "18151335793579619",
+      "link_in_reply": true,
+      "media_attached": false,
+      "published_at": "2026-12-09T20:24:08+08:00"
+    }
+  ]
 }
