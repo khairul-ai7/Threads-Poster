@@ -1,0 +1,22 @@
+name: Image Posting Feature CI
+
+on:
+  push:
+    branches:
+      - feature/ai-image-posting
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile changed modules
+        run: python -m py_compile config.py threads_api.py ai_brain.py image_pipeline.py post.py
+      - name: Run regression tests
+        run: python -m unittest discover -s tests -v
