@@ -1024,7 +1024,7 @@ def main():
     print("Panjang:", len(caption), "/ 500")
 
     image = None
-    if settings.image_posting_enabled:
+    if settings.image_posting_enabled and live_mode:
         try:
             image = select_post_image(
                 mode=mode,
