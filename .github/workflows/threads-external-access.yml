@@ -1,0 +1,134 @@
+name: Threads External Access Operations
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: "Pilih fungsi yang memerlukan Meta Advanced Access"
+        required: true
+        default: all
+        type: choice
+        options:
+          - all
+          - public_learning
+          - affiliate_learning
+          - public_comments
+
+permissions:
+  contents: write
+
+concurrency:
+  group: threads-ai-control-center
+  cancel-in-progress: false
+
+jobs:
+  external-access:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Verify Meta Advanced Access setting
+        env:
+          EXTERNAL_SEARCH_ENABLED: ${{ vars.THREADS_EXTERNAL_SEARCH_ENABLED }}
+        run: |
+          if [[ "$EXTERNAL_SEARCH_ENABLED" != "true" ]]; then
+            echo "::error::Akses belum aktif. Tunggu Meta meluluskan threads_keyword_search, kemudian set Repository Variable THREADS_EXTERNAL_SEARCH_ENABLED=true dan authorize semula token."
+            exit 1
+          fi
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install requirements
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Verify Threads account
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_USERNAME: qalesyanawra
+        run: |
+          python - <<'PY'
+          import os
+          from threads_api import ThreadsAPI
+          token = os.environ.get("THREADS_TOKEN", "").strip()
+          expected_id = os.environ.get("THREADS_USER_ID", "").strip()
+          expected_username = os.environ.get("THREADS_USERNAME", "qalesyanawra").strip().lower()
+          if not token or not expected_id:
+              raise SystemExit("THREADS_TOKEN atau THREADS_USER_ID belum ditetapkan.")
+          profile = ThreadsAPI().get_profile()
+          if str(profile.get("username", "")).lower() != expected_username or str(profile.get("id", "")) != expected_id:
+              raise SystemExit("Akaun Threads tidak sepadan.")
+          print("Threads account verified.")
+          PY
+
+      - name: Learn from public Threads posts
+        if: ${{ inputs.operation == 'all' || inputs.operation == 'public_learning' }}
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_USERNAME: qalesyanawra
+          THREADS_KEYWORDS: Malaysia,kerja,gajet,keluarga,beli online
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-3.5-flash-lite
+          GEMINI_RETRIES: "2"
+          GEMINI_TIMEOUT: "90"
+          DRY_RUN: "true"
+          ENABLE_AUTO_POST: "false"
+          ENABLE_PUBLIC_COMMENTS: "false"
+          ENABLE_OWN_REPLIES: "false"
+        run: python learn.py
+
+      - name: Learn from affiliate communities and creators
+        if: ${{ inputs.operation == 'all' || inputs.operation == 'affiliate_learning' }}
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_USERNAME: qalesyanawra
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-3.5-flash-lite
+          GEMINI_RETRIES: "2"
+          GEMINI_TIMEOUT: "90"
+          DRY_RUN: "true"
+          ENABLE_AUTO_POST: "false"
+          ENABLE_PUBLIC_COMMENTS: "false"
+          ENABLE_OWN_REPLIES: "false"
+        run: python affiliate_learning.py
+
+      - name: Comment on relevant public Threads posts
+        if: ${{ inputs.operation == 'all' || inputs.operation == 'public_comments' }}
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_USERNAME: qalesyanawra
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-3.5-flash-lite
+          THREADS_KEYWORDS: Malaysia,kerja,resepi,gajet,baju,barang rumah,affiliate,beli online
+          DRY_RUN: "false"
+          ENABLE_AUTO_POST: "false"
+          ENABLE_PUBLIC_COMMENTS: "true"
+          ENABLE_OWN_REPLIES: "false"
+          MAX_PUBLIC_COMMENTS_PER_RUN: "3"
+          MAX_PUBLIC_COMMENTS_PER_DAY: "100"
+          COMMENT_COOLDOWN_SECONDS: "60"
+          GEMINI_RETRIES: "3"
+          GEMINI_TIMEOUT: "120"
+        run: python engage.py
+
+      - name: Save external learning and engagement state
+        env:
+          STATE_COMMIT_MESSAGE: "Save external Threads learning state [skip ci]"
+        run: |
+          bash .github/scripts/save-state.sh \
+            learning_state.json \
+            affiliate_learning_state.json \
+            learning_budget.json \
+            engagement_state.json
