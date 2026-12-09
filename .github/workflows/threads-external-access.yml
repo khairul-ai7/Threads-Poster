@@ -14,8 +14,10 @@ on:
           - affiliate_learning
           - public_comments
   schedule:
-    # Comments: every 30 minutes. External learning: every four hours.
-    - cron: '*/30 * * * *'
+    # Comments are staggered away from the core posting workflow.
+    - cron: '17,47 * * * *'
+    # Public and affiliate learning runs every four hours.
+    - cron: '29 */4 * * *'
 
 permissions:
   contents: write
@@ -41,6 +43,7 @@ jobs:
         env:
           EVENT_NAME: ${{ github.event_name }}
           INPUT_OPERATION: ${{ inputs.operation }}
+          SCHEDULED_CRON: ${{ github.event.schedule }}
         run: |
           set -euo pipefail
           public_learning=false
@@ -60,22 +63,19 @@ jobs:
               *) echo "::error::Operasi tidak dikenali."; exit 2 ;;
             esac
           else
-            # GitHub may start a scheduled job a little after its cron minute.
-            minute="$(date -u +%M)"
-            hour="$(date -u +%H)"
-            minute_number=$((10#$minute))
-            hour_number=$((10#$hour))
-
-            # Public comments are scheduled every half-hour.
-            if (( minute_number <= 5 || (minute_number >= 30 && minute_number <= 35) )); then
-              public_comments=true
-            fi
-
-            # Public learning runs every four hours at the top of the hour.
-            if (( minute_number <= 5 && hour_number % 4 == 0 )); then
-              public_learning=true
-              affiliate_learning=true
-            fi
+            # Use the cron expression supplied by GitHub, not the runner clock.
+            # Delayed scheduled events therefore retain their intended operation.
+            case "${SCHEDULED_CRON:-}" in
+              "17,47 * * * *") public_comments=true ;;
+              "29 */4 * * *")
+                public_learning=true
+                affiliate_learning=true
+                ;;
+              *)
+                echo "::error::Cron trigger tidak dikenali: ${SCHEDULED_CRON:-empty}"
+                exit 2
+                ;;
+            esac
           fi
 
           any=false
@@ -114,6 +114,14 @@ jobs:
         run: |
           echo "No external search, learning, or public comments were attempted."
           echo "Core posting and own-post replies remain in Threads AI Control Center."
+          {
+            echo "## External access status"
+            echo "**BLOCKED — not executed.** Meta Advanced Access for `threads_keyword_search` is not enabled in the repository configuration."
+            echo ""
+            echo "Public-post learning, affiliate-community learning and comments on other accounts remain unavailable until Meta grants the permission and the Threads token is re-authorized."
+            echo ""
+            echo "Core posting and replies to comments on the account's own posts are separate and are not blocked by this permission."
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Setup Python
         if: ${{ steps.plan.outputs.any == 'true' && steps.access.outputs.enabled == 'true' }}
@@ -228,6 +236,11 @@ jobs:
           AFFILIATE_OUTCOME: ${{ steps.affiliate_learning.outcome }}
           COMMENTS_OUTCOME: ${{ steps.public_comments.outcome }}
           SAVE_OUTCOME: ${{ steps.save_state.outcome }}
+          ANY_PLANNED: ${{ steps.plan.outputs.any }}
+          ACCESS_ENABLED: ${{ steps.access.outputs.enabled }}
+          PUBLIC_LEARNING_PLANNED: ${{ steps.plan.outputs.public_learning }}
+          AFFILIATE_LEARNING_PLANNED: ${{ steps.plan.outputs.affiliate_learning }}
+          PUBLIC_COMMENTS_PLANNED: ${{ steps.plan.outputs.public_comments }}
         run: |
           failed=0
           for pair in \
@@ -244,4 +257,20 @@ jobs:
               echo "$name: ${outcome:-not_run}"
             fi
           done
+          {
+            echo "## External operation summary"
+            if [[ "$ANY_PLANNED" != "true" ]]; then
+              echo "No external operations were scheduled for this trigger."
+            elif [[ "$ACCESS_ENABLED" != "true" ]]; then
+              echo "**BLOCKED — not executed.** The required Meta Advanced Access switch is not enabled."
+              echo ""
+              echo "Required: `threads_keyword_search` Advanced Access and a re-authorized `THREADS_TOKEN`; then set `THREADS_EXTERNAL_SEARCH_ENABLED=true`."
+            else
+              echo "External operations were enabled for this run:"
+              echo "- Public learning: ${LEARNING_OUTCOME:-not_run}"
+              echo "- Affiliate learning: ${AFFILIATE_OUTCOME:-not_run}"
+              echo "- Public comments: ${COMMENTS_OUTCOME:-not_run}"
+            fi
+            echo "- State save: ${SAVE_OUTCOME:-not_run}"
+          } >> "$GITHUB_STEP_SUMMARY"
           exit "$failed"
