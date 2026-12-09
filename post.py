@@ -16,6 +16,7 @@ from urllib.parse import urlsplit
 
 from config import settings, live_posting_allowed
 from ai_brain import AIBrain, GeminiError
+from image_pipeline import select_post_image
 from threads_api import ThreadsAPI, ThreadsAPIError
 from memory import memory
 
@@ -78,6 +79,7 @@ LIFE_TOPICS = [
     "Perbualan santai: pilihan A atau B yang mudah orang jawab dan beri sebab",
     "Perbualan santai: tip praktikal rumah, keluarga, kerja dan kehidupan",
     "Perbualan santai: perkara kecil yang orang harap lebih ramai faham",
+    "Follower Threads: cara tambah follower secara organik melalui post yang menarik, perbualan tulen dan komuniti",
 ]
 
 
@@ -330,6 +332,7 @@ def load_products():
                 "value": value,
                 "rate": rate,
                 "price": price,
+                "image_url": str(row.get("Image URL", "")).strip(),
             })
 
     return products
@@ -450,8 +453,8 @@ def validate_caption(caption, recent, limit):
     ):
         return "Caption menggunakan pengalaman diri yang tidak disahkan."
 
-    if caption.count("\n\n") > 5:
-        return "Caption terlalu panjang."
+    if caption.count("\n") > 1:
+        return "Post biasa melebihi dua baris teks."
 
     current_hook = normalize(get_hook(caption))
 
@@ -513,6 +516,10 @@ def make_topic(mode, product, life_topic=None):
             if learned_topics:
                 break
 
+    # This growth topic is always available alongside themes learned from creators.
+    learned_topics.append(
+        "Follower Threads: cara tambah follower secara organik melalui post yang menarik, perbualan tulen dan komuniti"
+    )
     unique_topics = list(dict.fromkeys(learned_topics))
     if not unique_topics:
         raise RuntimeError(
@@ -674,7 +681,7 @@ def generate_caption(brain, mode, product, recent, life_topic=None):
     if mode == "affiliate":
         product_data = {"name": product["name"], "price_from_database": product.get("price", "")}
 
-    limit = 260 if mode == "affiliate" else 180
+    limit = 260 if mode == "affiliate" else 90
     last_reason = ""
     for attempt in range(1, 4):
         if mode == "affiliate":
@@ -685,7 +692,7 @@ def generate_caption(brain, mode, product, recent, life_topic=None):
             )
         else:
             length_rules = (
-                "Maksimum 180 aksara; sasarkan 90-135. Buat satu post biasa yang natural, ringan dan "
+                "Maksimum 90 aksara; sasarkan 45-75 aksara supaya nampak sekitar dua baris di telefon. Satu ayat pendek sahaja, satu idea, tiada perenggan tambahan. Buat satu post biasa yang natural, ringan dan "
                 "mengundang perbualan tanpa isu semasa."
             )
         retry_rules = (
@@ -1021,9 +1028,34 @@ def main():
     print("Tag topik:", topic_tag)
     print("Panjang:", len(caption), "/ 500")
 
+    image = None
+    if settings.image_posting_enabled and live_mode:
+        try:
+            image = select_post_image(
+                mode=mode,
+                topic=topic,
+                caption=caption,
+                product=product,
+            )
+            if image:
+                print("[IMAGE] Sumber:", image.get("source"))
+                print("[IMAGE] URL tersedia untuk penerbitan.")
+            else:
+                print("[IMAGE] Tiada imej selamat/layak; post teks sahaja.")
+        except Exception as exc:
+            print("[IMAGE WARN] Pemilihan imej gagal; fallback post teks:", str(exc)[:300])
+
     if live_mode:
         print("\nMenghantar post ke Threads...")
-        post_id = api.create_text_post(caption, topic_tag=topic_tag)
+        if image:
+            post_id = api.create_image_post(
+                caption,
+                image["url"],
+                alt_text=image.get("alt_text", ""),
+                topic_tag=topic_tag,
+            )
+        else:
+            post_id = api.create_text_post(caption, topic_tag=topic_tag)
         if not post_id:
             raise RuntimeError("Threads tidak mengesahkan penerbitan.")
         published_text = caption

@@ -285,6 +285,41 @@ class ThreadsAPI:
 
         return post_id
 
+    def create_image_post(self, text, image_url, alt_text="", topic_tag=None):
+        """Create and publish a single image post using a publicly reachable HTTPS URL."""
+        text = (text or "").strip()
+        image_url = (image_url or "").strip()
+        if not image_url.startswith("https://"):
+            raise ValueError("URL gambar mesti HTTPS dan boleh dicapai secara awam.")
+        if len(text.encode("utf-8")) > 500:
+            raise ValueError("Post melebihi had 500 aksara UTF-8.")
+        if len(alt_text) > 1000:
+            alt_text = alt_text[:1000]
+        params = {
+            "media_type": "IMAGE",
+            "image_url": image_url,
+            "alt_text": alt_text or "Image attached to a Threads post.",
+        }
+        if text:
+            params["text"] = text
+        if topic_tag:
+            topic_tag = str(topic_tag).strip()
+            if not 1 <= len(topic_tag) <= 50 or "." in topic_tag or "&" in topic_tag:
+                raise ValueError("Tag topik tidak sah.")
+            params["topic_tag"] = topic_tag
+        container = self._request("POST", f"{self.user_id}/threads", params)
+        creation_id = container.get("id")
+        if not creation_id:
+            raise ThreadsAPIError(f"Threads tidak memberikan image container ID: {container}")
+        time.sleep(5)
+        published = self._request(
+            "POST", f"{self.user_id}/threads_publish", {"creation_id": creation_id}
+        )
+        post_id = published.get("id")
+        if not post_id:
+            raise ThreadsAPIError(f"Threads tidak mengesahkan penerbitan gambar: {published}")
+        return post_id
+
     def create_reply(self, reply_to_id, text):
         """Publish a reply directly to the supplied post or comment ID."""
         reply_to_id = str(reply_to_id or "").strip()

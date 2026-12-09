@@ -59,6 +59,7 @@ class Settings:
     min_post_interval_seconds: int = env_int("MIN_POST_INTERVAL_SECONDS", 2700, 0)
     dry_run: bool = env_bool("DRY_RUN", True)
     enable_auto_post: bool = env_bool("ENABLE_AUTO_POST", False)
+    image_posting_enabled: bool = env_bool("IMAGE_POSTING_ENABLED", False)
 
     # Engagement
     enable_public_comments: bool = env_bool(

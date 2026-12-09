@@ -101,7 +101,7 @@ jobs:
       - name: Check Python syntax and regression tests
         run: |
           python -m py_compile \
-            config.py threads_api.py ai_brain.py company_ai.py memory.py \
+            config.py threads_api.py ai_brain.py image_pipeline.py company_ai.py memory.py \
             analytics.py performance.py post.py engage.py learn.py \
             reply.py follow_for_follow.py supabase_sync.py
           bash -n .github/scripts/save-state.sh
@@ -183,6 +183,12 @@ jobs:
           TARGET_AFFILIATE: "10"
           TARGET_COMMUNITY: "10"
           MIN_POST_INTERVAL_SECONDS: "2700"
+          IMAGE_POSTING_ENABLED: "true"
+          GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL || 'gemini-3.1-flash-image' }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          SUPABASE_URL: ${{ vars.SUPABASE_URL || 'https://clrsvlhuaduwelcpsxak.supabase.co' }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          IMAGE_STORAGE_BUCKET: ${{ vars.IMAGE_STORAGE_BUCKET || 'threads-media' }}
         run: python post.py
         continue-on-error: true
 

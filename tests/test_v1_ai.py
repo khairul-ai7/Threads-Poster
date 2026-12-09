@@ -71,6 +71,24 @@ class V1AIRegressionTests(unittest.TestCase):
                 topic=make_topic("community",None)
         self.assertEqual(topic,"Tema hasil pembelajaran luar")
 
+    def test_follower_threads_topic_is_always_available(self):
+        import json,tempfile
+        from pathlib import Path as FilePath
+        required = "Follower Threads: cara tambah follower secara organik melalui post yang menarik, perbualan tulen dan komuniti"
+        with tempfile.TemporaryDirectory() as folder:
+            root=FilePath(folder)
+            (root/"learning_state.json").write_text(json.dumps({"sessions":[]}),encoding="utf-8")
+            (root/"affiliate_learning_state.json").write_text("{}",encoding="utf-8")
+            def redirected_path(name): return root/name
+            captured={}
+            def choose(options):
+                captured["options"]=options
+                return required
+            with patch("post.Path",side_effect=redirected_path),patch("post.load_state",return_value={"used_topics":[]} ),patch("post.random.choice",side_effect=choose):
+                topic=make_topic("community",None)
+        self.assertIn(required,captured["options"])
+        self.assertEqual(topic,required)
+
     def test_community_topic_reads_own_analytics_generated_at(self):
         import json,tempfile
         from datetime import datetime
@@ -103,6 +121,16 @@ class V1AIRegressionTests(unittest.TestCase):
             caption,_=generate_caption(brain,"community",None,[])
         self.assertEqual(caption,short)
         self.assertEqual(brain.calls,2)
+
+    def test_community_caption_is_limited_to_mobile_two_line_length(self):
+        from post import validate_caption
+        self.assertIsNone(validate_caption("Korang team kopi O atau teh tarik pagi ni?", [], 90))
+        self.assertIn("Panjang caption", validate_caption("Korang suka kopi? " + ("Sembang santai. " * 7), [], 90))
+
+    def test_community_caption_rejects_more_than_two_explicit_lines(self):
+        from post import validate_caption
+        caption = "Baris pertama untuk post biasa.\nBaris kedua masih okay.\nBaris ketiga terlalu panjang."
+        self.assertIn("dua baris", validate_caption(caption, [], 90))
 
     def test_gemini_failure_does_not_use_local_template(self):
         class OfflineGemini:
