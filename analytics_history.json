@@ -2799,5 +2799,102 @@
       "Data kosong tidak bermaksud prestasi sifar.",
       "Pembelajaran hanya menggunakan post akaun sendiri."
     ]
+  },
+  {
+    "generated_at": "2026-12-09T22:19:34+08:00",
+    "date": "2026-12-09",
+    "posting": {
+      "published_affiliate": 7,
+      "published_community": 7,
+      "preview_affiliate": 0,
+      "preview_community": 0
+    },
+    "engagement": {
+      "public_posts_reviewed": 14,
+      "status_counts": {
+        "reviewed": 6,
+        "suggestion_ready": 4,
+        "published": 4
+      },
+      "own_comments_handled": 33
+    },
+    "learning": {
+      "topics_recorded": 4,
+      "successful_hooks": 4,
+      "performance_records": 62,
+      "qualified_posts_for_learning": 4,
+      "owned_post_metrics_totals": {
+        "views": 1054,
+        "likes": 30,
+        "replies": 57,
+        "reposts": 1,
+        "quotes": 0,
+        "shares": 0
+      },
+      "top_posts": [
+        {
+          "post_id": "17924383368222882",
+          "category": "community",
+          "hook": "Kenapa saya post langsung tak ada view??",
+          "views": 511,
+          "likes": 23,
+          "replies": 24,
+          "reposts": 0,
+          "weighted_engagements": 71,
+          "engagement_rate": 0.13894324853228962
+        },
+        {
+          "post_id": "17975526825194108",
+          "category": "community",
+          "hook": "🔥 GXBank tengah bagi reward sehingga RM225! Rugi kalau tak tahu!",
+          "views": 30,
+          "likes": 0,
+          "replies": 2,
+          "reposts": 0,
+          "weighted_engagements": 4,
+          "engagement_rate": 0.13333333333333333
+        },
+        {
+          "post_id": "17965009341237070",
+          "category": "community",
+          "hook": "Nanti bila korang dah famous, jangan lupa aku yang ajak mutual masa follower kita ciput ni 😂🤝",
+          "views": 67,
+          "likes": 2,
+          "replies": 2,
+          "reposts": 0,
+          "weighted_engagements": 6,
+          "engagement_rate": 0.08955223880597014
+        },
+        {
+          "post_id": "18163845049439754",
+          "category": "community",
+          "hook": "Bila dah cuba-cuba jadi developer, kena siapkan juga, walaupun pening kepala.. #app #developer",
+          "views": 95,
+          "likes": 2,
+          "replies": 1,
+          "reposts": 0,
+          "weighted_engagements": 4,
+          "engagement_rate": 0.042105263157894736
+        }
+      ],
+      "lessons": [
+        "Utamakan pembukaan yang ringkas dan jelas; post terbaik setakat ini mencatat kadar engagement berwajaran 13.9% daripada 511 views.",
+        "Kategori community mempunyai lebih banyak post yang melepasi ambang prestasi dalam sampel semasa."
+      ],
+      "recommended_posting_windows": [
+        {
+          "hour": 10,
+          "posts": 3,
+          "average_engagement_rate": 0.07617,
+          "total_views": 598
+        }
+      ]
+    },
+    "notes": [
+      "Preview bukan posting sebenar.",
+      "Metrik hanya berdasarkan data yang berjaya direkod.",
+      "Data kosong tidak bermaksud prestasi sifar.",
+      "Pembelajaran hanya menggunakan post akaun sendiri."
+    ]
   }
 ]
