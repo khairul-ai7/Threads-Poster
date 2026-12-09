@@ -377,13 +377,21 @@ class Memory:
                 existing = item
                 break
 
-        views = clean_metrics.get("views", 0)
+        previous_metrics = (
+            existing.get("metrics", {})
+            if isinstance(existing, dict) and isinstance(existing.get("metrics"), dict)
+            else {}
+        )
+        merged_metrics = dict(previous_metrics)
+        merged_metrics.update(clean_metrics)
+
+        views = merged_metrics.get("views", 0)
         weighted_engagements = (
-            clean_metrics.get("likes", 0)
-            + 2 * clean_metrics.get("replies", 0)
-            + 2 * clean_metrics.get("reposts", 0)
-            + 2 * clean_metrics.get("quotes", 0)
-            + clean_metrics.get("shares", 0)
+            merged_metrics.get("likes", 0)
+            + 2 * merged_metrics.get("replies", 0)
+            + 2 * merged_metrics.get("reposts", 0)
+            + 2 * merged_metrics.get("quotes", 0)
+            + merged_metrics.get("shares", 0)
         )
         engagement_rate = (
             weighted_engagements / views
@@ -396,7 +404,7 @@ class Memory:
             "hook": str(hook)[:200],
             "topic": str(topic)[:160],
             "created_at": str(created_at)[:80],
-            "metrics": clean_metrics,
+            "metrics": merged_metrics,
             "weighted_engagements": weighted_engagements,
             "engagement_rate": engagement_rate,
             "updated_at": now_iso(),
