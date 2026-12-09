@@ -1,0 +1,78 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from company_ai import (
+    CompanyStateStore,
+    ROLE_ENV,
+    ROLE_ORDER,
+    ThreadsAICompany,
+    dry_run_summary,
+)
+
+
+class FakeBrain:
+    def __init__(self, name):
+        self.name = name
+        self.calls = []
+
+    def generate(self, prompt, temperature=0.7, max_tokens=900):
+        self.calls.append(prompt)
+        return json.dumps({
+            "worker": self.name,
+            "stage_result": "Cadangan ujian berdasarkan data yang tersedia.",
+            "approved_tests": ["Uji post pendek"],
+            "reasons": ["Perlu ukur dahulu"],
+        }, ensure_ascii=False)
+
+
+class ThreadsAICompanyTests(unittest.TestCase):
+    def test_dry_run_never_calls_api_or_publishes(self):
+        result = dry_run_summary()
+        self.assertEqual(result["mode"], "dry_run_no_api_calls")
+        self.assertFalse(result["publishing_enabled"])
+        self.assertEqual(len(result["workers"]), 4)
+        self.assertEqual(result["followers"]["baseline"], 61)
+
+    def test_company_requires_all_four_roles(self):
+        with self.assertRaises(ValueError):
+            ThreadsAICompany({"ceo": FakeBrain("ceo")})
+
+    def test_meeting_runs_five_stages_and_persists_shared_memory(self):
+        with tempfile.TemporaryDirectory() as folder:
+            store = CompanyStateStore(Path(folder) / "company_state.json")
+            workers = {role: FakeBrain(role) for role in ROLE_ORDER}
+            company = ThreadsAICompany(workers, store)
+            result = company.run_meeting(
+                metrics={"views": 12, "likes": 2, "replies": 1},
+                audience_context={"language": "Malaysian casual"},
+            )
+            saved = store.load()
+
+        self.assertEqual(result["status"], "plan_ready_not_published")
+        self.assertEqual(len(saved["meetings"]), 1)
+        self.assertEqual(len(saved["decisions"]), 1)
+        self.assertEqual(len(saved["lessons"]), 1)
+        self.assertEqual(len(workers["ceo"].calls), 2)
+        self.assertEqual(len(workers["manager"].calls), 1)
+        self.assertEqual(len(workers["content"].calls), 1)
+        self.assertEqual(len(workers["growth"].calls), 1)
+
+    def test_missing_api_secrets_fail_closed(self):
+        with patch.dict("os.environ", {}, clear=True):
+            with self.assertRaises(RuntimeError) as caught:
+                ThreadsAICompany.from_environment()
+        for secret in ROLE_ENV.values():
+            self.assertIn(secret, str(caught.exception))
+
+    def test_json_parser_rejects_non_object(self):
+        from company_ai import _parse_json_object
+        from ai_brain import GeminiError
+        with self.assertRaises(GeminiError):
+            _parse_json_object('["not", "an", "object"]', "test")
+
+
+if __name__ == "__main__":
+    unittest.main()
