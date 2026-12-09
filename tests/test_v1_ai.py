@@ -111,6 +111,18 @@ class V1AIRegressionTests(unittest.TestCase):
         reason = validate_caption(invalid, [], 180, max_lines=2)
         self.assertIn("2 baris", reason)
 
+    def test_community_caption_accepts_prompt_length_under_220(self):
+        caption = "Pilihan produk mampu milik untuk kegunaan harian boleh jadi topik menarik untuk dibincangkan bersama korang."
+        self.assertIsNone(validate_caption(caption, [], 220, max_lines=2))
+
+    def test_similar_topic_hooks_are_not_false_positive_duplicates(self):
+        old = "Korang suka beli barang online masa sale atau biasa?"
+        new = "Korang suka beli barang online masa promo atau biasa?"
+        self.assertIsNone(validate_caption(new, [old], 220, max_lines=2))
+
+    def test_exact_duplicate_hook_is_rejected(self):
+        caption = "Korang suka beli barang online masa sale atau biasa?"
+        self.assertIn("Hook sama", validate_caption(caption, [caption], 220, max_lines=2))
     def test_caption_retries_when_community_draft_exceeds_two_lines(self):
         class SequenceBrain:
             def __init__(self):
