@@ -692,7 +692,7 @@ def generate_caption(brain, mode, product, recent, life_topic=None):
             f" Percubaan {attempt}/3." if not last_reason else
             f" Draf terdahulu ditolak: {last_reason}. Tulis semula dengan hook berbeza dan lebih ringkas."
         )
-        draft_context = context + f"\\n\\nWAJIB: {length_rules}{retry_rules} Jangan masukkan URL, hashtag atau disclosure."
+        draft_context = context + f"\n\nWAJIB: {length_rules}{retry_rules} Jangan masukkan URL, hashtag atau disclosure."
         draft = brain.draft_post(
             topic=topic, context=draft_context,
             affiliate_product=product_data, life_topic=life_topic,
@@ -990,8 +990,12 @@ def main():
 
     life_topic = None
     if mode == "community":
-        life_topic = choose_life_topic(state)
-        print("[CONVERSATION] Topik perbualan dipilih:", life_topic)
+        try:
+            learned_topic = make_topic("community", None)
+            print("[LEARNING] Topik daripada pembelajaran pencipta luar:", learned_topic)
+        except RuntimeError:
+            life_topic = choose_life_topic(state)
+            print("[CONVERSATION] Tiada sampel luar terkini; guna topik Life:", life_topic)
 
     print("Jenis post:", mode.upper())
 
