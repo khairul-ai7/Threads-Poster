@@ -167,18 +167,23 @@ class ThreadsAICompany:
     @classmethod
     def from_environment(cls, store: CompanyStateStore | None = None):
         """Build four workers from four separately configured Gemini API secrets."""
-        missing = [env for env in ROLE_ENV.values() if not os.getenv(env, "").strip()]
+        # Reuse the existing GEMINI_API_KEY for every role unless a role-specific
+        # key is explicitly configured. Separate keys are optional, not required.
+        shared_key = os.getenv("GEMINI_API_KEY", "").strip()
+        role_keys = {
+            role: os.getenv(env_name, "").strip() or shared_key
+            for role, env_name in ROLE_ENV.items()
+        }
+        missing = [ROLE_ENV[role] for role, key in role_keys.items() if not key]
         if missing:
             raise RuntimeError(
-                "API belum disediakan. Tetapkan GitHub Secrets: " + ", ".join(missing)
+                "Tetapkan GitHub Secret GEMINI_API_KEY (atau secret khusus pekerja): "
+                + ", ".join(missing)
             )
         workers = {}
-        for role, env_name in ROLE_ENV.items():
+        for role, api_key in role_keys.items():
             model = os.getenv("GEMINI_MODEL_" + role.upper(), settings.gemini_model)
-            workers[role] = AIBrain(
-                api_key=os.environ[env_name].strip(),
-                model=model,
-            )
+            workers[role] = AIBrain(api_key=api_key, model=model)
         return cls(workers, store=store)
 
     def _ask(self, role: str, stage: str, payload: dict, max_tokens: int = 1800) -> dict:

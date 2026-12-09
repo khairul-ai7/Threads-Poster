@@ -76,12 +76,27 @@ class ThreadsAICompanyTests(unittest.TestCase):
         self.assertEqual(loaded["learning"]["owned_post_metrics_totals"]["views"], 47)
         self.assertNotIn("likes", loaded["learning"]["owned_post_metrics_totals"])
 
+    def test_existing_shared_api_key_builds_all_four_workers(self):
+        with patch.dict("os.environ", {"GEMINI_API_KEY": "existing-key"}, clear=True):
+            with patch("company_ai.AIBrain") as brain:
+                company = ThreadsAICompany.from_environment()
+        self.assertEqual(set(company.workers), set(ROLE_ORDER))
+        self.assertEqual(brain.call_count, 4)
+        self.assertTrue(all(call.kwargs["api_key"] == "existing-key" for call in brain.call_args_list))
+
+    def test_role_specific_key_overrides_shared_key(self):
+        env = {"GEMINI_API_KEY": "shared-key", "GEMINI_API_KEY_CONTENT": "content-key"}
+        with patch.dict("os.environ", env, clear=True):
+            with patch("company_ai.AIBrain") as brain:
+                ThreadsAICompany.from_environment()
+        keys = [call.kwargs["api_key"] for call in brain.call_args_list]
+        self.assertEqual(keys, ["shared-key", "shared-key", "content-key", "shared-key"])
+
     def test_missing_api_secrets_fail_closed(self):
         with patch.dict("os.environ", {}, clear=True):
             with self.assertRaises(RuntimeError) as caught:
                 ThreadsAICompany.from_environment()
-        for secret in ROLE_ENV.values():
-            self.assertIn(secret, str(caught.exception))
+        self.assertIn("GEMINI_API_KEY", str(caught.exception))
 
     def test_json_parser_rejects_non_object(self):
         from company_ai import _parse_json_object

@@ -32,6 +32,7 @@ jobs:
 
       - name: Run four-worker planning meeting
         env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_CEO: ${{ secrets.GEMINI_API_KEY_CEO }}
           GEMINI_API_KEY_MANAGER: ${{ secrets.GEMINI_API_KEY_MANAGER }}
           GEMINI_API_KEY_CONTENT: ${{ secrets.GEMINI_API_KEY_CONTENT }}
