@@ -276,7 +276,7 @@ PERATURAN WAJIB:
 - Pastikan soalan khusus dan menarik, bukan umpan kosong seperti "komen apa-apa". Sesekali gunakan kenyataan pembuka sebelum soalan.
 - Variasikan bentuk post: bukan semua perlu bermula dengan "korang", bukan semua perlu soalan, dan jangan ulang struktur/hook terkini.
 - Jangan masukkan link affiliate atau ajakan membeli dalam post komuniti biasa.
-- Jika perlu, maksimum 2 ayat pendek. Jangan buat perenggan panjang.
+- Untuk COMMUNITY/LIFE, maksimum 2 baris paparan sahaja (satu line break maksimum) dan maksimum 2 ayat pendek. Jangan buat perenggan panjang.
 - Terus kepada isi; elakkan mukadimah, penerangan berulang dan ayat berbunga.
 - Jangan reka harga, rating, stok, jualan atau testimoni.
 - Jangan dakwa pernah membeli atau mencuba produk.

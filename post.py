@@ -419,7 +419,7 @@ def recent_texts(rows):
     ]
 
 
-def validate_caption(caption, recent, limit):
+def validate_caption(caption, recent, limit, max_lines=None):
     caption = str(caption or "").strip()
 
     if not 20 <= len(caption) <= limit:
@@ -427,6 +427,9 @@ def validate_caption(caption, recent, limit):
             f"Panjang caption {len(caption)} aksara; "
             f"had 20 hingga {limit}."
         )
+
+    if max_lines is not None and len(caption.splitlines()) > max_lines:
+        return f"Caption melebihi had {max_lines} baris."
 
     if re.search(
         r"https?://|www\.|[\[\]{}]|```|#|\*\*",
@@ -685,7 +688,7 @@ def generate_caption(brain, mode, product, recent, life_topic=None):
             )
         else:
             length_rules = (
-                "Maksimum 180 aksara; sasarkan 90-135. Buat satu post biasa yang natural, ringan dan "
+                "Maksimum 180 aksara dan maksimum 2 baris paparan; sasarkan 90-135. Buat satu post biasa yang natural, ringan dan "
                 "mengundang perbualan tanpa isu semasa."
             )
         retry_rules = (
@@ -701,7 +704,10 @@ def generate_caption(brain, mode, product, recent, life_topic=None):
         if mode == "affiliate":
             caption = re.sub(r"https?://\S+", "", caption).strip()
             caption = re.sub(r"Dapatkan\s+Disini\s*:?", "", caption, flags=re.I).strip()
-        reason = validate_caption(caption, recent, limit)
+        reason = validate_caption(
+            caption, recent, limit,
+            max_lines=2 if mode == "community" else None,
+        )
         if not reason:
             return caption, topic
         last_reason = reason

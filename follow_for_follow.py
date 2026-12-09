@@ -24,6 +24,7 @@ STATE_FILE = Path("follow_for_follow_state.json")
 ENABLED = os.getenv("ENABLE_F4F_AUTOMATION", "false").strip().lower() in {"1", "true", "yes", "on"}
 DRY_RUN = os.getenv("DRY_RUN", "true").strip().lower() in {"1", "true", "yes", "on"}
 MAX_ACTIVE_DAYS = 7
+FOLLOWER_TOPIC_TAG = "Follower Threads"
 DONE_PATTERN = re.compile(
     r"(?<![a-z0-9])(?:done|followed|follow\s*back|dah\s*follow|sudah\s*follow|"
     r"done\s*follow|settle|donee|done\s*ya)(?![a-z0-9])",
@@ -99,7 +100,7 @@ def publish_daily_post(api, brain, state, today):
         print("[DRY-RUN] Post follow-for-follow disediakan tetapi tidak diterbitkan.")
         print(text)
         return
-    post_id = str(api.create_text_post(text) or "")
+    post_id = str(api.create_text_post(text, topic_tag=FOLLOWER_TOPIC_TAG) or "")
     if not post_id:
         raise ThreadsAPIError("Threads tidak mengesahkan ID post follow-for-follow.")
     state["posts"].append({
