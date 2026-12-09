@@ -395,6 +395,8 @@ def run_engagement():
 if __name__ == "__main__":
     result = run_engagement()
     if result == "external_access_missing":
-        print("::warning::Meta has not granted usable external Threads keyword-search access. External discovery, external learning, and public commenting remain disabled. Request Advanced Access for threads_keyword_search in Meta App Review, reauthorize the Threads user, then replace the THREADS_TOKEN GitHub secret.")
+        message = "Akses carian post awam belum diluluskan. Perlukan Advanced Access threads_keyword_search, reauthorize token dan kemas kini THREADS_TOKEN."
+        print("::error::" + message)
+        raise SystemExit(message)
     elif result == "search_failed":
         raise SystemExit("Public commenter gagal: " + result)

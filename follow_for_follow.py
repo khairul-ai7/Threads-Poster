@@ -16,6 +16,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from config import settings
+from ai_brain import AIBrain, GeminiError
 from threads_api import ThreadsAPI, ThreadsAPIError
 
 TZ = ZoneInfo("Asia/Kuala_Lumpur")
@@ -28,11 +29,25 @@ DONE_PATTERN = re.compile(
     r"done\s*follow|settle|donee|done\s*ya)(?![a-z0-9])",
     re.IGNORECASE,
 )
-POSTS = [
-    "Jom tambah kawan dekat Threads! 🤝 Follow akaun ni, komen DONE bila dah follow. Kita saling support dan kenal kawan baru dekat sini!",
-    "Siapa tengah nak grow akaun Threads? Jom support each other. Follow dulu, tinggalkan DONE dekat komen — kita semak dan follow back satu sama lain!",
-    "Hai geng Threads! Jom kenal kawan baru. Kalau dah follow, komen DONE. Kita sama-sama meriahkan komuniti ni dengan perbualan yang baik. ❤️",
-]
+def generate_invitation(brain):
+    prompt = """
+Tulis satu post Threads asli dalam Bahasa Melayu Malaysia santai.
+Tujuan: ajak orang yang mahu tambah kenalan creator untuk saling menyokong.
+Sebut mereka boleh follow akaun ini dan komen DONE jika sudah follow.
+Jelaskan bahawa follow-back akan disemak manual, bukan automatik.
+Jangan janji pertambahan follower, jangan minta spam, jangan guna pautan atau hashtag.
+Nada mesra, ringkas dan tidak memaksa. Maksimum 350 aksara.
+Pulangkan teks post sahaja.
+"""
+    text = brain.clean_text(brain.generate(prompt, temperature=0.8, max_tokens=180))
+    if not 30 <= len(text) <= 350:
+        raise GeminiError(f"Post jemputan follow tidak lulus had panjang: {len(text)} aksara.")
+    if re.search(r"https?://|www\.|#|\b(auto follow|follow automatik|confirm follow back)\b", text, re.I):
+        raise GeminiError("Post jemputan follow mengandungi pautan, hashtag atau janji follow automatik.")
+    return text
+
+
+
 
 
 def load_state():
@@ -75,10 +90,10 @@ def looks_like_follow_claim(comment):
     return bool(DONE_PATTERN.search(str(comment or "")))
 
 
-def publish_daily_post(api, state, today):
+def publish_daily_post(api, brain, state, today):
     if state.get("last_post_date") == today:
         return
-    text = POSTS[len(state.get("posts", [])) % len(POSTS)]
+    text = generate_invitation(brain)
     if DRY_RUN or not ENABLED:
         print("[DRY-RUN] Post follow-for-follow disediakan tetapi tidak diterbitkan.")
         print(text)
@@ -147,12 +162,13 @@ def main():
     if not settings.threads_token or not settings.threads_user_id:
         raise RuntimeError("THREADS_TOKEN dan THREADS_USER_ID diperlukan.")
     api = ThreadsAPI()
+    brain = AIBrain()
     profile = api.get_profile()
     own_username = str(profile.get("username") or settings.account_username)
     state = load_state()
     today = datetime.now(TZ).date().isoformat()
     if ENABLED:
-        publish_daily_post(api, state, today)
+        publish_daily_post(api, brain, state, today)
     claims = scan_replies(api, state, own_username)
     save_state(state)
     print("Jumlah akaun dikesan:", len(state["users"]))

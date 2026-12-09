@@ -14,6 +14,7 @@ concurrency:
 
 jobs:
   public-commenter:
+    if: ${{ github.event_name == 'workflow_dispatch' || vars.THREADS_EXTERNAL_SEARCH_ENABLED == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -78,5 +79,7 @@ jobs:
         if: always()
         env:
           STATE_COMMIT_MESSAGE: "Save public engagement state [skip ci]"
+          SUPABASE_URL: https://clrsvlhuaduwelcpsxak.supabase.co
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: |
           bash .github/scripts/save-state.sh engagement_state.json

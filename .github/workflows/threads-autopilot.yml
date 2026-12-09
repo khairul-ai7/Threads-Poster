@@ -41,7 +41,6 @@ jobs:
             config.py \
             threads_api.py \
             ai_brain.py \
-            current_affairs.py \
             memory.py \
             analytics.py \
             performance.py \
@@ -142,6 +141,8 @@ jobs:
         if: always()
         env:
           STATE_COMMIT_MESSAGE: "Save Threads AI state [skip ci]"
+          SUPABASE_URL: https://clrsvlhuaduwelcpsxak.supabase.co
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: |
           bash .github/scripts/save-state.sh \
             post_state.json \
