@@ -104,6 +104,16 @@ class V1AIRegressionTests(unittest.TestCase):
         self.assertEqual(caption,short)
         self.assertEqual(brain.calls,2)
 
+    def test_community_caption_is_limited_to_mobile_two_line_length(self):
+        from post import validate_caption
+        self.assertIsNone(validate_caption("Korang team kopi O atau teh tarik pagi ni?", [], 90))
+        self.assertIn("Panjang caption", validate_caption("Korang suka kopi? " + ("Sembang santai. " * 7), [], 90))
+
+    def test_community_caption_rejects_more_than_two_explicit_lines(self):
+        from post import validate_caption
+        caption = "Baris pertama untuk post biasa.\\nBaris kedua masih okay.\\nBaris ketiga terlalu panjang."
+        self.assertIn("dua baris", validate_caption(caption, [], 90))
+
     def test_gemini_failure_does_not_use_local_template(self):
         class OfflineGemini:
             def draft_post(self,**kwargs): raise GeminiError("Gemini unavailable")
