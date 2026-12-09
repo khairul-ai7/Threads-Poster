@@ -16,6 +16,7 @@ from urllib.parse import urlsplit
 
 from config import settings, live_posting_allowed
 from ai_brain import AIBrain, GeminiError
+from image_pipeline import select_post_image
 from threads_api import ThreadsAPI, ThreadsAPIError
 from memory import memory
 
@@ -330,6 +331,7 @@ def load_products():
                 "value": value,
                 "rate": rate,
                 "price": price,
+                "image_url": str(row.get("Image URL", "")).strip(),
             })
 
     return products
@@ -1021,9 +1023,34 @@ def main():
     print("Tag topik:", topic_tag)
     print("Panjang:", len(caption), "/ 500")
 
+    image = None
+    if settings.image_posting_enabled:
+        try:
+            image = select_post_image(
+                mode=mode,
+                topic=topic,
+                caption=caption,
+                product=product,
+            )
+            if image:
+                print("[IMAGE] Sumber:", image.get("source"))
+                print("[IMAGE] URL tersedia untuk penerbitan.")
+            else:
+                print("[IMAGE] Tiada imej selamat/layak; post teks sahaja.")
+        except Exception as exc:
+            print("[IMAGE WARN] Pemilihan imej gagal; fallback post teks:", str(exc)[:300])
+
     if live_mode:
         print("\nMenghantar post ke Threads...")
-        post_id = api.create_text_post(caption, topic_tag=topic_tag)
+        if image:
+            post_id = api.create_image_post(
+                caption,
+                image["url"],
+                alt_text=image.get("alt_text", ""),
+                topic_tag=topic_tag,
+            )
+        else:
+            post_id = api.create_text_post(caption, topic_tag=topic_tag)
         if not post_id:
             raise RuntimeError("Threads tidak mengesahkan penerbitan.")
         published_text = caption
