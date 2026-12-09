@@ -209,6 +209,8 @@ def run_replies():
                     "post_id": post_id,
                     "author": author,
                     "status": record["status"],
+                    "original_comment": comment[:1500],
+                    "suggested_reply": suggestion[:1000],
                 },
             )
 
