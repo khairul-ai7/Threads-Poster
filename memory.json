@@ -1,7 +1,7 @@
 {
   "version": 2,
   "created_at": "2026-12-07T18:12:48+08:00",
-  "updated_at": "2026-12-10T03:03:12+08:00",
+  "updated_at": "2026-12-10T04:17:13+08:00",
   "posts": [
     {
       "id": "18120269234115840",
@@ -252,6 +252,16 @@
       "status": "published",
       "product_id": "18489575728",
       "created_at": "2026-12-10T03:02:47+08:00"
+    },
+    {
+      "id": "18123276664955214",
+      "time": "2026-12-10T04:16:58+08:00",
+      "mode": "community",
+      "topic": "Kecantikan dan solekan",
+      "text": "Korang team pakai makeup siap ala kadar ja hari kerja atau memang gemar luang masa lebih sikit dekat meja solek setiap pagi?",
+      "status": "published",
+      "product_id": null,
+      "created_at": "2026-12-10T04:16:58+08:00"
     }
   ],
   "discovered_posts": [
@@ -1079,6 +1089,18 @@
       "status": "completed",
       "details": "generated=0; skipped=1; failed=0; processed=0",
       "time": "2026-12-10T03:03:00+08:00"
+    },
+    {
+      "action": "post_publish",
+      "status": "success",
+      "details": "mode=community; post_id=18123276664955214; topic=Kecantikan dan solekan",
+      "time": "2026-12-10T04:16:58+08:00"
+    },
+    {
+      "action": "own_reply_review",
+      "status": "completed",
+      "details": "generated=0; skipped=0; failed=0; processed=0",
+      "time": "2026-12-10T04:17:05+08:00"
     }
   ],
   "performance": [
@@ -1566,7 +1588,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-10T03:03:08+08:00"
+      "updated_at": "2026-12-10T04:17:10+08:00"
     },
     {
       "id": "18124457668748746",
@@ -1584,7 +1606,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-10T03:03:08+08:00"
+      "updated_at": "2026-12-10T04:17:10+08:00"
     },
     {
       "id": "18114638927351033",
@@ -1602,7 +1624,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-10T03:03:09+08:00"
+      "updated_at": "2026-12-10T04:17:11+08:00"
     },
     {
       "id": "18020157695752765",
@@ -1620,7 +1642,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-10T03:03:09+08:00"
+      "updated_at": "2026-12-10T04:17:11+08:00"
     },
     {
       "id": "17876774517640889",
@@ -1638,7 +1660,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-10T03:03:10+08:00"
+      "updated_at": "2026-12-10T04:17:12+08:00"
     },
     {
       "id": "18125998327822565",
@@ -1656,7 +1678,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-10T03:03:10+08:00"
+      "updated_at": "2026-12-10T04:17:12+08:00"
     },
     {
       "id": "17920990812499253",
@@ -1674,7 +1696,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-10T03:03:11+08:00"
+      "updated_at": "2026-12-10T04:17:12+08:00"
     },
     {
       "id": "18504078724105507",
@@ -1692,7 +1714,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-10T03:03:11+08:00"
+      "updated_at": "2026-12-10T04:17:12+08:00"
     },
     {
       "id": "18039465512901993",
@@ -1710,7 +1732,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-10T03:03:11+08:00"
+      "updated_at": "2026-12-10T04:17:13+08:00"
     },
     {
       "id": "18191592727412814",
@@ -1728,7 +1750,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 1.3333333333333333,
-      "updated_at": "2026-12-10T03:03:12+08:00"
+      "updated_at": "2026-12-10T04:17:13+08:00"
     },
     {
       "id": "18648640441044608",
@@ -1746,7 +1768,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.4,
-      "updated_at": "2026-12-10T03:03:12+08:00"
+      "updated_at": "2026-12-10T04:17:13+08:00"
     },
     {
       "id": "17920615086501151",
@@ -1908,7 +1930,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-10T03:03:07+08:00"
+      "updated_at": "2026-12-10T04:17:10+08:00"
     },
     {
       "id": "18117860753612263",
@@ -1926,7 +1948,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-10T03:03:07+08:00"
+      "updated_at": "2026-12-10T04:17:09+08:00"
     },
     {
       "id": "18604788034069636",
@@ -1944,7 +1966,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-10T03:03:06+08:00"
+      "updated_at": "2026-12-10T04:17:09+08:00"
     },
     {
       "id": "18107110775168300",
@@ -1980,7 +2002,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-10T03:03:06+08:00"
+      "updated_at": "2026-12-10T04:17:09+08:00"
     },
     {
       "id": "18118937572849921",
@@ -2016,7 +2038,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": null,
-      "updated_at": "2026-12-10T03:03:05+08:00"
+      "updated_at": "2026-12-10T04:17:09+08:00"
     },
     {
       "id": "18077268644771675",
@@ -2052,7 +2074,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-10T03:03:05+08:00"
+      "updated_at": "2026-12-10T04:17:08+08:00"
     },
     {
       "id": "17921131920264724",
@@ -2088,7 +2110,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-10T03:03:04+08:00"
+      "updated_at": "2026-12-10T04:17:08+08:00"
     },
     {
       "id": "18394152790224581",
@@ -2106,7 +2128,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-10T03:03:04+08:00"
+      "updated_at": "2026-12-10T04:17:07+08:00"
     },
     {
       "id": "17932416741436051",
@@ -2124,7 +2146,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": null,
-      "updated_at": "2026-12-10T03:03:03+08:00"
+      "updated_at": "2026-12-10T04:17:07+08:00"
     },
     {
       "id": "18123557957053328",
@@ -2142,7 +2164,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-10T03:03:02+08:00"
+      "updated_at": "2026-12-10T04:17:06+08:00"
     },
     {
       "id": "18098457500277445",
@@ -2160,7 +2182,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": null,
-      "updated_at": "2026-12-10T03:03:03+08:00"
+      "updated_at": "2026-12-10T04:17:07+08:00"
     },
     {
       "id": "18137082881494218",
@@ -2178,7 +2200,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 1.0,
-      "updated_at": "2026-12-10T03:03:02+08:00"
+      "updated_at": "2026-12-10T04:17:06+08:00"
     },
     {
       "id": "18169748950440778",
@@ -2205,7 +2227,7 @@
       "topic": "[WIFI VERSION] ROADCAM WIFI X3 Budget Dash Cam Dual Channel Recording 1080P Full HD",
       "created_at": "2026-12-10T03:02:47+08:00",
       "metrics": {
-        "views": 0,
+        "views": 3,
         "likes": 0,
         "replies": 1,
         "reposts": 0,
@@ -2213,8 +2235,26 @@
         "shares": 0
       },
       "weighted_engagements": 2,
+      "engagement_rate": 0.6666666666666666,
+      "updated_at": "2026-12-10T04:17:06+08:00"
+    },
+    {
+      "id": "18123276664955214",
+      "category": "community",
+      "hook": "Korang team pakai makeup siap ala kadar ja hari kerja atau memang gemar luang masa lebih sikit dekat meja solek setiap pagi?",
+      "topic": "Kecantikan dan solekan",
+      "created_at": "2026-12-10T04:16:58+08:00",
+      "metrics": {
+        "views": 0,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 0,
       "engagement_rate": null,
-      "updated_at": "2026-12-10T03:03:01+08:00"
+      "updated_at": "2026-12-10T04:17:05+08:00"
     }
   ],
   "learning": {
@@ -2223,25 +2263,25 @@
         "hook": "Kenapa saya post langsung tak ada view??",
         "score": 0.13894324853228962,
         "category": "community",
-        "time": "2026-12-10T03:03:12+08:00"
+        "time": "2026-12-10T04:17:13+08:00"
       },
       {
         "hook": "🔥 GXBank tengah bagi reward sehingga RM225! Rugi kalau tak tahu!",
         "score": 0.13333333333333333,
         "category": "community",
-        "time": "2026-12-10T03:03:12+08:00"
+        "time": "2026-12-10T04:17:13+08:00"
       },
       {
         "hook": "Nanti bila korang dah famous, jangan lupa aku yang ajak mutual masa follower kita ciput ni 😂🤝",
         "score": 0.08955223880597014,
         "category": "community",
-        "time": "2026-12-10T03:03:12+08:00"
+        "time": "2026-12-10T04:17:13+08:00"
       },
       {
         "hook": "Bila dah cuba-cuba jadi developer, kena siapkan juga, walaupun pening kepala.. #app #developer",
         "score": 0.042105263157894736,
         "category": "community",
-        "time": "2026-12-10T03:03:12+08:00"
+        "time": "2026-12-10T04:17:13+08:00"
       }
     ],
     "topic_scores": {},

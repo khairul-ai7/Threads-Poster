@@ -2,7 +2,7 @@
   "date": "2026-12-10",
   "published": {
     "affiliate": 1,
-    "community": 0,
+    "community": 1,
     "life": 0
   },
   "preview": {
@@ -17,11 +17,14 @@
     "community": []
   },
   "published_ids": [
-    "18101020442128608"
+    "18101020442128608",
+    "18123276664955214"
   ],
-  "last_published_at": "2026-12-10T03:02:47+08:00",
+  "last_published_at": "2026-12-10T04:16:58+08:00",
   "pending_affiliate_threads": [],
-  "used_topics": [],
+  "used_topics": [
+    "Kecantikan dan solekan"
+  ],
   "affiliate_threads": [
     {
       "product_id": "18489575728",
