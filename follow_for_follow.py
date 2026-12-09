@@ -31,7 +31,8 @@ DONE_PATTERN = re.compile(
 )
 def generate_invitation(brain):
     prompt = """
-Tulis satu post Threads asli dalam Bahasa Melayu Malaysia santai.
+Tulis satu post Threads asli dalam rojak Malay-English Malaysia yang casual, mesra dan natural, dengan vibe Utara ringan.
+Bunyi macam ajak kawan sembang, bukan pengumuman formal. Boleh guna "hang", "mai", "jom", "settle" atau English biasa bila sesuai; jangan paksa loghat.
 Tujuan: ajak orang yang mahu tambah kenalan creator untuk saling menyokong.
 Sebut mereka boleh follow akaun ini dan komen DONE jika sudah follow.
 Jelaskan bahawa follow-back akan disemak manual, bukan automatik.

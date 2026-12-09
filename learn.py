@@ -247,7 +247,7 @@ Hasilkan JSON sah sahaja dengan struktur:
   "lessons": ["panduan praktikal untuk post original"],
   "avoid": ["perkara yang patut dielakkan"]
 }
-Maksimum 8 item bagi setiap senarai. Jawapan dalam Bahasa Melayu Malaysia harian yang natural, sempoi dan mesra; selit rasa Utara (Penang/Kedah/Perlis) secara ringan, bukan baku dan bukan loghat pekat.
+Maksimum 8 item bagi setiap senarai. Jawapan dalam rojak Malay-English Malaysia yang natural, sempoi dan mesra. Selit vibe Utara (Penang/Kedah/Perlis) secara ringan; boleh code-switch macam sembang biasa. Jangan baku, jangan loghat pekat dan jangan paksa English dalam setiap ayat.
 
 POST UNTUK DIANALISIS:
 """ + json.dumps(payload, ensure_ascii=False)
