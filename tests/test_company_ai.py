@@ -133,6 +133,11 @@ class ThreadsAICompanyTests(unittest.TestCase):
                 ThreadsAICompany.from_environment()
         self.assertIn("GEMINI_API_KEY", str(caught.exception))
 
+    def test_json_parser_tolerates_unescaped_control_characters_in_strings(self):
+        from company_ai import _parse_json_object
+        parsed = _parse_json_object('{"message": "baris pertama\nbaris kedua"}', "test")
+        self.assertEqual(parsed["message"], "baris pertama\nbaris kedua")
+
     def test_json_parser_rejects_non_object(self):
         from company_ai import _parse_json_object
         from ai_brain import GeminiError
