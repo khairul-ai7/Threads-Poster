@@ -76,9 +76,12 @@ jobs:
             # Scheduled every 30 minutes (UTC).
             minute="$(date -u +%M)"
             hour="$(date -u +%H)"
-            if [[ "$minute" == "00" ]]; then
+            # Scheduled events can start slightly after the cron minute.
+            # Accept the first six minutes of the hour to avoid dropping a cycle.
+            minute_number=$((10#$minute))
+            if (( minute_number <= 5 )); then
               autopilot=true
-                if (( 10#$hour % 6 == 0 )); then follow_tracker=true; fi
+              if (( 10#$hour % 6 == 0 )); then follow_tracker=true; fi
             fi
           fi
 
@@ -238,7 +241,7 @@ jobs:
         if: ${{ always() && steps.checkout.outcome == 'success' }}
         env:
           STATE_COMMIT_MESSAGE: "Save unified Threads AI state [skip ci]"
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL || 'https://clrsvlhuaduwelcpsxak.supabase.co' }}
+          SUPABASE_URL: ${{ vars.SUPABASE_URL || 'https://clrsvlhuaduwelcpsxak.supabase.co' }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: |
           bash .github/scripts/save-state.sh \
