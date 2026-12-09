@@ -15,6 +15,7 @@ Build a four-worker AI company for the Threads account. The workers are:
   4. Growth critique and scoring
   5. CEO final decision
 - `company_state.json` is the shared local company memory. The existing state saver can sync it to Supabase when the configured service-role secret and RPC are available.
+- Each AI meeting reads the latest verified report from `analytics_history.json`; missing metrics are explicitly marked unavailable, never invented.
 - `python company_ai.py --dry-run` displays the organization without making API calls.
 - `python company_ai.py --meeting` runs one planning meeting and requires four Gemini API secrets.
 - The company engine does not publish, comment, follow, delete, or change account settings. Existing Threads workflows remain the only publishing path.
