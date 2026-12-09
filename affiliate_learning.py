@@ -248,7 +248,7 @@ Pulangkan JSON sah sahaja:
  "pitfalls": ["kesilapan atau risiko"],
  "open_questions": ["perkara yang belum cukup bukti"]
 }
-Maksimum 8 item setiap senarai. Bahasa Melayu Malaysia harian yang natural dan sempoi, dengan rasa Utara secara ringan; elakkan bahasa baku dan campuran Inggeris yang tidak perlu.
+Maksimum 8 item setiap senarai. Rojak Malay-English Malaysia yang natural dan sempoi, dengan rasa Utara ringan. Code-switch macam orang Malaysia sembang; kekalkan istilah English yang biasa digunakan. Elakkan BM baku dan jangan paksa slang atau English.
 Jangan hasilkan post promosi atau komen untuk dihantar.
 
 POST:
