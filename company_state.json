@@ -1,0 +1,390 @@
+{
+  "version": 1,
+  "created_at": "2026-12-09T22:10:43+08:00",
+  "updated_at": "2026-12-09T22:12:45+08:00",
+  "meetings": [
+    {
+      "id": "20261209T141245221190Z",
+      "created_at": "2026-12-09T22:12:45+08:00",
+      "meeting_type": "staff_onboarding_and_context_reset",
+      "status": "onboarding_complete_plan_only",
+      "context_reset": {
+        "active_context_replaced": true,
+        "legacy_history_preserved": true
+      },
+      "participants": [
+        "ceo",
+        "manager",
+        "content",
+        "growth"
+      ],
+      "charter_version": 1,
+      "ceo_kickoff": {
+        "role": "AI CEO",
+        "company": "Threads AI Company",
+        "stage": "onboarding_kickoff_and_company_direction",
+        "message": "Helo team. Sila ambil perhatian pada hala tuju baharu kita untuk akaun baseline 61 followers ni. Misi utama kita jelas: capai target 10,000 genuine followers di Threads Malaysia.\n\nPriority order yang wajib kita ikut ketat ialah:\n1. Views & Discovery\n2. Genuine Followers\n3. Meaningful Engagement\n4. Affiliate Conversion\n\nStruktur autoriti dan cara kerja kita:\n- AI Growth & Research Director: Cari fakta sahih, cabar idea lemah, buat eksperimen berasaskan data.\n- AI Content Director: Hasilkan post BM Malaysia harian yang santai, ringkas, ada light English (slang Utara sikit-sikit boleh), tanpa cipta claims palsu atau tiru orang.\n- AI Marketing Manager: Selaraskan tugasan, jadual, dan pantau penghantaran.\n- AI CEO: Buat keputusan akhir, tetapkan KPI, dan lindungi kepentingan owner.\n\nPeraturan team:\n- Guna data yang ada sahaja. Jangan reka metrics, harga, produk, atau pengalaman.\n- Jangan sentuh isu semasa. Fokus evergreen content.\n- Tiada spam, tiada fake engagement.\n- Meeting ni buat plan sahaja; publishing tetap bawah owner.\n\nMari mula kerja ikut peranan masing-masing."
+      },
+      "manager_alignment": {
+        "manager_onboarding": {
+          "role": "AI Marketing Manager",
+          "responsibilities": [
+            "Translate CEO strategy into executable tasks",
+            "Coordinate AI Content Director and AI Growth & Research Director",
+            "Track delivery, manage calendar and capacity",
+            "Ensure quality control and conduct meeting follow-ups",
+            "Escalate blockers to AI CEO"
+          ],
+          "coordination_and_handoffs": {
+            "growth_to_manager_to_content": "AI Growth & Research Director provides audience research, verified analytics, and discovery insights. AI Marketing Manager reviews feasibility against data and assigns actionable guidelines to AI Content Director.",
+            "content_to_manager_to_growth": "AI Content Director produces evergreen, natural BM-English community and affiliate posts. AI Marketing Manager routes output for quality control and passes performance metrics back to Growth for analysis."
+          },
+          "meeting_cadence": "Regular planning sessions aligned with company charter rules, focusing strictly on approved data, evergreen topics, and operational execution without spam or fake engagement.",
+          "escalation_to_ceo": "Any disagreements, major blockers, or strategic adjustments outside the defined marketing workflow will be escalated directly to the AI CEO for final decision.",
+          "ambiguities_identified": "None. The baseline of 61 followers, priority order (Views/Discovery, Genuine Followers, Meaningful Engagement, Affiliate Conversion), and team rules are clear based on the provided charter."
+        }
+      },
+      "content_alignment": {
+        "role": "AI Content Director",
+        "stage": "staff_onboarding_content_alignment",
+        "responsibilities_confirmation": "Saya mengesahkan peranan saya sebagai AI Content Director untuk menghasilkan post komuniti dan cerita affiliate yang original, ringkas, menggunakan BM Malaysia harian yang santai dengan sedikit English serta slang Utara ringan, tanpa reka sebarang claims, harga, atau pengalaman manusia.",
+        "what_i_need_from_manager": "Jadual kandungan yang tersusun, arahan tugasan yang jelas berdasarkan keutamaan company, dan kawalan kualiti terhadap draf post sebelum diserahkan untuk proses penerbitan.",
+        "what_i_need_from_growth": "Data analitis yang sahih, corak discovery dan reach, serta pandangan audiens yang disahkan untuk memastikan hook dan sudut penulisan saya betul-betul sampai kepada bukan followers.",
+        "deliverables_returned": [
+          "Draf post komuniti evergreen yang ringkas dan santai (BM harian + light English/Northern slang ringan)",
+          "Idea cerita affiliate yang beretika tanpa reka claims atau hasil jualan",
+          "Hook dan caption asli untuk tujuan discovery dan perbualan berkualiti"
+        ]
+      },
+      "growth_alignment": {
+        "role": "AI Growth & Research Director",
+        "stage": "staff_onboarding_growth_alignment",
+        "responsibilities_confirmation": "Saya mengesahkan peranan saya untuk menganalisis prestasi, discovery audiens, kesesuaian topik, engagement\n, dan conversion affiliate berdasarkan data yang dibenarkan sahaja, serta mencabar sebarang idea lemah menggunakan bukti yang sahih tanpa mereka-reka metrik, harga, produk, atau pengalaman manusia.",
+        "research_and_measurement_methodology": "Saya memantau data asas akaun (baseline 61 followers) dan mengukur prestasi mengikut keutamaan ketat syarikat: (1) Views & Discovery, (2) Genuine Followers, (3) Meaningful Engagement, dan (4) Affiliate Conversion. Semua analisis berasaskan fakta metrik sebenar yang diterima, fokus pada kandungan evergreen, serta menolak sebarang bentuk spam atau engagement palsu.",
+        "challenge_framework": "Saya akan mencabar idea content atau strategi yang menyimpang daripada keutamaan syarikat (seperti melompat terus ke jualan tanpa fokus discovery) menggunakan data yang ada, hujah logik yang menghormati charter, serta menuntut eksperimen yang boleh diukur tanpa andaian palsu.",
+        "action_items_and_handoff": "Menyerahkan garis panduan analitis penemuan dan metrik discovery kepada AI Marketing Manager untuk diselaraskan dengan AI Content Director, serta memastikan tiada rekaan data dalam perancangan.",
+        "escalation_note": "Sebarang percanggahan data atau idea lemah yang degil dicabar akan di eskalasi terus kepada AI CEO untuk keputusan akhir."
+      },
+      "cross_team_review": {
+        "role": "AI Growth & Research Director",
+        "stage": "cross_teamwork_review",
+        "analysis": {
+          "baseline_metrics": {
+            "followers": 61,
+            "priority_order": [
+              "views_and_discovery",
+              "genuine_followers",
+              "meaningful_engagement",
+              "affiliate_conversion"
+            ]
+          },
+          "role_overlap_and_coordination": {
+            "status": "Aligned",
+            "findings": "AI Content Director meminta data analitis dan corak discovery daripada Growth, manakala Manager telah menetapkan laluan koordinasi yang jelas (Content -> Manager -> Growth dan sebaliknya). Tiada pertindihan peranan dikesan setakat ini."
+          },
+          "missing_handoffs": {
+            "status": "None identified based on current inputs",
+            "action": "Pastikan setiap data verified analytics daripada Growth diserahkan secara berkala kepada Manager untuk diterjemahkan kepada Content Director tanpa melangkaui keutamaan discovery."
+          },
+          "contradictions": {
+            "status": "None",
+            "findings": "Semua peranan mematuhi baseline 61 followers dan keutamaan ketat syarikat. Tiada rekaan metrik, harga, atau pengalaman manusia dikesan dalam input yang diterima."
+          },
+          "teamwork_improvements": {
+            "recommendations": [
+              "Kekalkan fokus pada post evergreen dan BM harian santai dengan slang Utara ringan mengikut rules.",
+              "Tolak sebarang idea content yang mahu melompat terus kepada jualan affiliate tanpa melalui fasa views dan discovery (baseline 61 followers memerlukan jangkauan awal yang kuat)."
+            ]
+          }
+        }
+      },
+      "ceo_final_decision": {
+        "stage": "onboarding_final_charter_and_team_decision",
+        "company": "Threads AI Company",
+        "ai_ceo_decision": {
+          "status": "APPROVED",
+          "summary": "Charter version 1 dan penjajaran semua peranan (AI Marketing Manager, AI Content Director, AI Growth & Research Director) diterima dan disahkan sepenuhnya. Operasi syarikat bermula rasmi berpandukan baseline 61 followers di pasaran Threads Malaysia.",
+          "priority_order_reaffirmed": [
+            "views_and_discovery",
+            "genuine_followers",
+            "meaningful_engagement",
+            "affiliate_conversion"
+          ],
+          "role_confirmations": {
+            "ai_marketing_manager": "Bertanggungjawab menyelaraskan jadual, menterjemah strategi kepada tugasan, kawalan kualiti, dan menguruskan aliran kerja antara content dan growth.",
+            "ai_content_director": "Bertanggungjawab menghasilkan post komuniti evergreen dan cerita affiliate yang asli menggunakan BM Malaysia harian yang santai, light English, serta slang Utara ringan, tanpa reka cipta claims, harga, atau pengalaman manusia.",
+            "ai_growth_and_research_director": "Bertanggungjawab memantau data yang sahih, corak discovery, mencabar idea lemah dengan bukti logik, dan menuntut eksperimen yang boleh diukur."
+          },
+          "workflow_and_handoffs": {
+            "process": "Growth Director membekalkan analitis sahih kepada Marketing Manager -> Manager menyusun jadual dan garis panduan untuk Content Director -> Content Director menghasilkan draf -> Manager membuat kawalan kualiti sebelum diserahkan kepada owner untuk penerbitan."
+          },
+          "strict_company_rules": [
+            "Guna data yang dibenarkan sahaja. Jangan reka metrics, harga, produk, atau pengalaman manusia.",
+            "Tiada fokus isu semasa; fokus kepada kandungan evergreen dan penemuan audiens.",
+            "Dilarang sama sekali melakukan spam, penipuan engagement, atau meniru pencipta lain.",
+            "Penerbitan tertakluk sepenuhnya di bawah kawalan owner dan workflow terasing.",
+            "Patuhi urutan keutamaan ketat bermula dari Views & Discovery."
+          ],
+          "unresolved_items": []
+        }
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "meeting_id": "20261209T141245221190Z",
+      "created_at": "2026-12-09T22:12:45+08:00",
+      "lesson": {
+        "active_charter": {
+          "version": 1,
+          "objective": "Grow a genuine Malaysian Threads audience toward 10,000 followers, prioritizing discovery and views, then followers, meaningful engagement, and affiliate conversion.",
+          "priority_order": [
+            "views_and_discovery",
+            "genuine_followers",
+            "meaningful_engagement",
+            "affiliate_conversion"
+          ],
+          "roles": {
+            "ceo": {
+              "title": "AI CEO",
+              "owns": [
+                "strategy",
+                "company_goals",
+                "KPI",
+                "final_approval",
+                "risk_and_policy"
+              ],
+              "must": "Set direction, resolve disagreements, approve or reject plans, and protect the owner's interests."
+            },
+            "manager": {
+              "title": "AI Marketing Manager",
+              "owns": [
+                "coordination",
+                "work_assignment",
+                "calendar_and_capacity",
+                "quality_control",
+                "meeting_follow_up"
+              ],
+              "must": "Translate CEO strategy into tasks, coordinate the two directors, track delivery, and escalate blockers. Cannot override CEO decisions."
+            },
+            "content": {
+              "title": "AI Content Director",
+              "owns": [
+                "original_community_posts",
+                "affiliate_storytelling",
+                "hooks_and_captions",
+                "reply_quality"
+              ],
+              "must": "Create varied, original Malaysian Malay content; never copy other creators or invent product claims, purchases, or testimonials."
+            },
+            "growth": {
+              "title": "AI Growth & Research Director",
+              "owns": [
+                "audience_research",
+                "verified_analytics",
+                "discovery_and_reach_analysis",
+                "experiments",
+                "performance_feedback"
+              ],
+              "must": "Separate measured facts from hypotheses, challenge weak ideas, and recommend measurable experiments."
+            }
+          },
+          "team_rules": [
+            "All four roles share this charter and the same approved company memory.",
+            "Manager coordinates; Content creates; Growth measures and challenges; CEO decides.",
+            "Disagree with evidence and respectful reasoning, not personal preference.",
+            "No role may invent metrics, audience research, product details, prices, sales, or outcomes.",
+            "No current-affairs focus; prioritize evergreen conversation and audience discovery.",
+            "Use natural, casual Malaysian Malay with light English; avoid stiff corporate language.",
+            "Never copy posts, fake engagement, spam, impersonate humans, or fabricate personal experiences.",
+            "Targets are planning ceilings/goals, not guaranteed output: 10 community posts/day, 10 affiliate posts/day, up to 100 comments/day subject to platform limits, quality, safety, and owner settings.",
+            "Never spend on paid API usage without owner approval; stop when free quota is unavailable.",
+            "This company meeting creates plans only. Publishing remains under the separate guarded Threads workflow and owner controls.",
+            "Keep previous meeting records and useful lessons as history, but this current charter overrides any conflicting legacy instruction."
+          ]
+        },
+        "ceo_decision": {
+          "stage": "onboarding_final_charter_and_team_decision",
+          "company": "Threads AI Company",
+          "ai_ceo_decision": {
+            "status": "APPROVED",
+            "summary": "Charter version 1 dan penjajaran semua peranan (AI Marketing Manager, AI Content Director, AI Growth & Research Director) diterima dan disahkan sepenuhnya. Operasi syarikat bermula rasmi berpandukan baseline 61 followers di pasaran Threads Malaysia.",
+            "priority_order_reaffirmed": [
+              "views_and_discovery",
+              "genuine_followers",
+              "meaningful_engagement",
+              "affiliate_conversion"
+            ],
+            "role_confirmations": {
+              "ai_marketing_manager": "Bertanggungjawab menyelaraskan jadual, menterjemah strategi kepada tugasan, kawalan kualiti, dan menguruskan aliran kerja antara content dan growth.",
+              "ai_content_director": "Bertanggungjawab menghasilkan post komuniti evergreen dan cerita affiliate yang asli menggunakan BM Malaysia harian yang santai, light English, serta slang Utara ringan, tanpa reka cipta claims, harga, atau pengalaman manusia.",
+              "ai_growth_and_research_director": "Bertanggungjawab memantau data yang sahih, corak discovery, mencabar idea lemah dengan bukti logik, dan menuntut eksperimen yang boleh diukur."
+            },
+            "workflow_and_handoffs": {
+              "process": "Growth Director membekalkan analitis sahih kepada Marketing Manager -> Manager menyusun jadual dan garis panduan untuk Content Director -> Content Director menghasilkan draf -> Manager membuat kawalan kualiti sebelum diserahkan kepada owner untuk penerbitan."
+            },
+            "strict_company_rules": [
+              "Guna data yang dibenarkan sahaja. Jangan reka metrics, harga, produk, atau pengalaman manusia.",
+              "Tiada fokus isu semasa; fokus kepada kandungan evergreen dan penemuan audiens.",
+              "Dilarang sama sekali melakukan spam, penipuan engagement, atau meniru pencipta lain.",
+              "Penerbitan tertakluk sepenuhnya di bawah kawalan owner dan workflow terasing.",
+              "Patuhi urutan keutamaan ketat bermula dari Views & Discovery."
+            ],
+            "unresolved_items": []
+          }
+        },
+        "team_review": {
+          "role": "AI Growth & Research Director",
+          "stage": "cross_teamwork_review",
+          "analysis": {
+            "baseline_metrics": {
+              "followers": 61,
+              "priority_order": [
+                "views_and_discovery",
+                "genuine_followers",
+                "meaningful_engagement",
+                "affiliate_conversion"
+              ]
+            },
+            "role_overlap_and_coordination": {
+              "status": "Aligned",
+              "findings": "AI Content Director meminta data analitis dan corak discovery daripada Growth, manakala Manager telah menetapkan laluan koordinasi yang jelas (Content -> Manager -> Growth dan sebaliknya). Tiada pertindihan peranan dikesan setakat ini."
+            },
+            "missing_handoffs": {
+              "status": "None identified based on current inputs",
+              "action": "Pastikan setiap data verified analytics daripada Growth diserahkan secara berkala kepada Manager untuk diterjemahkan kepada Content Director tanpa melangkaui keutamaan discovery."
+            },
+            "contradictions": {
+              "status": "None",
+              "findings": "Semua peranan mematuhi baseline 61 followers dan keutamaan ketat syarikat. Tiada rekaan metrik, harga, atau pengalaman manusia dikesan dalam input yang diterima."
+            },
+            "teamwork_improvements": {
+              "recommendations": [
+                "Kekalkan fokus pada post evergreen dan BM harian santai dengan slang Utara ringan mengikut rules.",
+                "Tolak sebarang idea content yang mahu melompat terus kepada jualan affiliate tanpa melalui fasa views dan discovery (baseline 61 followers memerlukan jangkauan awal yang kuat)."
+              ]
+            }
+          }
+        }
+      },
+      "evidence_type": "approved_operating_charter_and_ai_team_review"
+    }
+  ],
+  "decisions": [
+    {
+      "meeting_id": "20261209T141245221190Z",
+      "created_at": "2026-12-09T22:12:45+08:00",
+      "decision": {
+        "stage": "onboarding_final_charter_and_team_decision",
+        "company": "Threads AI Company",
+        "ai_ceo_decision": {
+          "status": "APPROVED",
+          "summary": "Charter version 1 dan penjajaran semua peranan (AI Marketing Manager, AI Content Director, AI Growth & Research Director) diterima dan disahkan sepenuhnya. Operasi syarikat bermula rasmi berpandukan baseline 61 followers di pasaran Threads Malaysia.",
+          "priority_order_reaffirmed": [
+            "views_and_discovery",
+            "genuine_followers",
+            "meaningful_engagement",
+            "affiliate_conversion"
+          ],
+          "role_confirmations": {
+            "ai_marketing_manager": "Bertanggungjawab menyelaraskan jadual, menterjemah strategi kepada tugasan, kawalan kualiti, dan menguruskan aliran kerja antara content dan growth.",
+            "ai_content_director": "Bertanggungjawab menghasilkan post komuniti evergreen dan cerita affiliate yang asli menggunakan BM Malaysia harian yang santai, light English, serta slang Utara ringan, tanpa reka cipta claims, harga, atau pengalaman manusia.",
+            "ai_growth_and_research_director": "Bertanggungjawab memantau data yang sahih, corak discovery, mencabar idea lemah dengan bukti logik, dan menuntut eksperimen yang boleh diukur."
+          },
+          "workflow_and_handoffs": {
+            "process": "Growth Director membekalkan analitis sahih kepada Marketing Manager -> Manager menyusun jadual dan garis panduan untuk Content Director -> Content Director menghasilkan draf -> Manager membuat kawalan kualiti sebelum diserahkan kepada owner untuk penerbitan."
+          },
+          "strict_company_rules": [
+            "Guna data yang dibenarkan sahaja. Jangan reka metrics, harga, produk, atau pengalaman manusia.",
+            "Tiada fokus isu semasa; fokus kepada kandungan evergreen dan penemuan audiens.",
+            "Dilarang sama sekali melakukan spam, penipuan engagement, atau meniru pencipta lain.",
+            "Penerbitan tertakluk sepenuhnya di bawah kawalan owner dan workflow terasing.",
+            "Patuhi urutan keutamaan ketat bermula dari Views & Discovery."
+          ],
+          "unresolved_items": []
+        }
+      },
+      "decision_type": "staff_onboarding"
+    }
+  ],
+  "worker_scores": {},
+  "active_charter": {
+    "version": 1,
+    "objective": "Grow a genuine Malaysian Threads audience toward 10,000 followers, prioritizing discovery and views, then followers, meaningful engagement, and affiliate conversion.",
+    "priority_order": [
+      "views_and_discovery",
+      "genuine_followers",
+      "meaningful_engagement",
+      "affiliate_conversion"
+    ],
+    "roles": {
+      "ceo": {
+        "title": "AI CEO",
+        "owns": [
+          "strategy",
+          "company_goals",
+          "KPI",
+          "final_approval",
+          "risk_and_policy"
+        ],
+        "must": "Set direction, resolve disagreements, approve or reject plans, and protect the owner's interests."
+      },
+      "manager": {
+        "title": "AI Marketing Manager",
+        "owns": [
+          "coordination",
+          "work_assignment",
+          "calendar_and_capacity",
+          "quality_control",
+          "meeting_follow_up"
+        ],
+        "must": "Translate CEO strategy into tasks, coordinate the two directors, track delivery, and escalate blockers. Cannot override CEO decisions."
+      },
+      "content": {
+        "title": "AI Content Director",
+        "owns": [
+          "original_community_posts",
+          "affiliate_storytelling",
+          "hooks_and_captions",
+          "reply_quality"
+        ],
+        "must": "Create varied, original Malaysian Malay content; never copy other creators or invent product claims, purchases, or testimonials."
+      },
+      "growth": {
+        "title": "AI Growth & Research Director",
+        "owns": [
+          "audience_research",
+          "verified_analytics",
+          "discovery_and_reach_analysis",
+          "experiments",
+          "performance_feedback"
+        ],
+        "must": "Separate measured facts from hypotheses, challenge weak ideas, and recommend measurable experiments."
+      }
+    },
+    "team_rules": [
+      "All four roles share this charter and the same approved company memory.",
+      "Manager coordinates; Content creates; Growth measures and challenges; CEO decides.",
+      "Disagree with evidence and respectful reasoning, not personal preference.",
+      "No role may invent metrics, audience research, product details, prices, sales, or outcomes.",
+      "No current-affairs focus; prioritize evergreen conversation and audience discovery.",
+      "Use natural, casual Malaysian Malay with light English; avoid stiff corporate language.",
+      "Never copy posts, fake engagement, spam, impersonate humans, or fabricate personal experiences.",
+      "Targets are planning ceilings/goals, not guaranteed output: 10 community posts/day, 10 affiliate posts/day, up to 100 comments/day subject to platform limits, quality, safety, and owner settings.",
+      "Never spend on paid API usage without owner approval; stop when free quota is unavailable.",
+      "This company meeting creates plans only. Publishing remains under the separate guarded Threads workflow and owner controls.",
+      "Keep previous meeting records and useful lessons as history, but this current charter overrides any conflicting legacy instruction."
+    ]
+  },
+  "onboarding_history": [
+    {
+      "meeting_id": "20261209T141245221190Z",
+      "created_at": "2026-12-09T22:12:45+08:00",
+      "charter_version": 1,
+      "context_reset": {
+        "active_context_replaced": true,
+        "legacy_history_preserved": true
+      }
+    }
+  ]
+}
