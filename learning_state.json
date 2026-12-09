@@ -275,12 +275,12 @@
   ],
   "last_search": {
     "status": "external_access_missing",
-    "slot": "04:00",
+    "slot": "09:00",
     "own_results": 20,
     "external_results": 0,
     "successful_searches": 5,
     "search_errors": 0,
-    "checked_at": "2026-12-09T04:48:02+08:00"
+    "checked_at": "2026-12-09T09:06:07+08:00"
   },
   "activity": [
     {
@@ -307,6 +307,11 @@
       "status": "external_access_missing",
       "details": "slot=04:00; own=20; external=0",
       "created_at": "2026-12-09T04:48:05+08:00"
+    },
+    {
+      "status": "external_access_missing",
+      "details": "slot=09:00; own=20; external=0",
+      "created_at": "2026-12-09T09:06:09+08:00"
     }
   ]
 }
