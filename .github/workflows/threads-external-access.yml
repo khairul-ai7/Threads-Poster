@@ -126,6 +126,8 @@ jobs:
       - name: Save external learning and engagement state
         env:
           STATE_COMMIT_MESSAGE: "Save external Threads learning state [skip ci]"
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL || 'https://clrsvlhuaduwelcpsxak.supabase.co' }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: |
           bash .github/scripts/save-state.sh \
             learning_state.json \
