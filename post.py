@@ -676,7 +676,7 @@ def generate_caption(brain, mode, product, recent, life_topic=None):
     if mode == "affiliate":
         product_data = {"name": product["name"], "price_from_database": product.get("price", "")}
 
-    limit = 260 if mode == "affiliate" else 180
+    limit = 260 if mode == "affiliate" else 90
     last_reason = ""
     for attempt in range(1, 4):
         if mode == "affiliate":
@@ -687,7 +687,7 @@ def generate_caption(brain, mode, product, recent, life_topic=None):
             )
         else:
             length_rules = (
-                "Maksimum 180 aksara; sasarkan 90-135. Buat satu post biasa yang natural, ringan dan "
+                "Maksimum 90 aksara; sasarkan 45-75 aksara supaya nampak sekitar dua baris di telefon. Satu ayat pendek sahaja, satu idea, tiada perenggan tambahan. Buat satu post biasa yang natural, ringan dan "
                 "mengundang perbualan tanpa isu semasa."
             )
         retry_rules = (
