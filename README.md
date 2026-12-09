@@ -5,7 +5,7 @@ Sistem ini mengurus kandungan Threads akaun **@qalesyanawra** menggunakan Gemini
 ## Sasaran kandungan
 
 - Sehingga **10 post affiliate sehari**. Setiap affiliate diterbitkan sebagai thread dua bahagian: Page 1 untuk hook/cerita, Page 2 sebagai reply yang mengandungi pautan dan disclosure affiliate.
-- Sehingga **10 post biasa sehari**. Topik meliputi kehidupan harian, kerja, keluarga, kewangan harian, gajet, membeli-belah dan perbualan affiliate.
+- Sehingga **10 post biasa sehari**. Caption post biasa dihadkan kepada **maksimum 2 baris**. Topik meliputi kehidupan harian, kerja, keluarga, kewangan harian, gajet, membeli-belah dan perbualan affiliate.
 - Post diterbitkan maksimum satu setiap 45 minit. Sasaran ialah had, bukan jaminan; kegagalan API, cooldown dan ketiadaan produk boleh mengurangkan jumlah.
 - Gemini menjana caption. Draf yang gagal semakan dijana semula sehingga tiga cubaan; tiada caption template digunakan sebagai ganti.
 - Jika Page 1 affiliate berjaya tetapi Page 2 gagal, state disimpan dan autopilot akan cuba menyambung thread itu dahulu sebelum membuat post baharu.
@@ -19,7 +19,7 @@ Sistem ini mengurus kandungan Threads akaun **@qalesyanawra** menggunakan Gemini
 
 ## Follow Growth
 
-- Workflow Follow-for-Follow menerbitkan satu jemputan harian yang dijana Gemini.
+- Workflow Follow-for-Follow menerbitkan satu jemputan harian yang dijana Gemini dengan topic tag Threads **Follower Threads**.
 - Ia mengesan komen DONE dan menyimpan username, komen serta status untuk semakan manual.
 - Komen DONE ialah dakwaan pengguna, bukan bukti bahawa mereka telah follow.
 - API rasmi Threads yang digunakan projek ini tidak menyediakan endpoint follow/unfollow pengguna atau senarai follower individu untuk pengesahan follow-back. Follow sebenar dan pengesahan follow-back kekal manual. Sistem tidak menggunakan scraping atau automasi pelayar untuk memintas had tersebut.
@@ -46,9 +46,8 @@ Nota: row `live_snapshots` sedia ada mempunyai polisi baca awam. Jangan simpan t
 
 ## GitHub Actions
 
-- `Threads AI Control Center`: cron disemak setiap 30 minit; autopilot mencuba satu post setiap jam, membalas komen pada post sendiri, mengumpul insights, menjana analytics dan menyimpan state. Follow tracker berjalan setiap 6 jam.
-- `Threads External Access Operations`: workflow berasingan; komen awam setiap 30 minit dan pembelajaran umum/affiliate setiap 4 jam selepas Meta Advanced Access disahkan dan variable diaktifkan.
-- `Python Checks`: syntax checks, shell syntax dan regression tests pada push/PR.
+- `Threads AI Control Center`: autopilot dijadualkan pada minit 07 dan 37 setiap jam; follow tracker pada minit 23 setiap 6 jam. Workflow mengenal pasti operasi melalui cron expression GitHub, bukan minit jam runner, jadi kelewatan cron tidak menyebabkan operasi ter-skip.
+- `Threads External Access Operations`: workflow berasingan; komen awam dijadualkan pada minit 17 dan 47 setiap jam, manakala pembelajaran umum/affiliate pada minit 29 setiap 4 jam selepas Meta Advanced Access disahkan dan variable diaktifkan. Status BLOCKED dipaparkan dengan jelas apabila permission belum tersedia.
 - `Python Checks`: syntax checks, shell syntax dan regression tests pada push/PR.
 
 Workflow utama dan luaran menggunakan kumpulan concurrency yang sama supaya tidak menulis state pada masa serentak. `.github/scripts/save-state.sh` melakukan commit/rebase/push tanpa force-push dan kemudian menyegerakkan state milik workflow itu ke snapshot Supabase jika key tersedia.
