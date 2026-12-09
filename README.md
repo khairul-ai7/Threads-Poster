@@ -28,9 +28,11 @@ Sistem ini mengurus kandungan Threads akaun **@qalesyanawra** menggunakan Gemini
 
 Pembelajaran umum dan pembelajaran affiliate menggunakan carian keyword Threads. Log terkini menunjukkan API hanya memulangkan post akaun sendiri. Oleh itu, pembelajaran pencipta luar dan komen awam belum boleh berjalan sehingga Meta meluluskan permission yang diperlukan.
 
-- `THREADS_EXTERNAL_SEARCH_ENABLED` tidak ditetapkan atau `false`: jadual Learning dan Public Commenter tidak berjalan.
+- Fungsi ini diasingkan dalam workflow `Threads External Access Operations`; ia tidak menghalang autopilot utama.
+- Jika `THREADS_EXTERNAL_SEARCH_ENABLED` belum `true`, workflow luaran akan melangkau operasi dengan amaran dan tanpa membuat carian atau komen.
 - Selepas Meta memberi Advanced Access dan token telah di-authorize semula, tetapkan repository variable `THREADS_EXTERNAL_SEARCH_ENABLED=true`.
-- Workflow manual masih boleh digunakan untuk menguji akses. Jika akses masih tiada, run akan gagal dengan status jelas dan bukan dilaporkan berjaya.
+- Selepas diaktifkan, komen awam dijadualkan setiap 30 minit; pembelajaran umum dan affiliate dijalankan setiap 4 jam. Manual dispatch masih tersedia.
+- Jika API masih tidak memulangkan pencipta luar selepas akses diaktifkan, skrip akan menandakan kegagalan dan tidak menganggap carian sendiri sebagai pembelajaran awam.
 
 Rujuk [META_ACCESS_REQUIREMENTS.md](META_ACCESS_REQUIREMENTS.md).
 
@@ -38,19 +40,18 @@ Rujuk [META_ACCESS_REQUIREMENTS.md](META_ACCESS_REQUIREMENTS.md).
 
 Projek Supabase: `Dashboard threads Monitor` (`clrsvlhuaduwelcpsxak`). Penyegerakan menggunakan jadual sedia ada `public.live_snapshots` melalui atomic merge RPC dan mengekalkan data dashboard yang tidak dimiliki workflow.
 
-Untuk mengaktifkan write-side sync daripada GitHub Actions, tambah GitHub Actions Secret `SUPABASE_SERVICE_ROLE_KEY`. Ambil service-role key daripada Supabase Dashboard → Project Settings → API Keys. **Jangan gunakan publishable/anon key untuk operasi write dan jangan dedahkan service-role key dalam kod atau frontend.** `SUPABASE_URL` sudah ditetapkan dalam workflow. Jika secret belum ada, workflow kekal menggunakan state JSON GitHub dan melaporkan sync dilangkau.
+Untuk mengaktifkan write-side sync daripada GitHub Actions, tambah GitHub Actions Secret `SUPABASE_SERVICE_ROLE_KEY`. Ambil service-role key daripada Supabase Dashboard → Project Settings → API Keys. **Jangan gunakan publishable/anon key untuk operasi write dan jangan dedahkan service-role key dalam kod atau frontend.** `SUPABASE_URL` menggunakan default projek ini. Untuk override, tambah repository variable `SUPABASE_URL` dalam format URL root penuh `https://<project-ref>.supabase.co`; slash di hujung diterima. Jika service-role secret belum ada, workflow kekal menggunakan state JSON GitHub dan melaporkan sync dilangkau.
 
 Nota: row `live_snapshots` sedia ada mempunyai polisi baca awam. Jangan simpan token, API key atau maklumat sulit dalam snapshot.
 
 ## GitHub Actions
 
-- `Threads AI Autopilot`: setiap jam, satu percubaan post, reply pada post sendiri, analytics dan simpan state.
-- `Threads AI Public Commenter`: setiap 30 minit selepas external-search flag diaktifkan.
-- `Threads AI Learning`: setiap 4 jam selepas external-search flag diaktifkan.
-- `Threads Follow-for-Follow Tracker`: setiap 30 minit untuk jemputan harian dan pengesanan komen DONE.
+- `Threads AI Control Center`: cron disemak setiap 30 minit; autopilot mencuba satu post setiap jam, membalas komen pada post sendiri, mengumpul insights, menjana analytics dan menyimpan state. Follow tracker berjalan setiap 6 jam.
+- `Threads External Access Operations`: workflow berasingan; komen awam setiap 30 minit dan pembelajaran umum/affiliate setiap 4 jam selepas Meta Advanced Access disahkan dan variable diaktifkan.
+- `Python Checks`: syntax checks, shell syntax dan regression tests pada push/PR.
 - `Python Checks`: syntax checks, shell syntax dan regression tests pada push/PR.
 
-Setiap workflow menggunakan state file berasingan. `.github/scripts/save-state.sh` melakukan commit/rebase/push tanpa force-push dan kemudian menyegerakkan snapshot Supabase jika key tersedia.
+Workflow utama dan luaran menggunakan kumpulan concurrency yang sama supaya tidak menulis state pada masa serentak. `.github/scripts/save-state.sh` melakukan commit/rebase/push tanpa force-push dan kemudian menyegerakkan state milik workflow itu ke snapshot Supabase jika key tersedia.
 
 ## GitHub Actions Secrets
 
