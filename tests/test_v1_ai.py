@@ -71,6 +71,24 @@ class V1AIRegressionTests(unittest.TestCase):
                 topic=make_topic("community",None)
         self.assertEqual(topic,"Tema hasil pembelajaran luar")
 
+    def test_follower_threads_topic_is_always_available(self):
+        import json,tempfile
+        from pathlib import Path as FilePath
+        required = "Follower Threads: cara tambah follower secara organik melalui post yang menarik, perbualan tulen dan komuniti"
+        with tempfile.TemporaryDirectory() as folder:
+            root=FilePath(folder)
+            (root/"learning_state.json").write_text(json.dumps({"sessions":[]}),encoding="utf-8")
+            (root/"affiliate_learning_state.json").write_text("{}",encoding="utf-8")
+            def redirected_path(name): return root/name
+            captured={}
+            def choose(options):
+                captured["options"]=options
+                return required
+            with patch("post.Path",side_effect=redirected_path),patch("post.load_state",return_value={"used_topics":[]} ),patch("post.random.choice",side_effect=choose):
+                topic=make_topic("community",None)
+        self.assertIn(required,captured["options"])
+        self.assertEqual(topic,required)
+
     def test_community_topic_reads_own_analytics_generated_at(self):
         import json,tempfile
         from datetime import datetime
