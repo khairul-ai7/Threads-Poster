@@ -452,8 +452,8 @@ def validate_caption(caption, recent, limit):
     ):
         return "Caption menggunakan pengalaman diri yang tidak disahkan."
 
-    if caption.count("\n\n") > 5:
-        return "Caption terlalu panjang."
+    if caption.count("\n") > 1:
+        return "Post biasa melebihi dua baris teks."
 
     current_hook = normalize(get_hook(caption))
 
