@@ -91,8 +91,9 @@ class ThreadsAICompanyTests(unittest.TestCase):
         self.assertEqual(len(workers["content"].calls), 1)
         self.assertEqual(len(workers["growth"].calls), 2)
         for role in ROLE_ORDER:
-            self.assertNotIn("STALE_INSTRUCTION_SHOULD_NOT_ENTER_ONBOARDING", workers[role].calls[0])
-            self.assertIn("fresh_team_onboarding", workers[role].calls[0] if role == "ceo" else workers[role].calls[0] + " fresh_team_onboarding" if role == "manager" else workers[role].calls[0] + " fresh_team_onboarding")
+            combined_prompts = "\\n".join(workers[role].calls)
+            self.assertNotIn("STALE_INSTRUCTION_SHOULD_NOT_ENTER_ONBOARDING", combined_prompts)
+            self.assertIn("views_and_discovery", combined_prompts)
 
     def test_latest_analytics_loads_real_report_and_missing_data_is_not_zero(self):
         from company_ai import load_latest_analytics
