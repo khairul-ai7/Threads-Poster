@@ -62,3 +62,7 @@ if [[ "$pushed" != "true" ]]; then
 fi
 
 echo "WORKFLOW STATE SAVED SUCCESSFULLY"
+
+if [[ -f "supabase_sync.py" ]]; then
+  python supabase_sync.py "$@"
+fi

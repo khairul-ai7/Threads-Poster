@@ -139,9 +139,6 @@ def run():
             elif term not in found[pid]["terms"]:
                 found[pid]["terms"].append(term)
 
-    if search_due:
-        state["last_search_at"] = now.isoformat(timespec="seconds")
-
     access_blocked = bool(
         search_due and not found
         and own_result_count > 0 and external_result_count == 0
@@ -163,6 +160,8 @@ def run():
         "search_errors": search_errors,
         "checked_at": now.isoformat(timespec="seconds"),
     }
+    if search_due and search_status not in {"external_access_missing", "search_failed"}:
+        state["last_search_at"] = now.isoformat(timespec="seconds")
 
     pending = state.get("pending_posts", [])
     if not isinstance(pending, list):
@@ -333,6 +332,8 @@ POST:
 if __name__ == "__main__":
     result = run()
     if result == "external_access_missing":
-        print("::warning::Meta has not granted usable external Threads keyword-search access. External discovery, external learning, and public commenting remain disabled. Request Advanced Access for threads_keyword_search in Meta App Review, reauthorize the Threads user, then replace the THREADS_TOKEN GitHub secret.")
+        message = "Pembelajaran affiliate luar disekat: perlukan Advanced Access threads_keyword_search dan token Threads yang telah di-authorize semula."
+        print("::error::" + message)
+        raise SystemExit(message)
     elif result in {"search_failed", "gemini_failed"}:
         raise SystemExit("Affiliate learning gagal: " + result)

@@ -314,6 +314,8 @@ POST UNTUK DIANALISIS:
 if __name__ == "__main__":
     result = run_learning()
     if result == "external_access_missing":
-        print("::warning::Meta has not granted usable external Threads keyword-search access. External discovery, external learning, and public commenting remain disabled. Request Advanced Access for threads_keyword_search in Meta App Review, reauthorize the Threads user, then replace the THREADS_TOKEN GitHub secret.")
+        message = "Pembelajaran post luar disekat: perlukan Advanced Access threads_keyword_search dan token Threads yang telah di-authorize semula."
+        print("::error::" + message)
+        raise SystemExit(message)
     elif result in {"search_failed", "gemini_failed"}:
         raise SystemExit("Learning gagal: " + result)

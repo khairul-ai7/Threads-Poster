@@ -32,6 +32,10 @@ jobs:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
           THREADS_USERNAME: qalesyanawra
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: "gemini-3.5-flash-lite"
+          GEMINI_RETRIES: "3"
+          GEMINI_TIMEOUT: "90"
           DRY_RUN: "false"
           ENABLE_F4F_AUTOMATION: "true"
         run: python follow_for_follow.py
@@ -39,4 +43,6 @@ jobs:
         if: always()
         env:
           STATE_COMMIT_MESSAGE: "Save follow-for-follow tracker state [skip ci]"
+          SUPABASE_URL: https://clrsvlhuaduwelcpsxak.supabase.co
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: bash .github/scripts/save-state.sh follow_for_follow_state.json

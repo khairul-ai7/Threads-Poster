@@ -15,6 +15,7 @@ concurrency:
 
 jobs:
   learn:
+    if: ${{ github.event_name == 'workflow_dispatch' || vars.THREADS_EXTERNAL_SEARCH_ENABLED == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -95,6 +96,8 @@ jobs:
         if: always()
         env:
           STATE_COMMIT_MESSAGE: "Save Threads learning state [skip ci]"
+          SUPABASE_URL: https://clrsvlhuaduwelcpsxak.supabase.co
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: |
           # Learning owns these files; memory.json belongs to Autopilot.
           bash .github/scripts/save-state.sh \
