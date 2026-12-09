@@ -1,7 +1,7 @@
 {
   "version": 2,
   "created_at": "2026-12-07T18:12:48+08:00",
-  "updated_at": "2026-12-09T07:49:17+08:00",
+  "updated_at": "2026-12-09T08:55:10+08:00",
   "posts": [
     {
       "id": "18120269234115840",
@@ -172,6 +172,16 @@
       "status": "published",
       "product_id": "28162597262",
       "created_at": "2026-12-09T07:49:05+08:00"
+    },
+    {
+      "id": "17921131920264724",
+      "time": "2026-12-09T08:55:00+08:00",
+      "mode": "community",
+      "topic": "Isu semasa Malaysia: Federal Court postpones hearing on Na’imah’s MACC Act challenge",
+      "text": "Menurut laporan Malaysiakini, Mahkamah Persekutuan tangguh dulu pendengaran kes cabaran Akta SPRM oleh Na'imah.",
+      "status": "published",
+      "product_id": null,
+      "created_at": "2026-12-09T08:55:00+08:00"
     }
   ],
   "discovered_posts": [
@@ -853,6 +863,18 @@
       "status": "completed",
       "details": "generated=0; skipped=0; failed=0; processed=0",
       "time": "2026-12-09T07:49:10+08:00"
+    },
+    {
+      "action": "post_publish",
+      "status": "success",
+      "details": "mode=community; post_id=17921131920264724; topic=Isu semasa Malaysia: Federal Court postpones hearing on Na’imah’s MACC Act challenge",
+      "time": "2026-12-09T08:55:00+08:00"
+    },
+    {
+      "action": "own_reply_review",
+      "status": "completed",
+      "details": "generated=0; skipped=0; failed=0; processed=0",
+      "time": "2026-12-09T08:55:05+08:00"
     }
   ],
   "performance": [
@@ -1340,7 +1362,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-09T07:49:13+08:00"
+      "updated_at": "2026-12-09T08:55:07+08:00"
     },
     {
       "id": "18124457668748746",
@@ -1358,7 +1380,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-09T07:49:13+08:00"
+      "updated_at": "2026-12-09T08:55:07+08:00"
     },
     {
       "id": "18114638927351033",
@@ -1376,7 +1398,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-09T07:49:13+08:00"
+      "updated_at": "2026-12-09T08:55:08+08:00"
     },
     {
       "id": "18020157695752765",
@@ -1394,7 +1416,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-09T07:49:13+08:00"
+      "updated_at": "2026-12-09T08:55:08+08:00"
     },
     {
       "id": "17876774517640889",
@@ -1412,7 +1434,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-09T07:49:14+08:00"
+      "updated_at": "2026-12-09T08:55:08+08:00"
     },
     {
       "id": "18125998327822565",
@@ -1430,7 +1452,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-09T07:49:14+08:00"
+      "updated_at": "2026-12-09T08:55:08+08:00"
     },
     {
       "id": "17920990812499253",
@@ -1448,7 +1470,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-09T07:49:14+08:00"
+      "updated_at": "2026-12-09T08:55:08+08:00"
     },
     {
       "id": "18504078724105507",
@@ -1466,7 +1488,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-09T07:49:15+08:00"
+      "updated_at": "2026-12-09T08:55:09+08:00"
     },
     {
       "id": "18039465512901993",
@@ -1484,7 +1506,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-09T07:49:15+08:00"
+      "updated_at": "2026-12-09T08:55:09+08:00"
     },
     {
       "id": "18191592727412814",
@@ -1502,7 +1524,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 1.3333333333333333,
-      "updated_at": "2026-12-09T07:49:15+08:00"
+      "updated_at": "2026-12-09T08:55:09+08:00"
     },
     {
       "id": "18648640441044608",
@@ -1520,7 +1542,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.4,
-      "updated_at": "2026-12-09T07:49:15+08:00"
+      "updated_at": "2026-12-09T08:55:09+08:00"
     },
     {
       "id": "17920615086501151",
@@ -1538,7 +1560,7 @@
       },
       "weighted_engagements": 6,
       "engagement_rate": 1.0,
-      "updated_at": "2026-12-09T07:49:16+08:00"
+      "updated_at": "2026-12-09T08:55:09+08:00"
     },
     {
       "id": "18023443442973069",
@@ -1556,7 +1578,7 @@
       },
       "weighted_engagements": 13,
       "engagement_rate": 0.7647058823529411,
-      "updated_at": "2026-12-09T07:49:16+08:00"
+      "updated_at": "2026-12-09T08:55:10+08:00"
     },
     {
       "id": "18104855270541653",
@@ -1574,7 +1596,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-09T07:49:16+08:00"
+      "updated_at": "2026-12-09T08:55:10+08:00"
     },
     {
       "id": "17926035306452109",
@@ -1592,7 +1614,7 @@
       },
       "weighted_engagements": 10,
       "engagement_rate": 0.8333333333333334,
-      "updated_at": "2026-12-09T07:49:16+08:00"
+      "updated_at": "2026-12-09T08:55:10+08:00"
     },
     {
       "id": "17968542105203293",
@@ -1610,7 +1632,7 @@
       },
       "weighted_engagements": 7,
       "engagement_rate": 1.75,
-      "updated_at": "2026-12-09T07:49:16+08:00"
+      "updated_at": "2026-12-09T08:55:10+08:00"
     },
     {
       "id": "18120404465083137",
@@ -1628,7 +1650,7 @@
       },
       "weighted_engagements": 6,
       "engagement_rate": 0.5454545454545454,
-      "updated_at": "2026-12-09T07:49:17+08:00"
+      "updated_at": "2026-12-09T08:55:10+08:00"
     },
     {
       "id": "17886205872631116",
@@ -1682,7 +1704,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-09T07:49:12+08:00"
+      "updated_at": "2026-12-09T08:55:07+08:00"
     },
     {
       "id": "18117860753612263",
@@ -1700,7 +1722,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-09T07:49:12+08:00"
+      "updated_at": "2026-12-09T08:55:07+08:00"
     },
     {
       "id": "18604788034069636",
@@ -1718,7 +1740,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-09T07:49:12+08:00"
+      "updated_at": "2026-12-09T08:55:07+08:00"
     },
     {
       "id": "18107110775168300",
@@ -1754,7 +1776,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-09T07:49:12+08:00"
+      "updated_at": "2026-12-09T08:55:07+08:00"
     },
     {
       "id": "18118937572849921",
@@ -1790,7 +1812,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": null,
-      "updated_at": "2026-12-09T07:49:12+08:00"
+      "updated_at": "2026-12-09T08:55:06+08:00"
     },
     {
       "id": "18077268644771675",
@@ -1808,7 +1830,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-09T07:49:11+08:00"
+      "updated_at": "2026-12-09T08:55:06+08:00"
     },
     {
       "id": "18131911792916936",
@@ -1816,6 +1838,24 @@
       "hook": "Minyak wangi EDP ni kalau sembur kat baju, bau tahan lama sampai malam. Sambil tu jimat poket, dari RM14.56 ja.",
       "topic": "PERFUME LELAKI EDP (PALING LARIS 2025)",
       "created_at": "2026-12-09T07:49:05+08:00",
+      "metrics": {
+        "views": 2,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 0,
+      "engagement_rate": 0.0,
+      "updated_at": "2026-12-09T08:55:06+08:00"
+    },
+    {
+      "id": "17921131920264724",
+      "category": "community",
+      "hook": "Menurut laporan Malaysiakini, Mahkamah Persekutuan tangguh dulu pendengaran kes cabaran Akta SPRM oleh Na'imah.",
+      "topic": "Isu semasa Malaysia: Federal Court postpones hearing on Na’imah’s MACC Act challenge",
+      "created_at": "2026-12-09T08:55:00+08:00",
       "metrics": {
         "views": 0,
         "likes": 0,
@@ -1826,7 +1866,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": null,
-      "updated_at": "2026-12-09T07:49:10+08:00"
+      "updated_at": "2026-12-09T08:55:05+08:00"
     }
   ],
   "learning": {
@@ -1835,25 +1875,25 @@
         "hook": "Kenapa saya post langsung tak ada view??",
         "score": 0.13894324853228962,
         "category": "community",
-        "time": "2026-12-09T07:49:17+08:00"
+        "time": "2026-12-09T08:55:11+08:00"
       },
       {
         "hook": "🔥 GXBank tengah bagi reward sehingga RM225! Rugi kalau tak tahu!",
         "score": 0.13333333333333333,
         "category": "community",
-        "time": "2026-12-09T07:49:17+08:00"
+        "time": "2026-12-09T08:55:11+08:00"
       },
       {
         "hook": "Nanti bila korang dah famous, jangan lupa aku yang ajak mutual masa follower kita ciput ni 😂🤝",
         "score": 0.08955223880597014,
         "category": "community",
-        "time": "2026-12-09T07:49:17+08:00"
+        "time": "2026-12-09T08:55:11+08:00"
       },
       {
         "hook": "Bila dah cuba-cuba jadi developer, kena siapkan juga, walaupun pening kepala.. #app #developer",
         "score": 0.042105263157894736,
         "category": "community",
-        "time": "2026-12-09T07:49:17+08:00"
+        "time": "2026-12-09T08:55:11+08:00"
       }
     ],
     "topic_scores": {},

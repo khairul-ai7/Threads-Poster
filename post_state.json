@@ -2,8 +2,8 @@
   "date": "2026-12-09",
   "published": {
     "affiliate": 4,
-    "community": 3,
-    "current_affairs": 3,
+    "community": 4,
+    "current_affairs": 4,
     "life": 0
   },
   "preview": {
@@ -28,9 +28,10 @@
     "18118937572849921",
     "18064101905642564",
     "18077268644771675",
-    "18131911792916936"
+    "18131911792916936",
+    "17921131920264724"
   ],
-  "last_published_at": "2026-12-09T07:49:05+08:00",
+  "last_published_at": "2026-12-09T08:55:00+08:00",
   "current_affairs_history": [
     {
       "title": "Police arrest 143 suspected gang members under Sosma, highest in three years",
@@ -63,11 +64,20 @@
       "published_at": "2026-12-08T08:22:09+00:00",
       "threads_post_id": "18077268644771675",
       "posted_at": "2026-12-09T06:47:23+08:00"
+    },
+    {
+      "title": "Federal Court postpones hearing on Na’imah’s MACC Act challenge",
+      "publisher": "Malaysiakini",
+      "url": "https://www.malaysiakini.com/news/890761-federal-court-postpones-hearing-on-naimahs-macc-act-challenge",
+      "published_at": "2026-12-08T08:35:01+00:00",
+      "threads_post_id": "17921131920264724",
+      "posted_at": "2026-12-09T08:55:00+08:00"
     }
   ],
   "used_topics": [
     "Isu semasa Malaysia: DAP: Agong's decree recognises Loke's role in Madani govt",
     "Isu semasa Malaysia: KL church removes Virgin Mary statue after glass enclosure damaged",
-    "Isu semasa Malaysia: AG-PP separation bill stalls again as Parliament sitting ends for the year"
+    "Isu semasa Malaysia: AG-PP separation bill stalls again as Parliament sitting ends for the year",
+    "Isu semasa Malaysia: Federal Court postpones hearing on Na’imah’s MACC Act challenge"
   ]
 }
