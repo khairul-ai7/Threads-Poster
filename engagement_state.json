@@ -205,6 +205,11 @@
       "status": "external_access_missing",
       "details": "own=31; external=0; candidates=0; suggestions=0; published=0; errors=0",
       "time": 1796805112.7715974
+    },
+    {
+      "status": "external_access_missing",
+      "details": "own=32; external=0; candidates=0; suggestions=0; published=0; errors=0",
+      "time": 1796823563.8733308
     }
   ],
   "last_search": {
@@ -212,11 +217,11 @@
     "keywords_checked": 8,
     "successful_searches": 8,
     "search_errors": 0,
-    "own_results": 31,
+    "own_results": 32,
     "external_results": 0,
     "eligible_candidates": 0,
     "suggestions": 0,
     "comments_published": 0,
-    "checked_at": "2026-12-09T16:31:52+08:00"
+    "checked_at": "2026-12-09T21:39:23+08:00"
   }
 }
