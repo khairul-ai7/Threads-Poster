@@ -12,6 +12,14 @@ class V1AIRegressionTests(unittest.TestCase):
         self.assertEqual(settings.target_affiliate, 10)
         self.assertEqual(settings.target_community, 10)
 
+    def test_brand_voice_is_malaysian_rojak_with_light_northern_flavour(self):
+        from pathlib import Path
+        source=Path("ai_brain.py").read_text(encoding="utf-8")
+        self.assertIn("rojak Malay-English Malaysia",source)
+        self.assertIn("vibe Utara",source)
+        self.assertIn("jangan paksa",source.lower())
+        self.assertNotIn("Jangan campur ayat Inggeris tanpa sebab",source)
+
     def test_public_comment_limits(self):
         self.assertEqual(MAX_PER_DAY, 100)
         self.assertEqual(MAX_PER_RUN, 3)
