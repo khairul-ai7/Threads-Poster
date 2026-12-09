@@ -464,14 +464,20 @@ def validate_caption(caption, recent, limit, max_lines=None):
         if not old_hook or not current_hook:
             continue
 
-        similarity = SequenceMatcher(
-            None,
-            current_hook,
-            old_hook,
-        ).ratio()
+        # Reject exact duplicates, but do not mistake related topic wording
+        # for copied content. Fuzzy matching is reserved for near-identical
+        # longer hooks where a high ratio is meaningful.
+        if current_hook == old_hook:
+            return "Hook sama dengan post terdahulu."
 
-        if similarity >= 0.82:
-            return "Hook terlalu serupa dengan post terdahulu."
+        if min(len(current_hook), len(old_hook)) >= 40:
+            similarity = SequenceMatcher(
+                None,
+                current_hook,
+                old_hook,
+            ).ratio()
+            if similarity >= 0.93:
+                return "Hook terlalu serupa dengan post terdahulu."
 
     return None
 
@@ -677,7 +683,7 @@ def generate_caption(brain, mode, product, recent, life_topic=None):
     if mode == "affiliate":
         product_data = {"name": product["name"], "price_from_database": product.get("price", "")}
 
-    limit = 260 if mode == "affiliate" else 180
+    limit = 260 if mode == "affiliate" else 220
     last_reason = ""
     for attempt in range(1, 4):
         if mode == "affiliate":
@@ -688,7 +694,7 @@ def generate_caption(brain, mode, product, recent, life_topic=None):
             )
         else:
             length_rules = (
-                "Maksimum 180 aksara dan maksimum 2 baris paparan; sasarkan 90-135. Buat satu post biasa yang natural, ringan dan "
+                "Maksimum 220 aksara dan maksimum 2 baris paparan; sasarkan 100-180. Buat satu post biasa yang natural, ringan dan "
                 "mengundang perbualan tanpa isu semasa."
             )
         retry_rules = (
