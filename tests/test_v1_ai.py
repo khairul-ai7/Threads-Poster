@@ -4,7 +4,7 @@ from ai_brain import AIBrain, GeminiError
 from config import settings
 from engage import MAX_PER_DAY, MAX_PER_RUN, is_external_author, run_engagement
 from learn import is_external_post
-from post import generate_affiliate_reply, generate_caption, make_topic
+from post import generate_affiliate_reply, generate_caption, make_topic, validate_caption
 
 
 class V1AIRegressionTests(unittest.TestCase):
@@ -104,6 +104,49 @@ class V1AIRegressionTests(unittest.TestCase):
         self.assertEqual(caption,short)
         self.assertEqual(brain.calls,2)
 
+    def test_community_caption_is_limited_to_two_lines(self):
+        valid = "Korang suka kopi waktu pagi?\nAtau team teh tarik?"
+        invalid = "Korang suka kopi waktu pagi?\nAtau team teh tarik?\nPilihan lain?"
+        self.assertIsNone(validate_caption(valid, [], 180, max_lines=2))
+        reason = validate_caption(invalid, [], 180, max_lines=2)
+        self.assertIn("2 baris", reason)
+
+    def test_caption_retries_when_community_draft_exceeds_two_lines(self):
+        class SequenceBrain:
+            def __init__(self):
+                self.calls = 0
+            def draft_post(self, **kwargs):
+                self.calls += 1
+                if self.calls == 1:
+                    return "Baris pertama yang cukup panjang untuk menjadi hook.\nBaris kedua menerangkan topik ini.\nBaris ketiga perlu dibuang."
+                return "Korang suka kopi waktu pagi?\nAtau team teh tarik?"
+            @staticmethod
+            def clean_text(value):
+                return str(value).strip()
+        brain = SequenceBrain()
+        with patch("post.make_topic", return_value="topik ujian"), patch("post.build_context", return_value="{}"):
+            caption, _ = generate_caption(brain, "community", None, [])
+        self.assertEqual(caption, "Korang suka kopi waktu pagi?\nAtau team teh tarik?")
+        self.assertEqual(brain.calls, 2)
+
+    def test_daily_follower_invitation_uses_follower_threads_topic(self):
+        import tempfile
+        from pathlib import Path
+        import follow_for_follow as tracker
+        class FakeAPI:
+            def __init__(self):
+                self.topic_tag = None
+            def create_text_post(self, text, topic_tag=None):
+                self.topic_tag = topic_tag
+                return "post-123"
+        api = FakeAPI()
+        state = {"posts": []}
+        with tempfile.TemporaryDirectory() as folder:
+            with patch.object(tracker, "STATE_FILE", Path(folder) / "state.json"), patch.object(tracker, "ENABLED", True), patch.object(tracker, "DRY_RUN", False), patch.object(tracker, "generate_invitation", return_value="Jom tambah kenalan Threads secara santai."):
+                tracker.publish_daily_post(api, object(), state, "2026-12-10")
+        self.assertEqual(api.topic_tag, "Follower Threads")
+        self.assertEqual(state["posts"][0]["post_id"], "post-123")
+
     def test_gemini_failure_does_not_use_local_template(self):
         class OfflineGemini:
             def draft_post(self,**kwargs): raise GeminiError("Gemini unavailable")
@@ -142,8 +185,14 @@ class V1AIRegressionTests(unittest.TestCase):
         self.assertIn("run: python learn.py",external)
         self.assertIn("run: python affiliate_learning.py",external)
         self.assertIn("run: python engage.py",external)
-        self.assertIn("cron: '*/30 * * * *'",external)
-        self.assertIn("minute_number <= 5",external)
+        self.assertIn("cron: '17,47 * * * *'",external)
+        self.assertIn("cron: '29 */4 * * *'",external)
+        self.assertIn('SCHEDULED_CRON: ${{ github.event.schedule }}',external)
+        self.assertIn('"17,47 * * * *"',external)
+        self.assertIn('"29 */4 * * *"',external)
+        self.assertNotIn("minute_number",external)
+        self.assertIn("GITHUB_STEP_SUMMARY",external)
+        self.assertIn("BLOCKED — not executed",external)
         self.assertIn("steps.access.outputs.enabled == 'true'",external)
         self.assertIn("enabled=false",external)
         self.assertIn("continue-on-error: true",external)
@@ -170,11 +219,16 @@ class V1AIRegressionTests(unittest.TestCase):
             self.assertNotIn("current_affairs.py",source)
             self.assertNotIn("target_current_affairs",source)
 
-    def test_core_scheduler_has_startup_grace_window(self):
+    def test_core_scheduler_uses_cron_event_identity_not_runner_clock(self):
         from pathlib import Path
         source=Path(".github/workflows/threads-ai-control-center.yml").read_text(encoding="utf-8")
-        self.assertIn("minute_number <= 5",source)
-        self.assertIn("if (( 10#$hour % 6 == 0 ));",source)
+        self.assertIn("cron: '7,37 * * * *'",source)
+        self.assertIn("cron: '23 */6 * * *'",source)
+        self.assertIn('SCHEDULED_CRON: ${{ github.event.schedule }}',source)
+        self.assertIn('"7,37 * * * *"',source)
+        self.assertIn('"23 */6 * * *"',source)
+        self.assertNotIn("minute_number",source)
+        self.assertIn("GITHUB_STEP_SUMMARY",source)
 
     def test_operational_workflows_are_split_by_access_requirements(self):
         from pathlib import Path
