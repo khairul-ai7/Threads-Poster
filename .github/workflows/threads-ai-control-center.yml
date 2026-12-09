@@ -15,9 +15,10 @@ on:
           - onboarding
           - meeting
   schedule:
-    # One scheduler owns all timed operations. It prevents separate workflows
-    # from racing to commit shared state files.
-    - cron: '*/30 * * * *'
+    # Use off-peak minutes. The event cron identifies the operation even if
+    # GitHub starts the scheduled run later than requested.
+    - cron: '7,37 * * * *'
+    - cron: '23 */6 * * *'
 
 permissions:
   contents: write
@@ -53,6 +54,7 @@ jobs:
         env:
           EVENT_NAME: ${{ github.event_name }}
           INPUT_MODE: ${{ inputs.mode }}
+          SCHEDULED_CRON: ${{ github.event.schedule }}
         run: |
           set -euo pipefail
           autopilot=false
@@ -73,16 +75,16 @@ jobs:
               *) echo "::error::Mode tidak dikenali."; exit 2 ;;
             esac
           else
-            # Scheduled every 30 minutes (UTC).
-            minute="$(date -u +%M)"
-            hour="$(date -u +%H)"
-            # Scheduled events can start slightly after the cron minute.
-            # Accept the first six minutes of the hour to avoid dropping a cycle.
-            minute_number=$((10#$minute))
-            if (( minute_number <= 5 )); then
-              autopilot=true
-              if (( 10#$hour % 6 == 0 )); then follow_tracker=true; fi
-            fi
+            # Match the cron event itself, not the runner's current clock.
+            # GitHub can delay scheduled events beyond a small startup window.
+            case "${SCHEDULED_CRON:-}" in
+              "7,37 * * * *") autopilot=true ;;
+              "23 */6 * * *") follow_tracker=true ;;
+              *)
+                echo "::error::Cron trigger tidak dikenali: ${SCHEDULED_CRON:-empty}"
+                exit 2
+                ;;
+            esac
           fi
 
           {
@@ -289,3 +291,45 @@ jobs:
             fi
           done
           exit "$failed"
+
+      - name: Write execution summary
+        if: ${{ always() }}
+        env:
+          ONBOARDING_PLANNED: ${{ steps.plan.outputs.onboarding }}
+          ONBOARDING_OUTCOME: ${{ steps.onboarding.outcome }}
+          MEETING_PLANNED: ${{ steps.plan.outputs.meeting }}
+          MEETING_OUTCOME: ${{ steps.company_meeting.outcome }}
+          AUTOPILOT_PLANNED: ${{ steps.plan.outputs.autopilot }}
+          AUTOPILOT_OUTCOME: ${{ steps.autopilot.outcome }}
+          REPLIES_OUTCOME: ${{ steps.own_replies.outcome }}
+          PERFORMANCE_OUTCOME: ${{ steps.performance.outcome }}
+          ANALYTICS_OUTCOME: ${{ steps.analytics.outcome }}
+          FOLLOW_PLANNED: ${{ steps.plan.outputs.follow_tracker }}
+          FOLLOW_OUTCOME: ${{ steps.follow_tracker.outcome }}
+          SAVE_OUTCOME: ${{ steps.save_state.outcome }}
+        run: |
+          report_stage() {
+            local label="$1" planned="$2" outcome="$3"
+            if [[ "$planned" != "true" ]]; then
+              echo "- **$label:** Not scheduled for this trigger."
+            elif [[ "$outcome" == "success" ]]; then
+              echo "- **$label:** Completed."
+            elif [[ "$outcome" == "failure" || "$outcome" == "cancelled" ]]; then
+              echo "- **$label:** $outcome."
+            else
+              echo "- **$label:** ${outcome:-not_run}."
+            fi
+          }
+          {
+            echo "## Threads AI Control Center"
+            report_stage "Company onboarding" "$ONBOARDING_PLANNED" "$ONBOARDING_OUTCOME"
+            report_stage "Company meeting" "$MEETING_PLANNED" "$MEETING_OUTCOME"
+            report_stage "Autopilot post" "$AUTOPILOT_PLANNED" "$AUTOPILOT_OUTCOME"
+            if [[ "$AUTOPILOT_PLANNED" == "true" ]]; then
+              report_stage "Replies to own posts" "true" "$REPLIES_OUTCOME"
+              report_stage "Performance insights" "true" "$PERFORMANCE_OUTCOME"
+              report_stage "Analytics" "true" "$ANALYTICS_OUTCOME"
+            fi
+            report_stage "Follow invitation tracker" "$FOLLOW_PLANNED" "$FOLLOW_OUTCOME"
+            report_stage "Save state" "true" "$SAVE_OUTCOME"
+          } >> "$GITHUB_STEP_SUMMARY"
