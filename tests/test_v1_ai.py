@@ -112,24 +112,41 @@ class V1AIRegressionTests(unittest.TestCase):
             self.assertIn('result == "external_access_missing"',source)
             self.assertIn("raise SystemExit(message)",source)
 
-    def test_external_search_schedules_require_explicit_enable_flag(self):
+    def test_external_search_is_gated_in_unified_control_center(self):
         from pathlib import Path
-        for filename in (".github/workflows/threads-learning.yml",".github/workflows/threads-public-commenter.yml"):
-            self.assertIn("vars.THREADS_EXTERNAL_SEARCH_ENABLED == 'true'",Path(filename).read_text(encoding="utf-8"))
+        source=Path(".github/workflows/threads-ai-control-center.yml").read_text(encoding="utf-8")
+        self.assertIn("vars.THREADS_EXTERNAL_SEARCH_ENABLED == 'true'",source)
+        self.assertIn("threads_keyword_search",source)
 
-    def test_supabase_sync_is_wired_to_state_saver(self):
+    def test_supabase_sync_is_wired_to_unified_state_saver(self):
         from pathlib import Path
         self.assertIn("python supabase_sync.py",Path(".github/scripts/save-state.sh").read_text(encoding="utf-8"))
-        for filename in (".github/workflows/threads-autopilot.yml",".github/workflows/threads-learning.yml",".github/workflows/threads-public-commenter.yml",".github/workflows/threads-follow-for-follow.yml"):
-            self.assertIn("SUPABASE_SERVICE_ROLE_KEY",Path(filename).read_text(encoding="utf-8"))
+        source=Path(".github/workflows/threads-ai-control-center.yml").read_text(encoding="utf-8")
+        self.assertIn("SUPABASE_SERVICE_ROLE_KEY",source)
+        self.assertIn("company_state.json",source)
+        self.assertIn("engagement_state.json",source)
+        self.assertIn("follow_for_follow_state.json",source)
 
     def test_news_publishing_module_is_removed(self):
         from pathlib import Path
         self.assertFalse(Path("current_affairs.py").exists())
-        for filename in ("post.py","ai_brain.py","README.md",".github/workflows/threads-autopilot.yml"):
+        for filename in ("post.py","ai_brain.py","README.md",".github/workflows/threads-ai-control-center.yml"):
             source=Path(filename).read_text(encoding="utf-8").casefold()
             self.assertNotIn("current_affairs.py",source)
             self.assertNotIn("target_current_affairs",source)
+
+    def test_only_one_operational_workflow_remains(self):
+        from pathlib import Path
+        workflow_dir=Path(".github/workflows")
+        names={path.name for path in workflow_dir.glob("*.yml")}
+        self.assertIn("threads-ai-control-center.yml",names)
+        self.assertNotIn("threads-autopilot.yml",names)
+        self.assertNotIn("threads-learning.yml",names)
+        self.assertNotIn("threads-public-commenter.yml",names)
+        self.assertNotIn("threads-follow-for-follow.yml",names)
+        self.assertNotIn("threads-company-meeting.yml",names)
+        self.assertIn("python-checks.yml",names)
+        self.assertIn("test-gemini-keys.yml",names)
 
     def test_state_saver_uses_safe_rebase_without_force_push(self):
         from pathlib import Path
