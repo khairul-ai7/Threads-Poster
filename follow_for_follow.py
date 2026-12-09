@@ -42,7 +42,7 @@ Pulangkan teks post sahaja.
     text = brain.clean_text(brain.generate(prompt, temperature=0.8, max_tokens=180))
     if not 30 <= len(text) <= 350:
         raise GeminiError(f"Post jemputan follow tidak lulus had panjang: {len(text)} aksara.")
-    if re.search(r"https?://|www\\.|#|\\b(auto follow|follow automatik|confirm follow back)\\b", text, re.I):
+    if re.search(r"https?://|www\.|#|\b(auto follow|follow automatik|confirm follow back)\b", text, re.I):
         raise GeminiError("Post jemputan follow mengandungi pautan, hashtag atau janji follow automatik.")
     return text
 
