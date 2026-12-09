@@ -17,14 +17,12 @@ Build a four-worker AI company for the Threads account. The workers are:
 - `company_state.json` is the shared local company memory. The existing state saver can sync it to Supabase when the configured service-role secret and RPC are available.
 - Each AI meeting reads the latest verified report from `analytics_history.json`; missing metrics are explicitly marked unavailable, never invented.
 - `python company_ai.py --dry-run` displays the organization without making API calls.
-- `python company_ai.py --meeting` runs one planning meeting and requires four Gemini API secrets.
+- `python company_ai.py --meeting` runs one planning meeting and uses the existing `GEMINI_API_KEY` for all four workers by default. Optional role-specific keys can override it.
 - The company engine does not publish, comment, follow, delete, or change account settings. Existing Threads workflows remain the only publishing path.
 
-## Required GitHub Secrets when the owner is ready
-- `GEMINI_API_KEY_CEO`
-- `GEMINI_API_KEY_MANAGER`
-- `GEMINI_API_KEY_CONTENT`
-- `GEMINI_API_KEY_GROWTH`
+## GitHub Secrets
+- Required: existing `GEMINI_API_KEY` — shared by CEO, Marketing Manager, Content Director and Growth & Research Director.
+- Optional overrides: `GEMINI_API_KEY_CEO`, `GEMINI_API_KEY_MANAGER`, `GEMINI_API_KEY_CONTENT`, `GEMINI_API_KEY_GROWTH`. Only add these if you intentionally want different credentials per worker.
 
 Optional model overrides:
 - `GEMINI_MODEL_CEO`
