@@ -60,6 +60,22 @@ class ThreadsAICompanyTests(unittest.TestCase):
         self.assertEqual(len(workers["content"].calls), 1)
         self.assertEqual(len(workers["growth"].calls), 1)
 
+    def test_latest_analytics_loads_real_report_and_missing_data_is_not_zero(self):
+        from company_ai import load_latest_analytics
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "analytics_history.json"
+            missing = load_latest_analytics(path)
+            self.assertEqual(missing["availability"], "no_verified_analytics_yet")
+            path.write_text(json.dumps([{
+                "generated_at": "2026-12-09T19:00:00+08:00",
+                "learning": {"measured_posts": 3, "owned_post_metrics_totals": {"views": 47}},
+                "engagement": {"public_posts_reviewed": 2},
+            }]), encoding="utf-8")
+            loaded = load_latest_analytics(path)
+        self.assertEqual(loaded["availability"], "verified_report_loaded")
+        self.assertEqual(loaded["learning"]["owned_post_metrics_totals"]["views"], 47)
+        self.assertNotIn("likes", loaded["learning"]["owned_post_metrics_totals"])
+
     def test_missing_api_secrets_fail_closed(self):
         with patch.dict("os.environ", {}, clear=True):
             with self.assertRaises(RuntimeError) as caught:
