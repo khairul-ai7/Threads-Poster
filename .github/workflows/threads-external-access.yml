@@ -146,6 +146,7 @@ jobs:
           if str(profile.get("username", "")).lower() != expected_username or str(profile.get("id", "")) != expected_id:
               raise SystemExit("Akaun Threads tidak sepadan.")
           print("Threads account verified.")
+          PY
 
       - name: Learn from public Threads posts
         id: public_learning
