@@ -89,7 +89,7 @@ class V1AIRegressionTests(unittest.TestCase):
         self.assertEqual(topic,"Tema daripada analytics post sendiri")
 
     def test_caption_retries_after_length_validator_rejects(self):
-        too_long="Korang suka kopi atau teh waktu pagi? "+("Topik santai untuk sembang ramai. "*5)
+        too_long="Korang suka kopi atau teh waktu pagi? "+("Topik santai untuk sembang ramai. "*7)
         short="Korang team kopi O atau teh tarik waktu pagi?"
         class SequenceBrain:
             def __init__(self): self.calls=0
