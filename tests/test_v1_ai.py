@@ -165,17 +165,19 @@ class V1AIRegressionTests(unittest.TestCase):
         with patch("post.make_topic",return_value="topik ujian"),patch("post.build_context",return_value="{}"):
             with self.assertRaises(GeminiError): generate_caption(OfflineGemini(),"community",None,[])
 
-    def test_affiliate_page_two_includes_link_and_disclosure(self):
+    def test_affiliate_page_two_contains_only_product_link(self):
         class FakeBrain:
-            @staticmethod
-            def generate(prompt,temperature=0.7,max_tokens=900):
-                return "Produk ini boleh dipertimbangkan berdasarkan maklumat yang tersedia."
-            @staticmethod
-            def clean_text(value): return str(value).strip()
+            def generate(self,*args,**kwargs):
+                raise AssertionError("Page 2 mesti menggunakan link sahaja tanpa panggilan AI.")
         product={"name":"Produk Contoh","price":19.90,"link":"https://s.shopee.com.my/example"}
         reply=generate_affiliate_reply(FakeBrain(),product,"Cerita pembuka.")
-        self.assertIn(product["link"],reply)
-        self.assertIn("Pautan affiliate",reply)
+        self.assertEqual(reply,product["link"])
+        self.assertNotRegex(reply,r"(?i)affiliate|komisen|commission")
+
+    def test_affiliate_page_two_rejects_invalid_product_link(self):
+        product={"name":"Produk Contoh","link":"https://example.com/product"}
+        with self.assertRaises(RuntimeError):
+            generate_affiliate_reply(object(),product,"Cerita pembuka.")
 
     def test_external_access_is_not_reported_as_green_success(self):
         from pathlib import Path
