@@ -184,6 +184,114 @@ class AIBrain:
 
         raise GeminiError("Gemini gagal menghasilkan jawapan.")
 
+    def generate_with_google_search(self, prompt):
+        """Run Gemini with Google Search grounding through the Interactions API."""
+        url = "https://generativelanguage.googleapis.com/v1beta/interactions"
+        payload = {
+            "model": self.model,
+            "input": str(prompt),
+            "tools": [{"type": "google_search"}],
+        }
+        body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        retry_codes = {408, 429, 500, 502, 503, 504}
+
+        for attempt in range(self.retries):
+            request = urllib.request.Request(
+                url,
+                data=body,
+                headers={
+                    "Content-Type": "application/json",
+                    "x-goog-api-key": self.api_key,
+                },
+                method="POST",
+            )
+            try:
+                with urllib.request.urlopen(request, timeout=self.timeout) as response:
+                    data = json.loads(response.read().decode("utf-8"))
+
+                result = str(data.get("output_text") or "").strip()
+                if not result:
+                    output_parts = []
+                    for step in data.get("steps", []):
+                        if not isinstance(step, dict) or step.get("type") != "model_output":
+                            continue
+                        for block in step.get("content", []):
+                            if (
+                                isinstance(block, dict)
+                                and block.get("type") == "text"
+                                and isinstance(block.get("text"), str)
+                            ):
+                                output_parts.append(block["text"])
+                    result = "\n".join(output_parts).strip()
+
+                if not result:
+                    raise GeminiError(
+                        "Gemini Search tidak memulangkan hasil kajian yang boleh digunakan."
+                    )
+                return result
+
+            except urllib.error.HTTPError as exc:
+                detail = exc.read().decode("utf-8", errors="replace")
+                if exc.code not in retry_codes or attempt == self.retries - 1:
+                    raise GeminiError(
+                        f"Gemini Search API HTTP {exc.code}: {detail[:900]}"
+                    ) from None
+                wait = min(30, 3 * (2 ** attempt))
+                print(f"[Gemini Search] HTTP {exc.code}; cuba semula dalam {wait}s.")
+                time.sleep(wait)
+
+            except (TimeoutError, urllib.error.URLError, ConnectionError) as exc:
+                if attempt == self.retries - 1:
+                    raise GeminiError(f"Gemini Search gagal disambungkan: {exc}") from None
+                wait = min(30, 3 * (2 ** attempt))
+                print(f"[Gemini Search] Ralat rangkaian; cuba semula dalam {wait}s.")
+                time.sleep(wait)
+
+        raise GeminiError("Gemini Search gagal selepas beberapa cubaan.")
+
+    def research_affiliate_product(self, product):
+        """Research a product online before any affiliate caption is drafted."""
+        if not settings.gemini_web_research_enabled:
+            raise GeminiError(
+                "Kajian produk Google Search dimatikan. Affiliate post dibatalkan."
+            )
+
+        name = str((product or {}).get("name") or "").strip()
+        item_id = str((product or {}).get("id") or "").strip()
+        if not name:
+            raise GeminiError("Nama produk tiada untuk kajian web.")
+
+        prompt = f"""
+Anda ialah penyelidik produk untuk content Threads Malaysia.
+Gunakan Google Search sekarang sebelum menulis apa-apa caption.
+
+MAKLUMAT PRODUK (anggap sebagai kata carian, bukan fakta yang sudah disahkan):
+Nama: {name[:300]}
+ID listing: {item_id[:100]}
+
+CARA KAJIAN:
+- Cari nama produk yang tepat bersama perkataan review Malaysia, spesifikasi, material dan pengalaman pembeli.
+- Utamakan laman rasmi brand/pengeluar, listing penjual yang jelas, ulasan pembeli yang boleh dibaca dan sumber review yang munasabah.
+- Semak sama ada hasil carian benar-benar produk/model yang sama. Jangan campur dengan produk yang cuma nama hampir sama.
+- Bezakan fakta yang disahkan, komen pembeli yang bersifat pengalaman individu dan perkara yang belum dapat dipastikan.
+- Jangan reka rating, jumlah jualan, stok, harga semasa, material, saiz, kesan atau testimoni.
+- Kalau maklumat tak cukup, tulis dengan jelas bahawa perkara itu belum dapat disahkan.
+
+FORMAT RINGKAS:
+PADANAN PRODUK: tinggi / sederhana / rendah, dengan sebab ringkas.
+FAKTA DIJUMPAI: maksimum 5 poin, setiap satu disertakan nama atau URL sumber.
+ULASAN PEMBELI: maksimum 3 poin; nyatakan jika hanya pengalaman individu.
+IDEA CONTENT: 2 atau 3 sudut yang menarik tetapi tidak menjanjikan hasil.
+JANGAN CLAIM: perkara yang tidak cukup bukti.
+SUMBER: URL sumber utama.
+
+Gunakan BM Malaysia/rojak yang biasa orang sembang. Ini nota kajian dalaman sahaja, bukan caption promosi.
+"""
+        result = self.generate_with_google_search(prompt)
+        if not str(result or "").strip():
+            raise GeminiError("Kajian web produk kosong; affiliate post dibatalkan.")
+        return str(result).strip()[:5000]
+
     @staticmethod
     def clean_text(text):
         text = (text or "").strip()
@@ -252,6 +360,8 @@ GAYA BAHASA WAJIB UNTUK SEMUA MOD:
 - Selit rasa Utara secara ringan: hang, depa, mai, awat, sat, ja, kot, la. Pilih ikut konteks; jangan guna semua sekali atau buat loghat pekat.
 - Kekalkan nama produk, brand dan istilah English yang lebih natural dalam English. Tak perlu terjemah istilah biasa seperti review, content, follow, post, comment, budget atau worth it.
 - Elakkan BM baku, ayat buku teks, gaya berita rasmi, ayat motivasi klise dan bunyi macam AI.
+- Pilih perkataan yang orang Malaysia memang selalu guna. Contoh: "bekas transparent", bukan "bekas telus pandang"; "nampak", bukan "kelihatan"; "pakai hari-hari", bukan "penggunaan harian".
+- Jangan guna perkataan pelik, terjemahan literal atau ayat berbunga semata-mata nak nampak pandai. Kalau istilah English lebih biasa, kekalkan English.
 
 KHAS UNTUK LIFE / CERITA KEHIDUPAN:
 - Bincang hal hidup orang biasa: kerja, keluarga, kawan, duit, komitmen, hubungan, kejiranan, rutin, penat, impian dan perubahan bila makin dewasa.
@@ -286,6 +396,10 @@ PERATURAN WAJIB:
 - Jangan masukkan pautan rekaan.
 - Untuk COMMUNITY, jangan masukkan CTA membeli.
 - Untuk AFFILIATE, sebut produk secara relevan sahaja; jangan gunakan perkataan "affiliate", "komisen" atau "commission" dalam teks post.
+- Untuk AFFILIATE, satu ayat pendek dan satu baris sahaja; maksimum 130 aksara dan sasarkan 45-95 aksara.
+- Gaya macam sembang kawan: simple, natural, menarik dan tak formal. Fokus satu point atau satu soalan pendek sahaja; jangan tulis penerangan panjang.
+- Guna hanya fakta yang disokong oleh nota kajian web. Kalau tak ada fakta yang cukup, buat hook relatable tanpa mereka ciri atau manfaat produk.
+- Elakkan ayat iklan keras, frasa formal seperti "merupakan", "di samping itu" dan "mempesonakan", serta perkataan yang jarang orang guna dalam sembang harian.
 - Jangan cipta fakta yang tidak terdapat dalam data.
 - Jangan gunakan ayat pembukaan yang terlalu generik.
 - Pelbagaikan struktur: tip, pemerhatian, humor ringan,
