@@ -416,6 +416,7 @@ PULANGKAN JSON OBJECT SAHAJA. Jangan guna Markdown fence.
             "growth_review": growth_review,
             "ceo_decision": ceo_decision,
         }
+        state["active_charter"] = COMPANY_CHARTER
         state["meetings"].append(meeting)
         state["decisions"].append({
             "meeting_id": meeting["id"],
