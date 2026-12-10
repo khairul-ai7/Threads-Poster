@@ -1,7 +1,7 @@
 {
   "date": "2026-12-10",
   "published": {
-    "affiliate": 4,
+    "affiliate": 5,
     "community": 4,
     "life": 0
   },
@@ -15,7 +15,8 @@
       "https://s.shopee.com.my/5VXTbJyXgD",
       "https://s.shopee.com.my/4VewPOVJD7",
       "https://s.shopee.com.my/9AQlxkezV3",
-      "https://s.shopee.com.my/50bD0RrOfl"
+      "https://s.shopee.com.my/50bD0RrOfl",
+      "https://s.shopee.com.my/2qWiQHdteb"
     ],
     "community": []
   },
@@ -27,9 +28,10 @@
     "18118408661138942",
     "18109143272338926",
     "18475248904141086",
-    "18083006258418780"
+    "18083006258418780",
+    "17922145101532688"
   ],
-  "last_published_at": "2026-12-10T13:50:17+08:00",
+  "last_published_at": "2026-12-10T15:59:42+08:00",
   "pending_affiliate_threads": [],
   "used_topics": [
     "Kecantikan dan solekan",
@@ -69,6 +71,14 @@
       "link_in_reply": true,
       "media_attached": false,
       "published_at": "2026-12-10T11:47:28+08:00"
+    },
+    {
+      "product_id": "1256506365",
+      "page_one_id": "17922145101532688",
+      "page_two_id": "17920772943539689",
+      "link_in_reply": true,
+      "media_attached": false,
+      "published_at": "2026-12-10T15:59:30+08:00"
     }
   ]
 }
