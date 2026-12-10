@@ -4,11 +4,13 @@ Sistem ini mengurus kandungan Threads akaun **@qalesyanawra** menggunakan Gemini
 
 ## Sasaran kandungan
 
-- Sehingga **10 post affiliate sehari**. Setiap affiliate diterbitkan sebagai thread dua bahagian: Page 1 untuk hook/cerita, Page 2 sebagai reply yang mengandungi URL produk sahaja. Page 1 dan Page 2 tidak memaparkan perkataan “affiliate” atau “komisen”.
-- Sehingga **10 post biasa sehari**. Caption post biasa dihadkan kepada **maksimum 2 baris**. Topik meliputi kehidupan harian, kerja, keluarga, kewangan harian, gajet, membeli-belah dan perbualan affiliate.
+- Sehingga **10 post affiliate sehari**. Sebelum menulis Page 1, Gemini menjalankan kajian produk melalui Google Search dan membawa URL sumber ke nota dalaman. Caption Page 1 satu baris, maksimum 130 aksara (sasaran 45–95), ringkas dan santai dalam BM Malaysia/rojak biasa; perkataan formal atau janggal akan ditolak. Page 2 ialah reply yang teksnya mengandungi URL produk sahaja, tanpa ayat tambahan atau panggilan AI.
+- Sehingga **10 post biasa sehari**. Caption post biasa satu baris sahaja dan maksimum 90 aksara. Topik meliputi kehidupan harian, kerja, keluarga, kewangan harian, gajet, membeli-belah dan perbualan affiliate.
 - Post diterbitkan maksimum satu setiap 45 minit. Sasaran ialah had, bukan jaminan; kegagalan API, cooldown dan ketiadaan produk boleh mengurangkan jumlah.
 - Gemini menjana caption. Draf yang gagal semakan dijana semula sehingga tiga cubaan; tiada caption template digunakan sebagai ganti.
 - Jika Page 1 affiliate berjaya tetapi Page 2 gagal, state disimpan dan autopilot akan cuba menyambung thread itu dahulu sebelum membuat post baharu.
+- **Had preview link:** teks reply Page 2 memang URL sahaja. Threads boleh membina preview kad secara automatik daripada URL pertama dalam post teks. Butang `X` untuk membuang kad ialah kawalan dalam composer aplikasi; Threads Graph API yang digunakan di sini tidak menyediakan parameter rasmi untuk menekan butang itu sambil mengekalkan URL boleh diklik. Sistem tidak mengubah URL atau menyembunyikannya dengan aksara pelik.
+- Kajian Google Search menggunakan kuota Gemini; caj tambahan mungkin dikenakan bergantung pada pelan dan penggunaan.
 
 ## AI reply dan engagement
 
