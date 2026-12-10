@@ -210,19 +210,32 @@ class AIBrain:
                     data = json.loads(response.read().decode("utf-8"))
 
                 result = str(data.get("output_text") or "").strip()
-                if not result:
-                    output_parts = []
-                    for step in data.get("steps", []):
-                        if not isinstance(step, dict) or step.get("type") != "model_output":
-                            continue
-                        for block in step.get("content", []):
-                            if (
-                                isinstance(block, dict)
-                                and block.get("type") == "text"
-                                and isinstance(block.get("text"), str)
-                            ):
-                                output_parts.append(block["text"])
-                    result = "\n".join(output_parts).strip()
+                output_parts = []
+                source_urls = []
+                for step in data.get("steps", []):
+                    if not isinstance(step, dict) or step.get("type") != "model_output":
+                        continue
+                    for content_block in step.get("content", []):
+                        if (
+                            isinstance(content_block, dict)
+                            and content_block.get("type") == "text"
+                            and isinstance(content_block.get("text"), str)
+                        ):
+                            output_parts.append(content_block["text"])
+                            for annotation in content_block.get("annotations", []):
+                                if (
+                                    isinstance(annotation, dict)
+                                    and annotation.get("type") == "url_citation"
+                                ):
+                                    source_url = str(annotation.get("url") or "").strip()
+                                    source_title = str(annotation.get("title") or "").strip()
+                                    if source_url and source_url not in source_urls:
+                                        source_urls.append(source_url)
+                                        output_parts.append(
+                                            f"\\nSumber: {source_title or source_url} — {source_url}"
+                                        )
+                if output_parts:
+                    result = "\\n".join(output_parts).strip()
 
                 if not result:
                     raise GeminiError(
