@@ -59,14 +59,14 @@ Pulangkan teks post sahaja. Jangan sertakan tajuk atau penjelasan.
     last_reason = ""
     for attempt in range(1, 4):
         extra = (
-            f"\\nPercubaan {attempt}/3."
+            f"\nPercubaan {attempt}/3."
             if not last_reason
-            else f"\\nDraf tadi ditolak: {last_reason}. Tulis semula lebih pendek."
+            else f"\nDraf tadi ditolak: {last_reason}. Tulis semula lebih pendek."
         )
         draft = brain.clean_text(brain.generate(
             prompt + extra, temperature=0.65, max_tokens=120
         ))
-        text = re.sub(r"\\n{2,}", "\\n", draft).strip()
+        text = re.sub(r"\n{2,}", "\n", draft).strip()
         lines = [line.strip() for line in text.splitlines() if line.strip()]
         if not 30 <= len(text) <= 140:
             last_reason = f"jumlah aksara {len(text)}; had 30-140"
@@ -74,9 +74,9 @@ Pulangkan teks post sahaja. Jangan sertakan tajuk atau penjelasan.
             last_reason = f"terlalu banyak baris ({len(lines)}); maksimum 2"
         elif any(len(line) > 85 for line in lines):
             last_reason = "ada baris terlalu panjang"
-        elif re.search(r"https?://|www\\.|#|\\b(auto follow|follow automatik|confirm follow back)\\b", text, re.I):
+        elif re.search(r"https?://|www\.|#|\b(auto follow|follow automatik|confirm follow back)\b", text, re.I):
             last_reason = "ada URL, hashtag atau janji follow automatik"
-        elif not re.search(r"\\bDONE\\b", text, re.I):
+        elif not re.search(r"\bDONE\b", text, re.I):
             last_reason = "CTA komen DONE tiada"
         elif not re.search(r"manual", text, re.I):
             last_reason = "semakan manual tidak disebut"
