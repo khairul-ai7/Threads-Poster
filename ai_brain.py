@@ -285,7 +285,7 @@ PERATURAN WAJIB:
 - Jangan gunakan hashtag secara automatik.
 - Jangan masukkan pautan rekaan.
 - Untuk COMMUNITY, jangan masukkan CTA membeli.
-- Untuk AFFILIATE, sebut produk secara relevan sahaja.
+- Untuk AFFILIATE, sebut produk secara relevan sahaja; jangan gunakan perkataan "affiliate", "komisen" atau "commission" dalam teks post.
 - Jangan cipta fakta yang tidak terdapat dalam data.
 - Jangan gunakan ayat pembukaan yang terlalu generik.
 - Pelbagaikan struktur: tip, pemerhatian, humor ringan,
