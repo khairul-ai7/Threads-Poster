@@ -31,25 +31,59 @@ DONE_PATTERN = re.compile(
     re.IGNORECASE,
 )
 def generate_invitation(brain):
+    """Generate a genuinely short Follower Threads invitation with hard validation."""
     prompt = """
-Tulis satu post Threads asli dalam rojak Malay-English Malaysia yang casual, mesra dan natural, dengan vibe Utara ringan.
-Bunyi macam ajak kawan sembang, bukan pengumuman formal. Boleh guna "hang", "mai", "jom", "settle" atau English biasa bila sesuai; jangan paksa loghat.
-Tujuan: ajak orang yang mahu tambah kenalan creator untuk saling menyokong.
-Sebut mereka boleh follow akaun ini dan komen DONE jika sudah follow.
-Jelaskan bahawa follow-back akan disemak manual, bukan automatik.
-Jangan janji pertambahan follower, jangan minta spam, jangan guna pautan atau hashtag.
-Nada mesra, ringkas dan tidak memaksa. Maksimum 350 aksara.
-Pulangkan teks post sahaja.
+Tulis SATU post Threads untuk topik Follower Threads.
+Gaya BM Malaysia santai macam sembang dengan kawan; boleh campur English biasa
+dan slang Utara ringan jika natural. Jangan formal, jangan berbunga dan jangan
+buat ayat macam pengumuman.
+
+WAJIB:
+- Maksimum 2 baris sahaja.
+- Maksimum 140 aksara keseluruhan; sasarkan 90-120 aksara.
+- Setiap baris mesti pendek. Tiada perenggan panjang atau penerangan tambahan.
+- Ajak orang follow akaun ini dan komen DONE selepas follow.
+- Beritahu follow-back disemak manual, bukan automatik.
+- Kekalkan nada mesra dan tidak memaksa.
+- Jangan guna URL, hashtag, janji pertambahan follower atau dakwaan palsu.
+- Guna perkataan harian yang biasa orang Malaysia guna; contoh "bekas transparent",
+  bukan "bekas telus pandang".
+- Jangan ulang ayat contoh bulat-bulat.
+
+Contoh panjang dan gaya yang dikehendaki (cipta ayat sendiri):
+Jom tambah geng Threads! Follow akaun ni & komen DONE kalau dah follow.
+Follow-back aku semak manual ya 🤝
+
+Pulangkan teks post sahaja. Jangan sertakan tajuk atau penjelasan.
 """
-    text = brain.clean_text(brain.generate(prompt, temperature=0.8, max_tokens=180))
-    if not 30 <= len(text) <= 350:
-        raise GeminiError(f"Post jemputan follow tidak lulus had panjang: {len(text)} aksara.")
-    if re.search(r"https?://|www\.|#|\b(auto follow|follow automatik|confirm follow back)\b", text, re.I):
-        raise GeminiError("Post jemputan follow mengandungi pautan, hashtag atau janji follow automatik.")
-    return text
-
-
-
+    last_reason = ""
+    for attempt in range(1, 4):
+        extra = (
+            f"\\nPercubaan {attempt}/3."
+            if not last_reason
+            else f"\\nDraf tadi ditolak: {last_reason}. Tulis semula lebih pendek."
+        )
+        draft = brain.clean_text(brain.generate(
+            prompt + extra, temperature=0.65, max_tokens=120
+        ))
+        text = re.sub(r"\\n{2,}", "\\n", draft).strip()
+        lines = [line.strip() for line in text.splitlines() if line.strip()]
+        if not 30 <= len(text) <= 140:
+            last_reason = f"jumlah aksara {len(text)}; had 30-140"
+        elif len(lines) > 2:
+            last_reason = f"terlalu banyak baris ({len(lines)}); maksimum 2"
+        elif any(len(line) > 85 for line in lines):
+            last_reason = "ada baris terlalu panjang"
+        elif re.search(r"https?://|www\\.|#|\\b(auto follow|follow automatik|confirm follow back)\\b", text, re.I):
+            last_reason = "ada URL, hashtag atau janji follow automatik"
+        elif not re.search(r"\\bDONE\\b", text, re.I):
+            last_reason = "CTA komen DONE tiada"
+        elif not re.search(r"manual", text, re.I):
+            last_reason = "semakan manual tidak disebut"
+        else:
+            return text
+        print(f"[F4F AI RETRY] Draf {attempt}/3 ditolak: {last_reason}")
+    raise GeminiError("AI gagal hasilkan post Follower Threads yang pendek selepas 3 cubaan: " + last_reason)
 
 
 def load_state():
