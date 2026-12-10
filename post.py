@@ -430,7 +430,7 @@ def validate_caption(caption, recent, limit, max_lines=None, require_casual=Fals
         return f"Caption melebihi had {max_lines} baris."
 
     if require_casual and re.search(
-        r"\\b(?:telus pandang|sehubungan itu|di samping itu|ianya|merupakan|"
+        r"\b(?:telus pandang|sehubungan itu|di samping itu|ianya|merupakan|
         r"mempesonakan|menyerlahkan|menzahirkan|penggunaan harian|"
         r"amat sesuai|para pengguna|dapatkan di sini)\\b",
         caption,
@@ -745,7 +745,7 @@ def generate_caption(brain, mode, product, recent, life_topic=None):
         caption = brain.clean_text(draft)
 
         if mode == "affiliate":
-            caption = re.sub(r"https?://\\S+", "", caption).strip()
+            caption = re.sub(r"https?://\S+", "", caption).strip()
             caption = re.sub(
                 r"Dapatkan\\s+Disini\\s*:?",
                 "",
@@ -761,7 +761,7 @@ def generate_caption(brain, mode, product, recent, life_topic=None):
             require_casual=(mode == "affiliate"),
         )
         if mode == "affiliate" and re.search(
-            r"\\b(?:affiliate|komisen|commission)\\b", caption, re.I
+            r"\b(?:affiliate|komisen|commission)\b", caption, re.I
         ):
             reason = "Caption promosi menyebut istilah yang dilarang."
 
