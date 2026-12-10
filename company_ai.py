@@ -58,7 +58,7 @@ ROLE_MISSION = {
 
 
 COMPANY_CHARTER = {
-    "version": 1,
+    "version": 2,
     "objective": "Grow a genuine Malaysian Threads audience toward 10,000 followers, prioritizing discovery and views, then followers, meaningful engagement, and affiliate conversion.",
     "priority_order": ["views_and_discovery", "genuine_followers", "meaningful_engagement", "affiliate_conversion"],
     "roles": {
@@ -74,6 +74,9 @@ COMPANY_CHARTER = {
         "No role may invent metrics, audience research, product details, prices, sales, or outcomes.",
         "No current-affairs focus; prioritize evergreen conversation and audience discovery.",
         "Use natural, casual Malaysian Malay with light English; avoid stiff corporate language.",
+        "OWNER-APPROVED WRITING RULE: every ordinary/community/Follower Threads post must be very short: maximum 2 short lines and 140 characters total; aim for 90-120 characters when the message needs two lines. One short line is preferred when it communicates the point clearly. Never add a long introduction, explanation, repeated CTA, or extra paragraph.",
+        "Use everyday Malaysian wording, not literal or bookish translations. Example: say 'bekas transparent', never 'bekas telus pandang'.",
+        "The short-post rule is shared by CEO, Manager, Content and Growth as a permanent quality standard; Content must enforce it before publishing and Growth must flag violations in reviews.",
         "Never copy posts, fake engagement, spam, impersonate humans, or fabricate personal experiences.",
         "Targets are planning ceilings/goals, not guaranteed output: 10 community posts/day, 10 affiliate posts/day, up to 100 comments/day subject to platform limits, quality, safety, and owner settings.",
         "Never spend on paid API usage without owner approval; stop when free quota is unavailable.",
@@ -222,7 +225,7 @@ Akaun sasaran ialah akaun Threads Malaysia yang mempunyai 61 followers pada base
 Matlamat: discovery kepada bukan followers, views, perbualan berkualiti,
 followers sebenar dan jualan affiliate yang sah.
 Gaya content: BM Malaysia harian yang santai, tidak baku, sedikit English;
-slang Utara boleh digunakan secara ringan jika sesuai. Post biasa ringkas.
+slang Utara boleh digunakan secara ringan jika sesuai. Semua post biasa maksimum 2 baris pendek dan 140 aksara; sasarkan 90-120 aksara. Gunakan perkataan harian, bukan terjemahan buku.
 Jangan fokus isu semasa. Jangan spam atau cadangkan engagement palsu.
 
 STAGE: {stage}
@@ -328,6 +331,7 @@ PULANGKAN JSON OBJECT SAHAJA. Jangan guna Markdown fence.
             "charter_version": COMPANY_CHARTER["version"],
             "context_reset": meeting["context_reset"],
         })
+        state["active_charter"] = COMPANY_CHARTER
         state["meetings"].append(meeting)
         state["decisions"].append({
             "meeting_id": meeting["id"], "created_at": meeting["created_at"],
@@ -348,7 +352,7 @@ PULANGKAN JSON OBJECT SAHAJA. Jangan guna Markdown fence.
         context = {
             "measured_metrics": metrics or {},
             "audience_context": audience_context or {},
-            "active_company_charter": state.get("active_charter", COMPANY_CHARTER),
+            "active_company_charter": COMPANY_CHARTER,
             "legacy_history_policy": "Active charter overrides any conflicting old lesson or decision; history is context, not authority.",
             "recent_company_lessons": state["lessons"][-20:],
             "recent_decisions": state["decisions"][-10:],
