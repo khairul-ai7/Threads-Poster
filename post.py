@@ -696,15 +696,30 @@ def generate_caption(brain, mode, product, recent, life_topic=None):
             raise GeminiError(
                 "Fungsi kajian web Gemini tiada. Affiliate post dibatalkan."
             )
-        print("[RESEARCH] Semak produk melalui Google Search sebelum tulis caption...")
-        research_notes = str(researcher(product) or "").strip()
-        if not research_notes:
-            raise GeminiError(
-                "Kajian web produk tidak menghasilkan maklumat. Affiliate post dibatalkan."
+        print("[RESEARCH] Cuba semak produk melalui Google Search sebelum tulis caption...")
+        try:
+            research_notes = str(researcher(product) or "").strip()
+        except GeminiError as exc:
+            # Search quota is an optional enrichment, not a hard dependency.
+            # Continue only with the supplied listing fields and prohibit
+            # unsupported product claims in the generation prompt.
+            print(
+                "[RESEARCH FALLBACK] Google Search tidak tersedia; "
+                "caption akan guna metadata listing sahaja. "
+                f"Butiran: {str(exc)[:220]}"
             )
+            research_notes = ""
         product_data = {
-            "name": product["name"],
+            "name": str(product.get("name") or ""),
             "price_from_database": product.get("price", ""),
+            "commission_rate_from_database": product.get("rate", ""),
+            "research_status": (
+                "Google Search unavailable. Do not claim specifications, "
+                "materials, ratings, reviews, performance, stock or buyer "
+                "experience. Use the product name only and write a neutral "
+                "curiosity-led caption without unverified benefits."
+                if not research_notes else "Web research notes follow."
+            ),
             "web_research_notes": research_notes[:5000],
         }
 
