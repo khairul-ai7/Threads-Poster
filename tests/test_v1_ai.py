@@ -248,7 +248,7 @@ class V1AIRegressionTests(unittest.TestCase):
         self.assertIsNone(validate_caption(casual, [], 130, max_lines=1, require_casual=True))
 
     def test_affiliate_caption_must_be_one_line(self):
-        caption = "Bekas transparent ni nampak kemas.\\nSenang susun barang."
+        caption = "Bekas transparent ni nampak kemas.\nSenang susun barang."
         reason = validate_caption(caption, [], 130, max_lines=1, require_casual=True)
         self.assertIn("1 baris", reason)
 
