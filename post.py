@@ -417,7 +417,7 @@ def recent_texts(rows):
     ]
 
 
-def validate_caption(caption, recent, limit, max_lines=None):
+def validate_caption(caption, recent, limit, max_lines=None, require_casual=False):
     caption = str(caption or "").strip()
 
     if not 20 <= len(caption) <= limit:
@@ -428,6 +428,15 @@ def validate_caption(caption, recent, limit, max_lines=None):
 
     if max_lines is not None and len(caption.splitlines()) > max_lines:
         return f"Caption melebihi had {max_lines} baris."
+
+    if require_casual and re.search(
+        r"\\b(?:telus pandang|sehubungan itu|di samping itu|ianya|merupakan|"
+        r"mempesonakan|menyerlahkan|menzahirkan|penggunaan harian|"
+        r"amat sesuai|para pengguna|dapatkan di sini)\\b",
+        caption,
+        re.I,
+    ):
+        return "Bahasa terlalu formal atau menggunakan perkataan yang jarang dipakai dalam sembang harian."
 
     if re.search(
         r"https?://|www\.|[\[\]{}]|```|#|\*\*",
@@ -674,53 +683,98 @@ def build_context(mode, recent):
 
 
 def generate_caption(brain, mode, product, recent, life_topic=None):
-    """Generate a validated caption with bounded regeneration when Gemini misses constraints."""
+    """Research affiliate products first, then generate and validate a short caption."""
     topic = make_topic(mode, product, life_topic=life_topic)
     context = build_context(mode, recent)
     product_data = None
-    if mode == "affiliate":
-        product_data = {"name": product["name"], "price_from_database": product.get("price", "")}
 
-    limit = 260 if mode == "affiliate" else 90
+    if mode == "affiliate":
+        if not isinstance(product, dict):
+            raise GeminiError("Maklumat produk tiada untuk kajian web.")
+        researcher = getattr(brain, "research_affiliate_product", None)
+        if not callable(researcher):
+            raise GeminiError(
+                "Fungsi kajian web Gemini tiada. Affiliate post dibatalkan."
+            )
+        print("[RESEARCH] Semak produk melalui Google Search sebelum tulis caption...")
+        research_notes = str(researcher(product) or "").strip()
+        if not research_notes:
+            raise GeminiError(
+                "Kajian web produk tidak menghasilkan maklumat. Affiliate post dibatalkan."
+            )
+        product_data = {
+            "name": product["name"],
+            "price_from_database": product.get("price", ""),
+            "web_research_notes": research_notes[:5000],
+        }
+
+    limit = 130 if mode == "affiliate" else 90
     last_reason = ""
+
     for attempt in range(1, 4):
         if mode == "affiliate":
             length_rules = (
-                "Maksimum 260 aksara; sasarkan 150-210. Ini PAGE 1 thread affiliate: hook atau cerita relatable "
-                "yang buat orang ingin tahu. Jangan sebut harga, link, CTA membeli atau ciri/manfaat yang tidak "
-                "dibekalkan. Jangan dakwa pengalaman sendiri."
+                "PAGE 1 AFFILIATE: satu ayat pendek, satu baris sahaja; maksimum 130 aksara "
+                "dan sasarkan 45-95 aksara. Gaya sembang Malaysia yang sempoi, simple dan menarik. "
+                "Fokus satu point yang disokong kajian atau satu soalan relatable. "
+                "Jangan cerita panjang, jangan guna bahasa iklan formal, jangan sebut harga, URL "
+                "atau CTA membeli. Jangan dakwa pernah beli atau cuba produk."
             )
         else:
             length_rules = (
-                "POST BIASA MESTI SANGAT PENDEK: satu ayat sahaja, satu baris sahaja, maksimum 90 aksara dan sasarkan 35-75 aksara. Terus kepada satu idea atau satu soalan mudah. "
-                "Jangan beri penerangan, mukadimah, contoh tambahan atau ayat kedua."
+                "POST BIASA MESTI SANGAT PENDEK: satu ayat sahaja, satu baris sahaja, "
+                "maksimum 90 aksara dan sasarkan 35-75 aksara. Terus kepada satu idea atau "
+                "satu soalan mudah. Jangan beri penerangan, mukadimah, contoh tambahan atau ayat kedua."
             )
+
         retry_rules = (
             f" Percubaan {attempt}/3." if not last_reason else
             f" Draf terdahulu ditolak: {last_reason}. Tulis semula dengan hook berbeza dan lebih ringkas."
         )
-        draft_context = context + f"\n\nWAJIB: {length_rules}{retry_rules} Jangan masukkan URL, hashtag atau disclosure."
+        draft_context = (
+            context
+            + f"\n\nWAJIB: {length_rules}{retry_rules} "
+            "Jangan masukkan URL, hashtag atau disclosure."
+        )
         draft = brain.draft_post(
-            topic=topic, context=draft_context,
-            affiliate_product=product_data, life_topic=life_topic,
+            topic=topic,
+            context=draft_context,
+            affiliate_product=product_data,
+            life_topic=life_topic,
         ).strip()
         caption = brain.clean_text(draft)
+
         if mode == "affiliate":
-            caption = re.sub(r"https?://\S+", "", caption).strip()
-            caption = re.sub(r"Dapatkan\s+Disini\s*:?", "", caption, flags=re.I).strip()
+            caption = re.sub(r"https?://\\S+", "", caption).strip()
+            caption = re.sub(
+                r"Dapatkan\\s+Disini\\s*:?",
+                "",
+                caption,
+                flags=re.I,
+            ).strip()
+
         reason = validate_caption(
-            caption, recent, limit,
-            max_lines=1 if mode == "community" else None,
+            caption,
+            recent,
+            limit,
+            max_lines=1,
+            require_casual=(mode == "affiliate"),
         )
         if mode == "affiliate" and re.search(
-            r"\b(?:affiliate|komisen|commission)\b", caption, re.I
+            r"\\b(?:affiliate|komisen|commission)\\b", caption, re.I
         ):
             reason = "Caption promosi menyebut istilah yang dilarang."
+
         if not reason:
             return caption, topic
+
         last_reason = reason
         print(f"[GEMINI RETRY] Draf {attempt}/3 ditolak: {reason}")
-    raise GeminiError("Gemini gagal menghasilkan caption yang lulus semakan selepas 3 cubaan: " + last_reason)
+
+    raise GeminiError(
+        "Gemini gagal menghasilkan caption yang lulus semakan selepas 3 cubaan: "
+        + last_reason
+    )
 
 
 def generate_affiliate_reply(brain, product, page_one):
