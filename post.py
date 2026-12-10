@@ -430,7 +430,7 @@ def validate_caption(caption, recent, limit, max_lines=None, require_casual=Fals
         return f"Caption melebihi had {max_lines} baris."
 
     if require_casual and re.search(
-        r"\b(?:telus pandang|sehubungan itu|di samping itu|ianya|merupakan|
+        r"\b(?:telus pandang|sehubungan itu|di samping itu|ianya|merupakan|"
         r"mempesonakan|menyerlahkan|menzahirkan|penggunaan harian|"
         r"amat sesuai|para pengguna|dapatkan di sini)\b",
         caption,
