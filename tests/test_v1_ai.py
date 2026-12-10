@@ -112,7 +112,7 @@ class V1AIRegressionTests(unittest.TestCase):
         self.assertIn("1 baris", reason)
 
     def test_community_caption_rejects_long_post(self):
-        caption = "Korang rasa apa pilihan paling sesuai untuk kehidupan harian sekarang?"
+        caption = "Korang rasa apa pilihan paling sesuai untuk kehidupan harian sekarang bila semua benda makin mahal dan banyak benda nak fikir?"
         reason = validate_caption(caption, [], 90, max_lines=1)
         self.assertIn("had 20 hingga 90", reason)
 
@@ -133,7 +133,7 @@ class V1AIRegressionTests(unittest.TestCase):
                 if self.calls == 1:
                     return "Korang suka kopi waktu pagi?\nAtau team teh tarik?"
                 if self.calls == 2:
-                    return "Korang rasa apa pilihan paling sesuai untuk kehidupan harian sekarang?"
+                    return "Korang rasa apa pilihan paling sesuai untuk kehidupan harian sekarang bila semua benda makin mahal dan banyak benda nak fikir?"
                 return "Korang team kopi atau teh?"
             @staticmethod
             def clean_text(value):
