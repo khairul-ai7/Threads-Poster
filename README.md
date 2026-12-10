@@ -4,7 +4,7 @@ Sistem ini mengurus kandungan Threads akaun **@qalesyanawra** menggunakan Gemini
 
 ## Sasaran kandungan
 
-- Sehingga **10 post affiliate sehari**. Setiap affiliate diterbitkan sebagai thread dua bahagian: Page 1 untuk hook/cerita, Page 2 sebagai reply yang mengandungi pautan dan disclosure affiliate.
+- Sehingga **10 post affiliate sehari**. Setiap affiliate diterbitkan sebagai thread dua bahagian: Page 1 untuk hook/cerita, Page 2 sebagai reply yang mengandungi URL produk sahaja. Page 1 dan Page 2 tidak memaparkan perkataan “affiliate” atau “komisen”.
 - Sehingga **10 post biasa sehari**. Caption post biasa dihadkan kepada **maksimum 2 baris**. Topik meliputi kehidupan harian, kerja, keluarga, kewangan harian, gajet, membeli-belah dan perbualan affiliate.
 - Post diterbitkan maksimum satu setiap 45 minit. Sasaran ialah had, bukan jaminan; kegagalan API, cooldown dan ketiadaan produk boleh mengurangkan jumlah.
 - Gemini menjana caption. Draf yang gagal semakan dijana semula sehingga tiga cubaan; tiada caption template digunakan sebagai ganti.
