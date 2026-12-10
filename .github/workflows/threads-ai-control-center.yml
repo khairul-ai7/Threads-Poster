@@ -176,6 +176,7 @@ jobs:
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
           THREADS_USERNAME: qalesyanawra
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_WEB_RESEARCH_ENABLED: "true"
           DRY_RUN: "false"
           ENABLE_AUTO_POST: "true"
           ENABLE_OWN_REPLIES: "true"
