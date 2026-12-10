@@ -49,3 +49,11 @@ Do not commit API keys. A separate key does not guarantee a separate free quota.
 - Automated ingestion of audience-level analytics and verified affiliate conversions.
 - Live execution approval pipeline from CEO decision to existing post scheduler.
 - Automatic scaling of post volume. Daily targets are ceilings/targets, not guaranteed output.
+
+
+## Owner-approved short-post learning (charter v2)
+- Shared standard for all four AI workers: ordinary/community/Follower Threads posts are maximum 2 short lines and 140 characters total; aim for 90-120 characters when two lines are needed.
+- Prefer one short line if it communicates the point. No long introductions, explanations, repeated calls to action, or extra paragraphs.
+- Use natural everyday Malaysian wording. Example: "bekas transparent", not "bekas telus pandang".
+- This is a permanent quality rule, not a one-off suggestion. The Follower Threads generator retries drafts that exceed the line/character limits or omit the DONE/manual-check instructions.
+- This style rule does not shorten substantive replies to comments beyond their existing separate reply limits.
