@@ -83,6 +83,7 @@ class Settings:
     # AI
     gemini_timeout: int = env_int("GEMINI_TIMEOUT", 90, 10)
     gemini_retries: int = env_int("GEMINI_RETRIES", 3, 1)
+    gemini_web_research_enabled: bool = env_bool("GEMINI_WEB_RESEARCH_ENABLED", True)
     max_ai_calls_per_run: int = env_int("MAX_AI_CALLS_PER_RUN", 20, 1)
 
     # Files
