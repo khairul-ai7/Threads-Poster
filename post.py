@@ -747,7 +747,7 @@ def generate_caption(brain, mode, product, recent, life_topic=None):
         if mode == "affiliate":
             caption = re.sub(r"https?://\S+", "", caption).strip()
             caption = re.sub(
-                r"Dapatkan\\s+Disini\\s*:?",
+                r"Dapatkan\s+(?:di\s+)?sini\s*:?",
                 "",
                 caption,
                 flags=re.I,
