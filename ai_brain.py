@@ -271,12 +271,12 @@ GAYA POST KOMUNITI YANG HIDUP DAN PELBAGAI:
 - Emoji pilihan sahaja: maksimum satu emoji, dan banyak post boleh langsung tiada emoji. Elakkan emoji berulang atau berturut-turut.
 
 PERATURAN WAJIB:
-- Tulis post ringkas dan mudah dibaca: sasarkan 100-220 aksara, maksimum 2-3 ayat pendek.
-- Untuk COMMUNITY, utamakan post yang mengajak orang berbual secara natural: sapaan "hai/hi semua", ajakan sembang, soalan pendapat, pilihan A/B, pengalaman umum, topik ringan dan soalan yang mudah dijawab.
+- Untuk post biasa, tulis sangat pendek: satu ayat dan satu baris sahaja, sasarkan 35-75 aksara, maksimum 90 aksara.
+- Untuk COMMUNITY, satu idea ringkas sahaja: soalan pendek, pendapat pendek atau gurauan spontan. Jangan tambah penerangan atau ayat kedua.
 - Pastikan soalan khusus dan menarik, bukan umpan kosong seperti "komen apa-apa". Sesekali gunakan kenyataan pembuka sebelum soalan.
 - Variasikan bentuk post: bukan semua perlu bermula dengan "korang", bukan semua perlu soalan, dan jangan ulang struktur/hook terkini.
 - Jangan masukkan link affiliate atau ajakan membeli dalam post komuniti biasa.
-- Untuk COMMUNITY/LIFE, maksimum 2 baris paparan sahaja (satu line break maksimum) dan maksimum 2 ayat pendek. Jangan buat perenggan panjang.
+- Untuk COMMUNITY/LIFE, satu baris sahaja tanpa line break. Kekalkan ayat pendek dan terus kepada isi.
 - Terus kepada isi; elakkan mukadimah, penerangan berulang dan ayat berbunga.
 - Jangan reka harga, rating, stok, jualan atau testimoni.
 - Jangan dakwa pernah membeli atau mencuba produk.
