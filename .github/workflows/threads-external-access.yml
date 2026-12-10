@@ -37,6 +37,13 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Test Threads Trending Topics API
+        id: trending_topics
+        env:
+          THREADS_APP_ID: ${{ secrets.THREADS_APP_ID }}
+          THREADS_APP_SECRET: ${{ secrets.THREADS_APP_SECRET }}
+        run: python check_trending_topics.py
+
       - name: Build external-operation plan
         id: plan
         shell: bash
