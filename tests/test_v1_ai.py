@@ -168,6 +168,90 @@ class V1AIRegressionTests(unittest.TestCase):
         with patch("post.make_topic",return_value="topik ujian"),patch("post.build_context",return_value="{}"):
             with self.assertRaises(GeminiError): generate_caption(OfflineGemini(),"community",None,[])
 
+    def test_gemini_google_search_uses_interactions_and_keeps_sources(self):
+        import json
+        brain = AIBrain(api_key="unit-test-key")
+        response_data = {
+            "status": "completed",
+            "steps": [{
+                "type": "model_output",
+                "content": [{
+                    "type": "text",
+                    "text": "Produk ini menggunakan material cotton.",
+                    "annotations": [{
+                        "type": "url_citation",
+                        "title": "Product source",
+                        "url": "https://example.com/product"
+                    }]
+                }]
+            }]
+        }
+        captured = {}
+
+        class FakeResponse:
+            def __enter__(self):
+                return self
+            def __exit__(self, *args):
+                return False
+            def read(self):
+                return json.dumps(response_data).encode("utf-8")
+
+        def fake_urlopen(request, timeout):
+            captured["url"] = request.full_url
+            captured["payload"] = json.loads(request.data.decode("utf-8"))
+            captured["timeout"] = timeout
+            return FakeResponse()
+
+        with patch("urllib.request.urlopen", side_effect=fake_urlopen):
+            result = brain.generate_with_google_search("Cari maklumat produk ini.")
+
+        self.assertEqual(captured["url"], "https://generativelanguage.googleapis.com/v1beta/interactions")
+        self.assertEqual(captured["payload"]["tools"], [{"type": "google_search"}])
+        self.assertIn("Produk ini menggunakan material cotton.", result)
+        self.assertIn("https://example.com/product", result)
+        self.assertIn("Product source", result)
+
+    def test_affiliate_caption_researches_before_drafting_and_stays_short(self):
+        calls = []
+        class ResearchBrain:
+            def research_affiliate_product(self, product):
+                calls.append(("research", product["id"]))
+                return "Padanan produk tinggi. Sumber: https://example.com/item"
+            def draft_post(self, **kwargs):
+                calls.append(("draft", kwargs["affiliate_product"]))
+                return "Bekas transparent ni nampak kemas atas meja."
+            @staticmethod
+            def clean_text(value):
+                return str(value).strip()
+
+        product = {
+            "id": "item-1",
+            "name": "Bekas simpanan transparent",
+            "price": 5.90,
+            "link": "https://s.shopee.com.my/example",
+        }
+        brain = ResearchBrain()
+        with patch("post.make_topic", return_value=product["name"]), patch("post.build_context", return_value="{}"):
+            caption, _ = generate_caption(brain, "affiliate", product, [])
+
+        self.assertEqual(calls[0], ("research", "item-1"))
+        self.assertEqual(calls[1][0], "draft")
+        self.assertIn("Padanan produk tinggi", calls[1][1]["web_research_notes"])
+        self.assertEqual(caption, "Bekas transparent ni nampak kemas atas meja.")
+        self.assertLessEqual(len(caption), 130)
+
+    def test_affiliate_validator_rejects_formal_rare_words(self):
+        formal = "Bekas telus pandang ini amat sesuai untuk penggunaan harian."
+        casual = "Bekas transparent ni nampak kemas untuk pakai hari-hari."
+        reason = validate_caption(formal, [], 130, max_lines=1, require_casual=True)
+        self.assertIn("Bahasa terlalu formal", reason)
+        self.assertIsNone(validate_caption(casual, [], 130, max_lines=1, require_casual=True))
+
+    def test_affiliate_caption_must_be_one_line(self):
+        caption = "Bekas transparent ni nampak kemas.\\nSenang susun barang."
+        reason = validate_caption(caption, [], 130, max_lines=1, require_casual=True)
+        self.assertIn("1 baris", reason)
+
     def test_affiliate_page_two_contains_only_product_link(self):
         class FakeBrain:
             def generate(self,*args,**kwargs):
