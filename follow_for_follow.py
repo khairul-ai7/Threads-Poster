@@ -72,8 +72,6 @@ Pulangkan teks post sahaja. Jangan sertakan tajuk atau penjelasan.
             last_reason = f"jumlah aksara {len(text)}; had 30-140"
         elif len(lines) > 2:
             last_reason = f"terlalu banyak baris ({len(lines)}); maksimum 2"
-        elif any(len(line) > 85 for line in lines):
-            last_reason = "ada baris terlalu panjang"
         elif re.search(r"https?://|www\.|#|\b(auto follow|follow automatik|confirm follow back)\b", text, re.I):
             last_reason = "ada URL, hashtag atau janji follow automatik"
         elif not re.search(r"\bDONE\b", text, re.I):
