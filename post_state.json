@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "published": {
-    "affiliate": 6,
-    "community": 6,
+    "affiliate": 1,
+    "community": 0,
     "life": 0
   },
   "preview": {
@@ -12,87 +12,24 @@
   },
   "used_products": {
     "affiliate": [
-      "https://s.shopee.com.my/5VXTbJyXgD",
-      "https://s.shopee.com.my/4VewPOVJD7",
-      "https://s.shopee.com.my/9AQlxkezV3",
-      "https://s.shopee.com.my/50bD0RrOfl",
-      "https://s.shopee.com.my/2qWiQHdteb",
-      "https://s.shopee.com.my/8AYEm1tAXc"
+      "https://s.shopee.com.my/9AQlxkezV3"
     ],
     "community": []
   },
   "published_ids": [
-    "18101020442128608",
-    "18123276664955214",
-    "18132714955881252",
-    "18133930441830244",
-    "18118408661138942",
-    "18109143272338926",
-    "18475248904141086",
-    "18083006258418780",
-    "17922145101532688",
-    "17919062808516195",
-    "18105525086454862",
-    "17984630415134516"
+    "18128201611979159"
   ],
-  "last_published_at": "2026-12-10T22:05:58+08:00",
+  "last_published_at": "2026-12-11T07:55:54+08:00",
   "pending_affiliate_threads": [],
-  "used_topics": [
-    "Kecantikan dan solekan",
-    "Pengurusan dan organisasi rumah",
-    "Pilihan produk mampu milik",
-    "Gaya hidup harian",
-    "Gaya hidup harian",
-    "Pengurusan dan organisasi rumah"
-  ],
+  "used_topics": [],
   "affiliate_threads": [
     {
-      "product_id": "18489575728",
-      "page_one_id": "18101020442128608",
-      "page_two_id": "18040185080891719",
-      "link_in_reply": true,
-      "media_attached": false,
-      "published_at": "2026-12-10T03:02:33+08:00"
-    },
-    {
-      "product_id": "1477094864",
-      "page_one_id": "18132714955881252",
-      "page_two_id": "18112656464246440",
-      "link_in_reply": true,
-      "media_attached": false,
-      "published_at": "2026-12-10T05:24:27+08:00"
-    },
-    {
       "product_id": "18503504263",
-      "page_one_id": "18118408661138942",
-      "page_two_id": "18087962489380720",
+      "page_one_id": "18128201611979159",
+      "page_two_id": "18118475150163986",
       "link_in_reply": true,
       "media_attached": false,
-      "published_at": "2026-12-10T07:41:59+08:00"
-    },
-    {
-      "product_id": "27083808121",
-      "page_one_id": "18475248904141086",
-      "page_two_id": "18135594559762445",
-      "link_in_reply": true,
-      "media_attached": false,
-      "published_at": "2026-12-10T11:47:28+08:00"
-    },
-    {
-      "product_id": "1256506365",
-      "page_one_id": "17922145101532688",
-      "page_two_id": "17920772943539689",
-      "link_in_reply": true,
-      "media_attached": false,
-      "published_at": "2026-12-10T15:59:30+08:00"
-    },
-    {
-      "product_id": "2167390081",
-      "page_one_id": "18105525086454862",
-      "page_two_id": "18120287948464162",
-      "link_in_reply": true,
-      "media_attached": false,
-      "published_at": "2026-12-10T20:14:37+08:00"
+      "published_at": "2026-12-11T07:55:40+08:00"
     }
   ]
 }
