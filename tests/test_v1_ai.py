@@ -104,16 +104,17 @@ class V1AIRegressionTests(unittest.TestCase):
         self.assertEqual(caption,short)
         self.assertEqual(brain.calls,2)
 
-    def test_community_caption_is_limited_to_two_lines(self):
-        valid = "Korang suka kopi waktu pagi?\nAtau team teh tarik?"
-        invalid = "Korang suka kopi waktu pagi?\nAtau team teh tarik?\nPilihan lain?"
-        self.assertIsNone(validate_caption(valid, [], 180, max_lines=2))
-        reason = validate_caption(invalid, [], 180, max_lines=2)
-        self.assertIn("2 baris", reason)
+    def test_community_caption_is_limited_to_one_short_line(self):
+        valid = "Korang team kopi atau teh?"
+        invalid = "Korang team kopi atau teh?\nJom sembang!"
+        self.assertIsNone(validate_caption(valid, [], 90, max_lines=1))
+        reason = validate_caption(invalid, [], 90, max_lines=1)
+        self.assertIn("1 baris", reason)
 
-    def test_community_caption_accepts_prompt_length_under_220(self):
-        caption = "Pilihan produk mampu milik untuk kegunaan harian boleh jadi topik menarik untuk dibincangkan bersama korang."
-        self.assertIsNone(validate_caption(caption, [], 220, max_lines=2))
+    def test_community_caption_rejects_long_post(self):
+        caption = "Korang rasa apa pilihan paling sesuai untuk kehidupan harian sekarang?"
+        reason = validate_caption(caption, [], 90, max_lines=1)
+        self.assertIn("had 20 hingga 90", reason)
 
     def test_similar_topic_hooks_are_not_false_positive_duplicates(self):
         old = "Korang suka beli barang online masa sale atau biasa?"
@@ -123,23 +124,25 @@ class V1AIRegressionTests(unittest.TestCase):
     def test_exact_duplicate_hook_is_rejected(self):
         caption = "Korang suka beli barang online masa sale atau biasa?"
         self.assertIn("Hook sama", validate_caption(caption, [caption], 220, max_lines=2))
-    def test_caption_retries_when_community_draft_exceeds_two_lines(self):
+    def test_caption_retries_until_community_post_is_short_and_one_line(self):
         class SequenceBrain:
             def __init__(self):
                 self.calls = 0
             def draft_post(self, **kwargs):
                 self.calls += 1
                 if self.calls == 1:
-                    return "Baris pertama yang cukup panjang untuk menjadi hook.\nBaris kedua menerangkan topik ini.\nBaris ketiga perlu dibuang."
-                return "Korang suka kopi waktu pagi?\nAtau team teh tarik?"
+                    return "Korang suka kopi waktu pagi?\nAtau team teh tarik?"
+                if self.calls == 2:
+                    return "Korang rasa apa pilihan paling sesuai untuk kehidupan harian sekarang?"
+                return "Korang team kopi atau teh?"
             @staticmethod
             def clean_text(value):
                 return str(value).strip()
         brain = SequenceBrain()
         with patch("post.make_topic", return_value="topik ujian"), patch("post.build_context", return_value="{}"):
             caption, _ = generate_caption(brain, "community", None, [])
-        self.assertEqual(caption, "Korang suka kopi waktu pagi?\nAtau team teh tarik?")
-        self.assertEqual(brain.calls, 2)
+        self.assertEqual(caption, "Korang team kopi atau teh?")
+        self.assertEqual(brain.calls, 3)
 
     def test_daily_follower_invitation_uses_follower_threads_topic(self):
         import tempfile
