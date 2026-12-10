@@ -19,7 +19,21 @@
       "published_at": "2026-12-11T03:55:19+08:00"
     }
   ],
-  "users": {},
-  "processed_comments": [],
+  "users": {
+    "faredzul6": {
+      "username": "faredzul6",
+      "latest_comment": "Done",
+      "comment_id": "18137191337307264",
+      "source_post_id": "17976764295183673",
+      "claimed_at": "2026-12-10T23:35:04+0000",
+      "status": "follow_claimed_unverified",
+      "follow_verified": false,
+      "follow_back_status": "manual_follow_required",
+      "note": "Komen DONE dikesan. Status follow belum dapat disahkan melalui API rasmi."
+    }
+  },
+  "processed_comments": [
+    "18137191337307264"
+  ],
   "last_post_date": "2026-12-11"
 }
