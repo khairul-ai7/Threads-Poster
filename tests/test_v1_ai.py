@@ -162,6 +162,54 @@ class V1AIRegressionTests(unittest.TestCase):
         self.assertEqual(api.topic_tag, "Follower Threads")
         self.assertEqual(state["posts"][0]["post_id"], "post-123")
 
+
+    def test_affiliate_research_quota_falls_back_to_listing_metadata(self):
+        class FallbackBrain:
+            def __init__(self):
+                self.received = None
+            def research_affiliate_product(self, product):
+                raise GeminiError("Gemini Search API HTTP 429: quota exceeded")
+            def draft_post(self, **kwargs):
+                self.received = kwargs["affiliate_product"]
+                return "Dash cam ni antara barang yang korang tengah survey?"
+            @staticmethod
+            def clean_text(value):
+                return str(value).strip()
+
+        brain = FallbackBrain()
+        product = {
+            "id": "123", "name": "Roadcam WiFi X3",
+            "price": 89.0, "rate": 5.0, "sales": 100,
+        }
+        with patch("post.make_topic", return_value="Roadcam WiFi X3"), patch(
+            "post.build_context", return_value="{}"
+        ):
+            caption, _ = generate_caption(brain, "affiliate", product, [])
+        self.assertEqual(caption, "Dash cam ni antara barang yang korang tengah survey?")
+        self.assertIn("Google Search unavailable", brain.received["research_status"])
+        self.assertEqual(brain.received["name"], "Roadcam WiFi X3")
+        self.assertEqual(brain.received["price_from_database"], 89.0)
+
+    def test_affiliate_research_empty_result_still_uses_safe_fallback(self):
+        class EmptyResearchBrain:
+            def research_affiliate_product(self, product):
+                return ""
+            def draft_post(self, **kwargs):
+                self.asserted = kwargs["affiliate_product"]
+                return "Roadcam ni korang tengah cari untuk kereta?"
+            @staticmethod
+            def clean_text(value):
+                return str(value).strip()
+
+        brain = EmptyResearchBrain()
+        product = {"id": "456", "name": "Roadcam", "price": 99, "rate": 4}
+        with patch("post.make_topic", return_value="Roadcam"), patch(
+            "post.build_context", return_value="{}"
+        ):
+            caption, _ = generate_caption(brain, "affiliate", product, [])
+        self.assertEqual(caption, "Roadcam ni korang tengah cari untuk kereta?")
+        self.assertIn("Google Search unavailable", brain.asserted["research_status"])
+
     def test_gemini_failure_does_not_use_local_template(self):
         class OfflineGemini:
             def draft_post(self,**kwargs): raise GeminiError("Gemini unavailable")

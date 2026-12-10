@@ -193,13 +193,18 @@ def run_replies():
                         f"pada post {post_id}."
                     )
                 except (ThreadsAPIError, ValueError) as exc:
-                    record["status"] = "send_failed_no_retry"
+                    record["status"] = "send_failed_retryable"
                     record["send_error"] = str(exc)[:500]
                     failed += 1
-                    print(f"[WARN] Balasan gagal dihantar: {exc}")
+                    print(
+                        f"[WARN] Balasan gagal dihantar dan tidak ditanda selesai; "
+                        f"akan dicuba semula: {exc}"
+                    )
 
             suggestions[reply_id] = record
-            handled.add(reply_id)
+            # A failed live send must remain eligible on the next run.
+            if record["status"] != "send_failed_retryable":
+                handled.add(reply_id)
             generated += 1
 
             memory.record(
