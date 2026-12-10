@@ -681,7 +681,7 @@ def generate_caption(brain, mode, product, recent, life_topic=None):
     if mode == "affiliate":
         product_data = {"name": product["name"], "price_from_database": product.get("price", "")}
 
-    limit = 260 if mode == "affiliate" else 220
+    limit = 260 if mode == "affiliate" else 90
     last_reason = ""
     for attempt in range(1, 4):
         if mode == "affiliate":
@@ -692,8 +692,8 @@ def generate_caption(brain, mode, product, recent, life_topic=None):
             )
         else:
             length_rules = (
-                "Maksimum 220 aksara dan maksimum 2 baris paparan; sasarkan 100-180. Buat satu post biasa yang natural, ringan dan "
-                "mengundang perbualan tanpa isu semasa."
+                "POST BIASA MESTI SANGAT PENDEK: satu ayat sahaja, satu baris sahaja, maksimum 90 aksara dan sasarkan 35-75 aksara. Terus kepada satu idea atau satu soalan mudah. "
+                "Jangan beri penerangan, mukadimah, contoh tambahan atau ayat kedua."
             )
         retry_rules = (
             f" Percubaan {attempt}/3." if not last_reason else
@@ -710,7 +710,7 @@ def generate_caption(brain, mode, product, recent, life_topic=None):
             caption = re.sub(r"Dapatkan\s+Disini\s*:?", "", caption, flags=re.I).strip()
         reason = validate_caption(
             caption, recent, limit,
-            max_lines=2 if mode == "community" else None,
+            max_lines=1 if mode == "community" else None,
         )
         if mode == "affiliate" and re.search(
             r"\b(?:affiliate|komisen|commission)\b", caption, re.I
