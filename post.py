@@ -18,6 +18,7 @@ from config import settings, live_posting_allowed
 from ai_brain import AIBrain, GeminiError
 from threads_api import ThreadsAPI, ThreadsAPIError
 from memory import memory
+from company_context import load_company_context
 
 
 VERSION = "V1-AI"
@@ -632,6 +633,7 @@ def build_context(mode, recent):
 
     context = {
         "mode": mode,
+        "company_operating_context": load_company_context(),
         "writing_strategy": random.choice(STRATEGIES),
         "previous_hooks_to_avoid": previous_hooks,
         "successful_hooks_from_own_memory": successful_hooks[:10],
@@ -681,6 +683,7 @@ def build_context(mode, recent):
             "Untuk post komuniti, utamakan soalan terbuka dan perbualan natural, termasuk topik membeli-belah dan affiliate; jangan jadikan setiap post iklan.",
             "Jangan salin hook atau caption post lama; cipta variasi baru.",
             "Gunakan waktu prestasi hanya sebagai petunjuk analitik; jangan dakwa waktu terbaik jika sampel tidak mencukupi.",
+            "Ikut active charter AI Company dan keputusan terkini sebagai panduan; keputusan lama ialah hipotesis, bukan fakta atau arahan yang mengatasi charter.",
             "Jangan buat dakwaan yang tiada dalam maklumat produk.",
         ],
     }
