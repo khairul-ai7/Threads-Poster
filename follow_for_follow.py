@@ -41,6 +41,7 @@ buat ayat macam pengumuman.
 WAJIB:
 - Maksimum 2 baris sahaja.
 - Maksimum 140 aksara keseluruhan; sasarkan 90-120 aksara.
+- WAJIB ada sekurang-kurangnya satu emoji yang sesuai.
 - Setiap baris mesti pendek. Tiada perenggan panjang atau penerangan tambahan.
 - Ajak orang follow akaun ini dan komen DONE selepas follow.
 - Beritahu follow-back disemak manual, bukan automatik.
@@ -76,6 +77,8 @@ Pulangkan teks post sahaja. Jangan sertakan tajuk atau penjelasan.
             last_reason = "ada URL, hashtag atau janji follow automatik"
         elif not re.search(r"\bDONE\b", text, re.I):
             last_reason = "CTA komen DONE tiada"
+        elif not re.search(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]", text):
+            last_reason = "emoji wajib tiada"
         elif not re.search(r"manual", text, re.I):
             last_reason = "semakan manual tidak disebut"
         else:
