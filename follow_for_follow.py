@@ -40,6 +40,7 @@ buat ayat macam pengumuman.
 
 WAJIB:
 - Maksimum 2 baris sahaja.
+- Wajib sekurang-kurangnya satu emoji yang sesuai.
 - Maksimum 140 aksara keseluruhan; sasarkan 90-120 aksara.
 - Setiap baris mesti pendek. Tiada perenggan panjang atau penerangan tambahan.
 - Ajak orang follow akaun ini dan komen DONE selepas follow.
@@ -74,6 +75,8 @@ Pulangkan teks post sahaja. Jangan sertakan tajuk atau penjelasan.
             last_reason = f"terlalu banyak baris ({len(lines)}); maksimum 2"
         elif re.search(r"https?://|www\.|#|\b(auto follow|follow automatik|confirm follow back)\b", text, re.I):
             last_reason = "ada URL, hashtag atau janji follow automatik"
+        elif not re.search(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]", text):
+            last_reason = "emoji yang sesuai tiada"
         elif not re.search(r"\bDONE\b", text, re.I):
             last_reason = "CTA komen DONE tiada"
         elif not re.search(r"manual", text, re.I):
