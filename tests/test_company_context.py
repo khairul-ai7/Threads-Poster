@@ -11,7 +11,7 @@ class CompanyContextTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "company_state.json"
             original = {
-                "active_charter": {"version": 2, "priority_order": ["views"]},
+                "active_charter": {"version": 3, "priority_order": ["views"]},
                 "decisions": [{"decision": {"approved_tests": ["short hooks"]}}],
                 "lessons": [{"lesson": {"measured_metrics": {"views": 50}}}],
             }
@@ -20,7 +20,7 @@ class CompanyContextTests(unittest.TestCase):
             rendered = company_context_text(path)
             after = json.loads(path.read_text(encoding="utf-8"))
 
-        self.assertEqual(result["active_charter"]["version"], 2)
+        self.assertEqual(result["active_charter"]["version"], 3)
         self.assertEqual(result["recent_decisions"][0]["decision"]["approved_tests"], ["short hooks"])
         self.assertEqual(result["recent_lessons"][0]["lesson"]["measured_metrics"]["views"], 50)
         self.assertIn("active_charter", rendered)
