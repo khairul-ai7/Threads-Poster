@@ -16,6 +16,7 @@ on:
         type: choice
         options:
           - all
+          - full
           - autopilot
           - follow_tracker
           - onboarding
@@ -73,6 +74,11 @@ jobs:
               all)
                 autopilot=true
                 follow_tracker=true
+                ;;
+              full)
+                autopilot=true
+                follow_tracker=true
+                meeting=true
                 ;;
               autopilot) autopilot=true ;;
               follow_tracker) follow_tracker=true ;;
