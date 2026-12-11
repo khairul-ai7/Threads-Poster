@@ -8,14 +8,15 @@ import os
 import random
 import re
 import sys
-import tempfile
 from datetime import datetime, timezone, timedelta
 from difflib import SequenceMatcher
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from state_io import save_json
 from config import settings, live_posting_allowed
 from ai_brain import AIBrain, GeminiError
+from writing_style import casual_style_issue
 from threads_api import ThreadsAPI, ThreadsAPIError
 from memory import memory
 
@@ -40,6 +41,10 @@ STRATEGIES = [
     "Product discovery tanpa hard sell",
     "Pendapat seimbang tentang situasi harian",
 ]
+
+
+class CaptionValidationError(GeminiError):
+    """All generated drafts failed the local caption checks."""
 
 
 def now_local():
@@ -90,33 +95,6 @@ def choose_life_topic(state):
     return random.choice(available or LIFE_TOPICS)
 
 
-def save_json(path, data):
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-
-    fd, temp_name = tempfile.mkstemp(
-        prefix=path.name + ".",
-        suffix=".tmp",
-        dir=str(path.parent),
-    )
-
-    try:
-        with os.fdopen(fd, "w", encoding="utf-8") as file:
-            json.dump(data, file, ensure_ascii=False, indent=2)
-            file.write("\n")
-            file.flush()
-            os.fsync(file.fileno())
-
-        os.replace(temp_name, path)
-
-    except Exception:
-        try:
-            os.unlink(temp_name)
-        except OSError:
-            pass
-        raise
-
-
 def load_state():
     today = today_string()
 
@@ -153,6 +131,7 @@ def load_state():
             "published_ids": [],
             "last_published_at": previous_last_published_at,
             "pending_affiliate_threads": previous_pending_affiliate_threads,
+            "community_turn_due": state.get("community_turn_due") is True,
         }
 
     for group in ("published", "preview"):
@@ -202,6 +181,9 @@ def choose_mode(state):
 
     if community_count >= TARGET_COMMUNITY:
         return "affiliate"
+
+    if state.get("community_turn_due") is True:
+        return "community"
 
     affiliate_progress = (
         affiliate_count / TARGET_AFFILIATE
@@ -432,14 +414,10 @@ def validate_caption(caption, recent, limit, max_lines=None, require_casual=Fals
     if require_emoji and not re.search(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]", caption):
         return "Post mesti mempunyai sekurang-kurangnya satu emoji yang sesuai."
 
-    if require_casual and re.search(
-        r"\b(?:telus pandang|sehubungan itu|di samping itu|ianya|merupakan|"
-        r"mempesonakan|menyerlahkan|menzahirkan|penggunaan harian|"
-        r"amat sesuai|para pengguna|dapatkan di sini)\b",
-        caption,
-        re.I,
-    ):
-        return "Bahasa terlalu formal atau menggunakan perkataan yang jarang dipakai dalam sembang harian."
+    if require_casual:
+        style_issue = casual_style_issue(caption)
+        if style_issue:
+            return style_issue
 
     if re.search(
         r"https?://|www\.|[\[\]{}]|```|#|\*\*",
@@ -745,6 +723,7 @@ def generate_caption(brain, mode, product, recent, life_topic=None):
 
     limit = 130 if mode == "affiliate" else 140
     last_reason = ""
+    previous_draft = ""
 
     for attempt in range(1, 4):
         if mode == "affiliate":
@@ -763,14 +742,17 @@ def generate_caption(brain, mode, product, recent, life_topic=None):
                 "mukadimah atau penerangan berjela."
             )
 
-        retry_rules = (
-            f" Percubaan {attempt}/3." if not last_reason else
-            f" Draf terdahulu ditolak: {last_reason}. Tulis semula dengan hook berbeza dan lebih ringkas."
-        )
+        retry_rules = f"Percubaan {attempt}/3."
+        if last_reason:
+            retry_rules += (
+                f" Sebab draf ditolak: {last_reason} Baiki draf ini. Ambil satu idea saja."
+                f" Sasarkan 8–14 patah perkataan dan sertakan satu emoji."
+                f"\nDraf untuk disunting: {json.dumps(previous_draft[:500], ensure_ascii=False)}"
+            )
+        # draft_post limits context length, so keep the current correction first.
         draft_context = (
-            context
-            + f"\n\nWAJIB: {length_rules}{retry_rules} "
-            "Jangan masukkan URL, hashtag atau disclosure."
+            f"{retry_rules}\nWAJIB: {length_rules} Jangan masukkan URL, hashtag atau disclosure."
+            f"\n\n{context}"
         )
         draft = brain.draft_post(
             topic=topic,
@@ -806,9 +788,10 @@ def generate_caption(brain, mode, product, recent, life_topic=None):
             return caption, topic
 
         last_reason = reason
+        previous_draft = caption
         print(f"[GEMINI RETRY] Draf {attempt}/3 ditolak: {reason}")
 
-    raise GeminiError(
+    raise CaptionValidationError(
         "Gemini gagal menghasilkan caption yang lulus semakan selepas 3 cubaan: "
         + last_reason
     )
@@ -1019,13 +1002,16 @@ def main():
             print("[WARN] Timestamp post terakhir tidak sah; cooldown diabaikan.")
 
     print(
-        "Rekod post hari ini:",        json.dumps(state["published"], ensure_ascii=False),
+        "Rekod post hari ini:", json.dumps(state["published"], ensure_ascii=False),
     )
 
     api = ThreadsAPI()
     brain = AIBrain()
     pending_threads = state.get("pending_affiliate_threads", [])
     if pending_threads:
+        if not live_mode:
+            print("[DRY-RUN] Thread affiliate tertangguh akan disambung dalam mod live.")
+            return
         print("[RECOVERY] Menyambung thread affiliate yang belum lengkap.")
         complete_pending_affiliate(api, brain, state, pending_threads[0])
         return
@@ -1092,13 +1078,18 @@ def main():
 
     print("Jenis post:", mode.upper())
 
-    caption, topic = generate_caption(
-        brain,
-        mode,
-        product,
-        recent,
-        life_topic=life_topic,
-    )
+    if live_mode and mode == "community" and state.get("community_turn_due") is True:
+        del state["community_turn_due"]
+        save_json(STATE_FILE, state)
+
+    try:
+        caption, topic = generate_caption(brain, mode, product, recent, life_topic=life_topic)
+    except CaptionValidationError:
+        if live_mode and mode == "affiliate" and state["published"]["community"] < TARGET_COMMUNITY:
+            state["community_turn_due"] = True
+            save_json(STATE_FILE, state)
+            print("[GILIRAN] Slot penerbitan seterusnya diberi kepada komuniti.")
+        raise
 
     topic_tag, _hashtags = select_topic_and_hashtags(
         mode,

@@ -2,10 +2,10 @@
 import json
 import os
 import re
-import tempfile
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
+from state_io import save_json
 from ai_brain import AIBrain, GeminiError
 from threads_api import ThreadsAPI, ThreadsAPIError
 
@@ -33,21 +33,7 @@ def load_state():
 
 
 def save_state(data):
-    STATE.parent.mkdir(parents=True, exist_ok=True)
-    fd, tmp = tempfile.mkstemp(prefix="affiliate-learning-", suffix=".tmp", dir=str(STATE.parent))
-    try:
-        with os.fdopen(fd, "w", encoding="utf-8") as f:
-            json.dump(data, f, ensure_ascii=False, indent=2)
-            f.write("\n")
-            f.flush()
-            os.fsync(f.fileno())
-        os.replace(tmp, STATE)
-    except Exception:
-        try:
-            os.unlink(tmp)
-        except OSError:
-            pass
-        raise
+    save_json(STATE, data)
 
 
 def items(value):

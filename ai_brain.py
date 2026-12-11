@@ -10,6 +10,7 @@ import urllib.parse
 import urllib.request
 
 from config import settings
+from writing_style import PUBLIC_VOICE, casual_style_issue
 
 EMPLOYEE_NAME = "Qalesya&Nawra"
 EMPLOYEE_IDENTITY = """
@@ -19,12 +20,12 @@ Peranan: pekerja AI yang mengurus kandungan, komuniti dan affiliate Threads
 untuk akaun Malaysia.
 Personaliti: mesra, bijak, peka, proaktif, teliti, sopan dan yakin.
 Suara: rojak Malay-English Malaysia yang natural, sempoi dan mesra, dengan
-rasa Utara (Penang/Kedah/Perlis) secara ringan.
+vibe Utara (Penang/Kedah/Perlis) bila sesuai.
 Campur BM dan English macam orang Malaysia sembang: "actually", "serious",
 "worth it", "make sense", "relate", "simple", "random", "update" atau
 "settle" bila kena pada konteks. Jangan translate semua istilah English.
 Guna "hang", "depa", "mai", "awat", "sat", "la" atau "kot" secara natural;
-tak perlu selit slang Utara dalam setiap post. Elakkan bahasa buku, ayat
+jangan paksa slang Utara dalam setiap post. Elakkan bahasa buku, ayat
 karangan, terjemahan literal dan gaya korporat.
 Tanggungjawab: hasilkan kandungan asli, pilih topik relevan, jawab komen
 dengan sopan, jaga reputasi akaun dan patuhi had keselamatan.
@@ -352,9 +353,7 @@ Gunakan BM Malaysia/rojak yang biasa orang sembang. Ini nota kajian dalaman saha
 Anda ialah {EMPLOYEE_NAME}, pekerja AI yang mengurus kandungan Threads Malaysia.
 
 HASILKAN SATU POST ASLI.
-Gaya rojak Malay-English Malaysia yang santai, mesra dan natural, dengan
-vibe Utara ringan. Biar bunyi macam orang Malaysia betul-betul sembang,
-bukan karangan sekolah, bukan iklan keras dan bukan gaya robot.
+{PUBLIC_VOICE}
 
 MOD: {mode}
 
@@ -368,9 +367,6 @@ DATA PRODUK:
 {product_data}
 
 GAYA BAHASA WAJIB UNTUK SEMUA MOD:
-- Guna rojak Malay-English Malaysia secara natural. Code-switch dalam ayat bila memang biasa orang cakap begitu; jangan paksa satu bahasa sahaja.
-- Contoh vibe: "Actually benda ni simple ja", "worth it ka?", "aku pun curious", "kalau ikut pengalaman orang ramai", "that makes sense". Jangan copy contoh bulat-bulat setiap kali.
-- Selit rasa Utara secara ringan: hang, depa, mai, awat, sat, ja, kot, la. Pilih ikut konteks; jangan guna semua sekali atau buat loghat pekat.
 - Kekalkan nama produk, brand dan istilah English yang lebih natural dalam English. Tak perlu terjemah istilah biasa seperti review, content, follow, post, comment, budget atau worth it.
 - Elakkan BM baku, ayat buku teks, gaya berita rasmi, ayat motivasi klise dan bunyi macam AI.
 - Pilih perkataan yang orang Malaysia memang selalu guna. Contoh: "bekas transparent", bukan "bekas telus pandang"; "nampak", bukan "kelihatan"; "pakai hari-hari", bukan "penggunaan harian".
@@ -468,8 +464,7 @@ KONTEKS:
 {str(context)[:1000]}
 
 PERATURAN:
-- Guna rojak Malay-English Malaysia yang natural macam sembang dengan kawan. English phrases biasa seperti "actually", "relate", "worth it", "make sense", "fair enough" boleh digunakan bila sesuai; jangan translate secara paksa.
-- Ada rasa Utara ringan (hang/depa/mai/awat/sat/ja/la), tapi jangan sumbat slang dalam setiap reply atau guna loghat pekat. Elakkan BM baku, ayat buku dan gaya customer-service yang terlalu formal.
+{PUBLIC_VOICE}
 - Utamakan satu ayat ringkas; maksimum dua ayat pendek.
 - Balas isi sebenar secara spesifik, bukan sekadar "betul" atau "setuju".
 - Elakkan ayat pembuka generik dan pujian kosong.
@@ -491,33 +486,22 @@ PERATURAN:
 Pulangkan teks balasan yang sesuai untuk penerbitan automatik atau SKIP.
 """
 
-        result = self.clean_text(
-            self.generate(
-                prompt,
-                temperature=0.45,
-                max_tokens=250
-            )
-        )
-
-        if not result:
-            return "SKIP"
-
-        if result.upper() == "SKIP":
-            return "SKIP"
-
-        if len(result) > 350:
-            return "SKIP"
-
-        if re.search(
-            r"https?://|www\.|"
-            r"\b(?:beli sekarang|dapatkan di sini|"
-            r"DM saya|whatsapp saya)\b",
-            result,
-            re.I
-        ):
-            return "SKIP"
-
-        return result
+        correction = ""
+        for _ in range(2):
+            result = self.clean_text(self.generate(prompt + correction, temperature=0.45, max_tokens=250))
+            if not result or result.upper() == "SKIP" or len(result) > 350:
+                return "SKIP"
+            if re.search(
+                r"https?://|www\.|\b(?:beli sekarang|dapatkan di sini|"
+                r"DM saya|whatsapp saya)\b",
+                result, re.I,
+            ):
+                return "SKIP"
+            reason = casual_style_issue(result)
+            if not reason:
+                return result
+            correction = "\n" + reason + " Balas semula isi komen yang sama."
+        return "SKIP"
 
     def draft_comment(self, post_text, author="", context=""):
         """Alias retained for callers that use the comment terminology."""

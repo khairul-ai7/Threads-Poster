@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-import os
 import time
 import urllib.error
 import urllib.parse
@@ -14,6 +13,10 @@ from config import settings
 
 class ThreadsAPIError(RuntimeError):
     pass
+
+
+class ThreadsObjectUnavailable(ThreadsAPIError):
+    """Meta cannot currently read the requested object (100/33)."""
 
 
 class ThreadsAPI:
@@ -74,6 +77,15 @@ class ThreadsAPI:
                     "utf-8",
                     errors="replace"
                 )
+
+                if method == "GET" and exc.code == 400:
+                    try:
+                        payload = json.loads(detail)
+                    except ValueError:
+                        payload = None
+                    error = payload.get("error") if isinstance(payload, dict) else None
+                    if isinstance(error, dict) and (error.get("code"), error.get("error_subcode")) == (100, 33):
+                        raise ThreadsObjectUnavailable("Meta tidak dapat membaca objek ini (100/33).") from None
 
                 if exc.code not in retry_codes:
                     raise ThreadsAPIError(
@@ -151,6 +163,13 @@ class ThreadsAPI:
             }
         )
         return self._list_data(response, "senarai post sendiri")
+
+    def get_account_insight(self, metric, **period):
+        response = self._request(
+            "GET", f"{self.user_id}/threads_insights", {"metric": metric, **period}
+        )
+        rows = self._list_data(response, "insight akaun")
+        return next((row for row in rows if row.get("name") == metric), None)
 
     def get_post_insights(self, post_id, metrics=None):
         if not str(post_id).isdigit():

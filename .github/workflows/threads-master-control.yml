@@ -31,6 +31,7 @@ jobs:
     needs: checks
     uses: ./.github/workflows/threads-ai-control-center.yml
     with:
+      tested_sha: ${{ github.sha }}
       mode: all
     secrets: inherit
 
@@ -49,5 +50,6 @@ jobs:
     needs: core
     uses: ./.github/workflows/threads-ai-control-center.yml
     with:
+      tested_sha: ${{ github.sha }}
       mode: meeting
     secrets: inherit

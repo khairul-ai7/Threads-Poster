@@ -32,7 +32,7 @@ THREADS_EXTERNAL_SEARCH_ENABLED=true
 When the variable is not exactly true, the external workflow records a warning and skips search, learning and public comments without failing the core publishing workflow.
 
 After activation:
-- Public comments run every 30 minutes, limited to 3 per session and 100 per Malaysia-local day.
+- Comment sessions run every 30 minutes and save drafts by default. To publish on external posts, also set `THREADS_PUBLIC_COMMENTS_ENABLED=true`. Live sessions are limited to 3 comments per run and 100 per Malaysia-local day.
 - General public-post learning and affiliate-community learning run every 4 hours.
 - Manual dispatch remains available for individual operations.
 

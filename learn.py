@@ -7,12 +7,11 @@ TOP ranking is a discovery signal, not a verified view/comment count.
 from __future__ import annotations
 
 import json
-import os
 import re
-import tempfile
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
+from state_io import save_json
 from ai_brain import AIBrain, GeminiError
 from config import settings
 from threads_api import ThreadsAPI, ThreadsAPIError
@@ -24,24 +23,7 @@ MAX_KEYWORDS = 8
 
 
 def save_state(data):
-    STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
-    fd, temp_name = tempfile.mkstemp(
-        prefix=STATE_FILE.name + ".", suffix=".tmp",
-        dir=str(STATE_FILE.parent),
-    )
-    try:
-        with os.fdopen(fd, "w", encoding="utf-8") as handle:
-            json.dump(data, handle, ensure_ascii=False, indent=2)
-            handle.write("\n")
-            handle.flush()
-            os.fsync(handle.fileno())
-        os.replace(temp_name, STATE_FILE)
-    except Exception:
-        try:
-            os.unlink(temp_name)
-        except OSError:
-            pass
-        raise
+    save_json(STATE_FILE, data)
 
 
 def extract_json(text):
@@ -59,10 +41,12 @@ def extract_json(text):
         raise ValueError("Gemini mesti memulangkan objek JSON.")
     return result
 
+
 def is_external_post(post, account_username):
     author = str(post.get("username") or "").strip().lstrip("@").casefold()
     own_username = str(account_username or "").strip().lstrip("@").casefold()
     return bool(author) and author != own_username
+
 
 def append_activity(state, status, details=""):
     activity = state.setdefault("activity", [])

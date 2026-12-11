@@ -9,15 +9,16 @@ from __future__ import annotations
 import json
 import os
 import re
-import tempfile
 import time
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from state_io import save_json
 from config import settings
 from ai_brain import AIBrain, GeminiError
-from threads_api import ThreadsAPI, ThreadsAPIError
+from threads_api import ThreadsAPI, ThreadsAPIError, ThreadsObjectUnavailable
+from writing_style import PUBLIC_VOICE, casual_style_issue
 
 TZ = ZoneInfo("Asia/Kuala_Lumpur")
 STATE_FILE = Path("follow_for_follow_state.json")
@@ -30,13 +31,13 @@ DONE_PATTERN = re.compile(
     r"done\s*follow|settle|donee|done\s*ya)(?![a-z0-9])",
     re.IGNORECASE,
 )
+
+
 def generate_invitation(brain):
     """Generate a genuinely short Follower Threads invitation with hard validation."""
-    prompt = """
+    prompt = f"""
 Tulis SATU post Threads untuk topik Follower Threads.
-Gaya BM Malaysia santai macam sembang dengan kawan; boleh campur English biasa
-dan slang Utara ringan jika natural. Jangan formal, jangan berbunga dan jangan
-buat ayat macam pengumuman.
+{PUBLIC_VOICE}
 
 WAJIB:
 - Maksimum 2 baris sahaja.
@@ -47,8 +48,6 @@ WAJIB:
 - Beritahu follow-back disemak manual, bukan automatik.
 - Kekalkan nada mesra dan tidak memaksa.
 - Jangan guna URL, hashtag, janji pertambahan follower atau dakwaan palsu.
-- Guna perkataan harian yang biasa orang Malaysia guna; contoh "bekas transparent",
-  bukan "bekas telus pandang".
 - Jangan ulang ayat contoh bulat-bulat.
 
 Contoh panjang dan gaya yang dikehendaki (cipta ayat sendiri):
@@ -62,7 +61,7 @@ Pulangkan teks post sahaja. Jangan sertakan tajuk atau penjelasan.
         extra = (
             f"\nPercubaan {attempt}/3."
             if not last_reason
-            else f"\nDraf tadi ditolak: {last_reason}. Tulis semula lebih pendek."
+            else f"\nDraf tadi ditolak: {last_reason}. Baiki bahagian itu dan tulis semula."
         )
         draft = brain.clean_text(brain.generate(
             prompt + extra, temperature=0.65, max_tokens=120
@@ -82,7 +81,9 @@ Pulangkan teks post sahaja. Jangan sertakan tajuk atau penjelasan.
         elif not re.search(r"manual", text, re.I):
             last_reason = "semakan manual tidak disebut"
         else:
-            return text
+            last_reason = casual_style_issue(text)
+            if not last_reason:
+                return text
         print(f"[F4F AI RETRY] Draf {attempt}/3 ditolak: {last_reason}")
     raise GeminiError("AI gagal hasilkan post Follower Threads yang pendek selepas 3 cubaan: " + last_reason)
 
@@ -101,22 +102,8 @@ def load_state():
     return state
 
 
-def save_state(state):
-    STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
-    fd, tmp = tempfile.mkstemp(prefix="f4f-", suffix=".tmp", dir=str(STATE_FILE.parent))
-    try:
-        with os.fdopen(fd, "w", encoding="utf-8") as fh:
-            json.dump(state, fh, ensure_ascii=False, indent=2)
-            fh.write("\n")
-            fh.flush()
-            os.fsync(fh.fileno())
-        os.replace(tmp, STATE_FILE)
-    except Exception:
-        try:
-            os.unlink(tmp)
-        except OSError:
-            pass
-        raise
+def save_state(data):
+    save_json(STATE_FILE, data)
 
 
 def normalized_username(value):
@@ -153,15 +140,21 @@ def publish_daily_post(api, brain, state, today):
 def scan_replies(api, state, own_username):
     seen = set(str(x) for x in state.get("processed_comments", []))
     new_claims = 0
+    now = time.time()
     for post in state.get("posts", [])[-MAX_ACTIVE_DAYS:]:
         post_id = str(post.get("post_id") or "")
-        if not post_id:
+        if not post_id or post.get("next_reply_check_at", 0) > now:
             continue
         try:
             replies = api.get_post_replies(post_id, limit=100)
+        except ThreadsObjectUnavailable:
+            post["next_reply_check_at"] = now + 24 * 60 * 60
+            print(f"[WARN] Post {post_id} tak boleh dibaca. Cuba semula selepas 24 jam.")
+            continue
         except ThreadsAPIError as exc:
             print(f"[WARN] Gagal membaca replies untuk {post_id}: {exc}")
             continue
+        post.pop("next_reply_check_at", None)
         for reply in replies:
             comment_id = str(reply.get("id") or "")
             username = normalized_username(reply.get("username"))

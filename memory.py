@@ -2,12 +2,13 @@
 """Persistent JSON memory for Threads AI Autopilot."""
 from __future__ import annotations
 
+import hashlib
 import json
-import os
-import tempfile
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from threading import RLock
+
+from state_io import save_json
 
 from config import settings
 
@@ -26,6 +27,23 @@ MAX_METRICS = 3000
 
 def now_iso():
     return datetime.now(MY_TZ).isoformat(timespec="seconds")
+
+
+def caption_digest(text):
+    normalized = " ".join(text.split())
+    return hashlib.sha256(normalized.encode("utf-8")).hexdigest()
+
+
+def parse_timestamp(value):
+    try:
+        stamp = datetime.fromisoformat(value)
+    except (TypeError, ValueError):
+        return None
+    return stamp.astimezone(MY_TZ) if stamp.tzinfo else None
+
+
+def day_one_window(created, observed):
+    return created is not None and timedelta(hours=24) <= observed - created <= timedelta(hours=30)
 
 
 def empty_memory():
@@ -150,44 +168,7 @@ class Memory:
             data.setdefault("created_at", now_iso())
             data["updated_at"] = now_iso()
 
-            self.path.parent.mkdir(
-                parents=True,
-                exist_ok=True
-            )
-
-            fd, temp_name = tempfile.mkstemp(
-                prefix=self.path.name + ".",
-                suffix=".tmp",
-                dir=str(self.path.parent)
-            )
-
-            try:
-                with os.fdopen(
-                    fd,
-                    "w",
-                    encoding="utf-8"
-                ) as file:
-                    json.dump(
-                        data,
-                        file,
-                        ensure_ascii=False,
-                        indent=2
-                    )
-                    file.write("\n")
-                    file.flush()
-                    os.fsync(file.fileno())
-
-                os.replace(
-                    temp_name,
-                    self.path
-                )
-
-            except Exception:
-                try:
-                    os.unlink(temp_name)
-                except OSError:
-                    pass
-                raise
+            save_json(self.path, data)
 
     @staticmethod
     def _contains(items, item_id):
@@ -338,7 +319,8 @@ class Memory:
         category="unknown",
         hook="",
         topic="",
-        created_at=""
+        created_at="",
+        observed_text=None,
     ):
         """Store actual metrics returned for an owned post."""
         if not post_id or not isinstance(metrics, dict):
@@ -409,6 +391,13 @@ class Memory:
             "engagement_rate": engagement_rate,
             "updated_at": now_iso(),
         }
+
+        if observed_text is not None:
+            record["caption_digest"] = caption_digest(observed_text)
+        observed = parse_timestamp(record["updated_at"])
+        if ("views" in clean_metrics and not (existing or {}).get("day_one")
+                and day_one_window(parse_timestamp(created_at), observed)):
+            record["day_one"] = {"views": clean_metrics["views"], "observed_at": record["updated_at"]}
 
         if existing is None:
             history.append(record)

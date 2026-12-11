@@ -35,6 +35,7 @@ concurrency:
 
 jobs:
   external-access:
+    if: ${{ github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -123,7 +124,7 @@ jobs:
           echo "Core posting and own-post replies remain in Threads AI Control Center."
           {
             echo "## External access status"
-            echo "**BLOCKED — not executed.** Meta Advanced Access for `threads_keyword_search` is not enabled in the repository configuration."
+            echo '**BLOCKED — not executed.** Meta Advanced Access for `threads_keyword_search` is not enabled in the repository configuration.'
             echo ""
             echo "Public-post learning, affiliate-community learning and comments on other accounts remain unavailable until Meta grants the permission and the Threads token is re-authorized."
             echo ""
@@ -136,32 +137,13 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install requirements
-        if: ${{ steps.plan.outputs.any == 'true' && steps.access.outputs.enabled == 'true' }}
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
-
       - name: Verify Threads account
         if: ${{ steps.plan.outputs.any == 'true' && steps.access.outputs.enabled == 'true' }}
         env:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
           THREADS_USERNAME: qalesyanawra
-        run: |
-          python - <<'PY'
-          import os
-          from threads_api import ThreadsAPI
-          token = os.environ.get("THREADS_TOKEN", "").strip()
-          expected_id = os.environ.get("THREADS_USER_ID", "").strip()
-          expected_username = os.environ.get("THREADS_USERNAME", "qalesyanawra").strip().lower()
-          if not token or not expected_id:
-              raise SystemExit("THREADS_TOKEN atau THREADS_USER_ID belum ditetapkan.")
-          profile = ThreadsAPI().get_profile()
-          if str(profile.get("username", "")).lower() != expected_username or str(profile.get("id", "")) != expected_id:
-              raise SystemExit("Akaun Threads tidak sepadan.")
-          print("Threads account verified.")
-          PY
+        run: python validate_setup.py --verify-account
 
       - name: Discover Malaysia-relevant Threads topics
         id: malaysia_topics
@@ -220,9 +202,9 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: gemini-3.5-flash-lite
           THREADS_KEYWORDS: Malaysia,kerja,resepi,gajet,baju,barang rumah,affiliate,beli online
-          DRY_RUN: "false"
+          DRY_RUN: ${{ vars.THREADS_PUBLIC_COMMENTS_ENABLED == 'true' && 'false' || 'true' }}
           ENABLE_AUTO_POST: "false"
-          ENABLE_PUBLIC_COMMENTS: "true"
+          ENABLE_PUBLIC_COMMENTS: ${{ vars.THREADS_PUBLIC_COMMENTS_ENABLED || 'false' }}
           ENABLE_OWN_REPLIES: "false"
           MAX_PUBLIC_COMMENTS_PER_RUN: "3"
           MAX_PUBLIC_COMMENTS_PER_DAY: "100"
@@ -250,18 +232,18 @@ jobs:
       - name: Summarize external operation outcomes
         if: ${{ always() }}
         env:
+          DISCOVERY_OUTCOME: ${{ steps.malaysia_topics.outcome }}
+          COMMENT_MODE: ${{ vars.THREADS_PUBLIC_COMMENTS_ENABLED == 'true' && 'live' || 'draft' }}
           LEARNING_OUTCOME: ${{ steps.public_learning.outcome }}
           AFFILIATE_OUTCOME: ${{ steps.affiliate_learning.outcome }}
           COMMENTS_OUTCOME: ${{ steps.public_comments.outcome }}
           SAVE_OUTCOME: ${{ steps.save_state.outcome }}
           ANY_PLANNED: ${{ steps.plan.outputs.any }}
           ACCESS_ENABLED: ${{ steps.access.outputs.enabled }}
-          PUBLIC_LEARNING_PLANNED: ${{ steps.plan.outputs.public_learning }}
-          AFFILIATE_LEARNING_PLANNED: ${{ steps.plan.outputs.affiliate_learning }}
-          PUBLIC_COMMENTS_PLANNED: ${{ steps.plan.outputs.public_comments }}
         run: |
           failed=0
           for pair in \
+            "topic_discovery:$DISCOVERY_OUTCOME" \
             "public_learning:$LEARNING_OUTCOME" \
             "affiliate_learning:$AFFILIATE_OUTCOME" \
             "public_comments:$COMMENTS_OUTCOME" \
@@ -282,12 +264,13 @@ jobs:
             elif [[ "$ACCESS_ENABLED" != "true" ]]; then
               echo "**BLOCKED — not executed.** The required Meta Advanced Access switch is not enabled."
               echo ""
-              echo "Required: `threads_keyword_search` Advanced Access and a re-authorized `THREADS_TOKEN`; then set `THREADS_EXTERNAL_SEARCH_ENABLED=true`."
+              echo 'Required: `threads_keyword_search` Advanced Access and a re-authorized `THREADS_TOKEN`; then set `THREADS_EXTERNAL_SEARCH_ENABLED=true`.'
             else
               echo "External operations were enabled for this run:"
+              echo "- Malaysia topic discovery: ${DISCOVERY_OUTCOME:-not_run}"
               echo "- Public learning: ${LEARNING_OUTCOME:-not_run}"
               echo "- Affiliate learning: ${AFFILIATE_OUTCOME:-not_run}"
-              echo "- Public comments: ${COMMENTS_OUTCOME:-not_run}"
+              echo "- Public comments ($COMMENT_MODE): ${COMMENTS_OUTCOME:-not_run}"
             fi
             echo "- State save: ${SAVE_OUTCOME:-not_run}"
           } >> "$GITHUB_STEP_SUMMARY"
