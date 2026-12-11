@@ -1,7 +1,7 @@
 {
   "date": "2026-12-11",
   "published": {
-    "affiliate": 1,
+    "affiliate": 2,
     "community": 1,
     "life": 0
   },
@@ -12,15 +12,17 @@
   },
   "used_products": {
     "affiliate": [
-      "https://s.shopee.com.my/9AQlxkezV3"
+      "https://s.shopee.com.my/9AQlxkezV3",
+      "https://s.shopee.com.my/7Kz7mNlyDK"
     ],
     "community": []
   },
   "published_ids": [
     "18128201611979159",
-    "17895522090618122"
+    "17895522090618122",
+    "18001023876111213"
   ],
-  "last_published_at": "2026-12-11T09:38:18+08:00",
+  "last_published_at": "2026-12-11T13:30:44+08:00",
   "pending_affiliate_threads": [],
   "used_topics": [
     "[WIFI VERSION] ROADCAM WIFI X3 Budget Dash Cam Dual Channel Recording 1080P Full HD"
@@ -33,6 +35,14 @@
       "link_in_reply": true,
       "media_attached": false,
       "published_at": "2026-12-11T07:55:40+08:00"
+    },
+    {
+      "product_id": "4966923127",
+      "page_one_id": "18001023876111213",
+      "page_two_id": "18124326697984243",
+      "link_in_reply": true,
+      "media_attached": false,
+      "published_at": "2026-12-11T13:30:29+08:00"
     }
   ]
 }

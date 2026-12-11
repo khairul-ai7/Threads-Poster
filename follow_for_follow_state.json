@@ -30,10 +30,22 @@
       "follow_verified": false,
       "follow_back_status": "manual_follow_required",
       "note": "Komen DONE dikesan. Status follow belum dapat disahkan melalui API rasmi."
+    },
+    "doonexai": {
+      "username": "doonexai",
+      "latest_comment": "done",
+      "comment_id": "18090162455323916",
+      "source_post_id": "17976764295183673",
+      "claimed_at": "2026-12-11T03:21:19+0000",
+      "status": "follow_claimed_unverified",
+      "follow_verified": false,
+      "follow_back_status": "manual_follow_required",
+      "note": "Komen DONE dikesan. Status follow belum dapat disahkan melalui API rasmi."
     }
   },
   "processed_comments": [
-    "18137191337307264"
+    "18137191337307264",
+    "18090162455323916"
   ],
   "last_post_date": "2026-12-11"
 }
