@@ -1,0 +1,48 @@
+name: Threads Master Control
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_external:
+        description: "Jalankan carian/pembelajaran/komen awam (perlu Meta Advanced Access)"
+        required: true
+        default: true
+        type: boolean
+      run_company_meeting:
+        description: "Jalankan meeting CEO, Manager, Content dan Growth"
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: threads-master-control
+  cancel-in-progress: false
+
+jobs:
+  core:
+    name: Core posting, replies, performance and follow tracker
+    uses: ./.github/workflows/threads-ai-control-center.yml
+    with:
+      mode: all
+    secrets: inherit
+
+  external:
+    name: Malaysia discovery, affiliate learning and public comments
+    if: ${{ inputs.run_external }}
+    needs: core
+    uses: ./.github/workflows/threads-external-access.yml
+    with:
+      operation: all
+    secrets: inherit
+
+  company-meeting:
+    name: Four-worker AI Company meeting
+    if: ${{ inputs.run_company_meeting }}
+    needs: core
+    uses: ./.github/workflows/threads-ai-control-center.yml
+    with:
+      mode: meeting
+    secrets: inherit
