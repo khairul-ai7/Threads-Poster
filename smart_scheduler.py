@@ -47,13 +47,20 @@ def evaluate_post_window(category: str, now: datetime | None = None,
         }
 
     windows = latest["posting_windows_by_category"].get(category, [])
-    qualified = [
-        item for item in windows
-        if isinstance(item, dict)
-        and isinstance(item.get("hour"), int)
-        and 0 <= item["hour"] <= 23
-        and int(item.get("posts", 0) or 0) >= 2
-    ]
+    if not isinstance(windows, list):
+        windows = []
+
+    qualified = []
+    for item in windows:
+        if not isinstance(item, dict):
+            continue
+        hour = item.get("hour")
+        try:
+            posts = int(item.get("posts", 0) or 0)
+        except (TypeError, ValueError, OverflowError):
+            continue
+        if isinstance(hour, int) and 0 <= hour <= 23 and posts >= 2:
+            qualified.append(item)
     selected = qualified[:TOP_WINDOWS]
     if not selected:
         return {
