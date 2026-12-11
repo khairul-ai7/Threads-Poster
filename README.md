@@ -4,6 +4,8 @@ Sistem ini mengurus kandungan Threads akaun **@qalesyanawra** menggunakan Gemini
 
 ## Sasaran kandungan
 
+- **Teks sahaja:** semua penerbitan automatik (affiliate, komuniti dan balasan) menggunakan teks. Tiada upload gambar, video atau carousel. Link affiliate kekal dibenarkan; Threads mungkin memaparkan preview link secara automatik. Draf cadangan muzik kekal untuk langkah manual dalam app.
+
 - Sehingga **10 post affiliate sehari**. Sebelum menulis Page 1, Gemini menjalankan kajian produk melalui Google Search dan membawa URL sumber ke nota dalaman. Caption Page 1 satu baris, maksimum 130 aksara (sasaran 45–95), ringkas dan santai dalam BM Malaysia/rojak biasa; perkataan formal atau janggal akan ditolak. Page 2 ialah reply yang teksnya mengandungi URL produk sahaja, tanpa ayat tambahan atau panggilan AI.
 - Sehingga **10 post biasa sehari**. Caption post biasa maksimum dua baris pendek dan 140 aksara. Topik meliputi kehidupan harian, kerja, keluarga, kewangan harian, gajet, membeli-belah dan perbualan affiliate.
 - Post diterbitkan maksimum satu setiap 45 minit. Sasaran ialah had, bukan jaminan; kegagalan API, cooldown dan ketiadaan produk boleh mengurangkan jumlah.
