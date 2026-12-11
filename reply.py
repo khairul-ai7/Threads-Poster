@@ -20,6 +20,8 @@ DRY_RUN = settings.dry_run
 ENABLE_OWN_REPLIES = settings.enable_own_replies
 MAX_PER_RUN = min(settings.max_replies_per_run, 2)
 ACCOUNT_USERNAME = settings.account_username.casefold()
+PENDING_STATUSES = frozenset({"pending", "gemini_failed_retryable", "send_failed_retryable"})
+FINAL_STATUSES = frozenset({"published", "needs_human_review", "skipped_by_ai"})
 
 
 def load_state():
@@ -47,7 +49,7 @@ def load_suggestions():
     except (OSError, json.JSONDecodeError):
         data = {}
 
-    return data if isinstance(data, dict) else {}
+    return {key: value for key, value in data.items() if isinstance(value, dict)} if isinstance(data, dict) else {}
 
 
 def run_replies():
@@ -109,7 +111,7 @@ def run_replies():
                 detected += 1
                 print(f"[NEW COMMENT] {reply_id} on post {post_id}")
             record = suggestions.get(reply_id, {})
-            if record.get("status") in ("published", "needs_human_review", "skipped_by_ai"):
+            if record.get("status") in FINAL_STATUSES:
                 handled.add(reply_id)
                 continue
             record.update({
@@ -136,7 +138,7 @@ def run_replies():
     pending = sorted(
         (record for key, record in suggestions.items()
          if key not in handled and record.get("status") in
-         ("pending", "gemini_failed_retryable", "send_failed_retryable")),
+         PENDING_STATUSES),
         key=lambda record: (
             record.get("last_attempt_at") or "",
             record.get("comment_timestamp") or record.get("first_seen_at") or "",
@@ -187,6 +189,7 @@ def run_replies():
                 published = api.create_reply(reply_id, suggestion)
                 record["status"] = "published"
                 record["published_reply_id"] = str(published.get("id") or "")
+                record.pop("send_error", None)
                 sent += 1
                 print(f"[LIVE] Reply published for comment {reply_id}")
             except (ThreadsAPIError, ValueError) as exc:
@@ -209,7 +212,7 @@ def run_replies():
         )
 
     pending_count = sum(
-        record.get("status") in ("pending", "gemini_failed_retryable", "send_failed_retryable")
+        record.get("status") in PENDING_STATUSES
         for record in suggestions.values()
     )
     state["last_scan"] = {
@@ -226,7 +229,7 @@ def run_replies():
 
     if len(suggestions) > 1000:
         waiting = {key: value for key, value in suggestions.items()
-                   if value.get("status") in ("pending", "gemini_failed_retryable", "send_failed_retryable")}
+                   if value.get("status") in PENDING_STATUSES}
         completed = [(key, value) for key, value in suggestions.items() if key not in waiting]
         suggestions = dict(completed[-800:])
         suggestions.update(waiting)
@@ -236,7 +239,7 @@ def run_replies():
 
     memory.log(
         "own_reply_review",
-        "completed",
+        "partial" if failed else "completed",
         (
             f"generated={generated}; skipped={skipped}; "
             f"failed={failed}; processed={processed_this_run}; detected={detected}; pending={pending_count}"
