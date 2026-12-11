@@ -397,6 +397,27 @@ class V1AIRegressionTests(unittest.TestCase):
         self.assertIn("python-checks.yml",names)
         self.assertIn("test-gemini-keys.yml",names)
 
+    def test_master_control_calls_reusable_core_and_external_workflows(self):
+        from pathlib import Path
+        master=Path(".github/workflows/threads-master-control.yml").read_text(encoding="utf-8")
+        core=Path(".github/workflows/threads-ai-control-center.yml").read_text(encoding="utf-8")
+        external=Path(".github/workflows/threads-external-access.yml").read_text(encoding="utf-8")
+        self.assertIn("uses: ./.github/workflows/threads-ai-control-center.yml",master)
+        self.assertIn("uses: ./.github/workflows/threads-external-access.yml",master)
+        self.assertIn("mode: full",master)
+        self.assertIn("workflow_call:",core)
+        self.assertIn("workflow_call:",external)
+        self.assertIn("meeting=true",core)
+
+    def test_malaysia_discovery_replaces_us_jp_trending_endpoint(self):
+        from pathlib import Path
+        external=Path(".github/workflows/threads-external-access.yml").read_text(encoding="utf-8")
+        api=Path("threads_api.py").read_text(encoding="utf-8")
+        self.assertIn("Malaysia",external)
+        self.assertNotIn("check_trending_topics.py",external)
+        self.assertNotIn("get_trending_topics",api)
+        self.assertFalse(Path("check_trending_topics.py").exists())
+
     def test_state_saver_uses_safe_rebase_without_force_push(self):
         from pathlib import Path
         saver=Path(".github/scripts/save-state.sh").read_text(encoding="utf-8")
