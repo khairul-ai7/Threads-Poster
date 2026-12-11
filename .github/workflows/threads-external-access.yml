@@ -44,6 +44,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          ref: main
 
       - name: Build external-operation plan
         id: plan
@@ -216,7 +217,7 @@ jobs:
 
       - name: Save external learning and engagement state
         id: save_state
-        if: ${{ always() && steps.checkout.outcome == 'success' }}
+        if: ${{ always() && steps.checkout.outcome == 'success' && steps.access.outputs.enabled == 'true' }}
         env:
           STATE_COMMIT_MESSAGE: "Save external Threads learning state [skip ci]"
           SUPABASE_URL: ${{ vars.SUPABASE_URL || 'https://clrsvlhuaduwelcpsxak.supabase.co' }}
