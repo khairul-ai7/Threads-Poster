@@ -16,7 +16,7 @@ class ReplyRetryTests(unittest.TestCase):
                 self.send_attempts = 0
             def get_own_posts(self, limit=30):
                 return [{"id": "100"}]
-            def get_post_replies(self, post_id, limit=50):
+            def get_post_replies(self, post_id, limit=50, max_pages=1):
                 return [{
                     "id": "comment-1",
                     "username": "public_user",
@@ -45,16 +45,19 @@ class ReplyRetryTests(unittest.TestCase):
                 patch.object(reply, "memory"),
             ]
             with patches[0], patches[1], patches[2], patches[3], patches[4], patches[5]:
-                reply.run_replies()
+                with self.assertRaisesRegex(RuntimeError, "saved pending queue for retry"):
+                    reply.run_replies()
                 first_state = json.loads(state_file.read_text(encoding="utf-8"))
                 first_suggestions = json.loads(suggestions_file.read_text(encoding="utf-8"))
                 self.assertNotIn("comment-1", first_state["handled"])
                 self.assertEqual(first_suggestions["comment-1"]["status"], "send_failed_retryable")
+                self.assertEqual(first_state["last_scan"]["pending_comments"], 1)
 
                 reply.run_replies()
                 second_state = json.loads(state_file.read_text(encoding="utf-8"))
                 second_suggestions = json.loads(suggestions_file.read_text(encoding="utf-8"))
 
+        self.assertEqual(second_state["last_scan"]["pending_comments"], 0)
         self.assertEqual(api.send_attempts, 2)
         self.assertIn("comment-1", second_state["handled"])
         self.assertEqual(second_suggestions["comment-1"]["status"], "published")
