@@ -241,16 +241,27 @@ class ThreadsAPI:
         )
         return self._list_data(response, "carian keyword")
 
-    def get_post_replies(self, post_id, limit=50):
-        response = self._request(
-            "GET",
-            f"{post_id}/replies",
-            {
-                "fields": "id,text,username,timestamp,permalink",
-                "limit": max(1, min(int(limit), 100)),
-            }
-        )
-        return self._list_data(response, "senarai replies")
+    def get_post_replies(self, post_id, limit=50, max_pages=1):
+        params = {
+            "fields": "id,text,username,timestamp,permalink",
+            "limit": max(1, min(int(limit), 100)),
+        }
+        rows = []
+        cursors = set()
+        for _ in range(max(1, int(max_pages))):
+            response = self._request("GET", f"{post_id}/replies", params)
+            rows.extend(self._list_data(response, "senarai replies"))
+            paging = response.get("paging") or {}
+            if not paging.get("next") or max_pages == 1:
+                return rows
+            after = (paging.get("cursors") or {}).get("after")
+            if not after or after in cursors:
+                raise ThreadsAPIError("Pagination replies incomplete: cursor unavailable or repeated.")
+            cursors.add(after)
+            params["after"] = after
+        # Keep successfully retrieved comments visible; surface the coverage limit.
+        print(f"::warning::Reply page limit reached for post {post_id}; coverage incomplete.")
+        return rows
 
     def create_text_post(self, text, topic_tag=None):
         text = (text or "").strip()
