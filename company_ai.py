@@ -8,10 +8,11 @@ from __future__ import annotations
 import argparse
 import json
 import os
-import tempfile
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from typing import Any
+
+from state_io import save_json
 
 from ai_brain import AIBrain, GeminiError
 from config import settings
@@ -164,23 +165,7 @@ class CompanyStateStore:
         data["meetings"] = list(data.get("meetings", []))[-MAX_MEETINGS:]
         data["lessons"] = list(data.get("lessons", []))[-MAX_LESSONS:]
         data["decisions"] = list(data.get("decisions", []))[-MAX_MEETINGS:]
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        fd, temp_name = tempfile.mkstemp(
-            prefix=self.path.name + ".", suffix=".tmp", dir=str(self.path.parent)
-        )
-        try:
-            with os.fdopen(fd, "w", encoding="utf-8") as handle:
-                json.dump(data, handle, ensure_ascii=False, indent=2)
-                handle.write("\n")
-                handle.flush()
-                os.fsync(handle.fileno())
-            os.replace(temp_name, self.path)
-        except Exception:
-            try:
-                os.unlink(temp_name)
-            except OSError:
-                pass
-            raise
+        save_json(self.path, data)
 
 
 class ThreadsAICompany:
@@ -240,7 +225,6 @@ PULANGKAN JSON OBJECT SAHAJA. Jangan guna Markdown fence.
             max_tokens=max_tokens,
         )
         return _parse_json_object(response, stage)
-
 
     def run_onboarding_meeting(self, metrics: dict | None = None, audience_context: dict | None = None) -> dict:
         """Reset active staff context to the canonical charter, then run a cross-role orientation."""

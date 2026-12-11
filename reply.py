@@ -3,10 +3,9 @@
 from __future__ import annotations
 
 import json
-import os
-import tempfile
 from pathlib import Path
 
+from state_io import save_json
 from config import settings, own_replying_allowed
 from threads_api import ThreadsAPI, ThreadsAPIError
 from ai_brain import AIBrain, GeminiError
@@ -20,33 +19,6 @@ DRY_RUN = settings.dry_run
 ENABLE_OWN_REPLIES = settings.enable_own_replies
 MAX_PER_RUN = min(settings.max_replies_per_run, 2)
 ACCOUNT_USERNAME = settings.account_username.casefold()
-
-
-def save_json(path, data):
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-
-    fd, temp_name = tempfile.mkstemp(
-        prefix=path.name + ".",
-        suffix=".tmp",
-        dir=str(path.parent),
-    )
-
-    try:
-        with os.fdopen(fd, "w", encoding="utf-8") as file:
-            json.dump(data, file, ensure_ascii=False, indent=2)
-            file.write("\n")
-            file.flush()
-            os.fsync(file.fileno())
-
-        os.replace(temp_name, path)
-
-    except Exception:
-        try:
-            os.unlink(temp_name)
-        except OSError:
-            pass
-        raise
 
 
 def load_state():
@@ -189,7 +161,7 @@ def run_replies():
                     sent += 1
                     print(
                         f"[LIVE] Balasan berjaya dihantar terus kepada "
-                        f"komen @{author} (comment ID: {reply_id}) " 
+                        f"komen @{author} (comment ID: {reply_id}) "
                         f"pada post {post_id}."
                     )
                 except (ThreadsAPIError, ValueError) as exc:

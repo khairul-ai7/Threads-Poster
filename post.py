@@ -8,12 +8,12 @@ import os
 import random
 import re
 import sys
-import tempfile
 from datetime import datetime, timezone, timedelta
 from difflib import SequenceMatcher
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from state_io import save_json
 from config import settings, live_posting_allowed
 from ai_brain import AIBrain, GeminiError
 from threads_api import ThreadsAPI, ThreadsAPIError
@@ -88,33 +88,6 @@ def choose_life_topic(state):
         used.add(normalize(value))
     available = [topic for topic in LIFE_TOPICS if normalize(topic) not in used]
     return random.choice(available or LIFE_TOPICS)
-
-
-def save_json(path, data):
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-
-    fd, temp_name = tempfile.mkstemp(
-        prefix=path.name + ".",
-        suffix=".tmp",
-        dir=str(path.parent),
-    )
-
-    try:
-        with os.fdopen(fd, "w", encoding="utf-8") as file:
-            json.dump(data, file, ensure_ascii=False, indent=2)
-            file.write("\n")
-            file.flush()
-            os.fsync(file.fileno())
-
-        os.replace(temp_name, path)
-
-    except Exception:
-        try:
-            os.unlink(temp_name)
-        except OSError:
-            pass
-        raise
 
 
 def load_state():
@@ -1019,7 +992,7 @@ def main():
             print("[WARN] Timestamp post terakhir tidak sah; cooldown diabaikan.")
 
     print(
-        "Rekod post hari ini:",        json.dumps(state["published"], ensure_ascii=False),
+        "Rekod post hari ini:", json.dumps(state["published"], ensure_ascii=False),
     )
 
     api = ThreadsAPI()

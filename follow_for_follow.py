@@ -9,12 +9,12 @@ from __future__ import annotations
 import json
 import os
 import re
-import tempfile
 import time
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from state_io import save_json
 from config import settings
 from ai_brain import AIBrain, GeminiError
 from threads_api import ThreadsAPI, ThreadsAPIError
@@ -30,6 +30,8 @@ DONE_PATTERN = re.compile(
     r"done\s*follow|settle|donee|done\s*ya)(?![a-z0-9])",
     re.IGNORECASE,
 )
+
+
 def generate_invitation(brain):
     """Generate a genuinely short Follower Threads invitation with hard validation."""
     prompt = """
@@ -101,22 +103,8 @@ def load_state():
     return state
 
 
-def save_state(state):
-    STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
-    fd, tmp = tempfile.mkstemp(prefix="f4f-", suffix=".tmp", dir=str(STATE_FILE.parent))
-    try:
-        with os.fdopen(fd, "w", encoding="utf-8") as fh:
-            json.dump(state, fh, ensure_ascii=False, indent=2)
-            fh.write("\n")
-            fh.flush()
-            os.fsync(fh.fileno())
-        os.replace(tmp, STATE_FILE)
-    except Exception:
-        try:
-            os.unlink(tmp)
-        except OSError:
-            pass
-        raise
+def save_state(data):
+    save_json(STATE_FILE, data)
 
 
 def normalized_username(value):

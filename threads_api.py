@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-import os
 import time
 import urllib.error
 import urllib.parse
@@ -151,6 +150,13 @@ class ThreadsAPI:
             }
         )
         return self._list_data(response, "senarai post sendiri")
+
+    def get_account_insight(self, metric, **period):
+        response = self._request(
+            "GET", f"{self.user_id}/threads_insights", {"metric": metric, **period}
+        )
+        rows = self._list_data(response, "insight akaun")
+        return next((row for row in rows if row.get("name") == metric), None)
 
     def get_post_insights(self, post_id, metrics=None):
         if not str(post_id).isdigit():

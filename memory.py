@@ -3,11 +3,11 @@
 from __future__ import annotations
 
 import json
-import os
-import tempfile
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from threading import RLock
+
+from state_io import save_json
 
 from config import settings
 
@@ -150,44 +150,7 @@ class Memory:
             data.setdefault("created_at", now_iso())
             data["updated_at"] = now_iso()
 
-            self.path.parent.mkdir(
-                parents=True,
-                exist_ok=True
-            )
-
-            fd, temp_name = tempfile.mkstemp(
-                prefix=self.path.name + ".",
-                suffix=".tmp",
-                dir=str(self.path.parent)
-            )
-
-            try:
-                with os.fdopen(
-                    fd,
-                    "w",
-                    encoding="utf-8"
-                ) as file:
-                    json.dump(
-                        data,
-                        file,
-                        ensure_ascii=False,
-                        indent=2
-                    )
-                    file.write("\n")
-                    file.flush()
-                    os.fsync(file.fileno())
-
-                os.replace(
-                    temp_name,
-                    self.path
-                )
-
-            except Exception:
-                try:
-                    os.unlink(temp_name)
-                except OSError:
-                    pass
-                raise
+            save_json(self.path, data)
 
     @staticmethod
     def _contains(items, item_id):

@@ -1,22 +1,25 @@
+"""Check local credentials or verify the connected Threads account."""
+import argparse
 
-import os
-import sys
+from config import settings, validate_credentials
+from threads_api import ThreadsAPI
 
-required = [
-    "THREADS_TOKEN",
-    "THREADS_USER_ID",
-    "GEMINI_API_KEY",
-]
 
-missing = [key for key in required if not os.getenv(key)]
+def verify_account():
+    if not settings.threads_token or not settings.threads_user_id:
+        raise ValueError("THREADS_TOKEN dan THREADS_USER_ID diperlukan.")
+    profile = ThreadsAPI().get_profile()
+    username = str(profile.get("username", "")).casefold()
+    if username != settings.account_username or str(profile.get("id", "")) != settings.threads_user_id:
+        raise ValueError("Akaun Threads tidak sepadan.")
+    print(f"Akaun Threads disahkan: @{username}")
 
-print("Threads AI Autopilot Setup Check")
-print("--------------------------------")
 
-if missing:
-    print("Missing GitHub Secrets:")
-    for key in missing:
-        print(f"- {key}")
-    sys.exit(1)
-
-print("All required secrets are configured.")
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--verify-account", action="store_true")
+    if parser.parse_args().verify_account:
+        verify_account()
+    else:
+        validate_credentials()
+        print("All required secrets are configured.")

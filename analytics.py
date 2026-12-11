@@ -3,11 +3,10 @@ from __future__ import annotations
 
 import json
 import math
-import os
-import tempfile
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
+from state_io import save_json as write_json
 from config import settings
 
 MY_TZ = timezone(timedelta(hours=8))
@@ -16,7 +15,6 @@ LEARNING_FILE = ROOT / "learning_state.json"
 HISTORY_FILE = ROOT / "analytics_history.json"
 MAX_HISTORY = 90
 MAX_SESSIONS = 90
-MY_TZ = timezone(timedelta(hours=8))
 
 
 def now_iso():
@@ -33,27 +31,6 @@ def read_json(path, fallback):
     except (OSError, json.JSONDecodeError) as exc:
         print(f"[Analytics] Tidak dapat baca {path}: {exc}")
         return fallback
-
-
-def write_json(path, data):
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    fd, temp_name = tempfile.mkstemp(
-        prefix=path.name + ".", suffix=".tmp", dir=str(path.parent)
-    )
-    try:
-        with os.fdopen(fd, "w", encoding="utf-8") as file:
-            json.dump(data, file, ensure_ascii=False, indent=2)
-            file.write("\n")
-            file.flush()
-            os.fsync(file.fileno())
-        os.replace(temp_name, path)
-    except Exception:
-        try:
-            os.unlink(temp_name)
-        except OSError:
-            pass
-        raise
 
 
 def safe_int(value):

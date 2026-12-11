@@ -3,6 +3,10 @@ name: Threads AI Control Center
 on:
   workflow_call:
     inputs:
+      tested_sha:
+        description: Commit that passed Python Checks in the calling workflow
+        type: string
+        default: ""
       mode:
         description: "Operation mode for the master workflow"
         required: false
@@ -49,11 +53,6 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
-      - name: Install requirements
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
 
       - name: Build execution plan
         id: plan
@@ -108,13 +107,8 @@ jobs:
           echo "  Company meeting: $meeting"
 
       - name: Check Python syntax and regression tests
-        run: |
-          python -m py_compile \
-            config.py threads_api.py ai_brain.py company_ai.py memory.py \
-            analytics.py performance.py post.py engage.py learn.py \
-            reply.py follow_for_follow.py supabase_sync.py
-          bash -n .github/scripts/save-state.sh
-          python -m unittest discover -s tests -v
+        if: ${{ inputs.tested_sha != github.sha }}
+        run: bash .github/scripts/check.sh
 
       - name: Verify Threads account
         id: account
@@ -123,25 +117,7 @@ jobs:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
           THREADS_USERNAME: qalesyanawra
-        run: |
-          python - <<'PY'
-          import os
-          from threads_api import ThreadsAPI
-
-          token = os.environ.get("THREADS_TOKEN", "").strip()
-          expected_id = os.environ.get("THREADS_USER_ID", "").strip()
-          expected_username = os.environ.get("THREADS_USERNAME", "qalesyanawra").strip().lower()
-          if not token or not expected_id:
-              raise SystemExit("THREADS_TOKEN atau THREADS_USER_ID belum ditetapkan.")
-
-          profile = ThreadsAPI().get_profile()
-          actual_username = str(profile.get("username", "")).lower()
-          actual_id = str(profile.get("id", ""))
-          print("Threads username:", actual_username)
-          print("Threads ID matched:", actual_id == expected_id)
-          if actual_username != expected_username or actual_id != expected_id:
-              raise SystemExit("Akaun Threads tidak sepadan. Semua operasi penerbitan dihentikan.")
-          PY
+        run: python validate_setup.py --verify-account
 
       - name: Company staff onboarding (four Gemini workers)
         id: onboarding
@@ -259,6 +235,7 @@ jobs:
             memory.json \
             own_reply_state.json \
             own_reply_suggestions.json \
+            account_insights.json \
             analytics_history.json \
             company_state.json \
             learning_state.json \
@@ -266,39 +243,6 @@ jobs:
             learning_budget.json \
             engagement_state.json \
             follow_for_follow_state.json
-
-      - name: Summarize stage failures
-        if: ${{ always() }}
-        env:
-          ONBOARDING_OUTCOME: ${{ steps.onboarding.outcome }}
-          COMPANY_OUTCOME: ${{ steps.company_meeting.outcome }}
-          AUTOPILOT_OUTCOME: ${{ steps.autopilot.outcome }}
-          REPLIES_OUTCOME: ${{ steps.own_replies.outcome }}
-          PERFORMANCE_OUTCOME: ${{ steps.performance.outcome }}
-          ANALYTICS_OUTCOME: ${{ steps.analytics.outcome }}
-          FOLLOW_OUTCOME: ${{ steps.follow_tracker.outcome }}
-          SAVE_OUTCOME: ${{ steps.save_state.outcome }}
-        run: |
-          failed=0
-          for pair in \
-            "onboarding:$ONBOARDING_OUTCOME" \
-            "company_meeting:$COMPANY_OUTCOME" \
-            "autopilot:$AUTOPILOT_OUTCOME" \
-            "own_replies:$REPLIES_OUTCOME" \
-            "performance:$PERFORMANCE_OUTCOME" \
-            "analytics:$ANALYTICS_OUTCOME" \
-            "follow_tracker:$FOLLOW_OUTCOME" \
-            "save_state:$SAVE_OUTCOME"; do
-            name="${pair%%:*}"
-            outcome="${pair#*:}"
-            if [[ "$outcome" == "failure" || "$outcome" == "cancelled" ]]; then
-              echo "::error::$name failed ($outcome)"
-              failed=1
-            else
-              echo "$name: ${outcome:-not_run}"
-            fi
-          done
-          exit "$failed"
 
       - name: Write execution summary
         if: ${{ always() }}
@@ -316,6 +260,7 @@ jobs:
           FOLLOW_OUTCOME: ${{ steps.follow_tracker.outcome }}
           SAVE_OUTCOME: ${{ steps.save_state.outcome }}
         run: |
+          failed=0
           report_stage() {
             local label="$1" planned="$2" outcome="$3"
             if [[ "$planned" != "true" ]]; then
@@ -323,6 +268,7 @@ jobs:
             elif [[ "$outcome" == "success" ]]; then
               echo "- **$label:** Completed."
             elif [[ "$outcome" == "failure" || "$outcome" == "cancelled" ]]; then
+              failed=1
               echo "- **$label:** $outcome."
             else
               echo "- **$label:** ${outcome:-not_run}."
@@ -341,3 +287,4 @@ jobs:
             report_stage "Follow invitation tracker" "$FOLLOW_PLANNED" "$FOLLOW_OUTCOME"
             report_stage "Save state" "true" "$SAVE_OUTCOME"
           } >> "$GITHUB_STEP_SUMMARY"
+          exit "$failed"

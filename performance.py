@@ -1,6 +1,13 @@
 """Collect performance insights for our own Threads posts."""
 from __future__ import annotations
 
+from datetime import datetime, timedelta
+from pathlib import Path
+from urllib.parse import urlsplit
+import json
+
+from analytics import MY_TZ
+from state_io import save_json
 from threads_api import ThreadsAPI, ThreadsAPIError
 from memory import memory
 
@@ -18,6 +25,74 @@ def metric_value(item):
             return first["value"]
     value = item.get("value")
     return value if isinstance(value, (int, float)) else None
+
+
+ACCOUNT_HISTORY = Path(__file__).with_name("account_insights.json")
+
+
+def shopee_clicks(metric):
+    """Read Meta's per-link totals for one requested reporting period."""
+    values = metric.get("link_total_values") if metric else None
+    if not isinstance(values, list):
+        return None
+    clicks = {}
+    for item in values:
+        if not isinstance(item, dict) or not isinstance(item.get("link_url"), str):
+            return None
+        url = item["link_url"]
+        value = item.get("value")
+        if type(value) is not int or value < 0:
+            return None
+        try:
+            parsed = urlsplit(url)
+            host = parsed.hostname or ""
+        except ValueError:
+            return None
+        if parsed.scheme == "https" and (host == "shopee.com.my" or host.endswith(".shopee.com.my")):
+            clicks[url] = value
+    return clicks
+
+
+def collect_account_history(api, path=ACCOUNT_HISTORY, now=None):
+    now = (now or datetime.now(MY_TZ)).astimezone(MY_TZ)
+    midnight = now.replace(hour=0, minute=0, second=0, microsecond=0)
+    yesterday = midnight - timedelta(days=1)
+    try:
+        history = json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        history = {}
+    if not isinstance(history, dict):
+        raise ValueError("Invalid account insight history")
+
+    requests = (
+        ("followers_count", now, {}),
+        ("clicks", yesterday, {"since": int(yesterday.timestamp()), "until": int(midnight.timestamp()) - 1}),
+    )
+    updated = False
+    for metric, day, period in requests:
+        try:
+            row = api.get_account_insight(metric, **period)
+        except ThreadsAPIError:
+            print(f"[WARN] Metrik akaun {metric} tidak tersedia.")
+            continue
+        if metric == "clicks":
+            value = shopee_clicks(row)
+            field = "shopee_clicks_by_url"
+        else:
+            value = metric_value(row)
+            if type(value) is not int or value < 0:
+                value = None
+            field = metric
+        if value is None:
+            print(f"[WARN] Tiada bacaan sah untuk {metric}.")
+            continue
+        sample = history.setdefault(day.date().isoformat(), {})
+        sample[field] = value
+        sample[field + "_observed_at"] = now.isoformat(timespec="seconds")
+        updated = True
+    if updated:
+        save_json(path, {day: history[day] for day in sorted(history)[-90:]})
+    return history
 
 
 def main():
@@ -108,6 +183,7 @@ def main():
     print("Post diperiksa:", len(posts))
     print("Metrik berjaya disimpan:", collected)
     print("Metrik tak tersedia / gagal:", unavailable)
+    collect_account_history(api)
     print("Nota: perlukan permission threads_manage_insights.")
     print("--------------------------------")
 
