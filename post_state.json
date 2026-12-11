@@ -1,7 +1,7 @@
 {
   "date": "2026-12-12",
   "published": {
-    "affiliate": 2,
+    "affiliate": 3,
     "community": 2,
     "life": 0
   },
@@ -13,7 +13,8 @@
   "used_products": {
     "affiliate": [
       "https://s.shopee.com.my/1154EkA53g",
-      "https://s.shopee.com.my/4VewPOVJD7"
+      "https://s.shopee.com.my/4VewPOVJD7",
+      "https://s.shopee.com.my/8AYEm1tAXc"
     ],
     "community": []
   },
@@ -21,9 +22,10 @@
     "18129174766714031",
     "18085594871422224",
     "18135855364772756",
-    "18110399039206054"
+    "18110399039206054",
+    "18005151945105080"
   ],
-  "last_published_at": "2026-12-12T06:13:40+08:00",
+  "last_published_at": "2026-12-12T07:40:47+08:00",
   "pending_affiliate_threads": [],
   "community_turn_due": false,
   "used_topics": [
@@ -46,6 +48,14 @@
       "link_in_reply": true,
       "media_attached": false,
       "published_at": "2026-12-12T04:50:44+08:00"
+    },
+    {
+      "product_id": "2167390081",
+      "page_one_id": "18005151945105080",
+      "page_two_id": "18069521096544191",
+      "link_in_reply": true,
+      "media_attached": false,
+      "published_at": "2026-12-12T07:40:32+08:00"
     }
   ]
 }
