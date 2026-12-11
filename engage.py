@@ -13,6 +13,7 @@ from zoneinfo import ZoneInfo
 from ai_brain import AIBrain, GeminiError
 from threads_api import ThreadsAPI, ThreadsAPIError
 from config import settings, public_commenting_allowed
+from company_context import company_context_text
 
 
 STATE_FILE = Path(settings.engagement_state_file)
@@ -271,7 +272,9 @@ def run_engagement():
                     "jangan salin komen orang lain dan jangan dakwa pengalaman sendiri. "
                     "Jika ditanya identiti, jujur bahawa Qalesya&Nawra ialah AI. "
                     "Jika post sensitif, mengelirukan, tidak cukup konteks atau tidak sesuai "
-                    "untuk balasan awam, pulangkan tepat-tepat SKIP."
+                    "untuk balasan awam, pulangkan tepat-tepat SKIP. "
+                    "Panduan operasi AI Company (charter aktif mengatasi sejarah lama): "
+                    + company_context_text()
                 ),
             ).strip()
         except GeminiError as exc:
