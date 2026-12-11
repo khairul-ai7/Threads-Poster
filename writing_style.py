@@ -1,0 +1,29 @@
+"""Shared voice for public Threads captions, invitations and replies."""
+import re
+
+PUBLIC_VOICE = """Tulis macam tengah borak dengan kawan di Malaysia. Terus cakap benda
+yang orang boleh bayang. Guna ayat pendek, satu idea sekali. Contoh rentak:
+“Lipat baju kejap je. Nak simpan dalam almari tu yang makan masa 😅”
+Cipta ayat sendiri. Guna BM biasa atau campur English dan loghat Utara bila kena.
+Tak payah paksa slang, singkatan, emoji tambahan atau soalan dalam setiap ayat.
+Kalau ayat bunyi macam surat rasmi, iklan atau skrip khidmat pelanggan, tulis semula.
+Contohnya, “Apakah pendapat anda?” boleh jadi “Korang rasa macam mana?”."""
+
+# Target recognisable phrases. Ordinary words like "boleh" or "terima kasih"
+# can occur in a perfectly conversational sentence and need no replacement.
+_FORMAL = re.compile(
+    r"\b(?:anda|adakah|apakah|bagaimanakah|bolehkah|perlukah|hendaklah|"
+    r"sekiranya|sehubungan (?:dengan )?itu|oleh yang demikian|oleh hal yang demikian|"
+    r"di samping itu|oleh itu|kesimpulannya|justeru|ianya|merupakan|mempesonakan|menyerlahkan|menzahirkan|"
+    r"telus pandang|penggunaan harian|amat sesuai|para pengguna|dapatkan di sini|"
+    r"untuk makluman|dimaklumkan bahawa|sukacita dimaklumkan|sila nyatakan|"
+    r"semoga bermanfaat|terima kasih atas (?:maklum balas|pertanyaan)|"
+    r"kami menghargai (?:maklum balas|sokongan))\b", re.IGNORECASE,
+)
+
+
+def casual_style_issue(text):
+    match = _FORMAL.search(" ".join(text.split()))
+    if match:
+        return f'Bahasa terlalu formal pada frasa “{match[0]}”. Cuba cakap macam tengah borak dengan kawan.'
+    return None

@@ -18,6 +18,7 @@ from state_io import save_json
 from config import settings
 from ai_brain import AIBrain, GeminiError
 from threads_api import ThreadsAPI, ThreadsAPIError
+from writing_style import PUBLIC_VOICE, casual_style_issue
 
 TZ = ZoneInfo("Asia/Kuala_Lumpur")
 STATE_FILE = Path("follow_for_follow_state.json")
@@ -34,11 +35,9 @@ DONE_PATTERN = re.compile(
 
 def generate_invitation(brain):
     """Generate a genuinely short Follower Threads invitation with hard validation."""
-    prompt = """
+    prompt = f"""
 Tulis SATU post Threads untuk topik Follower Threads.
-Gaya BM Malaysia santai macam sembang dengan kawan; boleh campur English biasa
-dan slang Utara ringan jika natural. Jangan formal, jangan berbunga dan jangan
-buat ayat macam pengumuman.
+{PUBLIC_VOICE}
 
 WAJIB:
 - Maksimum 2 baris sahaja.
@@ -49,8 +48,6 @@ WAJIB:
 - Beritahu follow-back disemak manual, bukan automatik.
 - Kekalkan nada mesra dan tidak memaksa.
 - Jangan guna URL, hashtag, janji pertambahan follower atau dakwaan palsu.
-- Guna perkataan harian yang biasa orang Malaysia guna; contoh "bekas transparent",
-  bukan "bekas telus pandang".
 - Jangan ulang ayat contoh bulat-bulat.
 
 Contoh panjang dan gaya yang dikehendaki (cipta ayat sendiri):
@@ -64,7 +61,7 @@ Pulangkan teks post sahaja. Jangan sertakan tajuk atau penjelasan.
         extra = (
             f"\nPercubaan {attempt}/3."
             if not last_reason
-            else f"\nDraf tadi ditolak: {last_reason}. Tulis semula lebih pendek."
+            else f"\nDraf tadi ditolak: {last_reason}. Baiki bahagian itu dan tulis semula."
         )
         draft = brain.clean_text(brain.generate(
             prompt + extra, temperature=0.65, max_tokens=120
@@ -84,7 +81,9 @@ Pulangkan teks post sahaja. Jangan sertakan tajuk atau penjelasan.
         elif not re.search(r"manual", text, re.I):
             last_reason = "semakan manual tidak disebut"
         else:
-            return text
+            last_reason = casual_style_issue(text)
+            if not last_reason:
+                return text
         print(f"[F4F AI RETRY] Draf {attempt}/3 ditolak: {last_reason}")
     raise GeminiError("AI gagal hasilkan post Follower Threads yang pendek selepas 3 cubaan: " + last_reason)
 

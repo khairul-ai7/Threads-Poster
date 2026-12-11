@@ -13,6 +13,7 @@ from company_ai import _parse_json_object
 from memory import MY_TZ, caption_digest, memory, parse_timestamp
 from post import validate_caption
 from state_io import save_json
+from writing_style import PUBLIC_VOICE
 
 CHART_URL = "https://kworb.net/spotify/country/my_daily.html"
 STATE_PATH = Path(__file__).with_name("music_drafts.json")
@@ -154,7 +155,9 @@ def choose_draft(brain, options, drafts, recent_captions, topics):
     history = [{"artist": d["artist"], "title": d["title"], "caption": d["caption"],
                 "result": d.get("result", {})} for d in drafts[-14:]]
     context = json.dumps({"candidates": options, "history": history, "local_topics": topics}, ensure_ascii=False)
-    prompt = """Pilih satu lagu untuk post komuniti Threads Malaysia. Pertimbangkan posisi carta
+    prompt = f"""{PUBLIC_VOICE}
+
+Pilih satu lagu untuk post komuniti Threads Malaysia. Pertimbangkan posisi carta
 Spotify, kenaikan posisi dan kesesuaian dengan situasi harian. Guna bacaan views post terdahulu
 pada umur 24–30 jam dan median post komuniti jika ada untuk pelbagaikan idea. Kaitan bukan
 bukti lagu menyebabkan views. Tulis caption BM santai yang sesuai dengan pilihan lagu dan

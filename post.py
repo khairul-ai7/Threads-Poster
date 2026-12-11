@@ -16,6 +16,7 @@ from urllib.parse import urlsplit
 from state_io import save_json
 from config import settings, live_posting_allowed
 from ai_brain import AIBrain, GeminiError
+from writing_style import casual_style_issue
 from threads_api import ThreadsAPI, ThreadsAPIError
 from memory import memory
 
@@ -405,14 +406,10 @@ def validate_caption(caption, recent, limit, max_lines=None, require_casual=Fals
     if require_emoji and not re.search(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]", caption):
         return "Post mesti mempunyai sekurang-kurangnya satu emoji yang sesuai."
 
-    if require_casual and re.search(
-        r"\b(?:telus pandang|sehubungan itu|di samping itu|ianya|merupakan|"
-        r"mempesonakan|menyerlahkan|menzahirkan|penggunaan harian|"
-        r"amat sesuai|para pengguna|dapatkan di sini)\b",
-        caption,
-        re.I,
-    ):
-        return "Bahasa terlalu formal atau menggunakan perkataan yang jarang dipakai dalam sembang harian."
+    if require_casual:
+        style_issue = casual_style_issue(caption)
+        if style_issue:
+            return style_issue
 
     if re.search(
         r"https?://|www\.|[\[\]{}]|```|#|\*\*",
@@ -741,9 +738,8 @@ def generate_caption(brain, mode, product, recent, life_topic=None):
             f" Draf terdahulu ditolak: {last_reason}. Tulis semula dengan hook berbeza dan lebih ringkas."
         )
         draft_context = (
-            context
-            + f"\n\nWAJIB: {length_rules}{retry_rules} "
-            "Jangan masukkan URL, hashtag atau disclosure."
+            f"WAJIB: {length_rules}{retry_rules} "
+            f"Jangan masukkan URL, hashtag atau disclosure.\n\n{context}"
         )
         draft = brain.draft_post(
             topic=topic,
