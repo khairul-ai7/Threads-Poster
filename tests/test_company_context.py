@@ -37,10 +37,10 @@ class CompanyContextTests(unittest.TestCase):
         self.assertEqual(result["active_charter"]["version"], 3)
         self.assertEqual(after, original)
 
-    def test_missing_company_state_returns_safe_empty_context(self):
+    def test_missing_company_state_uses_current_charter_and_empty_history(self):
         with tempfile.TemporaryDirectory() as folder:
             result = load_company_context(Path(folder) / "missing.json")
-        self.assertEqual(result["active_charter"], {})
+        self.assertEqual(result["active_charter"]["version"], 3)
         self.assertEqual(result["recent_decisions"], [])
         self.assertEqual(result["recent_lessons"], [])
 
