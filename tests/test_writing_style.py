@@ -49,9 +49,9 @@ class PublicWritingStyleTests(unittest.TestCase):
             self.assertEqual(choose_draft(self.brain, [track], [], [], [])["caption"], casual)
             self.assertIn("Bahasa terlalu formal", generate.call_args.args[0])
 
-        invitation = "Jom follow sini, dah follow komen DONE. Follow-back semak manual ya 🤝"
+        invitation = "Jom follow sini, dah follow komen DONE ya 🤝"
         with patch.object(self.brain, "generate", side_effect=[
-                "Sila nyatakan DONE selepas follow. Follow-back disemak manual 🤝", invitation]) as generate:
+                "Sila nyatakan DONE selepas follow 🤝", invitation]) as generate:
             self.assertEqual(generate_invitation(self.brain), invitation)
             self.assertIn("Bahasa terlalu formal", generate.call_args.args[0])
 
