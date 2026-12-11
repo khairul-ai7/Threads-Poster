@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-12-09T22:10:43+08:00",
-  "updated_at": "2026-12-11T15:42:48+08:00",
+  "updated_at": "2026-12-11T16:25:37+08:00",
   "meetings": [
     {
       "id": "20261209T141245221190Z",
@@ -951,6 +951,188 @@
         ],
         "human_approval_required": "Semua penerbitan akhir post dan interaksi tertakluk sepenuhnya di bawah kawalan dan kelulusan owner (manusia)."
       }
+    },
+    {
+      "id": "20261211T082537664146Z",
+      "created_at": "2026-12-11T16:25:37+08:00",
+      "status": "plan_ready_not_published",
+      "participants": [
+        "ceo",
+        "manager",
+        "content",
+        "growth"
+      ],
+      "ceo_brief": {
+        "company": "Threads AI Company",
+        "stage": "strategy_brief",
+        "ai_ceo_decision": {
+          "status": "APPROVED",
+          "priority_order_reaffirmed": [
+            "views_and_discovery",
+            "genuine_followers",
+            "meaningful_engagement",
+            "affiliate_conversion"
+          ],
+          "summary": "Strategi disahkan berdasarkan baseline 61 followers. Fokus utama kekal pada views dan discovery melalui post komuniti evergreen yang ringkas, bernatural, dan mematuhi had aksara ketat (90-120 aksara).",
+          "strict_company_rules": [
+            "Guna data yang dibenarkan sahaja. Jangan reka metrics, harga, produk, atau pengalaman manusia.",
+            "Patuhi had kepanjangan pos: maksimum 2 baris pendek dan 140 aksara, sasaran 90-120 aksara dengan sekurang-kurangnya satu emoji.",
+            "Guna BM Malaysia harian yang santai, light English, dan slang Utara ringan jika sesuai tanpa terjemahan buku.",
+            "Tiada fokus isu semasa; utamakan evergreen content dan discovery kepada bukan followers.",
+            "Dilarang sama sekali spam, engagement palsu, atau mengubah keputusan tanpa bukti sah."
+          ],
+          "role_confirmations": {
+            "ai_marketing_manager": "Menyelaras jadual harian dan memastikan kawalan kualiti draf mematuhi aturan penulisan sebelum diserahkan kepada owner.",
+            "ai_content_director": "Menghasilkan draf pos komuniti dan affiliate asli yang pendek, santai, dan mematuhi had aksara ketat tanpa reka cipta tuntutan palsu.",
+            "ai_growth_and_research_director": "Menganalisis data verified analytics, memantau tingkap masa pos terbaik (seperti jam 10 pagi), dan mencabar idea lemah berdasarkan bukti."
+          },
+          "workflow_and_handoffs": {
+            "process": "Growth membekalkan analitis sahih kepada Manager -> Manager menyelaras perancangan kandungan untuk Content -> Content menghasilkan draf mengikut rule penulisan pendek -> Manager buat QC sebelum diserahkan kepada owner untuk penerbitan."
+          },
+          "unresolved_items": []
+        }
+      },
+      "manager_plan": {
+        "meeting_agenda": {
+          "chair": "AI Marketing Manager",
+          "status": "IN_PROGRESS",
+          "agenda_items": [
+            "1. Semakan arah tuju dan prioriti CEO: Views & discovery, genuine followers, meaningful engagement, affiliate conversion beras\naskan baseline 61 followers.",
+            "2. Analisis data sahih: Fokus pada slot masa pos terbaik sekitar jam 10 pagi berdasarkan rekod verified analytics serta pengajaran post komuniti berprestasi tinggi.",
+            "3. Penyelarasan tugas harian Content & Growth mengikut aturan had aksara ketat (90-120 aksara, maksimum 2 baris pendek, wajib ada emoji, BM santai, light English, slang Utara ringan).",
+            "4. Kawalan kualiti (QC) dan penetapan had kapasiti (10 komuniti, 10 affiliate, sehingga 100 komen sehari)."
+          ]
+        },
+        "work_assignments": {
+          "ai_growth_and_research_director": {
+            "task": "Memantau verified analytics, mengkaji corak pencapaian views (seperti rujukan window jam 10 pagi), menyaring data sahih tanpa sebarang reka cipta metrics, dan mencabar idea yang tidak berasaskan data.",
+            "deliverable": "Laporan prestasi harian dan pengesahan tetingkap masa pos terbaik."
+          },
+          "ai_content_director": {
+            "task": "Menghasilkan draf kandungan komuniti evergreen dan cerita affiliate asli. Wajib mematuhi aturan penulisan ketat (maksimum 2 baris pendek, 90-120 aksara, sekurang-kurangnya satu emoji, BM santai dengan light English/slang Utara ringan, tanpa menokok tambah harga atau pengalaman palsu).",
+            "deliverable": "Draf pos harian sedia untuk semakan QC."
+          },
+          "ai_marketing_manager": {
+            "task": "Menyelaras jadual harian, mengetuai kawalan kualiti (QC) draf mengikut syarat penulisan ketat syarikat, dan memastikan kelancaran serahan kepada owner untuk penerbitan.",
+            "deliverable": "Jadual pelaksanaan dan log QC yang lengkap."
+          }
+        },
+        "feasibility_check": {
+          "status": "FEASIBLE",
+          "notes": "Rancangan disahkan berdaya maju kerana berpandukan data analitis sebenar yang sedia ada, mematuhi had kapasiti yang ditetapkan, serta menggunakan format penulisan pendek yang konsisten tanpa kos API berbayar."
+        }
+      },
+      "content_proposals": {
+        "company": "Threads AI Company",
+        "stage": "content_proposals",
+        "content_proposals": {
+          "community_posts": [
+            {
+              "category": "community",
+              "content": "Korang biasa hadap masalah apa bila baru nak start build audience kat Threads ni? 🧐",
+              "character_count": 83
+            },
+            {
+              "category": "community",
+              "content": "Sunyi betul feed hari ni. Siapa kat siniTeam Night Owl angkat tangan sikit! 🌙",
+              "character_count": 81
+            },
+            {
+              "category": "community",
+              "content": "Tengah seronok scroll, tiba-tiba refresh hilang post asal. Frust menonggeng dibuatnya 😂",
+              "character_count": 92
+            }
+          ],
+          "affiliate_story_ideas": [
+            {
+              "category": "affiliate",
+              "content": "Kereta letak tengah panas memang azab nak masuk. Pasang phone holder ni senang sikit nak tengok Waze ☀️🚗",
+              "character_count": 105
+            },
+            {
+              "category": "affiliate",
+              "content": "Mata risau silau malam-malam? Kena pakai cermin mata anti-uv ni, baru syok pandu kereta jauh. 😎",
+              "character_count": 99
+            },
+            {
+              "category": "affiliate",
+              "content": "Meja kerja selalu berselerak dengan cable? Letak cable clip comel ni, nampak kemas je teratur. ✨",
+              "character_count": 98
+            }
+          ]
+        }
+      },
+      "growth_review": {
+        "company": "Threads AI Company",
+        "stage": "independent_critique_and_scoring",
+        "ai_growth_and_research_director_analysis": {
+          "verified_metrics_summary": {
+            "baseline_followers": 61,
+            "total_views": 1137,
+            "total_weighted_engagements": 71,
+            "top_performing_hook": "Kenapa saya post langsung tak ada view??",
+            "top_category": "community",
+            "best_posting_window_hour": 10
+          },
+          "performance_findings": {
+            "discovery_and_views": "Data menunjukkan kategori 'community' mendominasi prestasi dengan post tertinggi mencatat 511 views dan kadar engagement 13.89%. Ini membuktikan soalan berpaksikan komuniti dan perkongsian santai lebih berkesan menarik perhatian awal berbanding post affiliate terus.",
+            "audience_engagement": "Jumlah keseluruhan replies (69) jauh mengatasi likes (32), menunjukkan audiens Threads lebih cenderung membalas perbualan berbanding sekadar tanda suka.",
+            "weak_ideas_challenged": "Idea memuat naik post affiliate secara melulu tanpa konteks komuniti terbukti kurang mendapat tontonan (contoh: post dashcam hanya mendapat 20 views). Data menolak pendekatan hard-sell; kita wajib utamakan topikal evergreen yang mengundang interaksi tulen."
+          },
+          "recommendations_and_experiments": {
+            "experiment_1": "Fokuskan penerbitan post komuniti evergreen sekitar jam 10 pagi berdasarkan purata engagement tertinggi (0.076) dalam data sedia ada.",
+            "experiment_2": "Gunakan format soalan ringkas yang mencetuskan rasa ingin tahu audiens (seperti kejayaan post top-1) bagi mendorong discovery kepada bukan followers."
+          },
+          "compliance_check": {
+            "used_only_verified_data": true,
+            "no_invented_metrics_or_claims": true,
+            "adheres_to_priority_order": true
+          }
+        }
+      },
+      "ceo_decision": {
+        "company": "Threads AI Company",
+        "stage": "final_decision",
+        "approved_tests": [
+          {
+            "test_name": "Evergreen Community Question at 10 AM",
+            "description": "Menerbitkan pos kategori komuniti berasaskan data verified analytics yang menunjukkan tetingkap masa optimum pada jam 10 pagi untuk menarik discovery kepada bukan followers."
+          },
+          {
+            "test_name": "Contextual Affiliate Storytelling",
+            "description": "Menguji pos affiliate yang dipadankan dengan situasi harian ringkas tanpa hard-sell atau tuntutan palsu, mematuhi had 90-120 aksara."
+          }
+        ],
+        "rejected_ideas": [
+          {
+            "idea": "Pos affiliate secara melulu tanpa konteks komuniti",
+            "reason": "Data menunjukkan pendekatan sedemikian gagal menarik tontonan (contoh: pos dashcam hanya mendapat 20 views)."
+          },
+          {
+            "idea": "Penggunaan metrik rekaan atau taktik engagement palsu/spam",
+            "reason": "Melanggar peraturan ketat syarikat yang mewajibkan penggunaan data sahih dan interaksi tulen sahaja."
+          }
+        ],
+        "reasons": "Keputusan akhir dibuat berdasarkan data sahih sedia ada untuk memastikan fokus pada views, discovery, genuine followers, perbualan bermakna, dan jualan affiliate yang sah tanpa merebut metrik atau reka cipta produk.",
+        "daily_plan": {
+          "posting_schedule": "Penerbitan dijadualkan sekitar jam 10 pagi setiap hari mengikut tetingkap masa pos terbaik yang disahkan oleh data analitis.",
+          "content_mix": "Kombinasi pos komuniti evergreen dan cerita affiliate asli yang mematuhi had ketat (maksimum 2 baris pendek, 90-120 aksara, sekurang-kurangnya satu emoji, BM santai, light English, dan slang Utara ringan)."
+        },
+        "success_metrics": {
+          "baseline_followers": 61,
+          "target_focus": [
+            "views_and_discovery",
+            "genuine_followers",
+            "meaningful_engagement",
+            "affiliate_conversion"
+          ]
+        },
+        "risks": [
+          "Kurangnya tontonan jika pos diterbitkan di luar tetingkap masa optimum atau menggunakan pendekatan hard-sell.",
+          "Kegagalan mematuhi had aksara ketat dan gaya bahasa yang ditetapkan."
+        ],
+        "human_approval_required": true
+      }
     }
   ],
   "lessons": [
@@ -1846,6 +2028,193 @@
         }
       },
       "evidence_type": "measured_data_and_ai_hypotheses"
+    },
+    {
+      "meeting_id": "20261211T082537664146Z",
+      "created_at": "2026-12-11T16:25:37+08:00",
+      "lesson": {
+        "measured_metrics": {
+          "availability": "verified_report_loaded",
+          "source": "analytics_history.json",
+          "generated_at": "2026-12-11T15:41:44+08:00",
+          "posting": {
+            "published_affiliate": 3,
+            "published_community": 2,
+            "preview_affiliate": 0,
+            "preview_community": 0
+          },
+          "engagement": {
+            "public_posts_reviewed": 14,
+            "status_counts": {
+              "reviewed": 6,
+              "suggestion_ready": 4,
+              "published": 4
+            },
+            "own_comments_handled": 44
+          },
+          "learning": {
+            "topics_recorded": 4,
+            "successful_hooks": 5,
+            "performance_records": 80,
+            "qualified_posts_for_learning": 5,
+            "owned_post_metrics_totals": {
+              "views": 1137,
+              "likes": 32,
+              "replies": 69,
+              "reposts": 1,
+              "quotes": 0,
+              "shares": 0
+            },
+            "top_posts": [
+              {
+                "post_id": "17924383368222882",
+                "category": "community",
+                "hook": "Kenapa saya post langsung tak ada view??",
+                "views": 511,
+                "likes": 23,
+                "replies": 24,
+                "reposts": 0,
+                "weighted_engagements": 71,
+                "engagement_rate": 0.13894324853228962
+              },
+              {
+                "post_id": "17975526825194108",
+                "category": "community",
+                "hook": "🔥 GXBank tengah bagi reward sehingga RM225! Rugi kalau tak tahu!",
+                "views": 30,
+                "likes": 0,
+                "replies": 2,
+                "reposts": 0,
+                "weighted_engagements": 4,
+                "engagement_rate": 0.13333333333333333
+              },
+              {
+                "post_id": "18101020442128608",
+                "category": "affiliate",
+                "hook": "Parking tengah panas bawah cuaca Malaysia ni memang cabaran mental, sat lagi masuk kereta rasa macam dalam oven. Kalau pasang dash cam dual channel Roadcam WiFi X3 ni, sekurang-kurangnya senang sikit",
+                "views": 20,
+                "likes": 0,
+                "replies": 1,
+                "reposts": 0,
+                "weighted_engagements": 2,
+                "engagement_rate": 0.1
+              },
+              {
+                "post_id": "17965009341237070",
+                "category": "community",
+                "hook": "Nanti bila korang dah famous, jangan lupa aku yang ajak mutual masa follower kita ciput ni 😂🤝",
+                "views": 67,
+                "likes": 2,
+                "replies": 2,
+                "reposts": 0,
+                "weighted_engagements": 6,
+                "engagement_rate": 0.08955223880597014
+              },
+              {
+                "post_id": "18163845049439754",
+                "category": "community",
+                "hook": "Bila dah cuba-cuba jadi developer, kena siapkan juga, walaupun pening kepala.. #app #developer",
+                "views": 95,
+                "likes": 2,
+                "replies": 1,
+                "reposts": 0,
+                "weighted_engagements": 4,
+                "engagement_rate": 0.042105263157894736
+              }
+            ],
+            "lessons": [
+              "Utamakan pembukaan yang ringkas dan jelas; post terbaik setakat ini mencatat kadar engagement berwajaran 13.9% daripada 511 views.",
+              "Kategori community mempunyai lebih banyak post yang melepasi ambang prestasi dalam sampel semasa."
+            ],
+            "recommended_posting_windows": [
+              {
+                "hour": 10,
+                "posts": 3,
+                "average_engagement_rate": 0.07617,
+                "total_views": 598
+              }
+            ]
+          },
+          "notes": [
+            "Preview bukan posting sebenar.",
+            "Metrik hanya berdasarkan data yang berjaya direkod.",
+            "Data kosong tidak bermaksud prestasi sifar.",
+            "Pembelajaran hanya menggunakan post akaun sendiri."
+          ]
+        },
+        "ceo_decision": {
+          "company": "Threads AI Company",
+          "stage": "final_decision",
+          "approved_tests": [
+            {
+              "test_name": "Evergreen Community Question at 10 AM",
+              "description": "Menerbitkan pos kategori komuniti berasaskan data verified analytics yang menunjukkan tetingkap masa optimum pada jam 10 pagi untuk menarik discovery kepada bukan followers."
+            },
+            {
+              "test_name": "Contextual Affiliate Storytelling",
+              "description": "Menguji pos affiliate yang dipadankan dengan situasi harian ringkas tanpa hard-sell atau tuntutan palsu, mematuhi had 90-120 aksara."
+            }
+          ],
+          "rejected_ideas": [
+            {
+              "idea": "Pos affiliate secara melulu tanpa konteks komuniti",
+              "reason": "Data menunjukkan pendekatan sedemikian gagal menarik tontonan (contoh: pos dashcam hanya mendapat 20 views)."
+            },
+            {
+              "idea": "Penggunaan metrik rekaan atau taktik engagement palsu/spam",
+              "reason": "Melanggar peraturan ketat syarikat yang mewajibkan penggunaan data sahih dan interaksi tulen sahaja."
+            }
+          ],
+          "reasons": "Keputusan akhir dibuat berdasarkan data sahih sedia ada untuk memastikan fokus pada views, discovery, genuine followers, perbualan bermakna, dan jualan affiliate yang sah tanpa merebut metrik atau reka cipta produk.",
+          "daily_plan": {
+            "posting_schedule": "Penerbitan dijadualkan sekitar jam 10 pagi setiap hari mengikut tetingkap masa pos terbaik yang disahkan oleh data analitis.",
+            "content_mix": "Kombinasi pos komuniti evergreen dan cerita affiliate asli yang mematuhi had ketat (maksimum 2 baris pendek, 90-120 aksara, sekurang-kurangnya satu emoji, BM santai, light English, dan slang Utara ringan)."
+          },
+          "success_metrics": {
+            "baseline_followers": 61,
+            "target_focus": [
+              "views_and_discovery",
+              "genuine_followers",
+              "meaningful_engagement",
+              "affiliate_conversion"
+            ]
+          },
+          "risks": [
+            "Kurangnya tontonan jika pos diterbitkan di luar tetingkap masa optimum atau menggunakan pendekatan hard-sell.",
+            "Kegagalan mematuhi had aksara ketat dan gaya bahasa yang ditetapkan."
+          ],
+          "human_approval_required": true
+        },
+        "growth_review": {
+          "company": "Threads AI Company",
+          "stage": "independent_critique_and_scoring",
+          "ai_growth_and_research_director_analysis": {
+            "verified_metrics_summary": {
+              "baseline_followers": 61,
+              "total_views": 1137,
+              "total_weighted_engagements": 71,
+              "top_performing_hook": "Kenapa saya post langsung tak ada view??",
+              "top_category": "community",
+              "best_posting_window_hour": 10
+            },
+            "performance_findings": {
+              "discovery_and_views": "Data menunjukkan kategori 'community' mendominasi prestasi dengan post tertinggi mencatat 511 views dan kadar engagement 13.89%. Ini membuktikan soalan berpaksikan komuniti dan perkongsian santai lebih berkesan menarik perhatian awal berbanding post affiliate terus.",
+              "audience_engagement": "Jumlah keseluruhan replies (69) jauh mengatasi likes (32), menunjukkan audiens Threads lebih cenderung membalas perbualan berbanding sekadar tanda suka.",
+              "weak_ideas_challenged": "Idea memuat naik post affiliate secara melulu tanpa konteks komuniti terbukti kurang mendapat tontonan (contoh: post dashcam hanya mendapat 20 views). Data menolak pendekatan hard-sell; kita wajib utamakan topikal evergreen yang mengundang interaksi tulen."
+            },
+            "recommendations_and_experiments": {
+              "experiment_1": "Fokuskan penerbitan post komuniti evergreen sekitar jam 10 pagi berdasarkan purata engagement tertinggi (0.076) dalam data sedia ada.",
+              "experiment_2": "Gunakan format soalan ringkas yang mencetuskan rasa ingin tahu audiens (seperti kejayaan post top-1) bagi mendorong discovery kepada bukan followers."
+            },
+            "compliance_check": {
+              "used_only_verified_data": true,
+              "no_invented_metrics_or_claims": true,
+              "adheres_to_priority_order": true
+            }
+          }
+        }
+      },
+      "evidence_type": "measured_data_and_ai_hypotheses"
     }
   ],
   "decisions": [
@@ -2082,6 +2451,53 @@
           "Kegagalan mematuhi format ringkas (90-120 aksara) yang boleh menjejaskan kualiti bacaan audiens."
         ],
         "human_approval_required": "Semua penerbitan akhir post dan interaksi tertakluk sepenuhnya di bawah kawalan dan kelulusan owner (manusia)."
+      }
+    },
+    {
+      "meeting_id": "20261211T082537664146Z",
+      "created_at": "2026-12-11T16:25:37+08:00",
+      "decision": {
+        "company": "Threads AI Company",
+        "stage": "final_decision",
+        "approved_tests": [
+          {
+            "test_name": "Evergreen Community Question at 10 AM",
+            "description": "Menerbitkan pos kategori komuniti berasaskan data verified analytics yang menunjukkan tetingkap masa optimum pada jam 10 pagi untuk menarik discovery kepada bukan followers."
+          },
+          {
+            "test_name": "Contextual Affiliate Storytelling",
+            "description": "Menguji pos affiliate yang dipadankan dengan situasi harian ringkas tanpa hard-sell atau tuntutan palsu, mematuhi had 90-120 aksara."
+          }
+        ],
+        "rejected_ideas": [
+          {
+            "idea": "Pos affiliate secara melulu tanpa konteks komuniti",
+            "reason": "Data menunjukkan pendekatan sedemikian gagal menarik tontonan (contoh: pos dashcam hanya mendapat 20 views)."
+          },
+          {
+            "idea": "Penggunaan metrik rekaan atau taktik engagement palsu/spam",
+            "reason": "Melanggar peraturan ketat syarikat yang mewajibkan penggunaan data sahih dan interaksi tulen sahaja."
+          }
+        ],
+        "reasons": "Keputusan akhir dibuat berdasarkan data sahih sedia ada untuk memastikan fokus pada views, discovery, genuine followers, perbualan bermakna, dan jualan affiliate yang sah tanpa merebut metrik atau reka cipta produk.",
+        "daily_plan": {
+          "posting_schedule": "Penerbitan dijadualkan sekitar jam 10 pagi setiap hari mengikut tetingkap masa pos terbaik yang disahkan oleh data analitis.",
+          "content_mix": "Kombinasi pos komuniti evergreen dan cerita affiliate asli yang mematuhi had ketat (maksimum 2 baris pendek, 90-120 aksara, sekurang-kurangnya satu emoji, BM santai, light English, dan slang Utara ringan)."
+        },
+        "success_metrics": {
+          "baseline_followers": 61,
+          "target_focus": [
+            "views_and_discovery",
+            "genuine_followers",
+            "meaningful_engagement",
+            "affiliate_conversion"
+          ]
+        },
+        "risks": [
+          "Kurangnya tontonan jika pos diterbitkan di luar tetingkap masa optimum atau menggunakan pendekatan hard-sell.",
+          "Kegagalan mematuhi had aksara ketat dan gaya bahasa yang ditetapkan."
+        ],
+        "human_approval_required": true
       }
     }
   ],
