@@ -31,7 +31,7 @@ TARGET_AFFILIATE = settings.target_affiliate
 TARGET_COMMUNITY = settings.target_community
 
 
-EMOJI_PATTERN = re.compile(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]")
+EMOJI_PATTERN = re.compile(r"[\U0001F1E6-\U0001F1FF\U0001F300-\U0001FAFF\u2600-\u27BF]")
 
 
 STRATEGIES = [
@@ -433,8 +433,11 @@ def validate_caption(caption, recent, limit, max_lines=None, require_casual=Fals
     if max_lines is not None and len(caption.splitlines()) > max_lines:
         return f"Caption melebihi had {max_lines} baris."
 
-    if not EMOJI_PATTERN.search(caption):
+    emoji_count = len(EMOJI_PATTERN.findall(caption))
+    if emoji_count < 1:
         return "Caption mesti ada sekurang-kurangnya satu emoji yang sesuai."
+    if emoji_count > 2:
+        return "Caption maksimum dua emoji sahaja."
 
     if require_casual and re.search(
         r"\b(?:telus pandang|sehubungan itu|di samping itu|ianya|merupakan|"
