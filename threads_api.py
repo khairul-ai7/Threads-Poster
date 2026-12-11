@@ -36,10 +36,10 @@ class ThreadsAPI:
         if not self.user_id:
             raise ThreadsAPIError("THREADS_USER_ID belum ditetapkan.")
 
-    def _request(self, method: str, path: str, params=None, access_token=None):
+    def _request(self, method: str, path: str, params=None):
         method = method.upper()
         params = dict(params or {})
-        params["access_token"] = (access_token or self.token).strip()
+        params["access_token"] = self.token
 
         url = f"{self.base_url}/{path.lstrip('/')}"
         body = None
