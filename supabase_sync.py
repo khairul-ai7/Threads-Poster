@@ -15,6 +15,7 @@ STATE_KEYS = {
     "memory.json": "memory",
     "post_state.json": "post_state",
     "learning_state.json": "learning_state",
+    "malaysia_topics_state.json": "malaysia_topics_state",
     "learning_budget.json": "learning_budget",
     "own_reply_state.json": "own_reply_state",
     "own_reply_suggestions.json": "own_reply_suggestions",
