@@ -1,6 +1,12 @@
 name: Threads AI Control Center
 
 on:
+  workflow_call:
+    inputs:
+      mode:
+        required: false
+        type: string
+        default: all
   workflow_dispatch:
     inputs:
       mode:
@@ -17,7 +23,7 @@ on:
   schedule:
     # Use off-peak minutes. The event cron identifies the operation even if
     # GitHub starts the scheduled run later than requested.
-    - cron: '7,37 * * * *'
+    - cron: '*/10 * * * *'
     - cron: '23 */6 * * *'
 
 permissions:
@@ -62,7 +68,7 @@ jobs:
           onboarding=false
           meeting=false
 
-          if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
+          if [[ "$EVENT_NAME" == "workflow_dispatch" || "$EVENT_NAME" == "workflow_call" ]]; then
             case "${INPUT_MODE:-all}" in
               all)
                 autopilot=true
@@ -78,7 +84,7 @@ jobs:
             # Match the cron event itself, not the runner's current clock.
             # GitHub can delay scheduled events beyond a small startup window.
             case "${SCHEDULED_CRON:-}" in
-              "7,37 * * * *") autopilot=true ;;
+              "*/10 * * * *") autopilot=true ;;
               "23 */6 * * *") follow_tracker=true ;;
               *)
                 echo "::error::Cron trigger tidak dikenali: ${SCHEDULED_CRON:-empty}"
@@ -104,7 +110,7 @@ jobs:
         run: |
           python -m py_compile \
             config.py threads_api.py ai_brain.py company_ai.py memory.py \
-            analytics.py performance.py post.py engage.py learn.py \
+            analytics.py performance.py post.py smart_scheduler.py engage.py learn.py \
             reply.py follow_for_follow.py supabase_sync.py
           bash -n .github/scripts/save-state.sh
           python -m unittest discover -s tests -v
