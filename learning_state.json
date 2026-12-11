@@ -256,14 +256,14 @@
       "measured_posts": 74
     },
     {
-      "generated_at": "2026-12-11T18:22:34+08:00",
+      "generated_at": "2026-12-11T20:02:52+08:00",
       "source": "own_threads_insights",
       "hook_patterns": [
         {
           "category": "community",
           "hook_reference": "Salam Semua, mencari 100 follower pertama, jom polo polo nanti saya poloback..🙃",
-          "views": 65,
-          "engagement_rate": 0.36923
+          "views": 101,
+          "engagement_rate": 0.30693
         },
         {
           "category": "community",
@@ -291,7 +291,7 @@
         }
       ],
       "lessons": [
-        "Utamakan pembukaan yang ringkas dan jelas; post terbaik setakat ini mencatat kadar engagement berwajaran 36.9% daripada 65 views.",
+        "Utamakan pembukaan yang ringkas dan jelas; post terbaik setakat ini mencatat kadar engagement berwajaran 30.7% daripada 101 views.",
         "Kategori community mempunyai lebih banyak post yang melepasi ambang prestasi dalam sampel semasa."
       ],
       "formats": [],
@@ -307,7 +307,7 @@
         }
       ],
       "qualified_posts": 6,
-      "measured_posts": 83
+      "measured_posts": 85
     }
   ],
   "analyzed_ids": [

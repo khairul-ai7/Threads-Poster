@@ -1,7 +1,7 @@
 {
   "version": 2,
   "created_at": "2026-12-07T18:12:48+08:00",
-  "updated_at": "2026-12-11T18:22:33+08:00",
+  "updated_at": "2026-12-11T20:02:50+08:00",
   "posts": [
     {
       "id": "18120269234115840",
@@ -432,6 +432,16 @@
       "status": "published",
       "product_id": "1477094864",
       "created_at": "2026-12-11T18:21:57+08:00"
+    },
+    {
+      "id": "18673239646016502",
+      "time": "2026-12-11T20:02:13+08:00",
+      "mode": "community",
+      "topic": "[WIFI VERSION] ROADCAM WIFI X3 Budget Dash Cam Dual Channel Recording 1080P Full HD",
+      "text": "Bila drive jauh la ni, rasa tenang sikit kalau ada Roadcam WiFi X3 ni merakam perjalanan. 🚗",
+      "status": "published",
+      "product_id": null,
+      "created_at": "2026-12-11T20:02:13+08:00"
     }
   ],
   "discovered_posts": [
@@ -566,6 +576,24 @@
       "status": "published",
       "original_comment": "Done follow",
       "suggested_reply": "Welcome aboard! Terima kasih support, hang memang pantas la."
+    },
+    {
+      "id": "18223717366360903",
+      "time": "2026-12-11T20:02:28+08:00",
+      "post_id": "18098093927678932",
+      "author": "biet02",
+      "status": "published",
+      "original_comment": "Done follow. Fb yee😊",
+      "suggested_reply": "Terima kasih la na. Mai kita borak-borak kat sini pula."
+    },
+    {
+      "id": "18028798088939586",
+      "time": "2026-12-11T20:02:39+08:00",
+      "post_id": "18098093927678932",
+      "author": "yangarifs",
+      "status": "published",
+      "original_comment": "dan polo",
+      "suggested_reply": "Polo memang style, senang nak sarung kalau malas nak fikir panjang."
     }
   ],
   "promoted_products": [
@@ -1632,6 +1660,18 @@
       "status": "completed",
       "details": "generated=2; skipped=1; failed=0; processed=2",
       "time": "2026-12-11T18:22:24+08:00"
+    },
+    {
+      "action": "post_publish",
+      "status": "success",
+      "details": "mode=community; post_id=18673239646016502; topic=[WIFI VERSION] ROADCAM WIFI X3 Budget Dash Cam Dual Channel Recording 1080P Full HD",
+      "time": "2026-12-11T20:02:13+08:00"
+    },
+    {
+      "action": "own_reply_review",
+      "status": "completed",
+      "details": "generated=2; skipped=0; failed=0; processed=2",
+      "time": "2026-12-11T20:02:39+08:00"
     }
   ],
   "performance": [
@@ -2572,7 +2612,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": null,
-      "updated_at": "2026-12-11T18:22:32+08:00",
+      "updated_at": "2026-12-11T20:02:50+08:00",
       "caption_digest": "0ce03494955e9d32af784ba790cccedd2dd8906a3c1c1223cbf835f072c52558"
     },
     {
@@ -2609,7 +2649,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-11T18:22:32+08:00",
+      "updated_at": "2026-12-11T20:02:50+08:00",
       "caption_digest": "b638cb5bdfd3b998d840db78accb456f4e841c5e0cbd05167b36199fd25bce78"
     },
     {
@@ -2646,7 +2686,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-11T18:22:32+08:00",
+      "updated_at": "2026-12-11T20:02:50+08:00",
       "caption_digest": "4f1bd03de2685c83f5a02252f1c19545f8e7bcb6a5a5df381d0a269ea75c86e2"
     },
     {
@@ -2665,7 +2705,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-11T18:22:31+08:00",
+      "updated_at": "2026-12-11T20:02:49+08:00",
       "caption_digest": "5f3220c6c9dcc7ff3e70f390b74c083ea8a435f2e71fc4885115a73db18f8554"
     },
     {
@@ -2684,7 +2724,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": null,
-      "updated_at": "2026-12-11T18:22:31+08:00",
+      "updated_at": "2026-12-11T20:02:49+08:00",
       "caption_digest": "fcd330565ccce64062a1ab3d8ebac6ad4cd3d6023ad4a0e5af141784279e8074"
     },
     {
@@ -2703,7 +2743,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-11T18:22:30+08:00",
+      "updated_at": "2026-12-11T20:02:48+08:00",
       "caption_digest": "6c6f371ecfd3c2f63575263fdc7e9a299a90d9ad1df679dea40d37025a177749"
     },
     {
@@ -2722,7 +2762,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-11T18:22:31+08:00",
+      "updated_at": "2026-12-11T20:02:48+08:00",
       "caption_digest": "f3d2eb0ccdcebe99fcacbe4ed5d69bc365019cb20e31e5d602d1731fc7155d5e"
     },
     {
@@ -2741,7 +2781,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.4,
-      "updated_at": "2026-12-11T18:22:30+08:00",
+      "updated_at": "2026-12-11T20:02:47+08:00",
       "caption_digest": "f15c6eebf8dcf1c40eaf7fcaa86eedf686616c647dfa6b219596869460657fb4"
     },
     {
@@ -2778,7 +2818,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.1,
-      "updated_at": "2026-12-11T18:22:30+08:00",
+      "updated_at": "2026-12-11T20:02:47+08:00",
       "caption_digest": "7868ab61c23f895709242fa5fc741918844b13727397271d0c0d5acd67845243"
     },
     {
@@ -2815,7 +2855,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.4,
-      "updated_at": "2026-12-11T18:22:30+08:00",
+      "updated_at": "2026-12-11T20:02:46+08:00",
       "caption_digest": "f1f7bf3791a1976d8935957fb898ac3a6c7b77ce58e568ae819fb896a5d159d6"
     },
     {
@@ -2834,7 +2874,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-11T18:22:29+08:00",
+      "updated_at": "2026-12-11T20:02:46+08:00",
       "caption_digest": "710d6da24a4e9dfc733d8becc8b0dd69c6dc0dd81c55596147eb726e8025ce19"
     },
     {
@@ -2853,7 +2893,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.2222222222222222,
-      "updated_at": "2026-12-11T18:22:29+08:00",
+      "updated_at": "2026-12-11T20:02:46+08:00",
       "caption_digest": "749ce771f0670355448d24f09f831ecc69227c81094762b750675375324d5f87"
     },
     {
@@ -2872,7 +2912,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-11T18:22:29+08:00",
+      "updated_at": "2026-12-11T20:02:45+08:00",
       "caption_digest": "e1e25ee245a3e2d6833b3e06005c659c6f687c3b94759e6d64cfa8ff919764ee"
     },
     {
@@ -2963,7 +3003,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.5,
-      "updated_at": "2026-12-11T18:22:28+08:00",
+      "updated_at": "2026-12-11T20:02:45+08:00",
       "caption_digest": "4545ed914f7e1850917fb2a16b21c18145e386f197e5207d3e1a596b30fc9353"
     },
     {
@@ -2982,7 +3022,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-11T18:22:28+08:00",
+      "updated_at": "2026-12-11T20:02:44+08:00",
       "caption_digest": "ed8cf5a70033628c844e4c94a171212c594fe15dbfd996e206f17ca4206ca5ec"
     },
     {
@@ -2992,7 +3032,7 @@
       "topic": "",
       "created_at": "2026-12-10T19:55:15+0000",
       "metrics": {
-        "views": 17,
+        "views": 18,
         "likes": 1,
         "replies": 3,
         "reposts": 0,
@@ -3000,8 +3040,8 @@
         "shares": 0
       },
       "weighted_engagements": 7,
-      "engagement_rate": 0.4117647058823529,
-      "updated_at": "2026-12-11T18:22:28+08:00",
+      "engagement_rate": 0.3888888888888889,
+      "updated_at": "2026-12-11T20:02:44+08:00",
       "caption_digest": "0e34c7959350bce12a8d430feb5321eb623bc21b4492410563b9142be477b5f9"
     },
     {
@@ -3020,7 +3060,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 1.0,
-      "updated_at": "2026-12-11T18:22:27+08:00",
+      "updated_at": "2026-12-11T20:02:44+08:00",
       "caption_digest": "84baffb9644802620504807e49720a810032b748def3c4256d8b01f256623752"
     },
     {
@@ -3057,7 +3097,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 1.0,
-      "updated_at": "2026-12-11T18:22:27+08:00",
+      "updated_at": "2026-12-11T20:02:43+08:00",
       "caption_digest": "b7a0bc6a89ad2defc66e72ac9ad790a3169047e2c3c853a25a37363402c26d37"
     },
     {
@@ -3076,7 +3116,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-11T18:22:27+08:00",
+      "updated_at": "2026-12-11T20:02:43+08:00",
       "caption_digest": "97497ff63cf963e549f670b67cadf14c0c456e25e5c3692364f60d221c3a52c4"
     },
     {
@@ -3095,7 +3135,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.3333333333333333,
-      "updated_at": "2026-12-11T18:22:26+08:00",
+      "updated_at": "2026-12-11T20:02:42+08:00",
       "caption_digest": "c26f7f52f3a29118b933f47130c724f1f6ee623c5c75bb451feba53dbe796b4e"
     },
     {
@@ -3114,7 +3154,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-11T18:22:26+08:00",
+      "updated_at": "2026-12-11T20:02:41+08:00",
       "caption_digest": "d7fb8b89b558f2db01d58d54485dfb32690751d9481a47aeb7d4a6409ac01706"
     },
     {
@@ -3124,16 +3164,16 @@
       "topic": "",
       "created_at": "2026-12-11T07:58:49+0000",
       "metrics": {
-        "views": 65,
-        "likes": 4,
-        "replies": 10,
+        "views": 101,
+        "likes": 5,
+        "replies": 13,
         "reposts": 0,
         "quotes": 0,
         "shares": 0
       },
-      "weighted_engagements": 24,
-      "engagement_rate": 0.36923076923076925,
-      "updated_at": "2026-12-11T18:22:26+08:00",
+      "weighted_engagements": 31,
+      "engagement_rate": 0.3069306930693069,
+      "updated_at": "2026-12-11T20:02:42+08:00",
       "caption_digest": "03e5980877b034b1d4f103e8f703a33b35cc5674683aa5776b08ccb1e2c97228"
     },
     {
@@ -3143,7 +3183,7 @@
       "topic": "Silvy Original PANJAG & PENDEK Mesir Stokin stoking Muslimah socks",
       "created_at": "2026-12-11T10:21:44+0000",
       "metrics": {
-        "views": 0,
+        "views": 1,
         "likes": 0,
         "replies": 1,
         "reposts": 0,
@@ -3151,42 +3191,80 @@
         "shares": 0
       },
       "weighted_engagements": 2,
-      "engagement_rate": null,
-      "updated_at": "2026-12-11T18:22:25+08:00",
+      "engagement_rate": 2.0,
+      "updated_at": "2026-12-11T20:02:41+08:00",
       "caption_digest": "937d885fb16ee72a60e4e3a30e922732a8a549336c2e6ffe91941be1c55e8d02"
+    },
+    {
+      "id": "18673239646016502",
+      "category": "community",
+      "hook": "Bila drive jauh la ni, rasa tenang sikit kalau ada Roadcam WiFi X3 ni merakam perjalanan. 🚗",
+      "topic": "[WIFI VERSION] ROADCAM WIFI X3 Budget Dash Cam Dual Channel Recording 1080P Full HD",
+      "created_at": "2026-12-11T12:02:10+0000",
+      "metrics": {
+        "views": 0,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 0,
+      "engagement_rate": null,
+      "updated_at": "2026-12-11T20:02:40+08:00",
+      "caption_digest": "6d87dfb80ce277e06c5bdefd663746d6003716b973b8735f7b7d851578255d27"
+    },
+    {
+      "id": "17997982617028018",
+      "category": "community",
+      "hook": "Followers tak sampai 100 😩, jom follow nanti saya followback Target 1K pertama🫶🏻, Tolong Tekan button 🔄 ni sekali🥺",
+      "topic": "",
+      "created_at": "2026-12-11T11:44:04+0000",
+      "metrics": {
+        "views": 0,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 0,
+      "engagement_rate": null,
+      "updated_at": "2026-12-11T20:02:40+08:00",
+      "caption_digest": "b8dd56f622f335a346fb6d0223d2e824f35728da6a029d51dff0bcf3c7b732e9"
     }
   ],
   "learning": {
     "successful_hooks": [
       {
         "hook": "Salam Semua, mencari 100 follower pertama, jom polo polo nanti saya poloback..🙃",
-        "score": 0.36923076923076925,
+        "score": 0.3069306930693069,
         "category": "community",
-        "time": "2026-12-11T18:22:34+08:00"
+        "time": "2026-12-11T20:02:52+08:00"
       },
       {
         "hook": "Kenapa saya post langsung tak ada view??",
         "score": 0.13894324853228962,
         "category": "community",
-        "time": "2026-12-11T18:22:34+08:00"
+        "time": "2026-12-11T20:02:52+08:00"
       },
       {
         "hook": "🔥 GXBank tengah bagi reward sehingga RM225! Rugi kalau tak tahu!",
         "score": 0.13333333333333333,
         "category": "community",
-        "time": "2026-12-11T18:22:34+08:00"
+        "time": "2026-12-11T20:02:52+08:00"
       },
       {
         "hook": "Parking tengah panas bawah cuaca Malaysia ni memang cabaran mental, sat lagi masuk kereta rasa macam dalam oven. Kalau pasang dash cam dual channel Roadcam WiFi X3 ni, sekurang-kurangnya senang sikit",
         "score": 0.1,
         "category": "affiliate",
-        "time": "2026-12-11T18:22:34+08:00"
+        "time": "2026-12-11T20:02:52+08:00"
       },
       {
         "hook": "Nanti bila korang dah famous, jangan lupa aku yang ajak mutual masa follower kita ciput ni 😂🤝",
         "score": 0.08955223880597014,
         "category": "community",
-        "time": "2026-12-11T18:22:34+08:00"
+        "time": "2026-12-11T20:02:52+08:00"
       }
     ],
     "topic_scores": {
