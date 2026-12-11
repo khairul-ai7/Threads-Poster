@@ -26,6 +26,17 @@ class CompanyContextTests(unittest.TestCase):
         self.assertIn("active_charter", rendered)
         self.assertEqual(after, original)
 
+    def test_older_stored_charter_uses_current_code_charter_without_rewriting_history(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "company_state.json"
+            original = {"active_charter": {"version": 2}, "decisions": [], "lessons": []}
+            path.write_text(json.dumps(original), encoding="utf-8")
+            result = load_company_context(path)
+            after = json.loads(path.read_text(encoding="utf-8"))
+
+        self.assertEqual(result["active_charter"]["version"], 3)
+        self.assertEqual(after, original)
+
     def test_missing_company_state_returns_safe_empty_context(self):
         with tempfile.TemporaryDirectory() as folder:
             result = load_company_context(Path(folder) / "missing.json")
