@@ -212,7 +212,7 @@ def build_learning(performance, own_posts):
             ),
             reverse=True,
         )
-        return ranked[:5]
+        return ranked[:12]
 
     posting_windows = rank_windows(measured)
     posting_windows_by_category = {
