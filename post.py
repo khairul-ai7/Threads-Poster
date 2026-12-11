@@ -429,7 +429,7 @@ def validate_caption(caption, recent, limit, max_lines=None, require_casual=Fals
     if max_lines is not None and len(caption.splitlines()) > max_lines:
         return f"Caption melebihi had {max_lines} baris."
 
-    if require_emoji and not re.search(r"[\\U0001F300-\\U0001FAFF\\u2600-\\u27BF]", caption):
+    if require_emoji and not re.search(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]", caption):
         return "Post mesti mempunyai sekurang-kurangnya satu emoji yang sesuai."
 
     if require_casual and re.search(
@@ -532,6 +532,23 @@ def make_topic(mode, product, life_topic=None):
             if learned_topics:
                 break
 
+    try:
+        malaysia_state = json.loads(Path("malaysia_topics_state.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        malaysia_state = {}
+    if isinstance(malaysia_state, dict):
+        stamp = str(malaysia_state.get("generated_at") or "")
+        try:
+            generated = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+            if generated.tzinfo is None:
+                generated = generated.replace(tzinfo=MY_TZ)
+            fresh = now_local() - generated.astimezone(MY_TZ) <= timedelta(days=7)
+        except (TypeError, ValueError):
+            fresh = False
+        if fresh and malaysia_state.get("status") in {"completed", "partial"}:
+            for item in malaysia_state.get("topics", []):
+                if isinstance(item, dict) and item.get("topic"):
+                    learned_topics.append("Perbualan Malaysia tentang " + str(item["topic"])[:100])
     unique_topics = list(dict.fromkeys(learned_topics))
     if not unique_topics:
         raise RuntimeError(
