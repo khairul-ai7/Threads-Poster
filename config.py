@@ -99,7 +99,7 @@ class Settings:
         item.strip()
         for item in os.getenv(
             "THREADS_KEYWORDS",
-            "Malaysia,kerja,gajet,keluarga,beli online"
+            "Malaysia,Penang,Kuala Lumpur,Johor Bahru,kerja Malaysia,gaji Malaysia,makan Malaysia,shopping Malaysia"
         ).split(",")
         if item.strip()
     )

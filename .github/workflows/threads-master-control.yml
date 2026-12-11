@@ -1,0 +1,34 @@
+name: Threads Master Control
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_core:
+        description: "Jalankan semua fungsi teras termasuk AI Company meeting"
+        required: true
+        default: true
+        type: boolean
+      run_external:
+        description: "Jalankan learning dan komen awam (perlukan Meta Advanced Access)"
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  core:
+    if: ${{ inputs.run_core }}
+    uses: ./.github/workflows/threads-ai-control-center.yml
+    with:
+      mode: full
+    secrets: inherit
+
+  external:
+    needs: [core]
+    if: ${{ always() && inputs.run_external }}
+    uses: ./.github/workflows/threads-external-access.yml
+    with:
+      operation: all
+    secrets: inherit

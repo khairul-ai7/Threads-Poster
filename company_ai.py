@@ -58,7 +58,7 @@ ROLE_MISSION = {
 
 
 COMPANY_CHARTER = {
-    "version": 2,
+    "version": 3,
     "objective": "Grow a genuine Malaysian Threads audience toward 10,000 followers, prioritizing discovery and views, then followers, meaningful engagement, and affiliate conversion.",
     "priority_order": ["views_and_discovery", "genuine_followers", "meaningful_engagement", "affiliate_conversion"],
     "roles": {
@@ -74,6 +74,7 @@ COMPANY_CHARTER = {
         "No role may invent metrics, audience research, product details, prices, sales, or outcomes.",
         "No current-affairs focus; prioritize evergreen conversation and audience discovery.",
         "Use natural, casual Malaysian Malay with light English; avoid stiff corporate language.",
+        "Every published post must contain at least one relevant emoji; use no more than two and never add emoji as meaningless decoration.",
         "OWNER-APPROVED WRITING RULE: every ordinary/community/Follower Threads post must be very short: maximum 2 short lines and 140 characters total; aim for 90-120 characters when the message needs two lines. One short line is preferred when it communicates the point clearly. Never add a long introduction, explanation, repeated CTA, or extra paragraph.",
         "Use everyday Malaysian wording, not literal or bookish translations. Example: say 'bekas transparent', never 'bekas telus pandang'.",
         "The short-post rule is shared by CEO, Manager, Content and Growth as a permanent quality standard; Content must enforce it before publishing and Growth must flag violations in reviews.",

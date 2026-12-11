@@ -12,14 +12,14 @@ from threads_api import ThreadsAPI, ThreadsAPIError
 TZ = timezone(timedelta(hours=8))
 STATE = Path("affiliate_learning_state.json")
 TERMS = (
-    "shopee affiliate",
-    "tiktok affiliate",
+    "shopee affiliate malaysia",
+    "tiktok affiliate malaysia",
     "affiliate malaysia",
-    "affiliate",
-    "komisen",
-    "content affiliate",
-    "racun tiktok",
-    "creator affiliate",
+    "creator affiliate malaysia",
+    "racun shopee",
+    "racun tiktok malaysia",
+    "content affiliate malaysia",
+    "komisen affiliate malaysia",
 )
 MAX_POSTS = 32
 

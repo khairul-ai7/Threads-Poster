@@ -47,3 +47,7 @@ If the variable is enabled but Meta still returns only the connected account, th
 - Follow and follow-back remain manual; the official API integration does not automate following another user.
 
 Code cannot grant Meta access or bypass a permission decision.
+
+## Malaysia topic discovery
+
+The legacy official Trending Topics endpoint was limited to US/JP in this integration and is not a Malaysia trend feed. That endpoint and its smoke test have been removed. Malaysia discovery now uses the official `keyword_search` operation with Malaysia-focused terms (Malaysia, Penang, Kuala Lumpur, Johor Bahru, local work/pay, food and shopping). This still requires Meta Advanced Access for `threads_keyword_search`; without it the external workflow must remain BLOCKED and must not claim to have learned from public Malaysian creators.

@@ -5,7 +5,7 @@ Sistem ini mengurus kandungan Threads akaun **@qalesyanawra** menggunakan Gemini
 ## Sasaran kandungan
 
 - Sehingga **10 post affiliate sehari**. Sebelum menulis Page 1, Gemini menjalankan kajian produk melalui Google Search dan membawa URL sumber ke nota dalaman. Caption Page 1 satu baris, maksimum 130 aksara (sasaran 45–95), ringkas dan santai dalam BM Malaysia/rojak biasa; perkataan formal atau janggal akan ditolak. Page 2 ialah reply yang teksnya mengandungi URL produk sahaja, tanpa ayat tambahan atau panggilan AI.
-- Sehingga **10 post biasa sehari**. Caption post biasa satu baris sahaja dan maksimum 90 aksara. Topik meliputi kehidupan harian, kerja, keluarga, kewangan harian, gajet, membeli-belah dan perbualan affiliate.
+- Sehingga **10 post biasa sehari**. Caption post biasa maksimum satu baris dan 90 aksara; semua post yang diterbitkan mesti ada sekurang-kurangnya satu emoji relevan (maksimum dua). Topik meliputi kehidupan harian, kerja, keluarga, kewangan harian, gajet, membeli-belah dan perbualan affiliate.
 - Post diterbitkan maksimum satu setiap 45 minit. Sasaran ialah had, bukan jaminan; kegagalan API, cooldown dan ketiadaan produk boleh mengurangkan jumlah.
 - Gemini menjana caption. Draf yang gagal semakan dijana semula sehingga tiga cubaan; tiada caption template digunakan sebagai ganti.
 - Jika Page 1 affiliate berjaya tetapi Page 2 gagal, state disimpan dan autopilot akan cuba menyambung thread itu dahulu sebelum membuat post baharu.
@@ -28,7 +28,7 @@ Sistem ini mengurus kandungan Threads akaun **@qalesyanawra** menggunakan Gemini
 
 ## Pembelajaran daripada post awam
 
-Pembelajaran umum dan pembelajaran affiliate menggunakan carian keyword Threads. Log terkini menunjukkan API hanya memulangkan post akaun sendiri. Oleh itu, pembelajaran pencipta luar dan komen awam belum boleh berjalan sehingga Meta meluluskan permission yang diperlukan.
+Pembelajaran umum dan pembelajaran affiliate menggunakan carian keyword Threads yang disasarkan kepada Malaysia (contohnya Malaysia, Penang, Kuala Lumpur, Johor Bahru, kerja/gaji Malaysia dan shopping Malaysia). Endpoint rasmi Trending Topics dalam client lama hanya digunakan untuk US/JP, jadi ia telah dikeluarkan dan tidak lagi dipersembahkan sebagai trend Malaysia. Carian keyword Malaysia masih memerlukan Meta Advanced Access `threads_keyword_search`; sehingga akses itu diluluskan, pembelajaran pencipta luar dan komen awam akan dilangkau dengan status BLOCKED.
 
 - Fungsi ini diasingkan dalam workflow `Threads External Access Operations`; ia tidak menghalang autopilot utama.
 - Jika `THREADS_EXTERNAL_SEARCH_ENABLED` belum `true`, workflow luaran akan melangkau operasi dengan amaran dan tanpa membuat carian atau komen.
@@ -48,8 +48,10 @@ Nota: row `live_snapshots` sedia ada mempunyai polisi baca awam. Jangan simpan t
 
 ## GitHub Actions
 
-- `Threads AI Control Center`: autopilot dijadualkan pada minit 07 dan 37 setiap jam; follow tracker pada minit 23 setiap 6 jam. Workflow mengenal pasti operasi melalui cron expression GitHub, bukan minit jam runner, jadi kelewatan cron tidak menyebabkan operasi ter-skip.
+- `Threads AI Control Center`: memeriksa setiap 10 minit; smart scheduler hanya membenarkan post pada jam yang disokong data engagement akaun sendiri mengikut kategori. Ketika data belum cukup, sistem menggunakan mod cold-start dan cooldown 45 minit sedia ada. Follow tracker berjalan setiap 6 jam.
 - `Threads External Access Operations`: workflow berasingan; komen awam dijadualkan pada minit 17 dan 47 setiap jam, manakala pembelajaran umum/affiliate pada minit 29 setiap 4 jam selepas Meta Advanced Access disahkan dan variable diaktifkan. Status BLOCKED dipaparkan dengan jelas apabila permission belum tersedia.
+- `Threads Master Control`: satu butang manual untuk menjalankan workflow teras penuh (termasuk AI Company meeting empat pekerja) kemudian workflow external. Boleh matikan mana-mana bahagian melalui input workflow.
+- AI Company kekal dengan CEO, Manager, Content dan Growth. Active charter serta tiga keputusan/pengajaran terkini dibaca sebagai konteks bersama untuk post dan reply; data sejarah lama tidak ditulis semula.
 - `Python Checks`: syntax checks, shell syntax dan regression tests pada push/PR.
 
 Workflow utama dan luaran menggunakan kumpulan concurrency yang sama supaya tidak menulis state pada masa serentak. `.github/scripts/save-state.sh` melakukan commit/rebase/push tanpa force-push dan kemudian menyegerakkan state milik workflow itu ke snapshot Supabase jika key tersedia.
