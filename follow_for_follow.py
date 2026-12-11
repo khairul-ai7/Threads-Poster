@@ -41,18 +41,18 @@ Tulis SATU post Threads untuk topik Follower Threads.
 
 WAJIB:
 - Maksimum 2 baris sahaja.
-- Maksimum 140 aksara keseluruhan; sasarkan 90-120 aksara.
+- Maksimum 140 aksara keseluruhan; utamakan satu ayat ringkas.
 - WAJIB ada sekurang-kurangnya satu emoji yang sesuai.
 - Setiap baris mesti pendek. Tiada perenggan panjang atau penerangan tambahan.
 - Ajak orang follow akaun ini dan komen DONE selepas follow.
-- Beritahu follow-back disemak manual, bukan automatik.
+- Jangan cerita proses dalaman seperti AI, bot, automasi, GitHub atau semakan manual.
+- Jangan janji follow-back atau dakwa sudah follow jika belum disahkan.
 - Kekalkan nada mesra dan tidak memaksa.
 - Jangan guna URL, hashtag, janji pertambahan follower atau dakwaan palsu.
 - Jangan ulang ayat contoh bulat-bulat.
 
 Contoh panjang dan gaya yang dikehendaki (cipta ayat sendiri):
-Jom tambah geng Threads! Follow akaun ni & komen DONE kalau dah follow.
-Follow-back aku semak manual ya 🤝
+Jom tambah geng Threads! Dah follow, komen DONE ya 🤍
 
 Pulangkan teks post sahaja. Jangan sertakan tajuk atau penjelasan.
 """
@@ -68,8 +68,8 @@ Pulangkan teks post sahaja. Jangan sertakan tajuk atau penjelasan.
         ))
         text = re.sub(r"\n{2,}", "\n", draft).strip()
         lines = [line.strip() for line in text.splitlines() if line.strip()]
-        if not 30 <= len(text) <= 140:
-            last_reason = f"jumlah aksara {len(text)}; had 30-140"
+        if not 20 <= len(text) <= 140:
+            last_reason = f"jumlah aksara {len(text)}; had 20-140"
         elif len(lines) > 2:
             last_reason = f"terlalu banyak baris ({len(lines)}); maksimum 2"
         elif re.search(r"https?://|www\.|#|\b(auto follow|follow automatik|confirm follow back)\b", text, re.I):
@@ -78,8 +78,12 @@ Pulangkan teks post sahaja. Jangan sertakan tajuk atau penjelasan.
             last_reason = "CTA komen DONE tiada"
         elif not re.search(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]", text):
             last_reason = "emoji wajib tiada"
-        elif not re.search(r"manual", text, re.I):
-            last_reason = "semakan manual tidak disebut"
+        elif re.search(r"\b(?:ai|gemini|bot|robot|github|automasi|automatik|automated|manual|sistem|api)\b", text, re.I):
+            last_reason = "butiran operasi dalaman tidak perlu dalam jemputan"
+        elif re.search(r"\b(?:follow[\s-]*back|followback|follow\s+balik|fb)\b", text, re.I):
+            last_reason = "jangan janjikan follow-back yang belum disahkan"
+        elif not re.search(r"\bfollow\b", text, re.I):
+            last_reason = "ajakan follow tiada"
         else:
             last_reason = casual_style_issue(text)
             if not last_reason:
