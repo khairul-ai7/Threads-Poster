@@ -75,8 +75,10 @@ Pulangkan teks post sahaja. Jangan sertakan tajuk atau penjelasan.
             last_reason = f"terlalu banyak baris ({len(lines)}); maksimum 2"
         elif re.search(r"https?://|www\.|#|\b(auto follow|follow automatik|confirm follow back)\b", text, re.I):
             last_reason = "ada URL, hashtag atau janji follow automatik"
-        elif not re.search(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]", text):
+        elif len(re.findall(r"[\U0001F1E6-\U0001F1FF\U0001F300-\U0001FAFF\u2600-\u27BF]", text)) < 1:
             last_reason = "emoji yang sesuai tiada"
+        elif len(re.findall(r"[\U0001F1E6-\U0001F1FF\U0001F300-\U0001FAFF\u2600-\u27BF]", text)) > 2:
+            last_reason = "maksimum dua emoji sahaja"
         elif not re.search(r"\bDONE\b", text, re.I):
             last_reason = "CTA komen DONE tiada"
         elif not re.search(r"manual", text, re.I):
