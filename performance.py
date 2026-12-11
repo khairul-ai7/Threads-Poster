@@ -9,7 +9,7 @@ import json
 from analytics import MY_TZ
 from state_io import save_json
 from threads_api import ThreadsAPI, ThreadsAPIError
-from memory import memory
+from memory import day_one_window, memory, parse_timestamp
 
 
 def metric_value(item):
@@ -98,7 +98,8 @@ def collect_account_history(api, path=ACCOUNT_HISTORY, now=None):
 def main():
     print("THREADS OWN-POST PERFORMANCE COLLECTOR")
     api = ThreadsAPI()
-    posts = api.get_own_posts(limit=25)
+    posts = api.get_own_posts(limit=50)
+    now = datetime.now(MY_TZ)
     stored_posts = memory.load().get("posts", [])
     by_id = {
         str(item.get("id")): item
@@ -108,7 +109,9 @@ def main():
     collected = 0
     unavailable = 0
 
-    for post in posts:
+    for index, post in enumerate(posts):
+        if index >= 25 and not day_one_window(parse_timestamp(post.get("timestamp")), now):
+            continue
         post_id = str(post.get("id") or "")
         if not post_id:
             continue
@@ -144,9 +147,9 @@ def main():
             # Recover metadata directly from the official Threads post record
             # when older posts are not present in our local publishing memory.
             created_at = (
-                own.get("created_at")
+                post.get("timestamp")
+                or own.get("created_at")
                 or own.get("time")
-                or post.get("timestamp")
                 or ""
             )
             topic = str(own.get("topic") or "")
@@ -165,6 +168,7 @@ def main():
                 hook=hook,
                 topic=topic,
                 created_at=created_at,
+                observed_text=post.get("text"),
             )
             collected += 1
             print({

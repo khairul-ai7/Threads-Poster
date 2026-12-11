@@ -17,8 +17,11 @@ STOP_WORDS = {"yang", "untuk", "dengan", "dari", "pada", "dalam", "aku", "saya",
 def _keywords_from_posts(posts):
     counts = Counter()
     for post in posts:
-        tokens = re.findall(r"[a-zA-Z][a-zA-Z0-9'-]{2,}", str(post.get("text") or "").casefold())
-        counts.update(token for token in tokens if token not in STOP_WORDS and not token.isdigit())
+        text = re.sub(r"https?://\S+|www\.\S+|@[\w.]+", " ", str(post.get("text") or ""), flags=re.I)
+        tokens = re.findall(r"[^\W\d_][\w'-]{2,}", text.casefold())
+        # One post is one mention of a topic, even when its author repeats a word.
+        unique_tokens = dict.fromkeys(token for token in tokens if token not in STOP_WORDS)
+        counts.update(unique_tokens.keys())
     return [{"topic": word, "mentions": count} for word, count in counts.most_common(30)]
 
 

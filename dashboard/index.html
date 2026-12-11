@@ -162,6 +162,10 @@ th{color:var(--muted);font-weight:700}
  </nav>
  <section class="page active" id="overview">
   <div class="grid" id="overviewMetrics"></div>
+  <div class="section card">
+   <div class="section-head"><h2>Draf muzik hari ini</h2><a href="https://kworb.net/spotify/country/my_daily.html" target="_blank" rel="noopener noreferrer">Carta Spotify Malaysia ↗</a></div>
+   <div id="musicDraft"></div><div id="musicResult" class="small muted"></div>
+  </div>
   <div class="section split">
    <div class="card"><div class="section-head"><div><h2>Posting target</h2><p>Jumlah post yang diterbitkan hari ini berbanding sasaran.</p></div></div><div id="targetProgress"></div></div>
    <div class="card"><div class="section-head"><div><h2>Latest activity</h2><p>Aktiviti terbaru daripada GitHub Actions.</p></div></div><div id="recentActivity"></div></div>
@@ -304,6 +308,39 @@ function renderDiscovery(){
   return '<article class="record"><div class="record-head"><div class="record-kicker">'+statusTag(x.status||'reviewed')+'<b class="record-title">@'+esc(x.author||'unknown')+'</b><span class="tag">Post ID '+esc(x.id||'—')+'</span></div><div class="record-date">'+esc(fmtDate(x.post_timestamp||x.timestamp||x.time||''))+'</div></div><div class="record-text">'+esc(text||'Teks post asal tidak disimpan dalam rekod lama.')+'</div>'+(suggestion?'<div class="reply-block"><div class="label">Reply suggested / published</div><div class="content">'+esc(suggestion)+'</div></div>':'')+'<div class="pillrow" style="margin-top:10px">'+(keywords?'<span class="tag">Keywords: '+esc(keywords)+'</span>':'')+arr(x.search_sources).map(v=>'<span class="tag">'+esc(v)+'</span>').join('')+'</div><div class="record-actions">'+copyBtn(x.id||'','post ID')+(text?copyBtn(text,'post text'):'')+(url?'<a class="ghost-btn" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Open original Threads post ↗</a>':'')+'</div><details class="detail"><summary>Full discovery record</summary><div class="detail-grid">'+cell('Post ID',x.id||'—')+cell('Author','@'+(x.author||'unknown'))+cell('Status',x.status||'reviewed')+cell('Matched keywords',keywords||'Not stored')+cell('Search source',arr(x.search_sources).join(', ')||'Not stored')+cell('Post timestamp',x.post_timestamp||x.timestamp||x.time||'Not stored')+cell('Checked at',x.checked_at?fmtDate(typeof x.checked_at==='number'?x.checked_at*1000:x.checked_at):'Not stored')+cell('Post permalink',x.permalink||'Not stored')+cell('Published reply ID',x.published_reply_id||'Not published / not stored')+cell('Send error',x.send_error||'—')+'</div><div class="detail-body"><h3>Original post text</h3><pre>'+esc(text||'Not stored')+'</pre><h3 style="margin-top:12px">Reply text</h3><pre>'+esc(suggestion||'No reply was generated')+'</pre></div></details></article>';
  }).join(''):'<div class="empty">Tiada discovery record yang sepadan.</div>';
 }
+function renderMusic() {
+ const state = obj(snapshot.music_drafts);
+ const drafts = arr(state.drafts);
+ const today = new Date().toLocaleDateString('sv-SE', {timeZone:'Asia/Kuala_Lumpur'});
+ const draft = drafts.find(d => d.day === today);
+ const panel = $('musicDraft');
+ if (!draft) {
+  panel.textContent = state.status === 'retry_pending'
+   ? 'Draf ditangguhkan. Sistem akan cuba semula selepas empat jam.'
+   : 'Menunggu pilihan lagu dan caption untuk hari ini.';
+ } else {
+  const song = draft.title + ' — ' + draft.artist;
+  const compose = 'https://www.threads.com/intent/post?text=' + encodeURIComponent(draft.caption);
+  const action = draft.result
+   ? '<p class="tag">Caption sepadan dengan post akaun ini</p>'
+   : '<p>Pilih pelekat muzik dalam app Threads dan cari lagu ini sebelum terbit.</p>' +
+     '<div class="actions">' + copyBtn(draft.caption, 'caption') + copyBtn(draft.title + ' ' + draft.artist, 'lagu') +
+     '<a class="ghost-btn" target="_blank" rel="noopener noreferrer" href="' + esc(compose) + '">Buka di Threads ↗</a></div>';
+  panel.innerHTML = '<h3>' + esc(song) + '</h3><p class="small muted">#' + esc(draft.rank) +
+   ' · Pergerakan ' + esc(draft.movement) + ' · Carta ' + esc(draft.chart_date) +
+   '</p><p class="itembody">' + esc(draft.caption) + '</p>' + action;
+ }
+ const measured = drafts.slice().reverse().find(d => Number.isFinite(d.result?.views));
+ let report = '';
+ if (measured) {
+  const r = measured.result;
+  report = 'Bacaan terkini · ' + measured.title + ' (' + measured.day + ') · ' + n(r.views) +
+   ' views pada umur 24–30 jam. ' + (Number.isFinite(r.baseline_views)
+    ? 'Median ' + n(r.comparisons) + ' post komuniti pada waktu setara: ' + n(r.baseline_views) + ' views.'
+    : 'Perbandingan menunggu sekurang-kurangnya tiga post komuniti pada waktu setara.');
+ }
+ $('musicResult').textContent = report;
+}
 function renderAccountDay() {
  const sample = obj(obj(snapshot.account_insights)[$('insightDay').value]);
  $('accountFollowers').textContent = Number.isInteger(sample.followers_count)
@@ -325,6 +362,7 @@ function renderAccountHistory() {
 }
 $('insightDay').addEventListener('change', renderAccountDay);
 function render(){
+ renderMusic();
  renderAccountHistory();
  const p=obj(snapshot.post_state),pub=obj(p.published),pre=obj(p.preview),eng=obj(snapshot.engagement_state),seen=obj(eng.seen),mem=obj(snapshot.memory),analytics=arr(snapshot.analytics_history),latest=analytics[analytics.length-1]||{},learn=obj(snapshot.learning_state),aff=obj(snapshot.affiliate_learning_state),budget=obj(snapshot.learning_budget),geminiBudget=obj(snapshot.gemini_budget),perf=arr(mem.performance),posts=arr(mem.posts),suggestions=obj(snapshot.own_reply_suggestions),totals=obj(obj(latest.learning).owned_post_metrics_totals);
  const ownComments=allOwnComments(),discovery=allDiscovery(),postRows=buildPostRows(),publishedCount=Number(pub.affiliate||0)+Number(pub.community||0);

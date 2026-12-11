@@ -13,6 +13,7 @@ DEFAULT_URL = "https://clrsvlhuaduwelcpsxak.supabase.co"
 SNAPSHOT_ID = 1
 STATE_KEYS = {
     "account_insights.json": "account_insights",
+    "music_drafts.json": "music_drafts",
     "memory.json": "memory",
     "post_state.json": "post_state",
     "learning_state.json": "learning_state",

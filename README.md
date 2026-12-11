@@ -12,6 +12,14 @@ Sistem ini mengurus kandungan Threads akaun **@qalesyanawra** menggunakan Gemini
 - **Had preview link:** teks reply Page 2 memang URL sahaja. Threads boleh membina preview kad secara automatik daripada URL pertama dalam post teks. Butang `X` untuk membuang kad ialah kawalan dalam composer aplikasi; Threads Graph API yang digunakan di sini tidak menyediakan parameter rasmi untuk menekan butang itu sambil mengekalkan URL boleh diklik. Sistem tidak mengubah URL atau menyembunyikannya dengan aksara pelik.
 - Kajian Google Search menggunakan kuota Gemini; caj tambahan mungkin dikenakan bergantung pada pelan dan penggunaan.
 
+## Draf muzik untuk post biasa
+
+Pada setiap hari waktu Malaysia, autopilot boleh menyediakan satu draf dalam **Dashboard → Overview → Draf muzik hari ini**. Gemini memilih daripada 50 lagu teratas carta harian Spotify Malaysia di Kworb. Senarai pendek mengutamakan kedudukan dan pergerakan carta serta mengecualikan lagu yang dipilih dalam tujuh hari lepas. Jika carian kata kunci Threads tersedia, Gemini turut menerima topik tempatan yang disebut dalam sekurang-kurangnya dua post. Sistem menerima carta dan topik berumur sehingga tiga hari. Jika carta atau Gemini gagal, sistem cuba semula selepas empat jam.
+
+Buka draf di Threads, pilih pelekat muzik, cari tajuk dan artis yang tertera, kemudian terbitkan. Kekalkan caption supaya sistem boleh memadankannya dengan satu post sendiri dalam tempoh tiga hari. Draf boleh disalin jika pautan membuka pelayar. Ketersediaan lagu bergantung pada katalog dalam app.
+
+Sistem menyimpan bacaan views pertama yang diterima semasa umur post 24–30 jam. Perbandingan menggunakan median sekurang-kurangnya tiga post komuniti autopilot dalam 28 hari sebelumnya, pada waktu terbit dalam lingkungan dua jam. Gemini menerima keputusan tersebut untuk pemilihan seterusnya. Padanan mengesahkan caption sahaja. Data ini tidak mengesahkan pelekat audio atau membuktikan punca perubahan views.
+
 ## AI reply dan engagement
 
 - Balasan AI pada komen post sendiri: maksimum 2 setiap run autopilot.

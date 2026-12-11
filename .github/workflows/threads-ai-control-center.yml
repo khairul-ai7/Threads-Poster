@@ -200,6 +200,16 @@ jobs:
         run: python performance.py
         continue-on-error: true
 
+      - name: Prepare community music draft
+        id: music
+        if: ${{ steps.plan.outputs.autopilot == 'true' }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_CONTENT || secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL_CONTENT || 'gemini-3.5-flash-lite' }}
+          GEMINI_RETRIES: "2"
+        run: python music_drafts.py
+        continue-on-error: true
+
       - name: Generate analytics report
         id: analytics
         if: ${{ steps.plan.outputs.autopilot == 'true' }}
@@ -235,6 +245,7 @@ jobs:
             memory.json \
             own_reply_state.json \
             own_reply_suggestions.json \
+            music_drafts.json \
             account_insights.json \
             analytics_history.json \
             company_state.json \
@@ -255,6 +266,7 @@ jobs:
           AUTOPILOT_OUTCOME: ${{ steps.autopilot.outcome }}
           REPLIES_OUTCOME: ${{ steps.own_replies.outcome }}
           PERFORMANCE_OUTCOME: ${{ steps.performance.outcome }}
+          MUSIC_OUTCOME: ${{ steps.music.outcome }}
           ANALYTICS_OUTCOME: ${{ steps.analytics.outcome }}
           FOLLOW_PLANNED: ${{ steps.plan.outputs.follow_tracker }}
           FOLLOW_OUTCOME: ${{ steps.follow_tracker.outcome }}
@@ -282,6 +294,7 @@ jobs:
             if [[ "$AUTOPILOT_PLANNED" == "true" ]]; then
               report_stage "Replies to own posts" "true" "$REPLIES_OUTCOME"
               report_stage "Performance insights" "true" "$PERFORMANCE_OUTCOME"
+              report_stage "Draf muzik komuniti" "true" "$MUSIC_OUTCOME"
               report_stage "Analytics" "true" "$ANALYTICS_OUTCOME"
             fi
             report_stage "Follow invitation tracker" "$FOLLOW_PLANNED" "$FOLLOW_OUTCOME"
