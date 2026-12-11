@@ -13,6 +13,7 @@ section{margin-top:16px}.section-title{font-size:17px;margin:0 0 10px}.events{di
 .event{display:grid;grid-template-columns:90px 110px 1fr;gap:10px;align-items:start;padding:12px;border:1px solid var(--line);background:#141925;border-radius:12px}.time,.stage{font-size:12px;color:var(--muted)}.stage{color:var(--purple);font-weight:650}.message{white-space:pre-wrap;overflow-wrap:anywhere;font:13px ui-monospace,SFMono-Regular,monospace}
 .note{color:var(--muted);font-size:13px;line-height:1.55}.config{display:grid;grid-template-columns:1fr 1fr;gap:10px}.config input{width:100%;background:#0d121d;border:1px solid var(--line);border-radius:9px;padding:12px;color:var(--text)}button{background:#7255d9;border:0;border-radius:10px;padding:11px 16px;color:white;font-weight:650;cursor:pointer}
 @media(max-width:650px){.grid{grid-template-columns:1fr 1fr}.event{grid-template-columns:1fr;gap:4px}.config{grid-template-columns:1fr}}
+#insightDay{margin-left:8px;padding:6px}#clickTable{width:100%;border-collapse:collapse}#clickTable th,#clickTable td{text-align:left;padding:6px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#clickTable th:last-child,#clickTable td:last-child{text-align:right}
 </style></head>
 <body><main>
 <div class="top"><div><h1>Threads AI Command Center</h1><div class="sub">Live process monitor · GitHub Actions · Malaysia time</div></div><div class="pill" id="connection"><span class="dot"></span>Connecting…</div></div>
@@ -22,9 +23,17 @@ section{margin-top:16px}.section-title{font-size:17px;margin:0 0 10px}.events{di
 <div class="card"><div class="label">Latest event</div><div class="value" id="lastValue">—</div></div>
 </div>
 <section class="card"><h2 class="section-title">Connect live event stream</h2>
-<p class="note">Masukkan Supabase Project URL dan anon/publishable key. Nilai ini disimpan dalam browser ini sahaja. Jangan masukkan service-role key di sini.</p>
+<p class="note">Masukkan Supabase Project URL dan anon/publishable key untuk sesi ini. Jangan masukkan service-role key di sini.</p>
 <div class="config"><input id="url" placeholder="https://YOUR-PROJECT.supabase.co"><input id="key" placeholder="Supabase anon / publishable key"></div>
 <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button id="connect">Connect</button><span class="note" id="configStatus">Belum disambungkan</span></div>
+</section>
+<section class="card" aria-labelledby="insightsTitle">
+<h2 class="section-title" id="insightsTitle">Prestasi akaun Threads</h2>
+<p id="insightStatus" class="note" role="status">Sambungkan Supabase untuk melihat bacaan akaun.</p>
+<label for="insightDay">Tarikh Malaysia</label>
+<select id="insightDay" disabled></select>
+<p id="followers"></p><p id="clickStatus"></p>
+<table id="clickTable" hidden><thead><tr><th>Pautan Shopee</th><th>Klik</th></tr></thead><tbody id="clickRows"></tbody></table>
 </section>
 <section><h2 class="section-title">Live activity stream</h2><div class="events card" id="events"><div class="note">Sambungkan Supabase untuk melihat event sebenar daripada worker Python.</div></div></section>
 <section class="note">Dashboard ini hanya memaparkan log yang dihantar oleh runner. Ia tidak membaca private chain-of-thought Gemini. Elakkan memasukkan token, API key atau maklumat peribadi dalam log.</section>
@@ -46,15 +55,68 @@ function addEvent(row){
  $("stageValue").textContent=row.stage||'Worker';$("lastValue").textContent=time;
  while($("events").children.length>250)$("events").lastChild.remove();
 }
+let accountHistory = {};
+let refreshTimer;
+function renderDay() {
+  const sample = accountHistory[$("insightDay").value] || {};
+  const followers = sample.followers_count;
+  $("followers").textContent = Number.isInteger(followers)
+    ? "Follower: " + followers.toLocaleString("ms-MY")
+    : "Follower: belum ada bacaan.";
+  const totals = sample.shopee_clicks_by_url;
+  const links = Object.entries(totals || {}).sort((a, b) => b[1] - a[1]);
+  $("clickStatus").textContent = totals == null
+    ? "Klik Shopee: belum ada bacaan untuk tarikh ini."
+    : links.length ? "Klik mengikut pautan" : "Meta tidak melaporkan pautan Shopee untuk tarikh ini.";
+  $("clickTable").hidden = !links.length;
+  $("clickRows").replaceChildren();
+  for (const [url, clicks] of links) {
+    const row = $("clickRows").insertRow();
+    row.insertCell().textContent = url;
+    row.insertCell().textContent = clicks;
+  }
+}
+async function refreshInsights(connection) {
+  try {
+    const {data, error} = await connection.from("live_snapshots")
+      .select("history:data->account_insights").eq("id", 1).maybeSingle();
+    if (connection !== client) return;
+    if (error) throw error;
+    const select = $("insightDay");
+    const previous = select.value;
+    accountHistory = data?.history || {};
+    const dates = Object.keys(accountHistory).sort().reverse();
+    select.replaceChildren(...dates.map(day => new Option(day, day)));
+    if (dates.includes(previous)) select.value = previous;
+    select.disabled = !dates.length;
+    $("insightStatus").textContent = dates.length
+      ? "Klik dilaporkan selepas hari Malaysia berakhir."
+      : "Menunggu rekod insight pertama daripada workflow.";
+    renderDay();
+  } catch (error) {
+    if (connection === client) $("insightStatus").textContent = "Gagal membaca insight akaun: " + error.message;
+  }
+}
+$("insightDay").addEventListener("change", renderDay);
 async function connect(){
  const url=$("url").value.trim().replace(/\/$/,''),key=$("key").value.trim();
  if(!url||!key){$("configStatus").textContent='Isi kedua-dua ruangan dahulu';return}
  try{
+  clearInterval(refreshTimer);
+  if(channel && client) await client.removeChannel(channel);
+  channel = null;
   client=window.supabase.createClient(url,key);
+  const connection = client;
+  accountHistory = {};
+  $("insightDay").replaceChildren();
+  $("insightDay").disabled = true;
+  renderDay();
+  void refreshInsights(connection);
+  refreshTimer = setInterval(() => refreshInsights(connection), 60000);
   const {data,error}=await client.from('live_events').select('*').order('created_at',{ascending:false}).limit(80);
   if(error)throw error;
   $("events").innerHTML='';seen.clear();(data||[]).reverse().forEach(addEvent);
-  if(channel)await client.removeChannel(channel);
+
   channel=client.channel('threads-live-events').on('postgres_changes',{event:'INSERT',schema:'public',table:'live_events'},payload=>addEvent(payload.new)).subscribe(status=>{
     if(status==='SUBSCRIBED'){showStatus(true,'LIVE STREAM');$("configStatus").textContent='Realtime connected'}
     else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'){showStatus(false,'Connection error');$("configStatus").textContent=status}
