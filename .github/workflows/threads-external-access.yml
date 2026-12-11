@@ -1,6 +1,12 @@
 name: Threads External Access Operations
 
 on:
+  workflow_call:
+    inputs:
+      operation:
+        required: false
+        type: string
+        default: all
   workflow_dispatch:
     inputs:
       operation:
@@ -37,13 +43,6 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Test Threads Trending Topics API
-        id: trending_topics
-        env:
-          THREADS_APP_ID: ${{ secrets.THREADS_APP_ID }}
-          THREADS_APP_SECRET: ${{ secrets.THREADS_APP_SECRET }}
-        run: python check_trending_topics.py
-
       - name: Build external-operation plan
         id: plan
         shell: bash
@@ -57,7 +56,7 @@ jobs:
           affiliate_learning=false
           public_comments=false
 
-          if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
+          if [[ "$EVENT_NAME" == "workflow_dispatch" || "$EVENT_NAME" == "workflow_call" ]]; then
             case "${INPUT_OPERATION:-all}" in
               all)
                 public_learning=true
@@ -170,7 +169,7 @@ jobs:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
           THREADS_USERNAME: qalesyanawra
-          THREADS_KEYWORDS: Malaysia,kerja,gajet,keluarga,beli online
+          THREADS_KEYWORDS: Malaysia,Penang,Kuala Lumpur,Johor Bahru,kerja Malaysia,gaji Malaysia,makan Malaysia,shopping Malaysia
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: gemini-3.5-flash-lite
           GEMINI_RETRIES: "2"
@@ -209,7 +208,7 @@ jobs:
           THREADS_USERNAME: qalesyanawra
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: gemini-3.5-flash-lite
-          THREADS_KEYWORDS: Malaysia,kerja,resepi,gajet,baju,barang rumah,affiliate,beli online
+          THREADS_KEYWORDS: Malaysia,Penang,Kuala Lumpur,Johor Bahru,barang rumah,shopping Malaysia,affiliate Malaysia,produk Malaysia
           DRY_RUN: "false"
           ENABLE_AUTO_POST: "false"
           ENABLE_PUBLIC_COMMENTS: "true"
