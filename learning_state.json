@@ -316,7 +316,7 @@
       "measured_posts": 87
     },
     {
-      "generated_at": "2026-12-12T03:28:01+08:00",
+      "generated_at": "2026-12-12T04:51:05+08:00",
       "source": "own_threads_insights",
       "hook_patterns": [
         {
@@ -328,8 +328,8 @@
         {
           "category": "community",
           "hook_reference": "Salam Semua, mencari 100 follower pertama, jom polo polo nanti saya poloback..🙃",
-          "views": 107,
-          "engagement_rate": 0.29907
+          "views": 108,
+          "engagement_rate": 0.2963
         },
         {
           "category": "community",
@@ -373,7 +373,7 @@
         }
       ],
       "qualified_posts": 7,
-      "measured_posts": 89
+      "measured_posts": 91
     }
   ],
   "analyzed_ids": [
