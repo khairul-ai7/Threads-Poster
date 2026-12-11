@@ -5312,5 +5312,113 @@
       "Data kosong tidak bermaksud prestasi sifar.",
       "Pembelajaran hanya menggunakan post akaun sendiri."
     ]
+  },
+  {
+    "generated_at": "2026-12-11T09:38:45+08:00",
+    "date": "2026-12-11",
+    "posting": {
+      "published_affiliate": 1,
+      "published_community": 1,
+      "preview_affiliate": 0,
+      "preview_community": 0
+    },
+    "engagement": {
+      "public_posts_reviewed": 14,
+      "status_counts": {
+        "reviewed": 6,
+        "suggestion_ready": 4,
+        "published": 4
+      },
+      "own_comments_handled": 41
+    },
+    "learning": {
+      "topics_recorded": 4,
+      "successful_hooks": 5,
+      "performance_records": 77,
+      "qualified_posts_for_learning": 5,
+      "owned_post_metrics_totals": {
+        "views": 1130,
+        "likes": 31,
+        "replies": 65,
+        "reposts": 1,
+        "quotes": 0,
+        "shares": 0
+      },
+      "top_posts": [
+        {
+          "post_id": "17924383368222882",
+          "category": "community",
+          "hook": "Kenapa saya post langsung tak ada view??",
+          "views": 511,
+          "likes": 23,
+          "replies": 24,
+          "reposts": 0,
+          "weighted_engagements": 71,
+          "engagement_rate": 0.13894324853228962
+        },
+        {
+          "post_id": "17975526825194108",
+          "category": "community",
+          "hook": "🔥 GXBank tengah bagi reward sehingga RM225! Rugi kalau tak tahu!",
+          "views": 30,
+          "likes": 0,
+          "replies": 2,
+          "reposts": 0,
+          "weighted_engagements": 4,
+          "engagement_rate": 0.13333333333333333
+        },
+        {
+          "post_id": "18101020442128608",
+          "category": "affiliate",
+          "hook": "Parking tengah panas bawah cuaca Malaysia ni memang cabaran mental, sat lagi masuk kereta rasa macam dalam oven. Kalau pasang dash cam dual channel Roadcam WiFi X3 ni, sekurang-kurangnya senang sikit",
+          "views": 20,
+          "likes": 0,
+          "replies": 1,
+          "reposts": 0,
+          "weighted_engagements": 2,
+          "engagement_rate": 0.1
+        },
+        {
+          "post_id": "17965009341237070",
+          "category": "community",
+          "hook": "Nanti bila korang dah famous, jangan lupa aku yang ajak mutual masa follower kita ciput ni 😂🤝",
+          "views": 67,
+          "likes": 2,
+          "replies": 2,
+          "reposts": 0,
+          "weighted_engagements": 6,
+          "engagement_rate": 0.08955223880597014
+        },
+        {
+          "post_id": "18163845049439754",
+          "category": "community",
+          "hook": "Bila dah cuba-cuba jadi developer, kena siapkan juga, walaupun pening kepala.. #app #developer",
+          "views": 95,
+          "likes": 2,
+          "replies": 1,
+          "reposts": 0,
+          "weighted_engagements": 4,
+          "engagement_rate": 0.042105263157894736
+        }
+      ],
+      "lessons": [
+        "Utamakan pembukaan yang ringkas dan jelas; post terbaik setakat ini mencatat kadar engagement berwajaran 13.9% daripada 511 views.",
+        "Kategori community mempunyai lebih banyak post yang melepasi ambang prestasi dalam sampel semasa."
+      ],
+      "recommended_posting_windows": [
+        {
+          "hour": 10,
+          "posts": 3,
+          "average_engagement_rate": 0.07617,
+          "total_views": 598
+        }
+      ]
+    },
+    "notes": [
+      "Preview bukan posting sebenar.",
+      "Metrik hanya berdasarkan data yang berjaya direkod.",
+      "Data kosong tidak bermaksud prestasi sifar.",
+      "Pembelajaran hanya menggunakan post akaun sendiri."
+    ]
   }
 ]
