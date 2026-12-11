@@ -42,6 +42,10 @@ STRATEGIES = [
 ]
 
 
+class CaptionValidationError(GeminiError):
+    """All generated drafts failed the local caption checks."""
+
+
 def now_local():
     return datetime.now(MY_TZ)
 
@@ -153,6 +157,7 @@ def load_state():
             "published_ids": [],
             "last_published_at": previous_last_published_at,
             "pending_affiliate_threads": previous_pending_affiliate_threads,
+            "community_turn_due": state.get("community_turn_due") is True,
         }
 
     for group in ("published", "preview"):
@@ -202,6 +207,9 @@ def choose_mode(state):
 
     if community_count >= TARGET_COMMUNITY:
         return "affiliate"
+
+    if state.get("community_turn_due") is True:
+        return "community"
 
     affiliate_progress = (
         affiliate_count / TARGET_AFFILIATE
@@ -745,6 +753,7 @@ def generate_caption(brain, mode, product, recent, life_topic=None):
 
     limit = 130 if mode == "affiliate" else 140
     last_reason = ""
+    previous_draft = ""
 
     for attempt in range(1, 4):
         if mode == "affiliate":
@@ -763,14 +772,16 @@ def generate_caption(brain, mode, product, recent, life_topic=None):
                 "mukadimah atau penerangan berjela."
             )
 
-        retry_rules = (
-            f" Percubaan {attempt}/3." if not last_reason else
-            f" Draf terdahulu ditolak: {last_reason}. Tulis semula dengan hook berbeza dan lebih ringkas."
-        )
+        retry_rules = f"Percubaan {attempt}/3."
+        if last_reason:
+            retry_rules += (
+                f" Sebab draf ditolak: {last_reason} Tulis semula supaya lulus semakan."
+                f"\nDraf untuk disunting: {json.dumps(previous_draft[:500], ensure_ascii=False)}"
+            )
+        # draft_post bounds the context. Keep the revision request ahead of history.
         draft_context = (
-            context
-            + f"\n\nWAJIB: {length_rules}{retry_rules} "
-            "Jangan masukkan URL, hashtag atau disclosure."
+            f"{retry_rules}\nWAJIB: {length_rules} Jangan masukkan URL, hashtag atau disclosure."
+            f"\n\n{context}"
         )
         draft = brain.draft_post(
             topic=topic,
@@ -806,9 +817,10 @@ def generate_caption(brain, mode, product, recent, life_topic=None):
             return caption, topic
 
         last_reason = reason
+        previous_draft = caption
         print(f"[GEMINI RETRY] Draf {attempt}/3 ditolak: {reason}")
 
-    raise GeminiError(
+    raise CaptionValidationError(
         "Gemini gagal menghasilkan caption yang lulus semakan selepas 3 cubaan: "
         + last_reason
     )
@@ -1092,13 +1104,20 @@ def main():
 
     print("Jenis post:", mode.upper())
 
-    caption, topic = generate_caption(
-        brain,
-        mode,
-        product,
-        recent,
-        life_topic=life_topic,
-    )
+    if live_mode and mode == "community" and state.get("community_turn_due") is True:
+        # Give community one attempt, even if its own drafts later fail.
+        del state["community_turn_due"]
+        save_json(STATE_FILE, state)
+        print("[GILIRAN] Slot komuniti selepas tiga draf affiliate ditolak.")
+
+    try:
+        caption, topic = generate_caption(brain, mode, product, recent, life_topic=life_topic)
+    except CaptionValidationError:
+        if live_mode and mode == "affiliate" and state["published"]["community"] < TARGET_COMMUNITY:
+            state["community_turn_due"] = True
+            save_json(STATE_FILE, state)
+            print("[GILIRAN] Slot penerbitan seterusnya diberi kepada komuniti.")
+        raise
 
     topic_tag, _hashtags = select_topic_and_hashtags(
         mode,

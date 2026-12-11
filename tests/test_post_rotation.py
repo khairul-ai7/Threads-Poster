@@ -1,0 +1,115 @@
+import os
+import tempfile
+import unittest
+from dataclasses import replace
+from pathlib import Path
+from unittest.mock import patch
+
+import post
+from ai_brain import AIBrain, GeminiError
+
+
+class CaptionRetryTests(unittest.TestCase):
+    def test_model_receives_latest_rejection_even_with_long_history(self):
+        brain = AIBrain(api_key="test")
+        long_draft = "Korang pernah tengok dash cam macam ni? " * 6
+        no_emoji = "Dash cam mana yang senang pasang?"
+        valid = no_emoji + " 🚗"
+        with (
+            patch.object(post, "build_context", return_value="sejarah " * 1000),
+            patch.object(brain, "research_affiliate_product", return_value=""),
+            patch.object(brain, "generate", side_effect=[long_draft, no_emoji, valid]) as model,
+        ):
+            caption, _ = post.generate_caption(brain, "affiliate", {"name": "Dash cam"}, [])
+
+        first, second, third = [call.args[0] for call in model.call_args_list]
+        self.assertNotIn("Sebab draf ditolak:", first)
+        self.assertIn(f"Panjang caption {len(long_draft.strip())} aksara", second)
+        self.assertIn(long_draft.strip(), second)
+        self.assertIn("sekurang-kurangnya satu emoji", third)
+        self.assertIn(no_emoji, third)
+        self.assertNotIn(long_draft.strip(), third)
+        self.assertEqual(caption, valid)
+
+
+class PostingTurnTests(unittest.TestCase):
+    def setUp(self):
+        folder = self.enterContext(tempfile.TemporaryDirectory())
+        self.enterContext(patch.object(post, "STATE_FILE", Path(folder) / "state.json"))
+        self.enterContext(patch.dict(os.environ, {"GITHUB_EVENT_NAME": "workflow_dispatch"}))
+        settings = replace(post.settings, threads_token="test", threads_user_id="1", gemini_api_key="test")
+        self.enterContext(patch.object(post, "settings", settings))
+        self.live = self.enterContext(patch.object(post, "live_posting_allowed", return_value=True))
+        self.api = self.enterContext(patch.object(post, "ThreadsAPI")).return_value
+        self.api.get_own_posts.return_value = []
+        self.api.create_text_post.return_value = "community-1"
+        brain = AIBrain(api_key="test")
+        self.enterContext(patch.object(post, "AIBrain", return_value=brain))
+        self.enterContext(patch.object(brain, "research_affiliate_product", return_value=""))
+        self.model = self.enterContext(patch.object(brain, "generate", return_value="x" * 200))
+        self.enterContext(patch.object(post, "build_context", return_value="{}"))
+        self.enterContext(patch.object(post, "make_topic", return_value="Kopi"))
+        self.enterContext(patch.object(post, "memory"))
+        product = {"id": "1", "name": "Kopi", "link": "https://s.shopee.com.my/test",
+                   "value": 10, "sales": 5, "rate": 1}
+        self.enterContext(patch.object(post, "load_products", return_value=[product]))
+
+    def test_three_rejections_give_next_eligible_live_slot_to_community(self):
+        with self.assertRaises(post.CaptionValidationError):
+            post.main()
+        self.assertEqual(self.model.call_count, 3)
+        state = post.load_state()
+        self.assertEqual(post.choose_mode(state), "community")
+        self.assertEqual(state["published"]["affiliate"], 0)
+        self.assertFalse(state["used_products"]["affiliate"])
+        self.api.create_text_post.assert_not_called()
+
+        with patch.dict(os.environ, {"GITHUB_EVENT_NAME": "schedule"}), patch(
+            "smart_scheduler.schedule_decision", return_value={"allowed": False}
+        ):
+            post.main()
+        self.assertEqual(self.model.call_count, 3)
+
+        self.model.return_value = "Korang suka kopi ke teh tarik pagi-pagi? ☕"
+        self.live.return_value = False
+        post.main()
+        self.assertEqual(post.choose_mode(post.load_state()), "community")
+        self.api.create_text_post.assert_not_called()
+
+        self.live.return_value = True
+        post.main()
+        self.api.create_text_post.assert_called_once()
+        state = post.load_state()
+        self.assertEqual(state["published"]["community"], 1)
+        self.assertEqual(state["published"]["affiliate"], 0)
+        self.assertEqual(post.choose_mode(state), "affiliate")
+
+    def test_failed_community_attempt_also_releases_turn(self):
+        with self.assertRaises(post.CaptionValidationError):
+            post.main()
+        with self.assertRaises(post.CaptionValidationError):
+            post.main()
+        self.assertEqual(post.choose_mode(post.load_state()), "affiliate")
+        self.api.create_text_post.assert_not_called()
+
+    def test_preview_rejection_and_api_error_do_not_reserve_a_turn(self):
+        self.live.return_value = False
+        with self.assertRaises(post.CaptionValidationError):
+            post.main()
+        self.assertEqual(post.choose_mode(post.load_state()), "affiliate")
+        self.live.return_value = True
+        self.model.side_effect = GeminiError("Service unavailable")
+        with self.assertRaisesRegex(GeminiError, "Service unavailable"):
+            post.main()
+        self.assertEqual(post.choose_mode(post.load_state()), "affiliate")
+
+    def test_turn_survives_midnight_and_respects_daily_limits(self):
+        state = post.load_state()
+        state.update(date="2000-01-01", community_turn_due=True)
+        post.save_json(post.STATE_FILE, state)
+        state = post.load_state()
+        self.assertEqual(post.choose_mode(state), "community")
+        state["published"]["community"] = post.TARGET_COMMUNITY
+        self.assertEqual(post.choose_mode(state), "affiliate")
+        state["published"]["affiliate"] = post.TARGET_AFFILIATE
+        self.assertIsNone(post.choose_mode(state))
