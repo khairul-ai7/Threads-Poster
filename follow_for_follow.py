@@ -17,7 +17,7 @@ from zoneinfo import ZoneInfo
 from state_io import save_json
 from config import settings
 from ai_brain import AIBrain, GeminiError
-from threads_api import ThreadsAPI, ThreadsAPIError
+from threads_api import ThreadsAPI, ThreadsAPIError, ThreadsObjectUnavailable
 from writing_style import PUBLIC_VOICE, casual_style_issue
 
 TZ = ZoneInfo("Asia/Kuala_Lumpur")
@@ -140,15 +140,21 @@ def publish_daily_post(api, brain, state, today):
 def scan_replies(api, state, own_username):
     seen = set(str(x) for x in state.get("processed_comments", []))
     new_claims = 0
+    now = time.time()
     for post in state.get("posts", [])[-MAX_ACTIVE_DAYS:]:
         post_id = str(post.get("post_id") or "")
-        if not post_id:
+        if not post_id or post.get("next_reply_check_at", 0) > now:
             continue
         try:
             replies = api.get_post_replies(post_id, limit=100)
+        except ThreadsObjectUnavailable:
+            post["next_reply_check_at"] = now + 24 * 60 * 60
+            print(f"[WARN] Post {post_id} tak boleh dibaca. Cuba semula selepas 24 jam.")
+            continue
         except ThreadsAPIError as exc:
             print(f"[WARN] Gagal membaca replies untuk {post_id}: {exc}")
             continue
+        post.pop("next_reply_check_at", None)
         for reply in replies:
             comment_id = str(reply.get("id") or "")
             username = normalized_username(reply.get("username"))
