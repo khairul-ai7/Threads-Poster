@@ -1,6 +1,13 @@
 name: Threads External Access Operations
 
 on:
+  workflow_call:
+    inputs:
+      operation:
+        description: "External operations for master control"
+        required: false
+        type: string
+        default: all
   workflow_dispatch:
     inputs:
       operation:
@@ -57,7 +64,7 @@ jobs:
           affiliate_learning=false
           public_comments=false
 
-          if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
+          if [[ "$EVENT_NAME" == "workflow_dispatch" || "$EVENT_NAME" == "workflow_call" ]]; then
             case "${INPUT_OPERATION:-all}" in
               all)
                 public_learning=true
@@ -163,6 +170,16 @@ jobs:
           print("Threads account verified.")
           PY
 
+      - name: Discover Malaysia-relevant Threads topics
+        id: malaysia_topics
+        if: ${{ steps.plan.outputs.public_learning == 'true' && steps.access.outputs.enabled == 'true' }}
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_USERNAME: qalesyanawra
+        run: python malaysia_topic_discovery.py
+        continue-on-error: true
+
       - name: Learn from public Threads posts
         id: public_learning
         if: ${{ steps.plan.outputs.public_learning == 'true' && steps.access.outputs.enabled == 'true' }}
@@ -232,6 +249,7 @@ jobs:
         run: |
           bash .github/scripts/save-state.sh \
             learning_state.json \
+            malaysia_topics_state.json \
             affiliate_learning_state.json \
             learning_budget.json \
             engagement_state.json
