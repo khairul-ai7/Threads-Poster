@@ -90,7 +90,7 @@ class V1AIRegressionTests(unittest.TestCase):
 
     def test_caption_retries_after_length_validator_rejects(self):
         too_long="Korang suka kopi atau teh waktu pagi? "+("Topik santai untuk sembang ramai. "*7)
-        short="Korang team kopi O atau teh tarik waktu pagi?"
+        short="Korang team kopi O atau teh tarik waktu pagi? ☕"
         class SequenceBrain:
             def __init__(self): self.calls=0
             def draft_post(self,**kwargs):
@@ -105,11 +105,15 @@ class V1AIRegressionTests(unittest.TestCase):
         self.assertEqual(brain.calls,2)
 
     def test_community_caption_is_limited_to_one_short_line(self):
-        valid = "Korang team kopi atau teh?"
-        invalid = "Korang team kopi atau teh?\nJom sembang!"
+        valid = "Korang team kopi atau teh? ☕"
+        invalid = "Korang team kopi atau teh? ☕\nJom sembang!"
         self.assertIsNone(validate_caption(valid, [], 90, max_lines=1))
         reason = validate_caption(invalid, [], 90, max_lines=1)
         self.assertIn("1 baris", reason)
+
+    def test_caption_requires_relevant_emoji(self):
+        self.assertIn("sekurang-kurangnya satu emoji", validate_caption("Korang team kopi atau teh?", [], 90))
+        self.assertIsNone(validate_caption("Korang team kopi atau teh? ☕", [], 90))
 
     def test_community_caption_rejects_long_post(self):
         caption = "Korang rasa apa pilihan paling sesuai untuk kehidupan harian sekarang bila semua benda makin mahal dan banyak benda nak fikir?"
@@ -117,8 +121,8 @@ class V1AIRegressionTests(unittest.TestCase):
         self.assertIn("had 20 hingga 90", reason)
 
     def test_similar_topic_hooks_are_not_false_positive_duplicates(self):
-        old = "Korang suka beli barang online masa sale atau biasa?"
-        new = "Korang suka beli barang online masa promo atau biasa?"
+        old = "Korang suka beli barang online masa sale atau biasa? 🛍️"
+        new = "Korang suka beli barang online masa promo atau biasa? 🛍️"
         self.assertIsNone(validate_caption(new, [old], 220, max_lines=2))
 
     def test_exact_duplicate_hook_is_rejected(self):
@@ -131,17 +135,17 @@ class V1AIRegressionTests(unittest.TestCase):
             def draft_post(self, **kwargs):
                 self.calls += 1
                 if self.calls == 1:
-                    return "Korang suka kopi waktu pagi?\nAtau team teh tarik?"
+                    return "Korang suka kopi waktu pagi? ☕\nAtau team teh tarik?"
                 if self.calls == 2:
                     return "Korang rasa apa pilihan paling sesuai untuk kehidupan harian sekarang bila semua benda makin mahal dan banyak benda nak fikir?"
-                return "Korang team kopi atau teh?"
+                return "Korang team kopi atau teh? ☕"
             @staticmethod
             def clean_text(value):
                 return str(value).strip()
         brain = SequenceBrain()
         with patch("post.make_topic", return_value="topik ujian"), patch("post.build_context", return_value="{}"):
             caption, _ = generate_caption(brain, "community", None, [])
-        self.assertEqual(caption, "Korang team kopi atau teh?")
+        self.assertEqual(caption, "Korang team kopi atau teh? ☕")
         self.assertEqual(brain.calls, 3)
 
     def test_daily_follower_invitation_uses_follower_threads_topic(self):
@@ -171,7 +175,7 @@ class V1AIRegressionTests(unittest.TestCase):
                 raise GeminiError("Gemini Search API HTTP 429: quota exceeded")
             def draft_post(self, **kwargs):
                 self.received = kwargs["affiliate_product"]
-                return "Dash cam ni antara barang yang korang tengah survey?"
+                return "Dash cam ni antara barang yang korang tengah survey? 🚗"
             @staticmethod
             def clean_text(value):
                 return str(value).strip()
@@ -196,7 +200,7 @@ class V1AIRegressionTests(unittest.TestCase):
                 return ""
             def draft_post(self, **kwargs):
                 self.asserted = kwargs["affiliate_product"]
-                return "Roadcam ni korang tengah cari untuk kereta?"
+                return "Roadcam ni korang tengah cari untuk kereta? 🚗"
             @staticmethod
             def clean_text(value):
                 return str(value).strip()
@@ -267,7 +271,7 @@ class V1AIRegressionTests(unittest.TestCase):
                 return "Padanan produk tinggi. Sumber: https://example.com/item"
             def draft_post(self, **kwargs):
                 calls.append(("draft", kwargs["affiliate_product"]))
-                return "Bekas transparent ni nampak kemas atas meja."
+                return "Bekas transparent ni nampak kemas atas meja. ✨"
             @staticmethod
             def clean_text(value):
                 return str(value).strip()
@@ -289,14 +293,14 @@ class V1AIRegressionTests(unittest.TestCase):
         self.assertLessEqual(len(caption), 130)
 
     def test_affiliate_validator_rejects_formal_rare_words(self):
-        formal = "Bekas telus pandang ini amat sesuai untuk penggunaan harian."
-        casual = "Bekas transparent ni nampak kemas untuk pakai hari-hari."
+        formal = "Bekas telus pandang ini amat sesuai untuk penggunaan harian. ✨"
+        casual = "Bekas transparent ni nampak kemas untuk pakai hari-hari. ✨"
         reason = validate_caption(formal, [], 130, max_lines=1, require_casual=True)
         self.assertIn("Bahasa terlalu formal", reason)
         self.assertIsNone(validate_caption(casual, [], 130, max_lines=1, require_casual=True))
 
     def test_affiliate_caption_must_be_one_line(self):
-        caption = "Bekas transparent ni nampak kemas.\nSenang susun barang."
+        caption = "Bekas transparent ni nampak kemas. ✨\nSenang susun barang."
         reason = validate_caption(caption, [], 130, max_lines=1, require_casual=True)
         self.assertIn("1 baris", reason)
 
