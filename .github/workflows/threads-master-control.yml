@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       run_core:
-        description: "Jalankan posting, replies, analytics dan Follower Threads"
+        description: "Jalankan semua fungsi teras termasuk AI Company meeting"
         required: true
         default: true
         type: boolean
@@ -22,12 +22,13 @@ jobs:
     if: ${{ inputs.run_core }}
     uses: ./.github/workflows/threads-ai-control-center.yml
     with:
-      mode: all
+      mode: full
     secrets: inherit
 
   external:
     if: ${{ inputs.run_external }}
     needs: [core]
+    if: ${{ always() && inputs.run_external }}
     uses: ./.github/workflows/threads-external-access.yml
     with:
       operation: all
