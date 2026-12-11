@@ -404,7 +404,7 @@ class V1AIRegressionTests(unittest.TestCase):
     def test_generated_posts_require_emoji_and_allow_two_short_lines(self):
         self.assertIsNone(validate_caption("Korang dah lunch? 🍜\\nNak makan apa petang ni?", [], 140, max_lines=2, require_emoji=True))
         self.assertIn("emoji", validate_caption("Korang dah lunch sekarang?", [], 140, max_lines=2, require_emoji=True))
-        self.assertIn("2 baris", validate_caption("Satu\\nDua\\nTiga 😂", [], 140, max_lines=2, require_emoji=True))
+        self.assertIn("2 baris", validate_caption("Satu baris\\nDua baris\\nTiga 😂", [], 140, max_lines=2, require_emoji=True))
 
 
 if __name__ == "__main__":
