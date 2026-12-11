@@ -22,6 +22,15 @@ def load_company_context(path: str | Path = STATE_FILE) -> dict:
     if not isinstance(charter, dict):
         charter = {}
 
+    # Apply the current code-defined charter immediately without rewriting
+    # historical company_state.json. A later meeting can persist the version.
+    try:
+        from company_ai import COMPANY_CHARTER
+        if int(charter.get("version", 0) or 0) < int(COMPANY_CHARTER.get("version", 1)):
+            charter = COMPANY_CHARTER
+    except (ImportError, TypeError, ValueError):
+        pass
+
     decisions = state.get("decisions", [])
     lessons = state.get("lessons", [])
     if not isinstance(decisions, list):
