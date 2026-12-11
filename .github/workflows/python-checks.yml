@@ -1,6 +1,7 @@
 name: Python Checks
 
 on:
+  workflow_call:
   push:
     branches: [main]
   pull_request:
@@ -21,7 +22,7 @@ jobs:
           python-version: "3.12"
       - name: Check Python and shell syntax
         run: |
-          python -m py_compile config.py threads_api.py ai_brain.py company_ai.py memory.py analytics.py performance.py post.py engage.py learn.py affiliate_learning.py reply.py follow_for_follow.py supabase_sync.py
+          python -m py_compile config.py threads_api.py ai_brain.py company_ai.py memory.py analytics.py performance.py post.py engage.py learn.py affiliate_learning.py reply.py follow_for_follow.py supabase_sync.py smart_scheduler.py malaysia_topic_discovery.py
           bash -n .github/scripts/save-state.sh
       - name: Run regression tests
         run: python -m unittest discover -s tests -v

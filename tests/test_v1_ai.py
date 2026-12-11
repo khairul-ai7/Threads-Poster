@@ -90,7 +90,7 @@ class V1AIRegressionTests(unittest.TestCase):
 
     def test_caption_retries_after_length_validator_rejects(self):
         too_long="Korang suka kopi atau teh waktu pagi? "+("Topik santai untuk sembang ramai. "*7)
-        short="Korang team kopi O atau teh tarik waktu pagi?"
+        short="Korang team kopi O atau teh tarik waktu pagi? ☕"
         class SequenceBrain:
             def __init__(self): self.calls=0
             def draft_post(self,**kwargs):
@@ -134,14 +134,14 @@ class V1AIRegressionTests(unittest.TestCase):
                     return "Korang suka kopi waktu pagi?\nAtau team teh tarik?"
                 if self.calls == 2:
                     return "Korang rasa apa pilihan paling sesuai untuk kehidupan harian sekarang bila semua benda makin mahal dan banyak benda nak fikir?"
-                return "Korang team kopi atau teh?"
+                return "Korang team kopi atau teh? ☕"
             @staticmethod
             def clean_text(value):
                 return str(value).strip()
         brain = SequenceBrain()
         with patch("post.make_topic", return_value="topik ujian"), patch("post.build_context", return_value="{}"):
             caption, _ = generate_caption(brain, "community", None, [])
-        self.assertEqual(caption, "Korang team kopi atau teh?")
+        self.assertEqual(caption, "Korang team kopi atau teh? ☕")
         self.assertEqual(brain.calls, 3)
 
     def test_daily_follower_invitation_uses_follower_threads_topic(self):
@@ -171,7 +171,7 @@ class V1AIRegressionTests(unittest.TestCase):
                 raise GeminiError("Gemini Search API HTTP 429: quota exceeded")
             def draft_post(self, **kwargs):
                 self.received = kwargs["affiliate_product"]
-                return "Dash cam ni antara barang yang korang tengah survey?"
+                return "Dash cam ni antara barang yang korang tengah survey? 🚗"
             @staticmethod
             def clean_text(value):
                 return str(value).strip()
@@ -185,7 +185,7 @@ class V1AIRegressionTests(unittest.TestCase):
             "post.build_context", return_value="{}"
         ):
             caption, _ = generate_caption(brain, "affiliate", product, [])
-        self.assertEqual(caption, "Dash cam ni antara barang yang korang tengah survey?")
+        self.assertEqual(caption, "Dash cam ni antara barang yang korang tengah survey? 🚗")
         self.assertIn("Google Search unavailable", brain.received["research_status"])
         self.assertEqual(brain.received["name"], "Roadcam WiFi X3")
         self.assertEqual(brain.received["price_from_database"], 89.0)
@@ -196,7 +196,7 @@ class V1AIRegressionTests(unittest.TestCase):
                 return ""
             def draft_post(self, **kwargs):
                 self.asserted = kwargs["affiliate_product"]
-                return "Roadcam ni korang tengah cari untuk kereta?"
+                return "Roadcam ni korang tengah cari untuk kereta? 🚗"
             @staticmethod
             def clean_text(value):
                 return str(value).strip()
@@ -207,7 +207,7 @@ class V1AIRegressionTests(unittest.TestCase):
             "post.build_context", return_value="{}"
         ):
             caption, _ = generate_caption(brain, "affiliate", product, [])
-        self.assertEqual(caption, "Roadcam ni korang tengah cari untuk kereta?")
+        self.assertEqual(caption, "Roadcam ni korang tengah cari untuk kereta? 🚗")
         self.assertIn("Google Search unavailable", brain.asserted["research_status"])
 
     def test_gemini_failure_does_not_use_local_template(self):
@@ -267,7 +267,7 @@ class V1AIRegressionTests(unittest.TestCase):
                 return "Padanan produk tinggi. Sumber: https://example.com/item"
             def draft_post(self, **kwargs):
                 calls.append(("draft", kwargs["affiliate_product"]))
-                return "Bekas transparent ni nampak kemas atas meja."
+                return "Bekas transparent ni nampak kemas atas meja ✨"
             @staticmethod
             def clean_text(value):
                 return str(value).strip()
@@ -285,7 +285,7 @@ class V1AIRegressionTests(unittest.TestCase):
         self.assertEqual(calls[0], ("research", "item-1"))
         self.assertEqual(calls[1][0], "draft")
         self.assertIn("Padanan produk tinggi", calls[1][1]["web_research_notes"])
-        self.assertEqual(caption, "Bekas transparent ni nampak kemas atas meja.")
+        self.assertEqual(caption, "Bekas transparent ni nampak kemas atas meja ✨")
         self.assertLessEqual(len(caption), 130)
 
     def test_affiliate_validator_rejects_formal_rare_words(self):
@@ -400,6 +400,11 @@ class V1AIRegressionTests(unittest.TestCase):
         self.assertIn("git rebase origin/main",saver)
         self.assertIn("git push origin HEAD:main",saver)
         self.assertNotIn("git push --force",saver)
+
+    def test_generated_posts_require_emoji_and_allow_two_short_lines(self):
+        self.assertIsNone(validate_caption("Korang dah lunch? 🍜\nNak makan apa petang ni?", [], 140, max_lines=2, require_emoji=True))
+        self.assertIn("emoji", validate_caption("Korang dah lunch sekarang?", [], 140, max_lines=2, require_emoji=True))
+        self.assertIn("2 baris", validate_caption("Satu baris\nDua baris\nTiga 😂", [], 140, max_lines=2, require_emoji=True))
 
 
 if __name__ == "__main__":

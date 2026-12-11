@@ -36,11 +36,10 @@ class ThreadsAPI:
         if not self.user_id:
             raise ThreadsAPIError("THREADS_USER_ID belum ditetapkan.")
 
-    def _request(self, method: str, path: str, params=None, access_token=None):
+    def _request(self, method: str, path: str, params=None):
         method = method.upper()
         params = dict(params or {})
-        # Trending Topics requires an app access token; other calls use user token.
-        params["access_token"] = (access_token or self.token).strip()
+        params["access_token"] = self.token
 
         url = f"{self.base_url}/{path.lstrip('/')}"
         body = None
@@ -195,23 +194,6 @@ class ThreadsAPI:
             params
         )
         return self._list_data(response, "account insights")
-
-    def get_trending_topics(self, app_access_token, country_code="US"):
-        """Read topic titles with the app token (Meta currently supports US/JP)."""
-        token = str(app_access_token or "").strip()
-        country = str(country_code or "").strip().upper()
-        if not token:
-            raise ValueError("THREADS_APP_ACCESS_TOKEN belum ditetapkan.")
-        if country not in {"US", "JP"}:
-            raise ValueError("Threads Trending Topics API kini hanya menyokong US dan JP.")
-        response = self._request(
-            "GET", "trending_topics", {"country_code": country},
-            access_token=token,
-        )
-        trends = response.get("trends") if isinstance(response, dict) else None
-        if not isinstance(trends, list):
-            raise ThreadsAPIError("Respons Threads Trending Topics tiada senarai trends.")
-        return [item for item in trends if isinstance(item, dict)]
 
     def keyword_search(
         self,

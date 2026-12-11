@@ -225,7 +225,7 @@ Akaun sasaran ialah akaun Threads Malaysia yang mempunyai 61 followers pada base
 Matlamat: discovery kepada bukan followers, views, perbualan berkualiti,
 followers sebenar dan jualan affiliate yang sah.
 Gaya content: BM Malaysia harian yang santai, tidak baku, sedikit English;
-slang Utara boleh digunakan secara ringan jika sesuai. Semua post biasa maksimum 2 baris pendek dan 140 aksara; sasarkan 90-120 aksara. Gunakan perkataan harian, bukan terjemahan buku.
+slang Utara boleh digunakan secara ringan jika sesuai. Semua post biasa maksimum 2 baris pendek dan 140 aksara; sasarkan 90-120 aksara serta wajib ada sekurang-kurangnya satu emoji yang sesuai. Gunakan perkataan harian, bukan terjemahan buku.
 Jangan fokus isu semasa. Jangan spam atau cadangkan engagement palsu.
 
 STAGE: {stage}
