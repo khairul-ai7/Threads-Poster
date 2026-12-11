@@ -23,7 +23,7 @@ Sistem menyimpan bacaan views pertama yang diterima semasa umur post 24–30 jam
 
 ## AI reply dan engagement
 
-- Balasan AI pada komen post sendiri: maksimum 2 setiap run autopilot.
+- Balasan AI pada komen post sendiri: maksimum 2 setiap sesi semakan; pengesanan komen tidak dihadkan kepada dua. Komen tertunggak disimpan dalam queue.
 - Komen pada post awam akaun lain: maksimum 3 setiap sesi 30 minit dan maksimum 100 sehari, tertakluk kepada akses carian Meta.
 - AI tidak menyalin ayat pencipta lain, tidak mereka pengalaman peribadi, testimoni, harga, stok atau fakta produk.
 - Jika Gemini gagal, sistem melaporkan kegagalan; ia tidak menghantar teks siap-sedia.
@@ -59,13 +59,13 @@ Nota: row `live_snapshots` sedia ada mempunyai polisi baca awam. Jangan simpan t
 
 ## GitHub Actions
 
-Gunakan **Threads Master Control** untuk operasi manual dan **Gemini API Key Diagnostics** untuk menyemak kunci. Ujian tempatan dan CI menggunakan `bash .github/scripts/check.sh`.
+Gunakan **Threads Master Control** untuk operasi manual: `all` untuk operasi teras atau `own_replies` untuk semak dan balas komen sahaja tanpa menerbitkan post baharu. Gunakan **Gemini API Key Diagnostics** untuk menyemak kunci. Ujian tempatan dan CI menggunakan `bash .github/scripts/check.sh`.
 
-- `Threads AI Control Center`: autopilot dijadualkan pada minit 07 dan 37 setiap jam; follow tracker pada minit 23 setiap 6 jam. Workflow mengenal pasti operasi melalui cron expression GitHub, bukan minit jam runner, jadi kelewatan cron tidak menyebabkan operasi ter-skip.
+- `Threads AI Control Center`: autopilot dijadualkan pada minit 07 dan 37 setiap jam; semakan komen turut dijadualkan pada minit 22 dan 52 (sasaran setiap 15 minit sepanjang hari); follow tracker pada minit 23 setiap 6 jam. Workflow mengenal pasti operasi melalui cron expression GitHub, bukan minit jam runner, jadi kelewatan cron tidak menyebabkan operasi ter-skip.
 - `Threads External Access Operations`: workflow berasingan; komen awam dijadualkan pada minit 17 dan 47 setiap jam, manakala pembelajaran umum/affiliate pada minit 29 setiap 4 jam selepas Meta Advanced Access disahkan dan variable diaktifkan. Status BLOCKED dipaparkan dengan jelas apabila permission belum tersedia.
 - `Python Checks`: syntax checks, shell syntax dan regression tests pada push/PR.
 
-Workflow utama dan luaran menggunakan kumpulan concurrency yang sama supaya tidak menulis state pada masa serentak. `.github/scripts/save-state.sh` melakukan commit/rebase/push tanpa force-push dan kemudian menyegerakkan state milik workflow itu ke snapshot Supabase jika key tersedia.
+Workflow utama dan luaran menggunakan kumpulan concurrency yang sama supaya tidak menulis state pada masa serentak; setiap operasi mengambil main terkini selepas mendapat giliran. GitHub boleh melambatkan cron atau menggantikan run pending, jadi 15 minit ialah sasaran, bukan jaminan. Semakan komen meliputi 30 post terkini dan sehingga 10 halaman replies bagi setiap post; ia bukan webhook real-time. `.github/scripts/save-state.sh` melakukan commit/rebase/push tanpa force-push dan kemudian menyegerakkan state milik workflow itu ke snapshot Supabase jika key tersedia.
 
 ## GitHub Actions Secrets
 
