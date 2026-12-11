@@ -26,7 +26,6 @@ jobs:
     secrets: inherit
 
   external:
-    if: ${{ inputs.run_external }}
     needs: [core]
     if: ${{ always() && inputs.run_external }}
     uses: ./.github/workflows/threads-external-access.yml
