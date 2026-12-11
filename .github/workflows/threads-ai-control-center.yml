@@ -22,8 +22,8 @@ on:
           - onboarding
           - meeting
   schedule:
-    # Use off-peak minutes. The event cron identifies the operation even if
-    # GitHub starts the scheduled run later than requested.
+    # Check every ten minutes; smart_scheduler.py decides whether
+    # measured Malaysia-local engagement windows allow a new post.
     - cron: '*/10 * * * *'
     - cron: '23 */6 * * *'
 
