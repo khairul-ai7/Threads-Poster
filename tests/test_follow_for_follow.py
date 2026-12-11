@@ -51,10 +51,21 @@ class FollowForFollowTests(unittest.TestCase):
     def test_username_normalization(self):
         self.assertEqual(normalized_username("@Contoh_User"), "contoh_user")
 
-    def test_invitation_uses_gemini_and_discloses_manual_followback(self):
-        brain = FakeBrain("Jom tambah geng Threads! Follow & komen DONE ya. Follow-back aku semak manual 🤝")
-        self.assertIn("DONE", generate_invitation(brain))
-        self.assertIn("manual", brain.prompt.lower())
+    def test_invitation_uses_gemini_without_internal_details(self):
+        text = "Jom tambah geng Threads! Dah follow, komen DONE ya 🤍"
+        brain = FakeBrain(text)
+        self.assertEqual(generate_invitation(brain), text)
+        self.assertIn("Jangan cerita proses dalaman", brain.prompt)
+
+    def test_invitation_rejects_internal_details_and_unverified_promises(self):
+        for extra in ("Follow-back aku semak manual", "Tak pakai bot", "Post guna AI",
+                      "Confirm follow balik", "Auto followback"):
+            with self.subTest(extra=extra), self.assertRaises(Exception):
+                generate_invitation(FakeBrain("Jom follow dan komen DONE 🤍 " + extra))
+
+    def test_invitation_requires_follow_and_done(self):
+        with self.assertRaises(Exception):
+            generate_invitation(FakeBrain("Jom sembang geng Threads, komen DONE 🤍"))
 
     def test_invitation_rejects_links(self):
         with self.assertRaises(Exception):
