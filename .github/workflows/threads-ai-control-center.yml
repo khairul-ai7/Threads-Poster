@@ -115,7 +115,7 @@ jobs:
       - name: Check Python syntax and regression tests
         run: |
           python -m py_compile \
-            config.py threads_api.py ai_brain.py company_ai.py memory.py \
+            config.py threads_api.py ai_brain.py company_ai.py company_context.py memory.py \
             analytics.py performance.py post.py smart_scheduler.py engage.py learn.py \
             reply.py follow_for_follow.py supabase_sync.py
           bash -n .github/scripts/save-state.sh
