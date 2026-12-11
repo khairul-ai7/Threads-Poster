@@ -1,7 +1,7 @@
 {
   "version": 2,
   "created_at": "2026-12-07T18:12:48+08:00",
-  "updated_at": "2026-12-11T16:25:03+08:00",
+  "updated_at": "2026-12-11T16:36:17+08:00",
   "posts": [
     {
       "id": "18120269234115840",
@@ -1586,6 +1586,12 @@
       "status": "completed",
       "details": "generated=1; skipped=0; failed=0; processed=1",
       "time": "2026-12-11T16:24:58+08:00"
+    },
+    {
+      "action": "own_reply_review",
+      "status": "completed",
+      "details": "generated=0; skipped=0; failed=0; processed=0",
+      "time": "2026-12-11T16:36:11+08:00"
     }
   ],
   "performance": [
@@ -2433,7 +2439,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-11T16:25:03+08:00",
+      "updated_at": "2026-12-11T16:36:17+08:00",
       "caption_digest": "383d0217df802076a2493d94e6a96acb15844b8aa9b28e8a9239def799854a15"
     },
     {
@@ -2452,7 +2458,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-11T16:25:02+08:00",
+      "updated_at": "2026-12-11T16:36:17+08:00",
       "caption_digest": "1ad148d19be8b42179ed99f4392c8b30800ed0ab06c07a4e8b523b277ac05c56"
     },
     {
@@ -2489,7 +2495,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-11T16:25:02+08:00",
+      "updated_at": "2026-12-11T16:36:16+08:00",
       "caption_digest": "8a7541db7f3ff22a1f84c349902c449ad1b5fa38f3d75345f94dd4a752365217"
     },
     {
@@ -2526,7 +2532,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": null,
-      "updated_at": "2026-12-11T16:25:02+08:00",
+      "updated_at": "2026-12-11T16:36:16+08:00",
       "caption_digest": "0ce03494955e9d32af784ba790cccedd2dd8906a3c1c1223cbf835f072c52558"
     },
     {
@@ -2563,7 +2569,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-11T16:25:02+08:00",
+      "updated_at": "2026-12-11T16:36:16+08:00",
       "caption_digest": "b638cb5bdfd3b998d840db78accb456f4e841c5e0cbd05167b36199fd25bce78"
     },
     {
@@ -2600,7 +2606,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-11T16:25:02+08:00",
+      "updated_at": "2026-12-11T16:36:16+08:00",
       "caption_digest": "4f1bd03de2685c83f5a02252f1c19545f8e7bcb6a5a5df381d0a269ea75c86e2"
     },
     {
@@ -2619,7 +2625,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-11T16:25:01+08:00",
+      "updated_at": "2026-12-11T16:36:16+08:00",
       "caption_digest": "5f3220c6c9dcc7ff3e70f390b74c083ea8a435f2e71fc4885115a73db18f8554"
     },
     {
@@ -2638,7 +2644,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": null,
-      "updated_at": "2026-12-11T16:25:01+08:00",
+      "updated_at": "2026-12-11T16:36:16+08:00",
       "caption_digest": "fcd330565ccce64062a1ab3d8ebac6ad4cd3d6023ad4a0e5af141784279e8074"
     },
     {
@@ -2657,7 +2663,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-11T16:25:01+08:00",
+      "updated_at": "2026-12-11T16:36:15+08:00",
       "caption_digest": "6c6f371ecfd3c2f63575263fdc7e9a299a90d9ad1df679dea40d37025a177749"
     },
     {
@@ -2676,7 +2682,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-11T16:25:01+08:00",
+      "updated_at": "2026-12-11T16:36:15+08:00",
       "caption_digest": "f3d2eb0ccdcebe99fcacbe4ed5d69bc365019cb20e31e5d602d1731fc7155d5e"
     },
     {
@@ -2695,7 +2701,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.4,
-      "updated_at": "2026-12-11T16:25:01+08:00",
+      "updated_at": "2026-12-11T16:36:15+08:00",
       "caption_digest": "f15c6eebf8dcf1c40eaf7fcaa86eedf686616c647dfa6b219596869460657fb4"
     },
     {
@@ -2732,7 +2738,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.1,
-      "updated_at": "2026-12-11T16:25:01+08:00",
+      "updated_at": "2026-12-11T16:36:15+08:00",
       "caption_digest": "7868ab61c23f895709242fa5fc741918844b13727397271d0c0d5acd67845243"
     },
     {
@@ -2769,7 +2775,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.5,
-      "updated_at": "2026-12-11T16:25:00+08:00",
+      "updated_at": "2026-12-11T16:36:14+08:00",
       "caption_digest": "f1f7bf3791a1976d8935957fb898ac3a6c7b77ce58e568ae819fb896a5d159d6"
     },
     {
@@ -2788,7 +2794,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-11T16:25:00+08:00",
+      "updated_at": "2026-12-11T16:36:14+08:00",
       "caption_digest": "710d6da24a4e9dfc733d8becc8b0dd69c6dc0dd81c55596147eb726e8025ce19"
     },
     {
@@ -2807,7 +2813,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.2222222222222222,
-      "updated_at": "2026-12-11T16:25:00+08:00",
+      "updated_at": "2026-12-11T16:36:14+08:00",
       "caption_digest": "749ce771f0670355448d24f09f831ecc69227c81094762b750675375324d5f87"
     },
     {
@@ -2826,7 +2832,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-11T16:25:00+08:00",
+      "updated_at": "2026-12-11T16:36:14+08:00",
       "caption_digest": "e1e25ee245a3e2d6833b3e06005c659c6f687c3b94759e6d64cfa8ff919764ee"
     },
     {
@@ -2917,7 +2923,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.5,
-      "updated_at": "2026-12-11T16:25:00+08:00",
+      "updated_at": "2026-12-11T16:36:14+08:00",
       "caption_digest": "4545ed914f7e1850917fb2a16b21c18145e386f197e5207d3e1a596b30fc9353"
     },
     {
@@ -2936,7 +2942,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-11T16:24:59+08:00",
+      "updated_at": "2026-12-11T16:36:14+08:00",
       "caption_digest": "ed8cf5a70033628c844e4c94a171212c594fe15dbfd996e206f17ca4206ca5ec"
     },
     {
@@ -2955,7 +2961,7 @@
       },
       "weighted_engagements": 7,
       "engagement_rate": 0.4666666666666667,
-      "updated_at": "2026-12-11T16:24:59+08:00",
+      "updated_at": "2026-12-11T16:36:13+08:00",
       "caption_digest": "0e34c7959350bce12a8d430feb5321eb623bc21b4492410563b9142be477b5f9"
     },
     {
@@ -2974,7 +2980,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 1.0,
-      "updated_at": "2026-12-11T16:24:59+08:00",
+      "updated_at": "2026-12-11T16:36:13+08:00",
       "caption_digest": "84baffb9644802620504807e49720a810032b748def3c4256d8b01f256623752"
     },
     {
@@ -3011,7 +3017,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 2.0,
-      "updated_at": "2026-12-11T16:24:59+08:00",
+      "updated_at": "2026-12-11T16:36:13+08:00",
       "caption_digest": "b7a0bc6a89ad2defc66e72ac9ad790a3169047e2c3c853a25a37363402c26d37"
     },
     {
@@ -3030,7 +3036,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-11T16:24:59+08:00",
+      "updated_at": "2026-12-11T16:36:13+08:00",
       "caption_digest": "97497ff63cf963e549f670b67cadf14c0c456e25e5c3692364f60d221c3a52c4"
     },
     {
@@ -3049,7 +3055,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.5,
-      "updated_at": "2026-12-11T16:24:59+08:00",
+      "updated_at": "2026-12-11T16:36:13+08:00",
       "caption_digest": "c26f7f52f3a29118b933f47130c724f1f6ee623c5c75bb451feba53dbe796b4e"
     },
     {
@@ -3068,7 +3074,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": null,
-      "updated_at": "2026-12-11T16:24:58+08:00",
+      "updated_at": "2026-12-11T16:36:12+08:00",
       "caption_digest": "d7fb8b89b558f2db01d58d54485dfb32690751d9481a47aeb7d4a6409ac01706"
     },
     {
@@ -3078,16 +3084,16 @@
       "topic": "",
       "created_at": "2026-12-11T07:58:49+0000",
       "metrics": {
-        "views": 4,
-        "likes": 1,
+        "views": 10,
+        "likes": 2,
         "replies": 2,
         "reposts": 0,
         "quotes": 0,
         "shares": 0
       },
-      "weighted_engagements": 5,
-      "engagement_rate": 1.25,
-      "updated_at": "2026-12-11T16:24:58+08:00",
+      "weighted_engagements": 6,
+      "engagement_rate": 0.6,
+      "updated_at": "2026-12-11T16:36:12+08:00",
       "caption_digest": "03e5980877b034b1d4f103e8f703a33b35cc5674683aa5776b08ccb1e2c97228"
     }
   ],
@@ -3097,31 +3103,31 @@
         "hook": "Kenapa saya post langsung tak ada view??",
         "score": 0.13894324853228962,
         "category": "community",
-        "time": "2026-12-11T16:25:05+08:00"
+        "time": "2026-12-11T16:36:18+08:00"
       },
       {
         "hook": "🔥 GXBank tengah bagi reward sehingga RM225! Rugi kalau tak tahu!",
         "score": 0.13333333333333333,
         "category": "community",
-        "time": "2026-12-11T16:25:05+08:00"
+        "time": "2026-12-11T16:36:18+08:00"
       },
       {
         "hook": "Parking tengah panas bawah cuaca Malaysia ni memang cabaran mental, sat lagi masuk kereta rasa macam dalam oven. Kalau pasang dash cam dual channel Roadcam WiFi X3 ni, sekurang-kurangnya senang sikit",
         "score": 0.1,
         "category": "affiliate",
-        "time": "2026-12-11T16:25:05+08:00"
+        "time": "2026-12-11T16:36:18+08:00"
       },
       {
         "hook": "Nanti bila korang dah famous, jangan lupa aku yang ajak mutual masa follower kita ciput ni 😂🤝",
         "score": 0.08955223880597014,
         "category": "community",
-        "time": "2026-12-11T16:25:05+08:00"
+        "time": "2026-12-11T16:36:18+08:00"
       },
       {
         "hook": "Bila dah cuba-cuba jadi developer, kena siapkan juga, walaupun pening kepala.. #app #developer",
         "score": 0.042105263157894736,
         "category": "community",
-        "time": "2026-12-11T16:25:05+08:00"
+        "time": "2026-12-11T16:36:18+08:00"
       }
     ],
     "topic_scores": {
