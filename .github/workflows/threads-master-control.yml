@@ -3,6 +3,14 @@ name: Threads Master Control
 on:
   workflow_dispatch:
     inputs:
+      mode:
+        description: "Pilih semua operasi teras atau semak komen sahaja"
+        required: true
+        default: all
+        type: choice
+        options:
+          - all
+          - own_replies
       run_external:
         description: "Jalankan carian/pembelajaran/komen awam (perlu Meta Advanced Access)"
         required: true
@@ -32,12 +40,12 @@ jobs:
     uses: ./.github/workflows/threads-ai-control-center.yml
     with:
       tested_sha: ${{ github.sha }}
-      mode: all
+      mode: ${{ inputs.mode }}
     secrets: inherit
 
   external:
     name: Malaysia discovery, affiliate learning and public comments
-    if: ${{ inputs.run_external }}
+    if: ${{ inputs.mode == 'all' && inputs.run_external }}
     needs: core
     uses: ./.github/workflows/threads-external-access.yml
     with:
@@ -46,7 +54,7 @@ jobs:
 
   company-meeting:
     name: Four-worker AI Company meeting
-    if: ${{ inputs.run_company_meeting }}
+    if: ${{ inputs.mode == 'all' && inputs.run_company_meeting }}
     needs: core
     uses: ./.github/workflows/threads-ai-control-center.yml
     with:
