@@ -126,7 +126,7 @@ class V1AIRegressionTests(unittest.TestCase):
         self.assertIsNone(validate_caption(new, [old], 220, max_lines=2))
 
     def test_exact_duplicate_hook_is_rejected(self):
-        caption = "Korang suka beli barang online masa sale atau biasa?"
+        caption = "Korang suka beli barang online masa sale atau biasa? 🛍️"
         self.assertIn("Hook sama", validate_caption(caption, [caption], 220, max_lines=2))
     def test_caption_retries_until_community_post_is_short_and_one_line(self):
         class SequenceBrain:
@@ -189,7 +189,7 @@ class V1AIRegressionTests(unittest.TestCase):
             "post.build_context", return_value="{}"
         ):
             caption, _ = generate_caption(brain, "affiliate", product, [])
-        self.assertEqual(caption, "Dash cam ni antara barang yang korang tengah survey?")
+        self.assertEqual(caption, "Dash cam ni antara barang yang korang tengah survey? 🚗")
         self.assertIn("Google Search unavailable", brain.received["research_status"])
         self.assertEqual(brain.received["name"], "Roadcam WiFi X3")
         self.assertEqual(brain.received["price_from_database"], 89.0)
@@ -211,7 +211,7 @@ class V1AIRegressionTests(unittest.TestCase):
             "post.build_context", return_value="{}"
         ):
             caption, _ = generate_caption(brain, "affiliate", product, [])
-        self.assertEqual(caption, "Roadcam ni korang tengah cari untuk kereta?")
+        self.assertEqual(caption, "Roadcam ni korang tengah cari untuk kereta? 🚗")
         self.assertIn("Google Search unavailable", brain.asserted["research_status"])
 
     def test_gemini_failure_does_not_use_local_template(self):
@@ -289,7 +289,7 @@ class V1AIRegressionTests(unittest.TestCase):
         self.assertEqual(calls[0], ("research", "item-1"))
         self.assertEqual(calls[1][0], "draft")
         self.assertIn("Padanan produk tinggi", calls[1][1]["web_research_notes"])
-        self.assertEqual(caption, "Bekas transparent ni nampak kemas atas meja.")
+        self.assertEqual(caption, "Bekas transparent ni nampak kemas atas meja. ✨")
         self.assertLessEqual(len(caption), 130)
 
     def test_affiliate_validator_rejects_formal_rare_words(self):
