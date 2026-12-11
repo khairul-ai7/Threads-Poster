@@ -22,8 +22,13 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  checks:
+    name: Python syntax and regression tests
+    uses: ./.github/workflows/python-checks.yml
+
   core:
     name: Core posting, replies, performance and follow tracker
+    needs: checks
     uses: ./.github/workflows/threads-ai-control-center.yml
     with:
       mode: all
