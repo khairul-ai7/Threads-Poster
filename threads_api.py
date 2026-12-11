@@ -42,6 +42,13 @@ class ThreadsAPI:
     def _request(self, method: str, path: str, params=None):
         method = method.upper()
         params = dict(params or {})
+        # Qalesya publishes text only, including replies and affiliate posts.
+        # Reading media metadata remains allowed for learning and analytics.
+        if method == "POST" and path.strip("/") == f"{self.user_id}/threads":
+            if params.get("media_type") != "TEXT" or any(
+                key in params for key in ("image_url", "video_url", "children", "is_carousel_item")
+            ):
+                raise ValueError("Qalesya hanya membenarkan post teks tanpa lampiran media.")
         params["access_token"] = self.token
 
         url = f"{self.base_url}/{path.lstrip('/')}"
