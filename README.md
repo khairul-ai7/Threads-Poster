@@ -70,3 +70,12 @@ Jangan tampal secrets ke dalam kod, issue, log atau chat.
 3. GitHub Secret `SUPABASE_SERVICE_ROLE_KEY` perlu dimasukkan oleh pemilik repo melalui GitHub Settings; integrasi kod tidak boleh menetapkan secret itu bagi pihak pengguna.
 
 Semak fail state sistem dan ID post/reply; status workflow `success` sahaja bukan bukti semua fungsi berjaya digunakan.
+
+
+## Approved AI operations (December 2026)
+
+- Community posts use Malaysian conversational Malay/rojak, maximum two short lines / 140 characters, and at least one context-appropriate emoji. Affiliate first-page copy remains one short line / 130 characters; affiliate second-page replies remain the product URL only.
+- Scheduled publishing consults `smart_scheduler.py`, which reads the latest verified own-post analytics in Malaysia time. If fewer than three supported posting-hour windows exist, the existing cadence remains as a conservative fallback; missing data is never treated as zero or proof of a best time.
+- Malaysia topic discovery uses official Threads keyword search with Malaysia-relevant keywords. It requires Meta Advanced Access for `threads_keyword_search`; US/JP Trending Topics results are not presented as Malaysia trends.
+- Four-worker AI Company (CEO, Manager, Content and Growth) is retained. Historical `company_state.json` is preserved.
+- `threads-master-control.yml` can re-run the core and external reusable workflows after Python regression checks. External operations remain blocked unless `THREADS_EXTERNAL_SEARCH_ENABLED=true` and Meta access is approved.
