@@ -39,7 +39,6 @@ class ThreadsAPI:
     def _request(self, method: str, path: str, params=None, access_token=None):
         method = method.upper()
         params = dict(params or {})
-        # Trending Topics requires an app access token; other calls use user token.
         params["access_token"] = (access_token or self.token).strip()
 
         url = f"{self.base_url}/{path.lstrip('/')}"
