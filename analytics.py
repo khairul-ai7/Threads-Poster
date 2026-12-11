@@ -192,26 +192,47 @@ def build_learning(performance, own_posts):
         bucket["posts"] += 1
         bucket["views"] += row["views"]
 
-    posting_windows = []
-    for hour, bucket in hourly.items():
-        if bucket["posts"] < 2:
-            continue
-        posting_windows.append({
-            "hour": hour,
-            "posts": bucket["posts"],
-            "average_engagement_rate": round(
-                sum(bucket["rates"]) / len(bucket["rates"]), 5
+    def rank_windows(rows):
+        grouped = {}
+        for row in rows:
+            hour = row.get("posting_hour")
+            rate = row.get("engagement_rate")
+            if hour is None or rate is None or row["views"] < 20:
+                continue
+            bucket = grouped.setdefault(hour, {"rates": [], "posts": 0, "views": 0})
+            bucket["rates"].append(rate)
+            bucket["posts"] += 1
+            bucket["views"] += row["views"]
+
+        ranked = []
+        for hour, bucket in grouped.items():
+            if bucket["posts"] < 2:
+                continue
+            ranked.append({
+                "hour": hour,
+                "posts": bucket["posts"],
+                "average_engagement_rate": round(
+                    sum(bucket["rates"]) / len(bucket["rates"]), 5
+                ),
+                "total_views": bucket["views"],
+            })
+        ranked.sort(
+            key=lambda item: (
+                item["average_engagement_rate"],
+                item["posts"],
+                item["total_views"],
             ),
-            "total_views": bucket["views"],
-        })
-    posting_windows.sort(
-        key=lambda item: (
-            item["average_engagement_rate"],
-            item["posts"],
-            item["total_views"],
-        ),
-        reverse=True,
-    )
+            reverse=True,
+        )
+        return ranked[:5]
+
+    posting_windows = rank_windows(measured)
+    posting_windows_by_category = {
+        category: rank_windows([
+            row for row in measured if row.get("category") == category
+        ])
+        for category in ("affiliate", "community")
+    }
 
     formats = []
     themes = sorted({
@@ -224,6 +245,7 @@ def build_learning(performance, own_posts):
         "formats": formats,
         "themes": themes,
         "posting_windows": posting_windows[:5],
+        "posting_windows_by_category": posting_windows_by_category,
         "qualified_posts": len(qualified),
         "measured_posts": len(measured),
         "top_posts": top,
@@ -342,6 +364,7 @@ def summarise(
         "formats": learning["formats"],
         "themes": learning["themes"],
         "posting_windows": learning["posting_windows"],
+        "posting_windows_by_category": learning["posting_windows_by_category"],
         "qualified_posts": learning["qualified_posts"],
         "measured_posts": learning["measured_posts"],
     }
