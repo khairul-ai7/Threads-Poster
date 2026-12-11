@@ -30,6 +30,9 @@ TARGET_AFFILIATE = settings.target_affiliate
 TARGET_COMMUNITY = settings.target_community
 
 
+EMOJI_PATTERN = re.compile(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]")
+
+
 STRATEGIES = [
     "Pemerhatian santai yang relatable",
     "Tip ringkas yang boleh terus digunakan",
@@ -429,6 +432,9 @@ def validate_caption(caption, recent, limit, max_lines=None, require_casual=Fals
     if max_lines is not None and len(caption.splitlines()) > max_lines:
         return f"Caption melebihi had {max_lines} baris."
 
+    if not EMOJI_PATTERN.search(caption):
+        return "Caption mesti ada sekurang-kurangnya satu emoji yang sesuai."
+
     if require_casual and re.search(
         r"\b(?:telus pandang|sehubungan itu|di samping itu|ianya|merupakan|"
         r"mempesonakan|menyerlahkan|menzahirkan|penggunaan harian|"
@@ -730,7 +736,7 @@ def generate_caption(brain, mode, product, recent, life_topic=None):
         if mode == "affiliate":
             length_rules = (
                 "PAGE 1 AFFILIATE: satu ayat pendek, satu baris sahaja; maksimum 130 aksara "
-                "dan sasarkan 45-95 aksara. Gaya sembang Malaysia yang sempoi, simple dan menarik. "
+                "dan sasarkan 45-95 aksara. WAJIB sekurang-kurangnya satu emoji yang sesuai. Gaya sembang Malaysia yang sempoi, simple dan menarik. "
                 "Fokus satu point yang disokong kajian atau satu soalan relatable. "
                 "Jangan cerita panjang, jangan guna bahasa iklan formal, jangan sebut harga, URL "
                 "atau CTA membeli. Jangan dakwa pernah beli atau cuba produk."
@@ -738,7 +744,7 @@ def generate_caption(brain, mode, product, recent, life_topic=None):
         else:
             length_rules = (
                 "POST BIASA MESTI SANGAT PENDEK: satu ayat sahaja, satu baris sahaja, "
-                "maksimum 90 aksara dan sasarkan 35-75 aksara. Terus kepada satu idea atau "
+                "maksimum 90 aksara dan sasarkan 35-75 aksara. WAJIB sekurang-kurangnya satu emoji yang sesuai. Terus kepada satu idea atau "
                 "satu soalan mudah. Jangan beri penerangan, mukadimah, contoh tambahan atau ayat kedua."
             )
 
@@ -749,7 +755,7 @@ def generate_caption(brain, mode, product, recent, life_topic=None):
         draft_context = (
             context
             + f"\n\nWAJIB: {length_rules}{retry_rules} "
-            "Jangan masukkan URL, hashtag atau disclosure."
+            "Mesti ada sekurang-kurangnya satu emoji yang sesuai. Jangan masukkan URL, hashtag atau disclosure."
         )
         draft = brain.draft_post(
             topic=topic,
@@ -1015,6 +1021,13 @@ def main():
             f"{TARGET_AFFILIATE} affiliate + "
             f"{TARGET_COMMUNITY} komuniti."
         )
+        return
+
+    from smart_scheduler import evaluate_post_window
+    schedule_decision = evaluate_post_window(mode)
+    print("[SMART SCHEDULER]", schedule_decision["reason"])
+    if not schedule_decision["allowed"]:
+        print("[SMART SCHEDULER] Belum masuk waktu pilihan berdasarkan data akaun. Tiada post dihantar.")
         return
 
     rows = get_recent_posts(api)
