@@ -179,19 +179,7 @@ def build_learning(performance, own_posts):
         for row in top if row["hook"] and row["engagement_rate"] is not None
     ]
 
-    # Recommend posting windows only when at least two measured posts support
-    # the same Malaysia-local hour. This avoids overfitting one viral post.
-    hourly = {}
-    for row in measured:
-        hour = row.get("posting_hour")
-        rate = row.get("engagement_rate")
-        if hour is None or rate is None or row["views"] < 20:
-            continue
-        bucket = hourly.setdefault(hour, {"rates": [], "posts": 0, "views": 0})
-        bucket["rates"].append(rate)
-        bucket["posts"] += 1
-        bucket["views"] += row["views"]
-
+    # Require at least two measured posts per local hour and category.
     def rank_windows(rows):
         grouped = {}
         for row in rows:
