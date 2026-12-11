@@ -10,8 +10,19 @@
       "day": "2026-12-11",
       "created_at": "2026-12-11T16:25:03+08:00",
       "chart_date": "2026-12-09"
+    },
+    {
+      "rank": 4,
+      "movement": "+2",
+      "track_id": "0w2kjlWmp8JUMtylt0kNMh",
+      "artist": "Hazama",
+      "title": "Sampai Mati",
+      "caption": "Hazama nyanyi sedap gila lagu ni.\nTapi part nak high note tu selalu tak sampai 😂",
+      "day": "2026-12-12",
+      "created_at": "2026-12-12T01:38:03+08:00",
+      "chart_date": "2026-12-09"
     }
   ],
-  "last_attempt": "2026-12-11T16:25:03+08:00",
+  "last_attempt": "2026-12-12T01:38:03+08:00",
   "status": "ready"
 }

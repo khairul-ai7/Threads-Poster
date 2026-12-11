@@ -1,7 +1,7 @@
 {
   "version": 2,
   "created_at": "2026-12-07T18:12:48+08:00",
-  "updated_at": "2026-12-12T00:55:16+08:00",
+  "updated_at": "2026-12-12T01:38:02+08:00",
   "posts": [
     {
       "id": "18120269234115840",
@@ -462,6 +462,16 @@
       "status": "published",
       "product_id": null,
       "created_at": "2026-12-11T23:42:03+08:00"
+    },
+    {
+      "id": "18129174766714031",
+      "time": "2026-12-12T01:37:56+08:00",
+      "mode": "affiliate",
+      "topic": "PERFUME WANITA EDP (PALING LARIS 2025)",
+      "text": "Nak pilih Perfume Wanita EDP (Paling Laris 2025) yang wangi pun kadang penat fikir. ✨\n\n[PAGE 2 REPLY]\nhttps://s.shopee.com.my/1154EkA53g",
+      "status": "published",
+      "product_id": "29262586649",
+      "created_at": "2026-12-12T01:37:56+08:00"
     }
   ],
   "discovered_posts": [
@@ -1748,6 +1758,18 @@
       "status": "completed",
       "details": "generated=0; skipped=0; failed=0; processed=0; detected=0; pending=0",
       "time": "2026-12-12T00:55:16+08:00"
+    },
+    {
+      "action": "own_reply_review",
+      "status": "completed",
+      "details": "generated=0; skipped=0; failed=0; processed=0; detected=0; pending=0",
+      "time": "2026-12-12T01:37:16+08:00"
+    },
+    {
+      "action": "post_publish",
+      "status": "success",
+      "details": "mode=affiliate; post_id=18129174766714031; topic=PERFUME WANITA EDP (PALING LARIS 2025)",
+      "time": "2026-12-12T01:37:56+08:00"
     }
   ],
   "performance": [
@@ -2725,7 +2747,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-11T23:50:16+08:00",
+      "updated_at": "2026-12-12T01:38:02+08:00",
       "caption_digest": "b638cb5bdfd3b998d840db78accb456f4e841c5e0cbd05167b36199fd25bce78"
     },
     {
@@ -2762,7 +2784,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-11T23:50:16+08:00",
+      "updated_at": "2026-12-12T01:38:02+08:00",
       "caption_digest": "4f1bd03de2685c83f5a02252f1c19545f8e7bcb6a5a5df381d0a269ea75c86e2"
     },
     {
@@ -2781,7 +2803,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-11T23:50:16+08:00",
+      "updated_at": "2026-12-12T01:38:02+08:00",
       "caption_digest": "5f3220c6c9dcc7ff3e70f390b74c083ea8a435f2e71fc4885115a73db18f8554"
     },
     {
@@ -2800,7 +2822,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": null,
-      "updated_at": "2026-12-11T23:50:16+08:00",
+      "updated_at": "2026-12-12T01:38:02+08:00",
       "caption_digest": "fcd330565ccce64062a1ab3d8ebac6ad4cd3d6023ad4a0e5af141784279e8074"
     },
     {
@@ -2819,7 +2841,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-11T23:50:15+08:00",
+      "updated_at": "2026-12-12T01:38:01+08:00",
       "caption_digest": "6c6f371ecfd3c2f63575263fdc7e9a299a90d9ad1df679dea40d37025a177749"
     },
     {
@@ -2838,7 +2860,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-11T23:50:15+08:00",
+      "updated_at": "2026-12-12T01:38:01+08:00",
       "caption_digest": "f3d2eb0ccdcebe99fcacbe4ed5d69bc365019cb20e31e5d602d1731fc7155d5e"
     },
     {
@@ -2857,7 +2879,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.4,
-      "updated_at": "2026-12-11T23:50:15+08:00",
+      "updated_at": "2026-12-12T01:38:01+08:00",
       "caption_digest": "f15c6eebf8dcf1c40eaf7fcaa86eedf686616c647dfa6b219596869460657fb4"
     },
     {
@@ -2894,7 +2916,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.1,
-      "updated_at": "2026-12-11T23:50:15+08:00",
+      "updated_at": "2026-12-12T01:38:00+08:00",
       "caption_digest": "7868ab61c23f895709242fa5fc741918844b13727397271d0c0d5acd67845243"
     },
     {
@@ -2931,7 +2953,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.3333333333333333,
-      "updated_at": "2026-12-11T23:50:15+08:00",
+      "updated_at": "2026-12-12T01:38:00+08:00",
       "caption_digest": "f1f7bf3791a1976d8935957fb898ac3a6c7b77ce58e568ae819fb896a5d159d6"
     },
     {
@@ -2950,7 +2972,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-11T23:50:14+08:00",
+      "updated_at": "2026-12-12T01:38:00+08:00",
       "caption_digest": "710d6da24a4e9dfc733d8becc8b0dd69c6dc0dd81c55596147eb726e8025ce19"
     },
     {
@@ -2969,7 +2991,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.2222222222222222,
-      "updated_at": "2026-12-11T23:50:14+08:00",
+      "updated_at": "2026-12-12T01:38:00+08:00",
       "caption_digest": "749ce771f0670355448d24f09f831ecc69227c81094762b750675375324d5f87"
     },
     {
@@ -2988,7 +3010,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-11T23:50:14+08:00",
+      "updated_at": "2026-12-12T01:37:59+08:00",
       "caption_digest": "e1e25ee245a3e2d6833b3e06005c659c6f687c3b94759e6d64cfa8ff919764ee"
     },
     {
@@ -3079,7 +3101,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.5,
-      "updated_at": "2026-12-11T23:50:14+08:00",
+      "updated_at": "2026-12-12T01:37:59+08:00",
       "caption_digest": "4545ed914f7e1850917fb2a16b21c18145e386f197e5207d3e1a596b30fc9353",
       "day_one": {
         "views": 4,
@@ -3102,7 +3124,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-11T23:50:14+08:00",
+      "updated_at": "2026-12-12T01:37:59+08:00",
       "caption_digest": "ed8cf5a70033628c844e4c94a171212c594fe15dbfd996e206f17ca4206ca5ec",
       "day_one": {
         "views": 2,
@@ -3125,7 +3147,7 @@
       },
       "weighted_engagements": 7,
       "engagement_rate": 0.35,
-      "updated_at": "2026-12-11T23:50:13+08:00",
+      "updated_at": "2026-12-12T01:37:59+08:00",
       "caption_digest": "0e34c7959350bce12a8d430feb5321eb623bc21b4492410563b9142be477b5f9"
     },
     {
@@ -3144,7 +3166,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 1.0,
-      "updated_at": "2026-12-11T23:50:13+08:00",
+      "updated_at": "2026-12-12T01:37:58+08:00",
       "caption_digest": "84baffb9644802620504807e49720a810032b748def3c4256d8b01f256623752"
     },
     {
@@ -3181,7 +3203,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.6666666666666666,
-      "updated_at": "2026-12-11T23:50:13+08:00",
+      "updated_at": "2026-12-12T01:37:58+08:00",
       "caption_digest": "b7a0bc6a89ad2defc66e72ac9ad790a3169047e2c3c853a25a37363402c26d37"
     },
     {
@@ -3200,7 +3222,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-11T23:50:13+08:00",
+      "updated_at": "2026-12-12T01:37:58+08:00",
       "caption_digest": "97497ff63cf963e549f670b67cadf14c0c456e25e5c3692364f60d221c3a52c4"
     },
     {
@@ -3219,7 +3241,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.2857142857142857,
-      "updated_at": "2026-12-11T23:50:13+08:00",
+      "updated_at": "2026-12-12T01:37:58+08:00",
       "caption_digest": "c26f7f52f3a29118b933f47130c724f1f6ee623c5c75bb451feba53dbe796b4e"
     },
     {
@@ -3238,7 +3260,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-11T23:50:13+08:00",
+      "updated_at": "2026-12-12T01:37:57+08:00",
       "caption_digest": "d7fb8b89b558f2db01d58d54485dfb32690751d9481a47aeb7d4a6409ac01706"
     },
     {
@@ -3257,7 +3279,7 @@
       },
       "weighted_engagements": 32,
       "engagement_rate": 0.29906542056074764,
-      "updated_at": "2026-12-11T23:50:13+08:00",
+      "updated_at": "2026-12-12T01:37:57+08:00",
       "caption_digest": "03e5980877b034b1d4f103e8f703a33b35cc5674683aa5776b08ccb1e2c97228"
     },
     {
@@ -3267,7 +3289,7 @@
       "topic": "Silvy Original PANJAG & PENDEK Mesir Stokin stoking Muslimah socks",
       "created_at": "2026-12-11T10:21:44+0000",
       "metrics": {
-        "views": 3,
+        "views": 5,
         "likes": 0,
         "replies": 1,
         "reposts": 0,
@@ -3275,8 +3297,8 @@
         "shares": 0
       },
       "weighted_engagements": 2,
-      "engagement_rate": 0.6666666666666666,
-      "updated_at": "2026-12-11T23:50:12+08:00",
+      "engagement_rate": 0.4,
+      "updated_at": "2026-12-12T01:37:57+08:00",
       "caption_digest": "937d885fb16ee72a60e4e3a30e922732a8a549336c2e6ffe91941be1c55e8d02"
     },
     {
@@ -3314,7 +3336,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-11T23:50:12+08:00",
+      "updated_at": "2026-12-12T01:37:57+08:00",
       "caption_digest": "b8dd56f622f335a346fb6d0223d2e824f35728da6a029d51dff0bcf3c7b732e9"
     },
     {
@@ -3333,7 +3355,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.5,
-      "updated_at": "2026-12-11T23:50:12+08:00",
+      "updated_at": "2026-12-12T01:37:57+08:00",
       "caption_digest": "920e3690e90a8270b8004074d451783dab26d3af3233238012943b2483946e0a"
     },
     {
@@ -3354,6 +3376,25 @@
       "engagement_rate": null,
       "updated_at": "2026-12-11T23:50:12+08:00",
       "caption_digest": "4ec39062e1a90db5e08955c0ac3482e329a603fb1cc8407eb9e7da2d68970a60"
+    },
+    {
+      "id": "18129174766714031",
+      "category": "affiliate",
+      "hook": "Nak pilih Perfume Wanita EDP (Paling Laris 2025) yang wangi pun kadang penat fikir. ✨",
+      "topic": "PERFUME WANITA EDP (PALING LARIS 2025)",
+      "created_at": "2026-12-11T17:37:40+0000",
+      "metrics": {
+        "views": 0,
+        "likes": 0,
+        "replies": 1,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 2,
+      "engagement_rate": null,
+      "updated_at": "2026-12-12T01:37:56+08:00",
+      "caption_digest": "2c79534022af159f5ce431af4e174823c92515b144a530f014edd68cbd33ba1c"
     }
   ],
   "learning": {
@@ -3362,31 +3403,31 @@
         "hook": "Sapa sini rindu nak tambah geng baru? Mai sat, kita ⁠support creator lokal sesama kita.",
         "score": 0.35,
         "category": "community",
-        "time": "2026-12-11T23:50:17+08:00"
+        "time": "2026-12-12T01:38:05+08:00"
       },
       {
         "hook": "Salam Semua, mencari 100 follower pertama, jom polo polo nanti saya poloback..🙃",
         "score": 0.29906542056074764,
         "category": "community",
-        "time": "2026-12-11T23:50:17+08:00"
+        "time": "2026-12-12T01:38:05+08:00"
       },
       {
         "hook": "Kenapa saya post langsung tak ada view??",
         "score": 0.13894324853228962,
         "category": "community",
-        "time": "2026-12-11T23:50:17+08:00"
+        "time": "2026-12-12T01:38:05+08:00"
       },
       {
         "hook": "🔥 GXBank tengah bagi reward sehingga RM225! Rugi kalau tak tahu!",
         "score": 0.13333333333333333,
         "category": "community",
-        "time": "2026-12-11T23:50:17+08:00"
+        "time": "2026-12-12T01:38:05+08:00"
       },
       {
         "hook": "Parking tengah panas bawah cuaca Malaysia ni memang cabaran mental, sat lagi masuk kereta rasa macam dalam oven. Kalau pasang dash cam dual channel Roadcam WiFi X3 ni, sekurang-kurangnya senang sikit",
         "score": 0.1,
         "category": "affiliate",
-        "time": "2026-12-11T23:50:17+08:00"
+        "time": "2026-12-12T01:38:05+08:00"
       }
     ],
     "topic_scores": {
