@@ -417,7 +417,7 @@ def recent_texts(rows):
     ]
 
 
-def validate_caption(caption, recent, limit, max_lines=None, require_casual=False):
+def validate_caption(caption, recent, limit, max_lines=None, require_casual=False, require_emoji=False):
     caption = str(caption or "").strip()
 
     if not 20 <= len(caption) <= limit:
@@ -428,6 +428,9 @@ def validate_caption(caption, recent, limit, max_lines=None, require_casual=Fals
 
     if max_lines is not None and len(caption.splitlines()) > max_lines:
         return f"Caption melebihi had {max_lines} baris."
+
+    if require_emoji and not re.search(r"[\\U0001F300-\\U0001FAFF\\u2600-\\u27BF]", caption):
+        return "Post mesti mempunyai sekurang-kurangnya satu emoji yang sesuai."
 
     if require_casual and re.search(
         r"\b(?:telus pandang|sehubungan itu|di samping itu|ianya|merupakan|"
@@ -723,7 +726,7 @@ def generate_caption(brain, mode, product, recent, life_topic=None):
             "web_research_notes": research_notes[:5000],
         }
 
-    limit = 130 if mode == "affiliate" else 90
+    limit = 130 if mode == "affiliate" else 140
     last_reason = ""
 
     for attempt in range(1, 4):
@@ -737,9 +740,10 @@ def generate_caption(brain, mode, product, recent, life_topic=None):
             )
         else:
             length_rules = (
-                "POST BIASA MESTI SANGAT PENDEK: satu ayat sahaja, satu baris sahaja, "
-                "maksimum 90 aksara dan sasarkan 35-75 aksara. Terus kepada satu idea atau "
-                "satu soalan mudah. Jangan beri penerangan, mukadimah, contoh tambahan atau ayat kedua."
+                "POST BIASA: maksimum 2 baris pendek dan 140 aksara keseluruhan. "
+                "Sasarkan 70-120 aksara jika sesuai; satu baris lebih baik jika cukup jelas. "
+                "Terus kepada satu idea, pendapat atau soalan yang natural. Jangan beri "
+                "mukadimah atau penerangan berjela."
             )
 
         retry_rules = (
@@ -772,8 +776,9 @@ def generate_caption(brain, mode, product, recent, life_topic=None):
             caption,
             recent,
             limit,
-            max_lines=1,
-            require_casual=(mode == "affiliate"),
+            max_lines=1 if mode == "affiliate" else 2,
+            require_casual=True,
+            require_emoji=True,
         )
         if mode == "affiliate" and re.search(
             r"\b(?:affiliate|komisen|commission)\b", caption, re.I
@@ -1007,6 +1012,14 @@ def main():
         print("[RECOVERY] Menyambung thread affiliate yang belum lengkap.")
         complete_pending_affiliate(api, brain, state, pending_threads[0])
         return
+    if os.getenv("GITHUB_EVENT_NAME", "").strip().lower() == "schedule":
+        from smart_scheduler import schedule_decision
+        decision = schedule_decision()
+        print("[SMART SCHEDULE]", json.dumps(decision, ensure_ascii=False))
+        if not decision.get("allowed", False):
+            print("[SMART SCHEDULE] Masa ini di luar waktu terbaik berdasarkan analytics sendiri; post ditangguhkan.")
+            return
+
     mode = choose_mode(state)
 
     if mode is None:
