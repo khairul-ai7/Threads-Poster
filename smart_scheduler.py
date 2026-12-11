@@ -13,7 +13,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent
 LEARNING_FILE = ROOT / "learning_state.json"
 TZ = ZoneInfo("Asia/Kuala_Lumpur")
-TOP_WINDOWS = 3
+TOP_WINDOWS = 12
 
 
 def evaluate_post_window(category: str, now: datetime | None = None,
