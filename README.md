@@ -51,6 +51,7 @@ Nota: row `live_snapshots` sedia ada mempunyai polisi baca awam. Jangan simpan t
 - `Threads AI Control Center`: memeriksa setiap 10 minit; smart scheduler hanya membenarkan post pada jam yang disokong data engagement akaun sendiri mengikut kategori. Ketika data belum cukup, sistem menggunakan mod cold-start dan cooldown 45 minit sedia ada. Follow tracker berjalan setiap 6 jam.
 - `Threads External Access Operations`: workflow berasingan; komen awam dijadualkan pada minit 17 dan 47 setiap jam, manakala pembelajaran umum/affiliate pada minit 29 setiap 4 jam selepas Meta Advanced Access disahkan dan variable diaktifkan. Status BLOCKED dipaparkan dengan jelas apabila permission belum tersedia.
 - `Threads Master Control`: satu butang manual untuk menjalankan workflow teras penuh (termasuk AI Company meeting empat pekerja) kemudian workflow external. Boleh matikan mana-mana bahagian melalui input workflow.
+- AI Company kekal dengan CEO, Manager, Content dan Growth. Active charter serta tiga keputusan/pengajaran terkini dibaca sebagai konteks bersama untuk post dan reply; data sejarah lama tidak ditulis semula.
 - `Python Checks`: syntax checks, shell syntax dan regression tests pada push/PR.
 
 Workflow utama dan luaran menggunakan kumpulan concurrency yang sama supaya tidak menulis state pada masa serentak. `.github/scripts/save-state.sh` melakukan commit/rebase/push tanpa force-push dan kemudian menyegerakkan state milik workflow itu ke snapshot Supabase jika key tersedia.
