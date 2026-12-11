@@ -11,6 +11,7 @@ from config import settings, own_replying_allowed
 from threads_api import ThreadsAPI, ThreadsAPIError
 from ai_brain import AIBrain, GeminiError
 from memory import memory
+from company_context import company_context_text
 
 
 STATE_FILE = Path(settings.own_reply_state_file)
@@ -149,7 +150,9 @@ def run_replies():
                     context=(
                         "Ini ialah komen pada post akaun sendiri. "
                         "Balas dengan mesra dan relevan. "
-                        "Jangan promosi produk secara paksa."
+                        "Jangan promosi produk secara paksa. "
+                        "Panduan operasi AI Company (charter aktif mengatasi sejarah lama): "
+                        + company_context_text()
                     ),
                 ).strip()
 
