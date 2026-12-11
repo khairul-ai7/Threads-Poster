@@ -58,7 +58,7 @@ ROLE_MISSION = {
 
 
 COMPANY_CHARTER = {
-    "version": 2,
+    "version": 3,
     "objective": "Grow a genuine Malaysian Threads audience toward 10,000 followers, prioritizing discovery and views, then followers, meaningful engagement, and affiliate conversion.",
     "priority_order": ["views_and_discovery", "genuine_followers", "meaningful_engagement", "affiliate_conversion"],
     "roles": {
