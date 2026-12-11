@@ -375,10 +375,10 @@ class V1AIRegressionTests(unittest.TestCase):
     def test_core_scheduler_uses_cron_event_identity_not_runner_clock(self):
         from pathlib import Path
         source=Path(".github/workflows/threads-ai-control-center.yml").read_text(encoding="utf-8")
-        self.assertIn("cron: '7,37 * * * *'",source)
+        self.assertIn("cron: '*/10 * * * *'",source)
         self.assertIn("cron: '23 */6 * * *'",source)
         self.assertIn('SCHEDULED_CRON: ${{ github.event.schedule }}',source)
-        self.assertIn('"7,37 * * * *"',source)
+        self.assertIn('"*/10 * * * *"',source)
         self.assertIn('"23 */6 * * *"',source)
         self.assertNotIn("minute_number",source)
         self.assertIn("GITHUB_STEP_SUMMARY",source)
