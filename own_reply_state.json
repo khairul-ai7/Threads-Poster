@@ -51,5 +51,14 @@
     "18575029714074859",
     "18662227852052265",
     "18667041109027459"
-  ]
+  ],
+  "last_scan": {
+    "timestamp": "2026-12-11T13:55:57.771405+00:00",
+    "posts_scanned": 30,
+    "posts_returned": 30,
+    "new_comments": 0,
+    "pending_comments": 0,
+    "scan_failures": 0,
+    "status": "completed"
+  }
 }
