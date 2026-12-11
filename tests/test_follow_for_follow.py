@@ -19,7 +19,7 @@ class FollowForFollowTests(unittest.TestCase):
     def test_username_normalization(self):
         self.assertEqual(normalized_username("@Contoh_User"),"contoh_user")
     def test_invitation_uses_gemini_and_discloses_manual_followback(self):
-        brain=FakeBrain("Jom tambah kenalan dekat Threads. Follow kalau berminat dan komen DONE; kita semak follow-back secara manual.")
+        brain=FakeBrain("Jom tambah geng Threads! Follow & komen DONE ya. Follow-back aku semak manual 🤝")
         self.assertIn("DONE",generate_invitation(brain))
         self.assertIn("manual",brain.prompt.lower())
     def test_invitation_rejects_links(self):
