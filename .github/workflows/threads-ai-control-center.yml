@@ -22,6 +22,7 @@ on:
         options:
           - all
           - autopilot
+          - own_replies
           - follow_tracker
           - onboarding
           - meeting
@@ -29,6 +30,7 @@ on:
     # Use off-peak minutes. The event cron identifies the operation even if
     # GitHub starts the scheduled run later than requested.
     - cron: '7,37 * * * *'
+    - cron: '22,52 * * * *'
     - cron: '23 */6 * * *'
 
 permissions:
@@ -65,6 +67,7 @@ jobs:
         run: |
           set -euo pipefail
           autopilot=false
+          own_replies=false
           follow_tracker=false
           onboarding=false
           meeting=false
@@ -73,9 +76,11 @@ jobs:
             case "${INPUT_MODE:-all}" in
               all)
                 autopilot=true
+                own_replies=true
                 follow_tracker=true
                 ;;
-              autopilot) autopilot=true ;;
+              autopilot) autopilot=true; own_replies=true ;;
+              own_replies) own_replies=true ;;
               follow_tracker) follow_tracker=true ;;
               onboarding) onboarding=true ;;
               meeting) meeting=true ;;
@@ -85,7 +90,8 @@ jobs:
             # Match the cron event itself, not the runner's current clock.
             # GitHub can delay scheduled events beyond a small startup window.
             case "${SCHEDULED_CRON:-}" in
-              "7,37 * * * *") autopilot=true ;;
+              "7,37 * * * *") autopilot=true; own_replies=true ;;
+              "22,52 * * * *") own_replies=true ;;
               "23 */6 * * *") follow_tracker=true ;;
               *)
                 echo "::error::Cron trigger tidak dikenali: ${SCHEDULED_CRON:-empty}"
@@ -96,6 +102,7 @@ jobs:
 
           {
             echo "autopilot=$autopilot"
+            echo "own_replies=$own_replies"
             echo "follow_tracker=$follow_tracker"
             echo "onboarding=$onboarding"
             echo "meeting=$meeting"
@@ -113,7 +120,7 @@ jobs:
 
       - name: Verify Threads account
         id: account
-        if: ${{ steps.plan.outputs.autopilot == 'true' || steps.plan.outputs.follow_tracker == 'true' }}
+        if: ${{ steps.plan.outputs.autopilot == 'true' || steps.plan.outputs.own_replies == 'true' || steps.plan.outputs.follow_tracker == 'true' }}
         env:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
@@ -152,6 +159,24 @@ jobs:
         run: python company_ai.py --meeting
         continue-on-error: true
 
+      - name: Reply to comments on own posts
+        id: own_replies
+        if: ${{ steps.plan.outputs.own_replies == 'true' }}
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_USERNAME: qalesyanawra
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DRY_RUN: "false"
+          ENABLE_AUTO_POST: "true"
+          ENABLE_OWN_REPLIES: "true"
+          GEMINI_MODEL: gemini-3.5-flash-lite
+          MAX_OWN_REPLIES_PER_RUN: "2"
+          GEMINI_RETRIES: "3"
+          GEMINI_TIMEOUT: "120"
+        run: python reply.py
+        continue-on-error: true
+
       - name: Publish one scheduled Threads post
         id: autopilot
         if: ${{ steps.plan.outputs.autopilot == 'true' }}
@@ -171,24 +196,6 @@ jobs:
           TARGET_COMMUNITY: "10"
           MIN_POST_INTERVAL_SECONDS: "2700"
         run: python post.py
-        continue-on-error: true
-
-      - name: Reply to comments on own posts
-        id: own_replies
-        if: ${{ steps.plan.outputs.autopilot == 'true' }}
-        env:
-          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
-          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
-          THREADS_USERNAME: qalesyanawra
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          DRY_RUN: "false"
-          ENABLE_AUTO_POST: "true"
-          ENABLE_OWN_REPLIES: "true"
-          GEMINI_MODEL: gemini-3.5-flash-lite
-          MAX_OWN_REPLIES_PER_RUN: "2"
-          GEMINI_RETRIES: "3"
-          GEMINI_TIMEOUT: "120"
-        run: python reply.py
         continue-on-error: true
 
       - name: Collect performance insights
@@ -265,6 +272,7 @@ jobs:
           MEETING_OUTCOME: ${{ steps.company_meeting.outcome }}
           AUTOPILOT_PLANNED: ${{ steps.plan.outputs.autopilot }}
           AUTOPILOT_OUTCOME: ${{ steps.autopilot.outcome }}
+          REPLIES_PLANNED: ${{ steps.plan.outputs.own_replies }}
           REPLIES_OUTCOME: ${{ steps.own_replies.outcome }}
           PERFORMANCE_OUTCOME: ${{ steps.performance.outcome }}
           MUSIC_OUTCOME: ${{ steps.music.outcome }}
@@ -292,8 +300,8 @@ jobs:
             report_stage "Company onboarding" "$ONBOARDING_PLANNED" "$ONBOARDING_OUTCOME"
             report_stage "Company meeting" "$MEETING_PLANNED" "$MEETING_OUTCOME"
             report_stage "Autopilot post" "$AUTOPILOT_PLANNED" "$AUTOPILOT_OUTCOME"
+            report_stage "Replies to own posts" "$REPLIES_PLANNED" "$REPLIES_OUTCOME"
             if [[ "$AUTOPILOT_PLANNED" == "true" ]]; then
-              report_stage "Replies to own posts" "true" "$REPLIES_OUTCOME"
               report_stage "Performance insights" "true" "$PERFORMANCE_OUTCOME"
               report_stage "Draf muzik komuniti" "true" "$MUSIC_OUTCOME"
               report_stage "Analytics" "true" "$ANALYTICS_OUTCOME"
