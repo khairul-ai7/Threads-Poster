@@ -1,6 +1,13 @@
 name: Threads AI Control Center
 
 on:
+  workflow_call:
+    inputs:
+      mode:
+        description: "Operation mode for the master workflow"
+        required: false
+        type: string
+        default: all
   workflow_dispatch:
     inputs:
       mode:
@@ -62,7 +69,7 @@ jobs:
           onboarding=false
           meeting=false
 
-          if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
+          if [[ "$EVENT_NAME" == "workflow_dispatch" || "$EVENT_NAME" == "workflow_call" ]]; then
             case "${INPUT_MODE:-all}" in
               all)
                 autopilot=true
