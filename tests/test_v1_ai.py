@@ -114,6 +114,7 @@ class V1AIRegressionTests(unittest.TestCase):
     def test_caption_requires_relevant_emoji(self):
         self.assertIn("sekurang-kurangnya satu emoji", validate_caption("Korang team kopi atau teh?", [], 90))
         self.assertIsNone(validate_caption("Korang team kopi atau teh? ☕", [], 90))
+        self.assertIn("maksimum dua emoji", validate_caption("Korang team kopi atau teh? ☕✨🔥", [], 90))
 
     def test_community_caption_rejects_long_post(self):
         caption = "Korang rasa apa pilihan paling sesuai untuk kehidupan harian sekarang bila semua benda makin mahal dan banyak benda nak fikir?"
