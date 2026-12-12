@@ -2,7 +2,7 @@
   "date": "2026-12-12",
   "published": {
     "affiliate": 5,
-    "community": 6,
+    "community": 7,
     "life": 0
   },
   "preview": {
@@ -31,11 +31,13 @@
     "18030459686922543",
     "17977621050243760",
     "18135774688684686",
-    "17952113937071012"
+    "17952113937071012",
+    "17958166245346134"
   ],
-  "last_published_at": "2026-12-12T19:43:38+08:00",
+  "last_published_at": "2026-12-12T22:49:27+08:00",
   "pending_affiliate_threads": [],
   "used_topics": [
+    "[WIFI VERSION] ROADCAM WIFI X3 Budget Dash Cam Dual Channel Recording 1080P Full HD",
     "[WIFI VERSION] ROADCAM WIFI X3 Budget Dash Cam Dual Channel Recording 1080P Full HD",
     "[WIFI VERSION] ROADCAM WIFI X3 Budget Dash Cam Dual Channel Recording 1080P Full HD",
     "[WIFI VERSION] ROADCAM WIFI X3 Budget Dash Cam Dual Channel Recording 1080P Full HD",
@@ -86,6 +88,5 @@
       "media_attached": true,
       "published_at": "2026-12-12T14:35:26+08:00"
     }
-  ],
-  "community_turn_due": true
+  ]
 }

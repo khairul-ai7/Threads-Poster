@@ -1,7 +1,7 @@
 {
   "version": 2,
   "created_at": "2026-12-07T18:12:48+08:00",
-  "updated_at": "2026-12-12T21:44:25+08:00",
+  "updated_at": "2026-12-12T22:49:32+08:00",
   "posts": [
     {
       "id": "18120269234115840",
@@ -572,6 +572,16 @@
       "status": "published",
       "product_id": null,
       "created_at": "2026-12-12T19:43:38+08:00"
+    },
+    {
+      "id": "17958166245346134",
+      "time": "2026-12-12T22:49:27+08:00",
+      "mode": "community",
+      "topic": "[WIFI VERSION] ROADCAM WIFI X3 Budget Dash Cam Dual Channel Recording 1080P Full HD",
+      "text": "Drive malam-malam risau juga kalau tak ada rakaman, sekurang-kurangnya ROADCAM WIFI X3 ni ada dual channel 1080P buat simpanan bukti. 🚗💨",
+      "status": "published",
+      "product_id": null,
+      "created_at": "2026-12-12T22:49:27+08:00"
     }
   ],
   "discovered_posts": [
@@ -2115,6 +2125,18 @@
       "status": "completed",
       "details": "generated=0; skipped=0; failed=0; processed=0; detected=0; pending=0",
       "time": "2026-12-12T21:44:25+08:00"
+    },
+    {
+      "action": "own_reply_review",
+      "status": "completed",
+      "details": "generated=0; skipped=0; failed=0; processed=0; detected=0; pending=0",
+      "time": "2026-12-12T22:49:15+08:00"
+    },
+    {
+      "action": "post_publish",
+      "status": "success",
+      "details": "mode=community; post_id=17958166245346134; topic=[WIFI VERSION] ROADCAM WIFI X3 Budget Dash Cam Dual Channel Recording 1080P Full HD",
+      "time": "2026-12-12T22:49:27+08:00"
     }
   ],
   "performance": [
@@ -3298,7 +3320,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.2,
-      "updated_at": "2026-12-12T21:22:00+08:00",
+      "updated_at": "2026-12-12T22:49:32+08:00",
       "caption_digest": "f1f7bf3791a1976d8935957fb898ac3a6c7b77ce58e568ae819fb896a5d159d6"
     },
     {
@@ -3317,7 +3339,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-12T21:21:59+08:00",
+      "updated_at": "2026-12-12T22:49:32+08:00",
       "caption_digest": "710d6da24a4e9dfc733d8becc8b0dd69c6dc0dd81c55596147eb726e8025ce19"
     },
     {
@@ -3336,7 +3358,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.2,
-      "updated_at": "2026-12-12T21:21:59+08:00",
+      "updated_at": "2026-12-12T22:49:31+08:00",
       "caption_digest": "749ce771f0670355448d24f09f831ecc69227c81094762b750675375324d5f87"
     },
     {
@@ -3355,7 +3377,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-12T21:21:58+08:00",
+      "updated_at": "2026-12-12T22:49:31+08:00",
       "caption_digest": "e1e25ee245a3e2d6833b3e06005c659c6f687c3b94759e6d64cfa8ff919764ee"
     },
     {
@@ -3446,7 +3468,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.5,
-      "updated_at": "2026-12-12T21:21:58+08:00",
+      "updated_at": "2026-12-12T22:49:31+08:00",
       "caption_digest": "4545ed914f7e1850917fb2a16b21c18145e386f197e5207d3e1a596b30fc9353",
       "day_one": {
         "views": 4,
@@ -3469,7 +3491,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-12T21:21:58+08:00",
+      "updated_at": "2026-12-12T22:49:31+08:00",
       "caption_digest": "ed8cf5a70033628c844e4c94a171212c594fe15dbfd996e206f17ca4206ca5ec",
       "day_one": {
         "views": 2,
@@ -3492,7 +3514,7 @@
       },
       "weighted_engagements": 7,
       "engagement_rate": 0.3333333333333333,
-      "updated_at": "2026-12-12T21:21:57+08:00",
+      "updated_at": "2026-12-12T22:49:31+08:00",
       "caption_digest": "0e34c7959350bce12a8d430feb5321eb623bc21b4492410563b9142be477b5f9",
       "day_one": {
         "views": 21,
@@ -3515,7 +3537,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.5,
-      "updated_at": "2026-12-12T21:21:57+08:00",
+      "updated_at": "2026-12-12T22:49:31+08:00",
       "caption_digest": "84baffb9644802620504807e49720a810032b748def3c4256d8b01f256623752",
       "day_one": {
         "views": 4,
@@ -3556,7 +3578,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.18181818181818182,
-      "updated_at": "2026-12-12T21:21:57+08:00",
+      "updated_at": "2026-12-12T22:49:30+08:00",
       "caption_digest": "b7a0bc6a89ad2defc66e72ac9ad790a3169047e2c3c853a25a37363402c26d37",
       "day_one": {
         "views": 10,
@@ -3579,7 +3601,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-12T21:21:56+08:00",
+      "updated_at": "2026-12-12T22:49:30+08:00",
       "caption_digest": "97497ff63cf963e549f670b67cadf14c0c456e25e5c3692364f60d221c3a52c4",
       "day_one": {
         "views": 3,
@@ -3593,7 +3615,7 @@
       "topic": "GOOJODOQ GFS001 Strong Wind 100 Gear High Speed Handheld Fan With LED Display",
       "created_at": "2026-12-11T07:31:29+0000",
       "metrics": {
-        "views": 7,
+        "views": 9,
         "likes": 0,
         "replies": 1,
         "reposts": 0,
@@ -3601,8 +3623,8 @@
         "shares": 0
       },
       "weighted_engagements": 2,
-      "engagement_rate": 0.2857142857142857,
-      "updated_at": "2026-12-12T21:21:56+08:00",
+      "engagement_rate": 0.2222222222222222,
+      "updated_at": "2026-12-12T22:49:30+08:00",
       "caption_digest": "c26f7f52f3a29118b933f47130c724f1f6ee623c5c75bb451feba53dbe796b4e",
       "day_one": {
         "views": 7,
@@ -3625,7 +3647,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-12T21:21:55+08:00",
+      "updated_at": "2026-12-12T22:49:29+08:00",
       "caption_digest": "d7fb8b89b558f2db01d58d54485dfb32690751d9481a47aeb7d4a6409ac01706",
       "day_one": {
         "views": 3,
@@ -3648,7 +3670,7 @@
       },
       "weighted_engagements": 32,
       "engagement_rate": 0.29357798165137616,
-      "updated_at": "2026-12-12T21:21:55+08:00",
+      "updated_at": "2026-12-12T22:49:30+08:00",
       "caption_digest": "03e5980877b034b1d4f103e8f703a33b35cc5674683aa5776b08ccb1e2c97228",
       "day_one": {
         "views": 108,
@@ -3662,7 +3684,7 @@
       "topic": "Silvy Original PANJAG & PENDEK Mesir Stokin stoking Muslimah socks",
       "created_at": "2026-12-11T10:21:44+0000",
       "metrics": {
-        "views": 9,
+        "views": 10,
         "likes": 0,
         "replies": 1,
         "reposts": 0,
@@ -3670,8 +3692,8 @@
         "shares": 0
       },
       "weighted_engagements": 2,
-      "engagement_rate": 0.2222222222222222,
-      "updated_at": "2026-12-12T21:21:55+08:00",
+      "engagement_rate": 0.2,
+      "updated_at": "2026-12-12T22:49:29+08:00",
       "caption_digest": "937d885fb16ee72a60e4e3a30e922732a8a549336c2e6ffe91941be1c55e8d02",
       "day_one": {
         "views": 9,
@@ -3713,7 +3735,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-12T21:21:55+08:00",
+      "updated_at": "2026-12-12T22:49:29+08:00",
       "caption_digest": "b8dd56f622f335a346fb6d0223d2e824f35728da6a029d51dff0bcf3c7b732e9",
       "day_one": {
         "views": 15,
@@ -3727,7 +3749,7 @@
       "topic": "Vacuum Bag Clothes Organization Vacuum Storage Bag Vacuum Plastic Bag With Electric Pump Plastik Vacum Bag Vakum Beg",
       "created_at": "2026-12-11T13:44:10+0000",
       "metrics": {
-        "views": 7,
+        "views": 8,
         "likes": 0,
         "replies": 1,
         "reposts": 0,
@@ -3735,9 +3757,13 @@
         "shares": 0
       },
       "weighted_engagements": 2,
-      "engagement_rate": 0.2857142857142857,
-      "updated_at": "2026-12-12T21:21:54+08:00",
-      "caption_digest": "920e3690e90a8270b8004074d451783dab26d3af3233238012943b2483946e0a"
+      "engagement_rate": 0.25,
+      "updated_at": "2026-12-12T22:49:29+08:00",
+      "caption_digest": "920e3690e90a8270b8004074d451783dab26d3af3233238012943b2483946e0a",
+      "day_one": {
+        "views": 8,
+        "observed_at": "2026-12-12T22:49:29+08:00"
+      }
     },
     {
       "id": "18089396549705980",
@@ -3765,7 +3791,7 @@
       "topic": "PERFUME WANITA EDP (PALING LARIS 2025)",
       "created_at": "2026-12-11T17:37:40+0000",
       "metrics": {
-        "views": 4,
+        "views": 5,
         "likes": 0,
         "replies": 1,
         "reposts": 0,
@@ -3773,8 +3799,8 @@
         "shares": 0
       },
       "weighted_engagements": 2,
-      "engagement_rate": 0.5,
-      "updated_at": "2026-12-12T21:21:54+08:00",
+      "engagement_rate": 0.4,
+      "updated_at": "2026-12-12T22:49:29+08:00",
       "caption_digest": "2c79534022af159f5ce431af4e174823c92515b144a530f014edd68cbd33ba1c"
     },
     {
@@ -3803,7 +3829,7 @@
       "topic": "Silvy Original PANJAG & PENDEK Mesir Stokin stoking Muslimah socks",
       "created_at": "2026-12-11T20:50:41+0000",
       "metrics": {
-        "views": 5,
+        "views": 6,
         "likes": 0,
         "replies": 1,
         "reposts": 0,
@@ -3811,8 +3837,8 @@
         "shares": 0
       },
       "weighted_engagements": 2,
-      "engagement_rate": 0.4,
-      "updated_at": "2026-12-12T21:21:54+08:00",
+      "engagement_rate": 0.3333333333333333,
+      "updated_at": "2026-12-12T22:49:28+08:00",
       "caption_digest": "ef1488d3d001499d728399051f90e8ab143eed13541a0d8535b045147f8e2132"
     },
     {
@@ -3860,7 +3886,7 @@
       "topic": "《Mega Deal》Ice Silk Seamless Underwear Middle Waist Panties Women Clothing",
       "created_at": "2026-12-11T23:40:29+0000",
       "metrics": {
-        "views": 2,
+        "views": 3,
         "likes": 0,
         "replies": 1,
         "reposts": 0,
@@ -3868,8 +3894,8 @@
         "shares": 0
       },
       "weighted_engagements": 2,
-      "engagement_rate": 1.0,
-      "updated_at": "2026-12-12T21:21:53+08:00",
+      "engagement_rate": 0.6666666666666666,
+      "updated_at": "2026-12-12T22:49:28+08:00",
       "caption_digest": "56302008478abdbd42777418589e3425b3dae719bc52613f80f627918c18fcc1"
     },
     {
@@ -3898,7 +3924,7 @@
       "topic": "Montigo Ace Bottle Mega (950ml/32oz) - Durable Stainless Steel, Temperature Retention, Leakproof",
       "created_at": "2026-12-12T03:33:01+0000",
       "metrics": {
-        "views": 7,
+        "views": 9,
         "likes": 1,
         "replies": 1,
         "reposts": 1,
@@ -3906,8 +3932,8 @@
         "shares": 0
       },
       "weighted_engagements": 5,
-      "engagement_rate": 0.7142857142857143,
-      "updated_at": "2026-12-12T21:21:53+08:00",
+      "engagement_rate": 0.5555555555555556,
+      "updated_at": "2026-12-12T22:49:28+08:00",
       "caption_digest": "2968757a388d7a43aa3fb7b1042459c8cfdf8f103dfacff2689b98730920b289"
     },
     {
@@ -3936,7 +3962,7 @@
       "topic": "INBEX IF01 Batik Sticker Macaron Mini Portable Fan Handheld Kipas 17000 RPM LED Display 199 Adjustable Wind Speeds Power",
       "created_at": "2026-12-12T06:35:24+0000",
       "metrics": {
-        "views": 5,
+        "views": 6,
         "likes": 1,
         "replies": 4,
         "reposts": 1,
@@ -3944,8 +3970,8 @@
         "shares": 0
       },
       "weighted_engagements": 11,
-      "engagement_rate": 2.2,
-      "updated_at": "2026-12-12T21:21:53+08:00",
+      "engagement_rate": 1.8333333333333333,
+      "updated_at": "2026-12-12T22:49:28+08:00",
       "caption_digest": "d7a7840bbaa018eef9acd333a9e97c1ab3876b47520894bba8c4040e3a1a9134"
     },
     {
@@ -3955,7 +3981,7 @@
       "topic": "[WIFI VERSION] ROADCAM WIFI X3 Budget Dash Cam Dual Channel Recording 1080P Full HD",
       "created_at": "2026-12-12T08:29:00+0000",
       "metrics": {
-        "views": 1,
+        "views": 2,
         "likes": 1,
         "replies": 0,
         "reposts": 0,
@@ -3963,8 +3989,8 @@
         "shares": 0
       },
       "weighted_engagements": 1,
-      "engagement_rate": 1.0,
-      "updated_at": "2026-12-12T21:21:52+08:00",
+      "engagement_rate": 0.5,
+      "updated_at": "2026-12-12T22:49:28+08:00",
       "caption_digest": "5b223589a897270a023bece183fa254e2000dde8b7b49e9d5e3a3d04f458506f"
     },
     {
@@ -3974,7 +4000,7 @@
       "topic": "[WIFI VERSION] ROADCAM WIFI X3 Budget Dash Cam Dual Channel Recording 1080P Full HD",
       "created_at": "2026-12-12T11:43:35+0000",
       "metrics": {
-        "views": 4,
+        "views": 5,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -3983,7 +4009,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-12T21:21:52+08:00",
+      "updated_at": "2026-12-12T22:49:27+08:00",
       "caption_digest": "0ef9dff1cff73a4f6a3445b3a9ac425620e54b585a30837557d3294a46b6da54"
     },
     {
@@ -3993,17 +4019,36 @@
       "topic": "",
       "created_at": "2026-12-12T11:09:31+0000",
       "metrics": {
-        "views": 27,
-        "likes": 1,
-        "replies": 3,
+        "views": 34,
+        "likes": 2,
+        "replies": 4,
         "reposts": 0,
         "quotes": 0,
         "shares": 0
       },
-      "weighted_engagements": 7,
-      "engagement_rate": 0.25925925925925924,
-      "updated_at": "2026-12-12T21:21:52+08:00",
+      "weighted_engagements": 10,
+      "engagement_rate": 0.29411764705882354,
+      "updated_at": "2026-12-12T22:49:27+08:00",
       "caption_digest": "d3ef3b8362371b4b7307c2696511a247eaae98979d1fb23381a83f5db29959eb"
+    },
+    {
+      "id": "17958166245346134",
+      "category": "community",
+      "hook": "Drive malam-malam risau juga kalau tak ada rakaman, sekurang-kurangnya ROADCAM WIFI X3 ni ada dual channel 1080P buat simpanan bukti. 🚗💨",
+      "topic": "[WIFI VERSION] ROADCAM WIFI X3 Budget Dash Cam Dual Channel Recording 1080P Full HD",
+      "created_at": "2026-12-12T14:49:24+0000",
+      "metrics": {
+        "views": 0,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 0,
+      "engagement_rate": null,
+      "updated_at": "2026-12-12T22:49:27+08:00",
+      "caption_digest": "7eba992cb75ecbe6116cf3253010517933b61f3fdac8dd55cd695aec0c35618e"
     }
   ],
   "learning": {
@@ -4012,31 +4057,31 @@
         "hook": "Sapa sini rindu nak tambah geng baru? Mai sat, kita ⁠support creator lokal sesama kita.",
         "score": 0.3333333333333333,
         "category": "community",
-        "time": "2026-12-12T21:22:01+08:00"
+        "time": "2026-12-12T22:49:32+08:00"
+      },
+      {
+        "hook": "affiliate creator korang post link dekat mana?",
+        "score": 0.29411764705882354,
+        "category": "community",
+        "time": "2026-12-12T22:49:32+08:00"
       },
       {
         "hook": "Salam Semua, mencari 100 follower pertama, jom polo polo nanti saya poloback..🙃",
         "score": 0.29357798165137616,
         "category": "community",
-        "time": "2026-12-12T21:22:01+08:00"
-      },
-      {
-        "hook": "affiliate creator korang post link dekat mana?",
-        "score": 0.25925925925925924,
-        "category": "community",
-        "time": "2026-12-12T21:22:01+08:00"
+        "time": "2026-12-12T22:49:32+08:00"
       },
       {
         "hook": "Kenapa saya post langsung tak ada view??",
         "score": 0.13894324853228962,
         "category": "community",
-        "time": "2026-12-12T21:22:01+08:00"
+        "time": "2026-12-12T22:49:32+08:00"
       },
       {
         "hook": "🔥 GXBank tengah bagi reward sehingga RM225! Rugi kalau tak tahu!",
         "score": 0.13333333333333333,
         "category": "community",
-        "time": "2026-12-12T21:22:01+08:00"
+        "time": "2026-12-12T22:49:32+08:00"
       }
     ],
     "topic_scores": {},
