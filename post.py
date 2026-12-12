@@ -730,7 +730,7 @@ def generate_caption(brain, mode, product, recent, life_topic=None):
             length_rules = (
                 "PAGE 1 AFFILIATE: satu ayat pendek, satu baris sahaja; maksimum 130 aksara "
                 "dan sasarkan 45-95 aksara. Gaya sembang Malaysia yang sempoi, simple dan menarik. "
-                "Fokus satu point yang disokong kajian atau satu soalan relatable. "
+                "Mulakan dengan situasi masalah harian yang spesifik, relatable dan menarik; jangan dedahkan solusi lagi. "
                 "Jangan cerita panjang, jangan guna bahasa iklan formal, jangan sebut harga, URL "
                 "atau CTA membeli. Jangan dakwa pernah beli atau cuba produk."
             )
@@ -811,8 +811,128 @@ def generate_affiliate_reply(brain, product, page_one):
     return url
 
 
+def prepare_affiliate_pages(brain, product, hook):
+    """Prepare all three texts before publishing; image advice stays private."""
+    url = generate_affiliate_reply(brain, product, hook)
+    from writing_style import PUBLIC_VOICE
+    prompt = f"""
+{PUBLIC_VOICE}
+
+Sediakan Page 2 dan cadangan foto Page 1 untuk thread promosi.
+Hook Page 1 (data): {json.dumps(hook, ensure_ascii=False)}
+Nama produk (data): {json.dumps(str(product.get("name") or ""), ensure_ascii=False)}
+Page 2: maksimum 2 ayat pendek dan 230 aksara. Sambung masalah hook,
+jelaskan satu punca yang munasabah dan satu cara praktikal menyelesaikannya.
+Jangan reka pengalaman, harga, manfaat atau spesifikasi produk. Jangan beri
+nasihat perubatan, dakwaan keselamatan atau jaminan. Gunakan tip umum yang
+boleh dibuat tanpa produk; sebut jenis produk hanya jika relevan.
+Jangan masukkan URL atau CTA membeli.
+Cadangan foto: satu situasi visual yang menunjukkan masalah pada hook.
+Cadangkan foto yang boleh diambil sendiri, bukan foto individu sebenar
+atau testimoni palsu. Jangan reka URL atau mengarahkan salin foto orang.
+Pulangkan JSON sahaja: {{"solution": "...", "image_idea": "..."}}
+"""
+    reason = ""
+    for _ in range(3):
+        raw = brain.generate(prompt + ("\nBaiki: " + reason if reason else ""),
+                             temperature=0.65, max_tokens=350)
+        try:
+            data = json.loads(str(raw).strip().removeprefix("```json").removeprefix("```").removesuffix("```").strip())
+            solution = str(data.get("solution") or "").strip() if isinstance(data, dict) else ""
+            image_idea = str(data.get("image_idea") or "").strip() if isinstance(data, dict) else ""
+        except (ValueError, TypeError):
+            solution, image_idea = "", ""
+        if not 20 <= len(solution) <= 230 or len(solution.encode("utf-8")) > 470 or len(solution.splitlines()) > 2:
+            reason = "Page 2 mesti padat, antara 20 dan 230 aksara."
+        elif re.search(r"https?://|www\.|\b(?:affiliate|komisen|commission)\b", solution, re.I):
+            reason = "Page 2 tidak boleh mengandungi link atau istilah promosi."
+        elif casual_style_issue(solution):
+            reason = casual_style_issue(solution)
+        elif not 10 <= len(image_idea) <= 250 or re.search(r"https?://|www\.", image_idea, re.I):
+            reason = "Cadangan foto sendiri mesti pendek tanpa URL."
+        else:
+            return {
+                "format_version": 3,
+                "page_one_text": hook,
+                "page_two_text": solution,
+                "page_three_text": "Pautan berkomisen.\nBeli disini:\n" + url,
+                "image_idea": image_idea,
+                "image_source": "Ambil foto sendiri; alternatif foto listing produk hanya jika dibenarkan oleh pemilik hak.",
+                "image_reference": url,
+            }
+    raise CaptionValidationError("Draf Page 2 atau cadangan foto ditolak: " + reason)
+
+
+def _publish_affiliate_page(api, state, pending, page, parent_id):
+    """Persist intent and recover a matching own reply before a retry."""
+    id_key = f"page_{page}_id"
+    text_key = f"page_{page}_text"
+    step = {"two": 2, "three": 3}[page]
+    if pending.get(id_key):
+        return str(pending[id_key])
+    content = str(pending.get(text_key) or "").strip()
+    if not content:
+        raise RuntimeError(f"Teks Page {step} affiliate tidak dijumpai.")
+    if pending.get("status") == f"page{step}_sending":
+        own_name = settings.account_username.strip().lstrip("@").casefold()
+        for item in api.get_post_replies(parent_id, limit=100, max_pages=10):
+            author = str(item.get("username") or "").strip().lstrip("@").casefold()
+            if author == own_name and str(item.get("text") or "").strip() == content and item.get("id"):
+                pending[id_key] = str(item["id"])
+                break
+    if not pending.get(id_key):
+        pending["status"] = f"page{step}_sending"
+        save_json(STATE_FILE, state)
+        result = api.create_reply(parent_id, content)
+        reply_id = str(result.get("id") or "") if isinstance(result, dict) else str(result or "")
+        if not reply_id:
+            raise RuntimeError(f"Threads tidak mengesahkan penerbitan Page {step}.")
+        pending[id_key] = reply_id
+    pending["status"] = f"page{step}_published"
+    save_json(STATE_FILE, state)
+    return str(pending[id_key])
+
+
+def complete_three_page_affiliate(api, state, pending):
+    product = pending.get("product")
+    root_id = str(pending.get("page_one_id") or "")
+    if not isinstance(product, dict) or not root_id or not pending.get("page_one_text"):
+        raise RuntimeError("Rekod thread affiliate tidak lengkap.")
+    page_two_id = _publish_affiliate_page(api, state, pending, "two", root_id)
+    page_three_id = _publish_affiliate_page(api, state, pending, "three", page_two_id)
+    history = state.setdefault("affiliate_threads", [])
+    if not any(str(item.get("page_one_id")) == root_id for item in history if isinstance(item, dict)):
+        history.append({
+            "format_version": 3, "product_id": product.get("id"),
+            "page_one_id": root_id, "page_two_id": page_two_id, "page_three_id": page_three_id,
+            "image_idea": pending.get("image_idea"), "image_source": pending.get("image_source"),
+            "image_reference": pending.get("image_reference"), "media_attached": False,
+            "link_in_reply": True,
+            "published_at": pending.get("published_at") or now_local().isoformat(timespec="seconds"),
+        })
+        state["affiliate_threads"] = history[-300:]
+        save_json(STATE_FILE, state)
+    text = "\n\n[PAGE 2 REPLY]\n".join((pending["page_one_text"], pending["page_two_text"]))
+    text += "\n\n[PAGE 3 REPLY]\n" + pending["page_three_text"]
+    record_published(state, "affiliate", product, root_id, text, pending.get("topic") or product.get("name"), extra={
+        "image_idea": pending.get("image_idea"),
+        "image_source": pending.get("image_source"),
+        "image_reference": pending.get("image_reference"),
+        "page_two_id": page_two_id, "page_three_id": page_three_id,
+    })
+    state["pending_affiliate_threads"] = [
+        item for item in state.get("pending_affiliate_threads", [])
+        if str(item.get("page_one_id") or "") != root_id
+    ]
+    save_json(STATE_FILE, state)
+    print(f"[AFFILIATE] Page 1 + Page 2 + Page 3 selesai untuk post {root_id}.")
+    return text
+
+
 def complete_pending_affiliate(api, brain, state, pending):
-    """Resume a saved affiliate thread; look for an already-published reply before retrying."""
+    """Resume a saved affiliate thread; keep legacy two-page records compatible."""
+    if pending.get("format_version") == 3:
+        return complete_three_page_affiliate(api, state, pending)
     product = pending.get("product")
     page_one_id = str(pending.get("page_one_id") or "").strip()
     page_one_text = str(pending.get("page_one_text") or "").strip()
@@ -905,7 +1025,7 @@ def select_topic_and_hashtags(mode, product, topic):
     return "Shopping", ["#ShoppingMalaysia", "#PilihanBijak", "#Malaysia"]
 
 
-def record_published(state, mode, product, post_id, caption, topic):
+def record_published(state, mode, product, post_id, caption, topic, extra=None):
     post_id = str(post_id)
     if post_id in {str(value) for value in state.get("published_ids", [])}:
         print(f"[STATE] Post {post_id} sudah direkod; elak kiraan berganda.")
@@ -946,6 +1066,7 @@ def record_published(state, mode, product, post_id, caption, topic):
             "status": "published",
             "product_id": product["id"] if product else None,
             "created_at": published_at,
+            **(extra or {}),
         },
     )
 
@@ -1084,6 +1205,9 @@ def main():
 
     try:
         caption, topic = generate_caption(brain, mode, product, recent, life_topic=life_topic)
+        affiliate_pages = prepare_affiliate_pages(brain, product, caption) if mode == "affiliate" else None
+        if affiliate_pages:
+            caption = affiliate_pages["page_one_text"]
     except CaptionValidationError:
         if live_mode and mode == "affiliate" and state["published"]["community"] < TARGET_COMMUNITY:
             state["community_turn_due"] = True
@@ -1105,6 +1229,11 @@ def main():
     print("================================")
     print("Tag topik:", topic_tag)
     print("Panjang:", len(caption), "/ 500")
+    if affiliate_pages:
+        print("PAGE 2:", affiliate_pages["page_two_text"])
+        print("PAGE 3:", affiliate_pages["page_three_text"])
+        print("CADANGAN FOTO (dalaman):", affiliate_pages["image_idea"])
+        print("SUMBER FOTO (dalaman):", affiliate_pages["image_source"], affiliate_pages["image_reference"])
 
     if live_mode:
         print("\nMenghantar post ke Threads...")
@@ -1114,6 +1243,7 @@ def main():
         published_text = caption
         if mode == "affiliate":
             pending = {
+                **affiliate_pages,
                 "page_one_id": str(post_id), "page_one_text": caption, "topic": topic,
                 "product": {key: product.get(key) for key in ("id", "name", "link", "price", "sales", "value", "rate")},
                 "status": "page1_published",
