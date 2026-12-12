@@ -1,6 +1,6 @@
 # Gambar real untuk hook Qalesya
 
-Satu Item ID, satu fail JPEG berbeza. Indeks merangkumi 871 link dalam snapshot products.csv.
+Satu Item ID, satu fail JPEG berbeza. Had keras 100,000 bait (100 KB) setiap gambar, dimensi maksimum 1080 px dan minimum 640 px pada sisi pendek. Maksimum keseluruhan 87.1 MB untuk 871 foto (tidak termasuk indeks dan sejarah Git). Indeks merangkumi 871 link dalam snapshot products.csv.
 - Fail dalam indeks masih **pending**, bukan foto siap.
 - Tiada SVG, tiada gambar kategori dikongsi, tiada penggunaan automatik gambar lama.
 - Semakan hash piksel dan dHash menolak gambar sama atau hampir sama; semakan visual masih diperlukan.
@@ -13,7 +13,7 @@ Satu Item ID, satu fail JPEG berbeza. Indeks merangkumi 871 link dalam snapshot 
 
 ## Import gambar yang sudah ada
 
-Pasang Pillow secara manual, kemudian letakkan gambar bernama Item ID dalam folder sumber:
+Pasang Pillow secara manual (`python -m pip install Pillow`), kemudian letakkan gambar bernama Item ID dalam folder sumber:
 `python affiliate_real_images.py --import-dir /path/to/photos`
 
 ## Penjanaan API (pilihan berbayar, hanya selepas kelulusan pemilik)
@@ -24,4 +24,4 @@ Contoh 10 permintaan yang diluluskan:
 `python affiliate_real_images.py --generate --accept-paid-api --max-requests 10`
 Had permintaan bukan had kos mutlak. Tiada cubaan semula automatik atau fallback berbayar.
 Jika gambar gagal, proses berhenti dan gambar yang sudah disimpan boleh disemak semula offline.
-Ulang secara manual selepas semakan, kemudian commit fail sebenar ke GitHub.
+Ulang secara manual selepas semakan, kemudian commit fail sebenar ke GitHub. Fail yang gagal had saiz atau terlalu serupa tidak disimpan. Audit tidak membuat panggilan API dan memeriksa saiz fail sebenar; gambar sedia ada tidak ditulis semula secara automatik.
