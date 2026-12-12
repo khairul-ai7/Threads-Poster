@@ -23,7 +23,8 @@
       "post_id": "18121436570468546",
       "date": "2026-12-12",
       "text": "Jom tambah geng Threads! Follow & komen DONE ya.\nFollow-back aku semak manual tak pakai bot 🤝",
-      "published_at": "2026-12-12T03:53:03+08:00"
+      "published_at": "2026-12-12T03:53:03+08:00",
+      "next_reply_check_at": 1797127620.9413884
     }
   ],
   "users": {
@@ -51,8 +52,8 @@
     }
   },
   "processed_comments": [
-    "18137191337307264",
-    "18090162455323916"
+    "18090162455323916",
+    "18137191337307264"
   ],
   "last_post_date": "2026-12-12"
 }
