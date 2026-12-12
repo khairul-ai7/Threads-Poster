@@ -11,6 +11,7 @@ from analytics import MY_TZ
 from memory import day_one_window, memory, parse_timestamp
 from state_io import save_json
 from threads_api import ThreadsAPI, ThreadsAPIError
+from topic_policy import retired_topic
 
 
 def metric_value(item):
@@ -120,7 +121,7 @@ def main():
         if index >= 25 and not day_one_window(parse_timestamp(post.get("timestamp")), now):
             continue
         post_id = str(post.get("id") or "")
-        if not post_id:
+        if not post_id or retired_topic(post.get("text")):
             continue
         try:
             try:

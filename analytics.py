@@ -183,7 +183,9 @@ def build_learning(performance, own_posts):
     )
 
     formats = []
-    themes = sorted({row["topic"] for row in top if row["topic"]})[:8]
+    themes = sorted(
+        {row["topic"] for row in top if row["topic"] and row["category"] == "community"}
+    )[:8]
 
     return {
         "hook_patterns": hook_patterns,

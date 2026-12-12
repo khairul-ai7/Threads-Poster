@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "source": "products.csv",
-  "source_blob_sha": "95ce03b8c2bc6e89f9adfd15130c1be4b694ba99",
+  "source_blob_sha": "4e8f8e5353f5e6ae284241443a5c7b5acda9ae0e",
   "note": "Planned paths only. No image is marked complete until validated on disk. Every link requires a separate photo.",
-  "total": 871,
+  "total": 869,
   "items": [
     {
       "item_id": "46111491954",
@@ -1179,14 +1179,6 @@
       "offer_link": "https://s.shopee.com.my/3VmPB5DKCJ",
       "review_status": "CANDIDATE",
       "planned_path": "assets/affiliate/real-hooks/42707152341.jpg",
-      "status": "pending"
-    },
-    {
-      "item_id": "56963601591",
-      "item_name": "MeeGoo 3 Channel Dash Cam 2\" IPS 1080P Front 720P Inner Rear Night Vision Loop Record Type-C 24H Parking Monitor",
-      "offer_link": "https://s.shopee.com.my/30q8aAFEDE",
-      "review_status": "CANDIDATE",
-      "planned_path": "assets/affiliate/real-hooks/56963601591.jpg",
       "status": "pending"
     },
     {
@@ -5939,14 +5931,6 @@
       "offer_link": "https://s.shopee.com.my/5LE3P0zB1A",
       "review_status": "CANDIDATE",
       "planned_path": "assets/affiliate/real-hooks/23127082478.jpg",
-      "status": "pending"
-    },
-    {
-      "item_id": "18489575728",
-      "item_name": "[WIFI VERSION] ROADCAM WIFI X3 Budget Dash Cam Dual Channel Recording 1080P Full HD",
-      "offer_link": "https://s.shopee.com.my/5VXTbJyXgD",
-      "review_status": "CANDIDATE",
-      "planned_path": "assets/affiliate/real-hooks/18489575728.jpg",
       "status": "pending"
     },
     {

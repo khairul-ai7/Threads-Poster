@@ -14,15 +14,15 @@ from posting_policy import MY_TZ
 class CaptionRetryTests(unittest.TestCase):
     def test_model_receives_latest_rejection_even_with_long_history(self):
         brain = AIBrain(api_key="test")
-        long_draft = "Korang pernah tengok dash cam macam ni? " * 6
-        no_emoji = "Dash cam mana yang senang pasang?"
+        long_draft = "Korang pernah tengok lampu meja macam ni? " * 6
+        no_emoji = "Lampu meja mana yang senang pasang?"
         valid = no_emoji + " 🚗"
         with (
             patch.object(post, "build_context", return_value="sejarah " * 1000),
             patch.object(brain, "research_affiliate_product", return_value=""),
             patch.object(brain, "generate", side_effect=[long_draft, no_emoji, valid]) as model,
         ):
-            caption, _ = post.generate_caption(brain, "affiliate", {"name": "Dash cam"}, [])
+            caption, _ = post.generate_caption(brain, "affiliate", {"name": "Lampu meja"}, [])
 
         first, second, third = [call.args[0] for call in model.call_args_list]
         self.assertNotIn("Sebab draf ditolak:", first)

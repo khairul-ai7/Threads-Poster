@@ -12,7 +12,7 @@ from supabase_sync import load_state_files
 
 NOW = datetime(2026, 12, 11, 12, tzinfo=MY_TZ)
 TRACK = dict(rank=4, movement="+2", track_id="trk04", artist="Hazama", title="Sampai Mati")
-CAPTION = "Kalau lagu ni keluar masa drive malam, korang nyanyi sekali ke? 🎧"
+CAPTION = "Kalau lagu ni keluar masa kemas bilik, korang nyanyi sekali ke? 🎧"
 ROW = """<tr><td>4</td><td>+2</td><td><div><a href="../artist/art04.html">Hazama</a> -
 <a href="../track/trk04.html">Sampai Mati</a> (w/ <a href="../artist/guest.html">Guest</a>)</div></td>
 <td>500</td><td>4</td><td></td><td>81,400</td></tr>"""

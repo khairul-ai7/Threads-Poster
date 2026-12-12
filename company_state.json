@@ -261,7 +261,7 @@
             "assessment": "Berdasarkan data verified analytics yang sah, post komuniti 'Kenapa saya post langsung tak ada view??' mencatat views tertinggi sebanyak 511 dan engagement rate berwajaran 13.9% (71 weighted engagements). Ini membuktikan topik cabaran awal di Threads mencetuskan discovery terbaik setakat ini."
           },
           "topic_fit_and_discovery": {
-            "findings": "Topik komuniti evergreen seperti isu view rendah dan gelagat awal akaun kecil ('follower kita ciput') mendominasi prestasi pos yang layak untuk pembelajaran (5 qualified posts). Sebaliknya, pos affiliate merekodkan views lebih rendah (contoh: dash cam 20 views, GXBank 30 views), menunjukkan audiens semasa lebih responsif terhadap topik interaksi komuniti berbanding direktori affiliate."
+            "findings": ""
           },
           "challenge_weak_ideas": {
             "challenge": "Menolak tanggapan bahawa kita boleh terus melompat agresif kepada jualan affiliate tanpa mengukuhkan fasa discovery dan views terlebih dahulu. Data menunjukkan pos komuniti menghasilkan jumlah views dan interaksi yang jauh lebih tinggi berbanding pos affiliate dalam sampel semasa."
@@ -296,12 +296,7 @@
             "draft": "Meja study senantiasa bersepah dengan cable phone. Letak cable organizer kecik ni terus nampak kemas dan senang nak capai 🔌 tidy"
           }
         ],
-        "rejected_ideas": [
-          {
-            "category": "affiliate",
-            "draft": "Dash cam 20 views dan GXBank 30 views kerana prestasi data sahih menunjukkan audiens semasa lebih responsif terhadap pos komuniti berbanding direktori affiliate pada fasa awal."
-          }
-        ],
+        "rejected_ideas": [],
         "reasons": "Berdasarkan data sahih baseline 61 followers, pos komuniti mencatatkan views dan engagement rate yang jauh lebih tinggi berbanding pos affiliate. Strategi dikekalkan untuk mengutamakan discovery dan views pada tetingkap masa berkesan (pukul 10 pagi) menggunakan draf santai 90-120 aksara yang mematuhi syarat ketat tanpa reka cipta data.",
         "daily_plan": {
           "timing": "Pukul 10 pagi (tetingkap masa berkesan dikesan daripada data sahih)",
@@ -459,7 +454,7 @@
             "recommended_posting_window_hour": 10
           },
           "challenge_weak_ideas": {
-            "critique": "Idea post affiliate yang terlalu panjang dan meleret terbukti gagal menarik views tinggi (contoh post dash cam hanya 20 views). Kita wajib patuh pada rules 90-120 aksara dan satu emoji. Jangan buat ayat review produk menteri atau cerita rekaan manusia yang tak logik."
+            "critique": ""
           },
           "recommendations": {
             "topic_fit": "Fokus pada topik komuniti evergreen yang mencabar minda atau soalan relatable (seperti 'kenapa post tak ada view') kerana kategori komuniti mendominasi metrik terbaik setakat ini.",
@@ -482,10 +477,6 @@
           }
         ],
         "rejected_ideas": [
-          {
-            "idea": "Post affiliate panjang dan meleret",
-            "reason": "Terbukti gagal menarik views tinggi (contoh post dash cam hanya 20 views) dan melanggar aturan penulisan pendek."
-          },
           {
             "idea": "Review produk menteri atau cerita rekaan manusia yang tidak logik",
             "reason": "Melanggar dasar ketat syarikat yang melarang rekaan pengalaman manusia atau fakta produk palsu."
@@ -671,7 +662,7 @@
             "best_performing_engagement_rate": 0.1389
           },
           "discovery_and_topic_fit": "Data membuktikan post komuniti mendominasi prestasi awal. Post 'Kenapa saya post langsung tak ada view??' mencatat views tertinggi (511) dan engagement rate 13.89%. Topik kesukaran awal pembina/content creator menarik perhatian audiens Malaysia dengan gaya bahasa santai dan slanga ringan adalah fit terbaik untuk discovery.",
-          "affiliate_conversion_critique": "Prestasi affiliate masih lemah berdasarkan data sahih. Post dash cam hanya mendapat 20 views dan 1 replies (engagement rate 10%), manakala post GXBank mendapat 30 views dan 2 replies. Idea content affiliate yang terlalu meleret atau kurang cangkuk (hook) emosi harian perlu dicabar dan diperketat mengikut data jam puncak (pukul 10 pagi mencatat purata 598 views)."
+          "affiliate_conversion_critique": ""
         },
         "data_challenges_and_recommendations": [
           {
@@ -697,10 +688,6 @@
           }
         ],
         "rejected_ideas": [
-          {
-            "idea": "Post affiliate tanpa cangkuk emosi atau masalah harian yang lemah",
-            "reason": "Prestasi lemah berdasarkan data sejarah (contoh: post dash cam hanya dapat 20 views), gagal menarik discovery bukan followers."
-          },
           {
             "idea": "Penerbitan di luar slot jam puncak tanpa panduan data sahih",
             "reason": "Data menunjukkan waktu luar puncak gagal mencatatkan impak views yang optimum bagi akaun baseline 61 followers."
@@ -1077,7 +1064,7 @@
           "performance_findings": {
             "discovery_and_views": "Data menunjukkan kategori 'community' mendominasi prestasi dengan post tertinggi mencatat 511 views dan kadar engagement 13.89%. Ini membuktikan soalan berpaksikan komuniti dan perkongsian santai lebih berkesan menarik perhatian awal berbanding post affiliate terus.",
             "audience_engagement": "Jumlah keseluruhan replies (69) jauh mengatasi likes (32), menunjukkan audiens Threads lebih cenderung membalas perbualan berbanding sekadar tanda suka.",
-            "weak_ideas_challenged": "Idea memuat naik post affiliate secara melulu tanpa konteks komuniti terbukti kurang mendapat tontonan (contoh: post dashcam hanya mendapat 20 views). Data menolak pendekatan hard-sell; kita wajib utamakan topikal evergreen yang mengundang interaksi tulen."
+            "weak_ideas_challenged": ""
           },
           "recommendations_and_experiments": {
             "experiment_1": "Fokuskan penerbitan post komuniti evergreen sekitar jam 10 pagi berdasarkan purata engagement tertinggi (0.076) dalam data sedia ada.",
@@ -1104,10 +1091,6 @@
           }
         ],
         "rejected_ideas": [
-          {
-            "idea": "Pos affiliate secara melulu tanpa konteks komuniti",
-            "reason": "Data menunjukkan pendekatan sedemikian gagal menarik tontonan (contoh: pos dashcam hanya mendapat 20 views)."
-          },
           {
             "idea": "Penggunaan metrik rekaan atau taktik engagement palsu/spam",
             "reason": "Melanggar peraturan ketat syarikat yang mewajibkan penggunaan data sahih dan interaksi tulen sahaja."
@@ -1282,7 +1265,7 @@
       "growth_review": {
         "role": "AI Growth & Research Director",
         "stage": "independent_critique_and_scoring",
-        "analysis": "Berdasarkan analitis yang disahkan (verified_report_loaded), akaun kini berada pada baseline 61 followers. Data menunjukkan kategori community mencatatkan prestasi discovery dan engagement yang lebih baik berbanding affiliate. Post komuniti mengenai 'Kenapa saya post langsung tak ada view??' mencatatkan views tertinggi iaitu 511 views dengan 71 weighted engagements. Jam 10 pagi mencatatkan purata engagement rate terbaik (0.076) dengan 3 post dan 598 jumlah views. Idea atau hook yang terlalu komersial atau lemah dalam kategori affiliate (seperti dash cam dengan 20 views) perlu dicabar dan dikurangkan fokusnya jika gagal menjana discovery. Kita mesti utamakan format ringkas, soalan komuniti, dan eksperimen pada pukul 10 pagi.",
+        "analysis": "",
         "critique_of_weak_ideas": "Cadangan post affiliate yang panjang atau terus menjual tanpa nilai perbualan adalah lemah kerana data menunjukkan post komuniti lebih berkesan menarik views (cth: isu view Threads mendapat 511 views). Kita tidak boleh terus mengetengahkan naratif produk yang tidak disokong data discovery yang kukuh.",
         "metrics_checked": {
           "followers_baseline": 61,
@@ -1479,7 +1462,7 @@
             "total_engagement_records": 87,
             "qualified_posts_for_learning": 7,
             "top_performing_category": "community",
-            "findings": "Data sahih menunjukkan kategori community mendominasi prestasi awal dengan views tertinggi (511 views pada post 'Kenapa saya post langsung tak ada view??') dan engagement kadar berwajaran terbaik 35% (20 views, 3 replies). Post affiliate mencatatkan jangkauan terhad (contoh: dash cam Roadcam WiFi X3 mendapat 20 views dan 1 reply dengan kadar engagement 10%)."
+            "findings": ""
           },
           "audience_discovery_and_topic_fit": {
             "discovery_status": "Discovery kepada bukan followers sedang digerakkan melalui topik komuniti yang menyentuh masalah realiti pencipta Threads (isu views rendah dan pencarian 100 follower pertama).",
@@ -1704,7 +1687,7 @@
         "growth_director_analysis": {
           "measured_performance": "Baseline followers kekal pada 61. Berdasarkan data yang direkodkan dalam verified_report_loaded, jumlah views keseluruhan ialah 1,345 daripada 96 performance records. Kategori komuniti menunjukkan prestasi views dan engagement yang lebih baik berbanding affiliate setakat ini, dengan post mengenai masalah view rendah ('Kenapa saya post langsung tak ada view??') mencatatkan 511 views dan 71 weighted engagements.",
           "audience_discovery_and_topic_fit": "Topik berkaitan cabaran platform Threads dan interaksi santai ('polo polo', 'rindu nak tambah geng baru') menarik lebih banyak discovery dan perbualan berbanding post produk terus. Ini membuktikan audiens dalam fasa awal lebih responsif kepada topik komuniti evergreen.",
-          "engagement_and_affiliate_conversion": "Engagement rate tertinggi dicatatkan oleh post komuniti pada 33.3% (21 views, 7 weighted engagements). Post affiliate mencatatkan prestasi lebih rendah dalam sampel semasa (cth: post dash cam hanya mendapat 20 views dan 2 weighted engagements). Konversi affiliate masih lemah kerana discovery dan views belum mencapai skala yang memadai.",
+          "engagement_and_affiliate_conversion": "",
           "challenged_weak_ideas": "Mencabar tanggapan bahawa post affiliate berat boleh mendominasi fasa awal; data membuktikan audiens 61 followers memerlukan pendedahan komuniti (discovery) terlebih dahulu sebelum mesej produk diterima. Tiada sebarang metrik atau pengalaman manusia direka-reka."
         },
         "scores_and_recommendations": {
@@ -1889,7 +1872,7 @@
             "performance_records": 96,
             "qualified_posts_for_learning": 7
           },
-          "audience_discovery_and_topic_fit": "Kategori community menunjukkan prestasi discovery yang jauh lebih baik berbanding affiliate. Post komuniti mengenai 'Kenapa saya post langsung tak ada view??' mencatat views tertinggi (511 views, 71 weighted engagements), membuktikan topik berkaitan algoritma dan cabaran platform menarik minat audiens tempatan di Threads Malaysia. Sebaliknya, post affiliate (contohnya dash cam) hanya mendapat 20 views dan 2 weighted engagements, menunjukkan kesesuaian topik (topic fit) untuk conversion masih lemah pada tahap baseline ini.",
+          "audience_discovery_and_topic_fit": "",
           "engagement_and_conversion_findings": "Kadar engagement tertinggi dicatat oleh post komuniti 'Sapa sini rindu nak tambah geng baru?' (33.3% dari 21 views) dan post 'Salam Semua, mencari 100 follower pertama' (29.6% dari 108 views). Ini selari dengan matlamat keutamaan syarikat (views_and_discovery diikuti genuine_followers). Konversi affiliate masih rendah kerana fokus audiens di peringkat 61 followers lebih kepada interaksi sosial dan penemuan profil (discovery).",
           "challenged_weak_ideas": "Cabar idea atau cadangan untuk terus meluru mengejar target 10 post affiliate sehari tanpa memperbaiki asas discovery dan topic fit. Data menunjukkan post affiliate mendapat views yang sangat rendah (20 views). Meneruskan kuantiti affiliate yang tinggi tanpa konteks penemuan audiens melanggar urutan keutamaan syarikat (views_and_discovery > affiliate_conversion).",
           "recommended_measurable_experiments": [
@@ -2313,17 +2296,6 @@
                 "engagement_rate": 0.13333333333333333
               },
               {
-                "post_id": "18101020442128608",
-                "category": "affiliate",
-                "hook": "Parking tengah panas bawah cuaca Malaysia ni memang cabaran mental, sat lagi masuk kereta rasa macam dalam oven. Kalau pasang dash cam dual channel Roadcam WiFi X3 ni, sekurang-kurangnya senang sikit",
-                "views": 20,
-                "likes": 0,
-                "replies": 1,
-                "reposts": 0,
-                "weighted_engagements": 2,
-                "engagement_rate": 0.1
-              },
-              {
                 "post_id": "17965009341237070",
                 "category": "community",
                 "hook": "Nanti bila korang dah famous, jangan lupa aku yang ajak mutual masa follower kita ciput ni 😂🤝",
@@ -2385,12 +2357,7 @@
               "draft": "Meja study senantiasa bersepah dengan cable phone. Letak cable organizer kecik ni terus nampak kemas dan senang nak capai 🔌 tidy"
             }
           ],
-          "rejected_ideas": [
-            {
-              "category": "affiliate",
-              "draft": "Dash cam 20 views dan GXBank 30 views kerana prestasi data sahih menunjukkan audiens semasa lebih responsif terhadap pos komuniti berbanding direktori affiliate pada fasa awal."
-            }
-          ],
+          "rejected_ideas": [],
           "reasons": "Berdasarkan data sahih baseline 61 followers, pos komuniti mencatatkan views dan engagement rate yang jauh lebih tinggi berbanding pos affiliate. Strategi dikekalkan untuk mengutamakan discovery dan views pada tetingkap masa berkesan (pukul 10 pagi) menggunakan draf santai 90-120 aksara yang mematuhi syarat ketat tanpa reka cipta data.",
           "daily_plan": {
             "timing": "Pukul 10 pagi (tetingkap masa berkesan dikesan daripada data sahih)",
@@ -2418,7 +2385,7 @@
               "assessment": "Berdasarkan data verified analytics yang sah, post komuniti 'Kenapa saya post langsung tak ada view??' mencatat views tertinggi sebanyak 511 dan engagement rate berwajaran 13.9% (71 weighted engagements). Ini membuktikan topik cabaran awal di Threads mencetuskan discovery terbaik setakat ini."
             },
             "topic_fit_and_discovery": {
-              "findings": "Topik komuniti evergreen seperti isu view rendah dan gelagat awal akaun kecil ('follower kita ciput') mendominasi prestasi pos yang layak untuk pembelajaran (5 qualified posts). Sebaliknya, pos affiliate merekodkan views lebih rendah (contoh: dash cam 20 views, GXBank 30 views), menunjukkan audiens semasa lebih responsif terhadap topik interaksi komuniti berbanding direktori affiliate."
+              "findings": ""
             },
             "challenge_weak_ideas": {
               "challenge": "Menolak tanggapan bahawa kita boleh terus melompat agresif kepada jualan affiliate tanpa mengukuhkan fasa discovery dan views terlebih dahulu. Data menunjukkan pos komuniti menghasilkan jumlah views dan interaksi yang jauh lebih tinggi berbanding pos affiliate dalam sampel semasa."
@@ -2497,17 +2464,6 @@
                 "engagement_rate": 0.13333333333333333
               },
               {
-                "post_id": "18101020442128608",
-                "category": "affiliate",
-                "hook": "Parking tengah panas bawah cuaca Malaysia ni memang cabaran mental, sat lagi masuk kereta rasa macam dalam oven. Kalau pasang dash cam dual channel Roadcam WiFi X3 ni, sekurang-kurangnya senang sikit",
-                "views": 20,
-                "likes": 0,
-                "replies": 1,
-                "reposts": 0,
-                "weighted_engagements": 2,
-                "engagement_rate": 0.1
-              },
-              {
                 "post_id": "17965009341237070",
                 "category": "community",
                 "hook": "Nanti bila korang dah famous, jangan lupa aku yang ajak mutual masa follower kita ciput ni 😂🤝",
@@ -2565,10 +2521,6 @@
           ],
           "rejected_ideas": [
             {
-              "idea": "Post affiliate panjang dan meleret",
-              "reason": "Terbukti gagal menarik views tinggi (contoh post dash cam hanya 20 views) dan melanggar aturan penulisan pendek."
-            },
-            {
               "idea": "Review produk menteri atau cerita rekaan manusia yang tidak logik",
               "reason": "Melanggar dasar ketat syarikat yang melarang rekaan pengalaman manusia atau fakta produk palsu."
             }
@@ -2610,7 +2562,7 @@
               "recommended_posting_window_hour": 10
             },
             "challenge_weak_ideas": {
-              "critique": "Idea post affiliate yang terlalu panjang dan meleret terbukti gagal menarik views tinggi (contoh post dash cam hanya 20 views). Kita wajib patuh pada rules 90-120 aksara dan satu emoji. Jangan buat ayat review produk menteri atau cerita rekaan manusia yang tak logik."
+              "critique": ""
             },
             "recommendations": {
               "topic_fit": "Fokus pada topik komuniti evergreen yang mencabar minda atau soalan relatable (seperti 'kenapa post tak ada view') kerana kategori komuniti mendominasi metrik terbaik setakat ini.",
@@ -2682,17 +2634,6 @@
                 "engagement_rate": 0.13333333333333333
               },
               {
-                "post_id": "18101020442128608",
-                "category": "affiliate",
-                "hook": "Parking tengah panas bawah cuaca Malaysia ni memang cabaran mental, sat lagi masuk kereta rasa macam dalam oven. Kalau pasang dash cam dual channel Roadcam WiFi X3 ni, sekurang-kurangnya senang sikit",
-                "views": 20,
-                "likes": 0,
-                "replies": 1,
-                "reposts": 0,
-                "weighted_engagements": 2,
-                "engagement_rate": 0.1
-              },
-              {
                 "post_id": "17965009341237070",
                 "category": "community",
                 "hook": "Nanti bila korang dah famous, jangan lupa aku yang ajak mutual masa follower kita ciput ni 😂🤝",
@@ -2752,10 +2693,6 @@
           ],
           "rejected_ideas": [
             {
-              "idea": "Post affiliate tanpa cangkuk emosi atau masalah harian yang lemah",
-              "reason": "Prestasi lemah berdasarkan data sejarah (contoh: post dash cam hanya dapat 20 views), gagal menarik discovery bukan followers."
-            },
-            {
               "idea": "Penerbitan di luar slot jam puncak tanpa panduan data sahih",
               "reason": "Data menunjukkan waktu luar puncak gagal mencatatkan impak views yang optimum bagi akaun baseline 61 followers."
             }
@@ -2810,7 +2747,7 @@
               "best_performing_engagement_rate": 0.1389
             },
             "discovery_and_topic_fit": "Data membuktikan post komuniti mendominasi prestasi awal. Post 'Kenapa saya post langsung tak ada view??' mencatat views tertinggi (511) dan engagement rate 13.89%. Topik kesukaran awal pembina/content creator menarik perhatian audiens Malaysia dengan gaya bahasa santai dan slanga ringan adalah fit terbaik untuk discovery.",
-            "affiliate_conversion_critique": "Prestasi affiliate masih lemah berdasarkan data sahih. Post dash cam hanya mendapat 20 views dan 1 replies (engagement rate 10%), manakala post GXBank mendapat 30 views dan 2 replies. Idea content affiliate yang terlalu meleret atau kurang cangkuk (hook) emosi harian perlu dicabar dan diperketat mengikut data jam puncak (pukul 10 pagi mencatat purata 598 views)."
+            "affiliate_conversion_critique": ""
           },
           "data_challenges_and_recommendations": [
             {
@@ -2881,17 +2818,6 @@
                 "reposts": 0,
                 "weighted_engagements": 4,
                 "engagement_rate": 0.13333333333333333
-              },
-              {
-                "post_id": "18101020442128608",
-                "category": "affiliate",
-                "hook": "Parking tengah panas bawah cuaca Malaysia ni memang cabaran mental, sat lagi masuk kereta rasa macam dalam oven. Kalau pasang dash cam dual channel Roadcam WiFi X3 ni, sekurang-kurangnya senang sikit",
-                "views": 20,
-                "likes": 0,
-                "replies": 1,
-                "reposts": 0,
-                "weighted_engagements": 2,
-                "engagement_rate": 0.1
               },
               {
                 "post_id": "17965009341237070",
@@ -3068,17 +2994,6 @@
                 "engagement_rate": 0.13333333333333333
               },
               {
-                "post_id": "18101020442128608",
-                "category": "affiliate",
-                "hook": "Parking tengah panas bawah cuaca Malaysia ni memang cabaran mental, sat lagi masuk kereta rasa macam dalam oven. Kalau pasang dash cam dual channel Roadcam WiFi X3 ni, sekurang-kurangnya senang sikit",
-                "views": 20,
-                "likes": 0,
-                "replies": 1,
-                "reposts": 0,
-                "weighted_engagements": 2,
-                "engagement_rate": 0.1
-              },
-              {
                 "post_id": "17965009341237070",
                 "category": "community",
                 "hook": "Nanti bila korang dah famous, jangan lupa aku yang ajak mutual masa follower kita ciput ni 😂🤝",
@@ -3136,10 +3051,6 @@
           ],
           "rejected_ideas": [
             {
-              "idea": "Pos affiliate secara melulu tanpa konteks komuniti",
-              "reason": "Data menunjukkan pendekatan sedemikian gagal menarik tontonan (contoh: pos dashcam hanya mendapat 20 views)."
-            },
-            {
               "idea": "Penggunaan metrik rekaan atau taktik engagement palsu/spam",
               "reason": "Melanggar peraturan ketat syarikat yang mewajibkan penggunaan data sahih dan interaksi tulen sahaja."
             }
@@ -3179,7 +3090,7 @@
             "performance_findings": {
               "discovery_and_views": "Data menunjukkan kategori 'community' mendominasi prestasi dengan post tertinggi mencatat 511 views dan kadar engagement 13.89%. Ini membuktikan soalan berpaksikan komuniti dan perkongsian santai lebih berkesan menarik perhatian awal berbanding post affiliate terus.",
               "audience_engagement": "Jumlah keseluruhan replies (69) jauh mengatasi likes (32), menunjukkan audiens Threads lebih cenderung membalas perbualan berbanding sekadar tanda suka.",
-              "weak_ideas_challenged": "Idea memuat naik post affiliate secara melulu tanpa konteks komuniti terbukti kurang mendapat tontonan (contoh: post dashcam hanya mendapat 20 views). Data menolak pendekatan hard-sell; kita wajib utamakan topikal evergreen yang mengundang interaksi tulen."
+              "weak_ideas_challenged": ""
             },
             "recommendations_and_experiments": {
               "experiment_1": "Fokuskan penerbitan post komuniti evergreen sekitar jam 10 pagi berdasarkan purata engagement tertinggi (0.076) dalam data sedia ada.",
@@ -3266,17 +3177,6 @@
                 "engagement_rate": 0.13333333333333333
               },
               {
-                "post_id": "18101020442128608",
-                "category": "affiliate",
-                "hook": "Parking tengah panas bawah cuaca Malaysia ni memang cabaran mental, sat lagi masuk kereta rasa macam dalam oven. Kalau pasang dash cam dual channel Roadcam WiFi X3 ni, sekurang-kurangnya senang sikit",
-                "views": 20,
-                "likes": 0,
-                "replies": 1,
-                "reposts": 0,
-                "weighted_engagements": 2,
-                "engagement_rate": 0.1
-              },
-              {
                 "post_id": "17965009341237070",
                 "category": "community",
                 "hook": "Nanti bila korang dah famous, jangan lupa aku yang ajak mutual masa follower kita ciput ni 😂🤝",
@@ -3343,7 +3243,7 @@
         "growth_review": {
           "role": "AI Growth & Research Director",
           "stage": "independent_critique_and_scoring",
-          "analysis": "Berdasarkan analitis yang disahkan (verified_report_loaded), akaun kini berada pada baseline 61 followers. Data menunjukkan kategori community mencatatkan prestasi discovery dan engagement yang lebih baik berbanding affiliate. Post komuniti mengenai 'Kenapa saya post langsung tak ada view??' mencatatkan views tertinggi iaitu 511 views dengan 71 weighted engagements. Jam 10 pagi mencatatkan purata engagement rate terbaik (0.076) dengan 3 post dan 598 jumlah views. Idea atau hook yang terlalu komersial atau lemah dalam kategori affiliate (seperti dash cam dengan 20 views) perlu dicabar dan dikurangkan fokusnya jika gagal menjana discovery. Kita mesti utamakan format ringkas, soalan komuniti, dan eksperimen pada pukul 10 pagi.",
+          "analysis": "",
           "critique_of_weak_ideas": "Cadangan post affiliate yang panjang atau terus menjual tanpa nilai perbualan adalah lemah kerana data menunjukkan post komuniti lebih berkesan menarik views (cth: isu view Threads mendapat 511 views). Kita tidak boleh terus mengetengahkan naratif produk yang tidak disokong data discovery yang kukuh.",
           "metrics_checked": {
             "followers_baseline": 61,
@@ -3440,17 +3340,6 @@
                 "reposts": 0,
                 "weighted_engagements": 4,
                 "engagement_rate": 0.13333333333333333
-              },
-              {
-                "post_id": "18101020442128608",
-                "category": "affiliate",
-                "hook": "Parking tengah panas bawah cuaca Malaysia ni memang cabaran mental, sat lagi masuk kereta rasa macam dalam oven. Kalau pasang dash cam dual channel Roadcam WiFi X3 ni, sekurang-kurangnya senang sikit",
-                "views": 20,
-                "likes": 0,
-                "replies": 1,
-                "reposts": 0,
-                "weighted_engagements": 2,
-                "engagement_rate": 0.1
               }
             ],
             "lessons": [
@@ -3535,7 +3424,7 @@
               "total_engagement_records": 87,
               "qualified_posts_for_learning": 7,
               "top_performing_category": "community",
-              "findings": "Data sahih menunjukkan kategori community mendominasi prestasi awal dengan views tertinggi (511 views pada post 'Kenapa saya post langsung tak ada view??') dan engagement kadar berwajaran terbaik 35% (20 views, 3 replies). Post affiliate mencatatkan jangkauan terhad (contoh: dash cam Roadcam WiFi X3 mendapat 20 views dan 1 reply dengan kadar engagement 10%)."
+              "findings": ""
             },
             "audience_discovery_and_topic_fit": {
               "discovery_status": "Discovery kepada bukan followers sedang digerakkan melalui topik komuniti yang menyentuh masalah realiti pencipta Threads (isu views rendah dan pencarian 100 follower pertama).",
@@ -3635,17 +3524,6 @@
                 "reposts": 0,
                 "weighted_engagements": 4,
                 "engagement_rate": 0.13333333333333333
-              },
-              {
-                "post_id": "18101020442128608",
-                "category": "affiliate",
-                "hook": "Parking tengah panas bawah cuaca Malaysia ni memang cabaran mental, sat lagi masuk kereta rasa macam dalam oven. Kalau pasang dash cam dual channel Roadcam WiFi X3 ni, sekurang-kurangnya senang sikit",
-                "views": 20,
-                "likes": 0,
-                "replies": 1,
-                "reposts": 0,
-                "weighted_engagements": 2,
-                "engagement_rate": 0.1
               }
             ],
             "lessons": [
@@ -3726,7 +3604,7 @@
           "growth_director_analysis": {
             "measured_performance": "Baseline followers kekal pada 61. Berdasarkan data yang direkodkan dalam verified_report_loaded, jumlah views keseluruhan ialah 1,345 daripada 96 performance records. Kategori komuniti menunjukkan prestasi views dan engagement yang lebih baik berbanding affiliate setakat ini, dengan post mengenai masalah view rendah ('Kenapa saya post langsung tak ada view??') mencatatkan 511 views dan 71 weighted engagements.",
             "audience_discovery_and_topic_fit": "Topik berkaitan cabaran platform Threads dan interaksi santai ('polo polo', 'rindu nak tambah geng baru') menarik lebih banyak discovery dan perbualan berbanding post produk terus. Ini membuktikan audiens dalam fasa awal lebih responsif kepada topik komuniti evergreen.",
-            "engagement_and_affiliate_conversion": "Engagement rate tertinggi dicatatkan oleh post komuniti pada 33.3% (21 views, 7 weighted engagements). Post affiliate mencatatkan prestasi lebih rendah dalam sampel semasa (cth: post dash cam hanya mendapat 20 views dan 2 weighted engagements). Konversi affiliate masih lemah kerana discovery dan views belum mencapai skala yang memadai.",
+            "engagement_and_affiliate_conversion": "",
             "challenged_weak_ideas": "Mencabar tanggapan bahawa post affiliate berat boleh mendominasi fasa awal; data membuktikan audiens 61 followers memerlukan pendedahan komuniti (discovery) terlebih dahulu sebelum mesej produk diterima. Tiada sebarang metrik atau pengalaman manusia direka-reka."
           },
           "scores_and_recommendations": {
@@ -3827,17 +3705,6 @@
                 "reposts": 0,
                 "weighted_engagements": 4,
                 "engagement_rate": 0.13333333333333333
-              },
-              {
-                "post_id": "18101020442128608",
-                "category": "affiliate",
-                "hook": "Parking tengah panas bawah cuaca Malaysia ni memang cabaran mental, sat lagi masuk kereta rasa macam dalam oven. Kalau pasang dash cam dual channel Roadcam WiFi X3 ni, sekurang-kurangnya senang sikit",
-                "views": 20,
-                "likes": 0,
-                "replies": 1,
-                "reposts": 0,
-                "weighted_engagements": 2,
-                "engagement_rate": 0.1
               }
             ],
             "lessons": [
@@ -3930,7 +3797,7 @@
               "performance_records": 96,
               "qualified_posts_for_learning": 7
             },
-            "audience_discovery_and_topic_fit": "Kategori community menunjukkan prestasi discovery yang jauh lebih baik berbanding affiliate. Post komuniti mengenai 'Kenapa saya post langsung tak ada view??' mencatat views tertinggi (511 views, 71 weighted engagements), membuktikan topik berkaitan algoritma dan cabaran platform menarik minat audiens tempatan di Threads Malaysia. Sebaliknya, post affiliate (contohnya dash cam) hanya mendapat 20 views dan 2 weighted engagements, menunjukkan kesesuaian topik (topic fit) untuk conversion masih lemah pada tahap baseline ini.",
+            "audience_discovery_and_topic_fit": "",
             "engagement_and_conversion_findings": "Kadar engagement tertinggi dicatat oleh post komuniti 'Sapa sini rindu nak tambah geng baru?' (33.3% dari 21 views) dan post 'Salam Semua, mencari 100 follower pertama' (29.6% dari 108 views). Ini selari dengan matlamat keutamaan syarikat (views_and_discovery diikuti genuine_followers). Konversi affiliate masih rendah kerana fokus audiens di peringkat 61 followers lebih kepada interaksi sosial dan penemuan profil (discovery).",
             "challenged_weak_ideas": "Cabar idea atau cadangan untuk terus meluru mengejar target 10 post affiliate sehari tanpa memperbaiki asas discovery dan topic fit. Data menunjukkan post affiliate mendapat views yang sangat rendah (20 views). Meneruskan kuantiti affiliate yang tinggi tanpa konteks penemuan audiens melanggar urutan keutamaan syarikat (views_and_discovery > affiliate_conversion).",
             "recommended_measurable_experiments": [
@@ -4174,12 +4041,7 @@
             "draft": "Meja study senantiasa bersepah dengan cable phone. Letak cable organizer kecik ni terus nampak kemas dan senang nak capai 🔌 tidy"
           }
         ],
-        "rejected_ideas": [
-          {
-            "category": "affiliate",
-            "draft": "Dash cam 20 views dan GXBank 30 views kerana prestasi data sahih menunjukkan audiens semasa lebih responsif terhadap pos komuniti berbanding direktori affiliate pada fasa awal."
-          }
-        ],
+        "rejected_ideas": [],
         "reasons": "Berdasarkan data sahih baseline 61 followers, pos komuniti mencatatkan views dan engagement rate yang jauh lebih tinggi berbanding pos affiliate. Strategi dikekalkan untuk mengutamakan discovery dan views pada tetingkap masa berkesan (pukul 10 pagi) menggunakan draf santai 90-120 aksara yang mematuhi syarat ketat tanpa reka cipta data.",
         "daily_plan": {
           "timing": "Pukul 10 pagi (tetingkap masa berkesan dikesan daripada data sahih)",
@@ -4213,10 +4075,6 @@
           }
         ],
         "rejected_ideas": [
-          {
-            "idea": "Post affiliate panjang dan meleret",
-            "reason": "Terbukti gagal menarik views tinggi (contoh post dash cam hanya 20 views) dan melanggar aturan penulisan pendek."
-          },
           {
             "idea": "Review produk menteri atau cerita rekaan manusia yang tidak logik",
             "reason": "Melanggar dasar ketat syarikat yang melarang rekaan pengalaman manusia atau fakta produk palsu."
@@ -4265,10 +4123,6 @@
           }
         ],
         "rejected_ideas": [
-          {
-            "idea": "Post affiliate tanpa cangkuk emosi atau masalah harian yang lemah",
-            "reason": "Prestasi lemah berdasarkan data sejarah (contoh: post dash cam hanya dapat 20 views), gagal menarik discovery bukan followers."
-          },
           {
             "idea": "Penerbitan di luar slot jam puncak tanpa panduan data sahih",
             "reason": "Data menunjukkan waktu luar puncak gagal mencatatkan impak views yang optimum bagi akaun baseline 61 followers."
@@ -4369,10 +4223,6 @@
           }
         ],
         "rejected_ideas": [
-          {
-            "idea": "Pos affiliate secara melulu tanpa konteks komuniti",
-            "reason": "Data menunjukkan pendekatan sedemikian gagal menarik tontonan (contoh: pos dashcam hanya mendapat 20 views)."
-          },
           {
             "idea": "Penggunaan metrik rekaan atau taktik engagement palsu/spam",
             "reason": "Melanggar peraturan ketat syarikat yang mewajibkan penggunaan data sahih dan interaksi tulen sahaja."

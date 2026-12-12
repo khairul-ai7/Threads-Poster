@@ -24,6 +24,7 @@ from posting_policy import (
 )
 from state_io import save_json
 from threads_api import ThreadsAPI, ThreadsAPIError
+from topic_policy import retired_topic
 from writing_style import affiliate_copy_issue, casual_style_issue
 
 VERSION = "V1-AI"
@@ -89,14 +90,16 @@ LIFE_TOPICS = [
 
 
 def choose_life_topic(state):
-    used = set()
-    for item in state.get("used_topics", []):
+    last_seen = {}
+    for index, item in enumerate(state.get("used_topics", [])):
         value = str(item)
-        if value.startswith("Life / Cerita Kehidupan:") or value.startswith("Perbualan:"):
+        if value.startswith(("Life / Cerita Kehidupan:", "Perbualan:")):
             value = value.split(":", 1)[1].strip()
-        used.add(normalize(value))
-    available = [topic for topic in LIFE_TOPICS if normalize(topic) not in used]
-    return random.choice(available or LIFE_TOPICS)
+        last_seen[normalize(value)] = index
+    available = [topic for topic in LIFE_TOPICS if normalize(topic) not in last_seen]
+    if available:
+        return random.choice(available)
+    return min(LIFE_TOPICS, key=lambda topic: last_seen[normalize(topic)])
 
 
 def load_state():
@@ -133,6 +136,9 @@ def load_state():
                 "community": [],
             },
             "published_ids": [],
+            "used_topics": state.get("used_topics", [])[-8:]
+            if isinstance(state.get("used_topics"), list)
+            else [],
             "last_published_at": previous_last_published_at,
             "pending_affiliate_threads": previous_pending_affiliate_threads,
             "community_turn_due": state.get("community_turn_due") is True,
@@ -264,7 +270,7 @@ def load_products():
             name = str(row.get("Item Name", "")).strip()
             item_id = str(row.get("Item Id", "")).strip()
 
-            if not name or not item_id:
+            if not name or not item_id or retired_topic(name):
                 continue
 
             products.append(
@@ -360,6 +366,9 @@ def validate_caption(
     caption, recent, limit, max_lines=None, require_casual=False, require_emoji=False
 ):
     caption = str(caption or "").strip()
+
+    if retired_topic(caption):
+        return "Topik ini sudah dihentikan. Tulis tentang tema lain."
 
     if not 20 <= len(caption) <= limit:
         return f"Panjang caption {len(caption)} aksara; had 20 hingga {limit}."
@@ -484,7 +493,7 @@ def make_topic(mode, product, life_topic=None):
             for item in malaysia_state.get("topics", []):
                 if isinstance(item, dict) and item.get("topic"):
                     learned_topics.append("Perbualan Malaysia tentang " + str(item["topic"])[:100])
-    unique_topics = list(dict.fromkeys(learned_topics))
+    unique_topics = [t for t in dict.fromkeys(learned_topics) if not retired_topic(t)]
     if not unique_topics:
         raise RuntimeError(
             "Tiada tema pembelajaran awam daripada pencipta luar dalam 7 hari terakhir. "
@@ -493,9 +502,9 @@ def make_topic(mode, product, life_topic=None):
 
     state = load_state()
     used = {normalize(item) for item in state.get("used_topics", [])}
-    available = [topic for topic in unique_topics if normalize(topic) not in used]
+    available = [topic for topic in unique_topics if normalize(topic[:200]) not in used]
     if not available:
-        available = unique_topics
+        raise RuntimeError("Semua tema terkini sudah digunakan.")
 
     return random.choice(available)
 
@@ -628,12 +637,16 @@ def build_context(mode, recent):
         ],
     }
 
+    # Older performance snapshots and live replies can still contain retired hooks.
+    for key, values in context.items():
+        if isinstance(values, list):
+            context[key] = [item for item in values if not retired_topic(item)]
     return json.dumps(context, ensure_ascii=False)
 
 
-def generate_caption(brain, mode, product, recent, life_topic=None):
+def generate_caption(brain, mode, product, recent, life_topic=None, *, selected_topic=None):
     """Research affiliate products first, then generate and validate a short caption."""
-    topic = make_topic(mode, product, life_topic=life_topic)
+    topic = selected_topic or make_topic(mode, product, life_topic=life_topic)
     context = build_context(mode, recent)
     product_data = None
 
@@ -738,7 +751,7 @@ def generate_caption(brain, mode, product, recent, life_topic=None):
             return caption, topic
 
         last_reason = reason
-        previous_draft = caption
+        previous_draft = "" if retired_topic(caption) else caption
         print(f"[GEMINI RETRY] Draf {attempt}/3 ditolak: {reason}")
 
     raise CaptionValidationError(
@@ -1056,7 +1069,7 @@ def select_topic_and_hashtags(mode, product, topic):
             ["#Kecergasan", "#Sukan", "#Malaysia"],
         ),
         (
-            ("kereta", "motor", "car", "automotif", "dashcam", "tayar"),
+            ("kereta", "motor", "car", "automotif", "tayar"),
             "Automotif",
             ["#Automotif", "#AksesoriKereta", "#Malaysia"],
         ),
@@ -1251,10 +1264,11 @@ def main():
         print("ID produk:", product["id"])
 
     life_topic = None
+    learned_topic = None
     if mode == "community":
         try:
             learned_topic = make_topic("community", None)
-            print("[LEARNING] Topik daripada pembelajaran pencipta luar:", learned_topic)
+            print("[LEARNING] Topik baharu:", learned_topic)
         except RuntimeError:
             life_topic = choose_life_topic(state)
             print("[CONVERSATION] Tiada sampel luar terkini; guna topik Life:", life_topic)
@@ -1269,7 +1283,9 @@ def main():
         if mode == "affiliate":
             caption, topic = prepare_affiliate_caption(brain, product, recent)
         else:
-            caption, topic = generate_caption(brain, mode, product, recent, life_topic=life_topic)
+            caption, topic = generate_caption(
+                brain, mode, product, recent, life_topic=life_topic, selected_topic=learned_topic
+            )
     except CaptionValidationError:
         if live_mode and mode == "affiliate" and state["published"]["community"] < TARGET_COMMUNITY:
             state["community_turn_due"] = True
