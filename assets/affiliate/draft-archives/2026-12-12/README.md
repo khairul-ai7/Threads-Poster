@@ -1,3 +1,3 @@
-# 100 draft affiliate images
+# 100 individual draft affiliate images
 
-Archive contains 100 distinct JPEG files named by item ID (313,443 bytes uncompressed; ZIP 322,895 bytes). AI-generated draft illustrations, not official product photos. Crops are low-resolution (121–168 px wide, 57–81 px high); some visual details do not match the products. Review and replace before publication. This archive is deliberately outside the real-hooks ready image directory; no index or posting workflow changes.
+100 distinct AI-generated JPEGs, named by product Item ID. The original ZIP was replaced by individual JPG files. Total JPEG size: 313,443 bytes. Low-resolution drafts (121–168 px wide, 57–81 px high); some details may not match products. Not official product photos or customer evidence. Review and replace before publishing. Kept outside the active real-hooks directory; no posting workflow or index changes.
