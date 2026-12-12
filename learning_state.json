@@ -316,7 +316,7 @@
       "measured_posts": 87
     },
     {
-      "generated_at": "2026-12-12T19:43:47+08:00",
+      "generated_at": "2026-12-12T21:22:01+08:00",
       "source": "own_threads_insights",
       "hook_patterns": [
         {
@@ -328,8 +328,14 @@
         {
           "category": "community",
           "hook_reference": "Salam Semua, mencari 100 follower pertama, jom polo polo nanti saya poloback..🙃",
-          "views": 108,
-          "engagement_rate": 0.2963
+          "views": 109,
+          "engagement_rate": 0.29358
+        },
+        {
+          "category": "community",
+          "hook_reference": "affiliate creator korang post link dekat mana?",
+          "views": 27,
+          "engagement_rate": 0.25926
         },
         {
           "category": "community",
@@ -342,12 +348,6 @@
           "hook_reference": "🔥 GXBank tengah bagi reward sehingga RM225! Rugi kalau tak tahu!",
           "views": 30,
           "engagement_rate": 0.13333
-        },
-        {
-          "category": "affiliate",
-          "hook_reference": "Parking tengah panas bawah cuaca Malaysia ni memang cabaran mental, sat lagi masuk kereta rasa macam dalam oven. Kalau pasang dash cam dual channel Roadcam WiFi X3 ni, sekurang-kurangnya senang sikit",
-          "views": 20,
-          "engagement_rate": 0.1
         }
       ],
       "lessons": [
@@ -355,9 +355,7 @@
         "Kategori community mempunyai lebih banyak post yang melepasi ambang prestasi dalam sampel semasa."
       ],
       "formats": [],
-      "themes": [
-        "[WIFI VERSION] ROADCAM WIFI X3 Budget Dash Cam Dual Channel Recording 1080P Full HD"
-      ],
+      "themes": [],
       "posting_windows": [
         {
           "hour": 3,
@@ -372,7 +370,7 @@
           "total_views": 598
         }
       ],
-      "qualified_posts": 7,
+      "qualified_posts": 8,
       "measured_posts": 100
     }
   ],
