@@ -853,9 +853,9 @@ Pulangkan JSON sahaja: {{"solution": "...", "image_idea": "..."}}
         else:
             return {
                 "format_version": 3,
-                "page_one_text": "Iklan: " + hook,
-                "page_two_text": "Iklan: " + solution,
-                "page_three_text": "Iklan — aku mungkin dapat bayaran jika korang beli.\nCuba dapatkan disini..\n" + url,
+                "page_one_text": hook,
+                "page_two_text": solution,
+                "page_three_text": "Pautan berkomisen.\nBeli disini:\n" + url,
                 "image_idea": image_idea,
                 "image_source": "Ambil foto sendiri; alternatif foto listing produk hanya jika dibenarkan oleh pemilik hak.",
                 "image_reference": url,
