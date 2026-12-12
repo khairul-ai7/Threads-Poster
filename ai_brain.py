@@ -406,7 +406,7 @@ PERATURAN WAJIB:
 - Jangan masukkan pautan rekaan.
 - Untuk COMMUNITY, jangan masukkan CTA membeli.
 - Untuk AFFILIATE, sebut produk secara relevan sahaja; jangan gunakan perkataan "affiliate", "komisen" atau "commission" dalam teks post.
-- Untuk AFFILIATE, satu ayat pendek dan satu baris sahaja; maksimum 130 aksara dan sasarkan 45-95 aksara.
+- Untuk AFFILIATE, hasilkan hook masalah harian yang spesifik sahaja, tanpa solusi atau link. Satu ayat pendek dan satu baris sahaja; maksimum 130 aksara dan sasarkan 45-95 aksara.
 - Gaya macam sembang kawan: simple, natural, menarik dan tak formal. Fokus satu point atau satu soalan pendek sahaja; jangan tulis penerangan panjang.
 - Guna hanya fakta yang disokong oleh nota kajian web. Kalau tak ada fakta yang cukup, buat hook relatable tanpa mereka ciri atau manfaat produk.
 - Elakkan ayat iklan keras, frasa formal seperti "merupakan", "di samping itu" dan "mempesonakan", serta perkataan yang jarang orang guna dalam sembang harian.
