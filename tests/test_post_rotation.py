@@ -2,11 +2,13 @@ import os
 import tempfile
 import unittest
 from dataclasses import replace
+from datetime import datetime
 from pathlib import Path
 from unittest.mock import patch
 
 import post
 from ai_brain import AIBrain, GeminiError
+from posting_policy import MY_TZ
 
 
 class CaptionRetryTests(unittest.TestCase):
@@ -34,10 +36,15 @@ class CaptionRetryTests(unittest.TestCase):
 
 class PostingTurnTests(unittest.TestCase):
     def setUp(self):
+        self.enterContext(
+            patch.object(post, "now_local", return_value=datetime(2026, 12, 12, 12, tzinfo=MY_TZ))
+        )
         folder = self.enterContext(tempfile.TemporaryDirectory())
         self.enterContext(patch.object(post, "STATE_FILE", Path(folder) / "state.json"))
         self.enterContext(patch.dict(os.environ, {"GITHUB_EVENT_NAME": "workflow_dispatch"}))
-        settings = replace(post.settings, threads_token="test", threads_user_id="1", gemini_api_key="test")
+        settings = replace(
+            post.settings, threads_token="test", threads_user_id="1", gemini_api_key="test"
+        )
         self.enterContext(patch.object(post, "settings", settings))
         self.live = self.enterContext(patch.object(post, "live_posting_allowed", return_value=True))
         self.api = self.enterContext(patch.object(post, "ThreadsAPI")).return_value
@@ -50,13 +57,30 @@ class PostingTurnTests(unittest.TestCase):
         self.enterContext(patch.object(post, "build_context", return_value="{}"))
         self.enterContext(patch.object(post, "make_topic", return_value="Kopi"))
         self.enterContext(patch.object(post, "memory"))
-        product = {"id": "1", "name": "Kopi", "link": "https://s.shopee.com.my/test",
-                   "value": 10, "sales": 5, "rate": 1}
+        product = {
+            "id": "1",
+            "name": "Kopi",
+            "link": "https://s.shopee.com.my/test",
+            "value": 10,
+            "sales": 5,
+            "rate": 1,
+        }
         self.enterContext(patch.object(post, "load_products", return_value=[product]))
-        self.enterContext(patch.object(post, "approved_hook_copy", return_value=("Hook 😅", "Penyelesaian.")))
-        self.enterContext(patch.object(post, "approved_hook_url", return_value="https://example.com/1.jpg"))
-        self.enterContext(patch.object(post, "prepare_affiliate_caption",
-                                      side_effect=lambda brain, product, recent: post.generate_caption(brain, "affiliate", product, recent)))
+        self.enterContext(
+            patch.object(post, "approved_hook_copy", return_value=("Hook 😅", "Penyelesaian."))
+        )
+        self.enterContext(
+            patch.object(post, "approved_hook_url", return_value="https://example.com/1.jpg")
+        )
+        self.enterContext(
+            patch.object(
+                post,
+                "prepare_affiliate_caption",
+                side_effect=lambda brain, product, recent: post.generate_caption(
+                    brain, "affiliate", product, recent
+                ),
+            )
+        )
 
     def test_three_rejections_give_next_eligible_live_slot_to_community(self):
         with self.assertRaises(post.CaptionValidationError):
@@ -68,8 +92,9 @@ class PostingTurnTests(unittest.TestCase):
         self.assertFalse(state["used_products"]["affiliate"])
         self.api.create_text_post.assert_not_called()
 
-        with patch.dict(os.environ, {"GITHUB_EVENT_NAME": "schedule"}), patch(
-            "smart_scheduler.schedule_decision", return_value={"allowed": False}
+        with (
+            patch.dict(os.environ, {"GITHUB_EVENT_NAME": "schedule"}),
+            patch("smart_scheduler.schedule_decision", return_value={"allowed": False}),
         ):
             post.main()
         self.assertEqual(self.model.call_count, 3)
@@ -110,8 +135,13 @@ class PostingTurnTests(unittest.TestCase):
     def test_preview_never_sends_the_pending_affiliate_reply(self):
         self.live.return_value = False
         state = post.load_state()
-        pending = {"page_one_id": "1", "page_one_text": "Post sedia ada.", "status": "page2_ready",
-                   "product": {"name": "Kopi"}, "page_two_text": "https://s.shopee.com.my/test"}
+        pending = {
+            "page_one_id": "1",
+            "page_one_text": "Post sedia ada.",
+            "status": "page2_ready",
+            "product": {"name": "Kopi"},
+            "page_two_text": "https://s.shopee.com.my/test",
+        }
         state["pending_affiliate_threads"] = [pending]
         post.save_json(post.STATE_FILE, state)
         post.main()

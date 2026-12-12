@@ -24,10 +24,12 @@ class AccountHistoryTests(unittest.TestCase):
         for n in (3, 4):
             history = self.collect(
                 {"total_value": {"value": 0}},
-                {"link_total_values": [
-                    {"link_url": self.link, "value": n},
-                    {"link_url": "https://shopee.com.my.example.org/a", "value": 99},
-                ]},
+                {
+                    "link_total_values": [
+                        {"link_url": self.link, "value": n},
+                        {"link_url": "https://shopee.com.my.example.org/a", "value": 99},
+                    ]
+                },
             )
         self.assertEqual(history["2026-01-01"]["followers_count"], 0)
         self.assertEqual(history["2025-12-31"]["shopee_clicks_by_url"], {self.link: 4})
@@ -40,7 +42,9 @@ class AccountHistoryTests(unittest.TestCase):
         history = self.collect({"total_value": {"value": 5}}, {"link_total_values": []})
         self.assertEqual(history["2025-12-31"]["shopee_clicks_by_url"], {})
         self.assertEqual(self.collect(None, ThreadsAPIError("denied")), history)
-        self.assertEqual(self.collect(ThreadsAPIError("denied"), {"link_total_values": [{}]}), history)
+        self.assertEqual(
+            self.collect(ThreadsAPIError("denied"), {"link_total_values": [{}]}), history
+        )
 
     def test_unavailable_metrics_are_not_recorded_as_zero(self):
         self.assertEqual(self.collect({}, {}), {})

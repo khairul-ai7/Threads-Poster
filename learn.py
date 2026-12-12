@@ -4,16 +4,17 @@ Uses official keyword search and up to six Gemini analysis calls per Malaysia da
 It learns reusable patterns only; it never copies posts or publishes replies.
 TOP ranking is a discovery signal, not a verified view/comment count.
 """
+
 from __future__ import annotations
 
 import json
 import re
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from state_io import save_json
 from ai_brain import AIBrain, GeminiError
 from config import settings
+from state_io import save_json
 from threads_api import ThreadsAPI, ThreadsAPIError
 
 MY_TZ = timezone(timedelta(hours=8))
@@ -52,11 +53,13 @@ def append_activity(state, status, details=""):
     activity = state.setdefault("activity", [])
     if not isinstance(activity, list):
         activity = []
-    activity.append({
-        "status": str(status)[:60],
-        "details": str(details)[:500],
-        "created_at": datetime.now(MY_TZ).isoformat(timespec="seconds"),
-    })
+    activity.append(
+        {
+            "status": str(status)[:60],
+            "details": str(details)[:500],
+            "created_at": datetime.now(MY_TZ).isoformat(timespec="seconds"),
+        }
+    )
     state["activity"] = activity[-300:]
 
 
@@ -143,7 +146,9 @@ def run_learning():
             "search_errors": search_errors,
             "checked_at": now.isoformat(timespec="seconds"),
         }
-        append_activity(state, status, f"slot={slot}; own={own_result_count}; external={external_result_count}")
+        append_activity(
+            state, status, f"slot={slot}; own={own_result_count}; external={external_result_count}"
+        )
         save_state(state)
         return status
 
@@ -163,8 +168,7 @@ def run_learning():
     if not isinstance(pending, list):
         pending = []
     pending_by_id = {
-        str(item.get("id")): item for item in pending
-        if isinstance(item, dict) and item.get("id")
+        str(item.get("id")): item for item in pending if isinstance(item, dict) and item.get("id")
     }
     for item in posts:
         pending_by_id.setdefault(item["id"], item)
@@ -199,13 +203,21 @@ def run_learning():
     # Reserve this module's daily allowance BEFORE the request.
     # Failed or malformed responses still consume one of its six daily calls.
     calls_by_module["learn.py"] = module_calls + 1
-    budget_file.write_text(json.dumps({
-        "date": budget_date,
-        "calls_by_module": calls_by_module,
-        "calls_today": sum(int(v or 0) for v in calls_by_module.values()),
-        "last_module": "learn.py",
-        "status": "reserved"
-    }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    budget_file.write_text(
+        json.dumps(
+            {
+                "date": budget_date,
+                "calls_by_module": calls_by_module,
+                "calls_today": sum(int(v or 0) for v in calls_by_module.values()),
+                "last_module": "learn.py",
+                "status": "reserved",
+            },
+            ensure_ascii=False,
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
 
     payload = [
         {
@@ -238,9 +250,7 @@ POST UNTUK DIANALISIS:
 
     try:
         brain = AIBrain()
-        result = extract_json(brain.generate(
-            prompt, temperature=0.35, max_tokens=1000
-        ))
+        result = extract_json(brain.generate(prompt, temperature=0.35, max_tokens=1000))
     except (GeminiError, json.JSONDecodeError, TypeError, ValueError) as exc:
         append_activity(state, "gemini_failed", f"slot={slot}; {exc}")
         save_state(state)
@@ -251,42 +261,47 @@ POST UNTUK DIANALISIS:
     if not isinstance(topic_history, list):
         topic_history = []
     for theme in result.get("themes", [])[:8]:
-        topic_history.append({
-            "topic": str(theme)[:200],
-            "category": "public_learning",
-            "created_at": now.isoformat(timespec="seconds"),
-        })
+        topic_history.append(
+            {
+                "topic": str(theme)[:200],
+                "category": "public_learning",
+                "created_at": now.isoformat(timespec="seconds"),
+            }
+        )
     state["topic_history"] = topic_history[-1000:]
 
     successful_hooks = state.setdefault("successful_hooks", [])
     if not isinstance(successful_hooks, list):
         successful_hooks = []
     for hook in result.get("hook_patterns", [])[:8]:
-        successful_hooks.append({
-            "hook": str(hook)[:200],
-            "category": "public_pattern",
-            "created_at": now.isoformat(timespec="seconds"),
-        })
+        successful_hooks.append(
+            {
+                "hook": str(hook)[:200],
+                "category": "public_pattern",
+                "created_at": now.isoformat(timespec="seconds"),
+            }
+        )
     state["successful_hooks"] = successful_hooks[-500:]
 
     history = state.get("sessions", [])
-    history.append({
-        "date": now.date().isoformat(),
-        "slot": slot,
-        "posts_analyzed": len(fresh),
-        "themes": result.get("themes", [])[:8],
-        "hook_patterns": result.get("hook_patterns", [])[:8],
-        "formats": result.get("formats", [])[:8],
-        "lessons": result.get("lessons", [])[:8],
-        "avoid": result.get("avoid", [])[:8],
-        "created_at": now.isoformat(timespec="seconds"),
-    })
+    history.append(
+        {
+            "date": now.date().isoformat(),
+            "slot": slot,
+            "posts_analyzed": len(fresh),
+            "themes": result.get("themes", [])[:8],
+            "hook_patterns": result.get("hook_patterns", [])[:8],
+            "formats": result.get("formats", [])[:8],
+            "lessons": result.get("lessons", [])[:8],
+            "avoid": result.get("avoid", [])[:8],
+            "created_at": now.isoformat(timespec="seconds"),
+        }
+    )
     state["sessions"] = history[-90:]
     state["analyzed_ids"] = list((analyzed | {item["id"] for item in fresh}))[-3000:]
     learned_ids = {str(item["id"]) for item in fresh}
     state["pending_posts"] = [
-        item for item in state.get("pending_posts", [])
-        if str(item.get("id")) not in learned_ids
+        item for item in state.get("pending_posts", []) if str(item.get("id")) not in learned_ids
     ][-500:]
     append_activity(state, "completed", f"slot={slot}; analyzed={len(fresh)}; gemini_calls=1")
     save_state(state)

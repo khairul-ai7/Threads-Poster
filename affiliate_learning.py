@@ -1,12 +1,13 @@
 """Find and learn from public Malaysian affiliate discussions."""
+
 import json
 import os
 import re
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from state_io import save_json
 from ai_brain import AIBrain, GeminiError
+from state_io import save_json
 from threads_api import ThreadsAPI, ThreadsAPIError
 
 TZ = timezone(timedelta(hours=8))
@@ -118,7 +119,9 @@ def run():
                 continue
             if pid not in found:
                 found[pid] = {
-                    "id": pid, "text": body[:1000], "author": author[:80],
+                    "id": pid,
+                    "text": body[:1000],
+                    "author": author[:80],
                     "permalink": str(post.get("permalink") or "")[:500],
                     "terms": [term],
                 }
@@ -126,16 +129,16 @@ def run():
                 found[pid]["terms"].append(term)
 
     access_blocked = bool(
-        search_due and not found
-        and own_result_count > 0 and external_result_count == 0
+        search_due and not found and own_result_count > 0 and external_result_count == 0
     )
-    search_failed = bool(
-        search_due and search_success_count == 0 and search_errors > 0
-    )
+    search_failed = bool(search_due and search_success_count == 0 and search_errors > 0)
     search_status = (
-        "external_access_missing" if access_blocked
-        else "search_failed" if search_failed
-        else "completed" if external_result_count
+        "external_access_missing"
+        if access_blocked
+        else "search_failed"
+        if search_failed
+        else "completed"
+        if external_result_count
         else "no_external_results"
     )
     state["last_search"] = {
@@ -155,7 +158,8 @@ def run():
     # Purge previously queued posts from our own account as well as
     # filtering new search results above; only external creators count here.
     pending_by_id = {
-        str(item.get("id")): item for item in pending
+        str(item.get("id")): item
+        for item in pending
         if isinstance(item, dict)
         and item.get("id")
         and str(item.get("author") or "").strip().lstrip("@").lower() != own_username
@@ -187,16 +191,20 @@ def run():
             return "search_failed"
         return "daily_budget_reached"
     if not fresh:
-        state.setdefault("activity", []).append({
-            "status": search_status if (access_blocked or search_failed) else "no_new_posts",
-            "details": f"results={len(found)}; own={own_result_count}; external={external_result_count}",
-            "created_at": now.isoformat(timespec="seconds"),
-        })
+        state.setdefault("activity", []).append(
+            {
+                "status": search_status if (access_blocked or search_failed) else "no_new_posts",
+                "details": f"results={len(found)}; own={own_result_count}; external={external_result_count}",
+                "created_at": now.isoformat(timespec="seconds"),
+            }
+        )
         state["activity"] = state["activity"][-300:]
         save_state(state)
         print("Tiada post baharu untuk dianalisis.")
         if access_blocked:
-            print("[ACCESS BLOCKED] Permission threads_keyword_search memerlukan Advanced Access dan token reauthorization.")
+            print(
+                "[ACCESS BLOCKED] Permission threads_keyword_search memerlukan Advanced Access dan token reauthorization."
+            )
             return "external_access_missing"
         if search_failed:
             return "search_failed"
@@ -205,13 +213,21 @@ def run():
     # Reserve this module's daily allowance BEFORE the request.
     # Failed or malformed responses still consume one of its six daily calls.
     calls_by_module["affiliate_learning.py"] = module_calls + 1
-    budget_file.write_text(json.dumps({
-        "date": budget_date,
-        "calls_by_module": calls_by_module,
-        "calls_today": sum(int(v or 0) for v in calls_by_module.values()),
-        "last_module": "affiliate_learning.py",
-        "status": "reserved"
-    }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    budget_file.write_text(
+        json.dumps(
+            {
+                "date": budget_date,
+                "calls_by_module": calls_by_module,
+                "calls_today": sum(int(v or 0) for v in calls_by_module.values()),
+                "last_module": "affiliate_learning.py",
+                "status": "reserved",
+            },
+            ensure_ascii=False,
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
 
     prompt = """
 Anda penganalisis pembelajaran affiliate Malaysia. Bahan di bawah ialah
@@ -238,43 +254,61 @@ Maksimum 8 item setiap senarai. Rojak Malay-English Malaysia yang natural dan se
 Jangan hasilkan post promosi atau komen untuk dihantar.
 
 POST:
-""" + json.dumps([{"text": p["text"], "search_terms": p["terms"]} for p in fresh], ensure_ascii=False)
+""" + json.dumps(
+        [{"text": p["text"], "search_terms": p["terms"]} for p in fresh], ensure_ascii=False
+    )
 
     try:
         result = parse_json(AIBrain().generate(prompt, temperature=0.25, max_tokens=1400))
     except (GeminiError, json.JSONDecodeError, TypeError, ValueError) as exc:
-        state.setdefault("activity", []).append({
-            "status": "gemini_failed",
-            "details": str(exc)[:400],
-            "created_at": now.isoformat(timespec="seconds"),
-        })
+        state.setdefault("activity", []).append(
+            {
+                "status": "gemini_failed",
+                "details": str(exc)[:400],
+                "created_at": now.isoformat(timespec="seconds"),
+            }
+        )
         state["activity"] = state["activity"][-300:]
         save_state(state)
         print("[WARN] Analisis gagal:", exc)
         return "gemini_failed"
 
-    learned = {key: items(result.get(key)) for key in (
-        "topics", "hook_formulas", "content_methods", "affiliate_lessons",
-        "metrics_to_understand", "pitfalls", "open_questions"
-    )}
+    learned = {
+        key: items(result.get(key))
+        for key in (
+            "topics",
+            "hook_formulas",
+            "content_methods",
+            "affiliate_lessons",
+            "metrics_to_understand",
+            "pitfalls",
+            "open_questions",
+        )
+    }
     topic_history = state.setdefault("topic_history", [])
     if not isinstance(topic_history, list):
         topic_history = []
-    topic_history.extend({
-        "topic": topic,
-        "category": "affiliate_learning",
-        "created_at": now.isoformat(timespec="seconds"),
-    } for topic in learned["topics"])
+    topic_history.extend(
+        {
+            "topic": topic,
+            "category": "affiliate_learning",
+            "created_at": now.isoformat(timespec="seconds"),
+        }
+        for topic in learned["topics"]
+    )
     state["topic_history"] = topic_history[-1000:]
 
     successful_hooks = state.setdefault("successful_hooks", [])
     if not isinstance(successful_hooks, list):
         successful_hooks = []
-    successful_hooks.extend({
-        "hook": hook,
-        "category": "affiliate_learning",
-        "created_at": now.isoformat(timespec="seconds"),
-    } for hook in learned["hook_formulas"])
+    successful_hooks.extend(
+        {
+            "hook": hook,
+            "category": "affiliate_learning",
+            "created_at": now.isoformat(timespec="seconds"),
+        }
+        for hook in learned["hook_formulas"]
+    )
     state["successful_hooks"] = successful_hooks[-500:]
 
     session = {
@@ -284,7 +318,8 @@ POST:
         **learned,
         "sources": [
             {"author": p["author"], "permalink": p["permalink"], "terms": p["terms"]}
-            for p in fresh if p["permalink"]
+            for p in fresh
+            if p["permalink"]
         ],
     }
     sessions = state.get("sessions", [])
@@ -295,20 +330,27 @@ POST:
     state["analyzed_ids"] = list(analyzed.union(p["id"] for p in fresh))[-5000:]
     learned_ids = {str(p["id"]) for p in fresh}
     state["pending_posts"] = [
-        item for item in state.get("pending_posts", [])
-        if str(item.get("id")) not in learned_ids
+        item for item in state.get("pending_posts", []) if str(item.get("id")) not in learned_ids
     ][-500:]
-    state.setdefault("activity", []).append({
-        "status": "completed",
-        "details": f"analyzed={len(fresh)}; gemini_calls=1",
-        "created_at": now.isoformat(timespec="seconds"),
-    })
+    state.setdefault("activity", []).append(
+        {
+            "status": "completed",
+            "details": f"analyzed={len(fresh)}; gemini_calls=1",
+            "created_at": now.isoformat(timespec="seconds"),
+        }
+    )
     state["activity"] = state["activity"][-300:]
     save_state(state)
     print(json.dumps(session, ensure_ascii=False, indent=2))
-    print("Analisis affiliate Gemini hari ini:", module_calls + 1, "/ 6; tiada komen, follow atau post dihantar.")
+    print(
+        "Analisis affiliate Gemini hari ini:",
+        module_calls + 1,
+        "/ 6; tiada komen, follow atau post dihantar.",
+    )
     if access_blocked:
-        print("[ACCESS BLOCKED] Tiada data baharu dari pencipta luar; semak Advanced Access threads_keyword_search.")
+        print(
+            "[ACCESS BLOCKED] Tiada data baharu dari pencipta luar; semak Advanced Access threads_keyword_search."
+        )
         return "external_access_missing"
     if search_failed:
         return "search_failed"

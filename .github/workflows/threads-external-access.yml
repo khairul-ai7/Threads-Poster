@@ -1,4 +1,4 @@
-name: Threads External Access Operations
+name: 03 Qalesya - Belajar dan Komen Awam
 
 on:
   workflow_call:
@@ -36,17 +36,18 @@ concurrency:
 jobs:
   external-access:
     if: ${{ github.ref == 'refs/heads/main' }}
+    name: Pembelajaran dan komen awam Qalesya
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - name: Checkout repository
+      - name: Ambil kod terkini
         id: checkout
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
           ref: main
 
-      - name: Build external-operation plan
+      - name: Susun carian dan pembelajaran awam
         id: plan
         shell: bash
         env:
@@ -104,7 +105,7 @@ jobs:
           echo "  Affiliate learning: $affiliate_learning"
           echo "  Public comments: $public_comments"
 
-      - name: Check Meta Advanced Access switch
+      - name: Semak akses carian Meta
         id: access
         if: ${{ steps.plan.outputs.any == 'true' }}
         env:
@@ -118,11 +119,11 @@ jobs:
             echo "::warning::External operations are paused. They require Meta Advanced Access for threads_keyword_search and a newly authorized THREADS_TOKEN."
           fi
 
-      - name: Explain skipped operations while access is pending
+      - name: Laporkan operasi yang belum ada akses
         if: ${{ steps.plan.outputs.any == 'true' && steps.access.outputs.enabled != 'true' }}
         run: |
           echo "No external search, learning, or public comments were attempted."
-          echo "Core posting and own-post replies remain in Threads AI Control Center."
+          echo "Core posting and own-post replies remain in 02 Qalesya - Post dan Balasan."
           {
             echo "## External access status"
             echo '**BLOCKED — not executed.** Meta Advanced Access for `threads_keyword_search` is not enabled in the repository configuration.'
@@ -132,13 +133,13 @@ jobs:
             echo "Core posting and replies to comments on the account's own posts are separate and are not blocked by this permission."
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Setup Python
+      - name: Sediakan Python
         if: ${{ steps.plan.outputs.any == 'true' && steps.access.outputs.enabled == 'true' }}
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Verify Threads account
+      - name: Sahkan akaun Qalesya
         if: ${{ steps.plan.outputs.any == 'true' && steps.access.outputs.enabled == 'true' }}
         env:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
@@ -146,7 +147,7 @@ jobs:
           THREADS_USERNAME: qalesyanawra
         run: python validate_setup.py --verify-account
 
-      - name: Discover Malaysia-relevant Threads topics
+      - name: Cari topik Malaysia
         id: malaysia_topics
         if: ${{ steps.plan.outputs.public_learning == 'true' && steps.access.outputs.enabled == 'true' }}
         env:
@@ -156,7 +157,7 @@ jobs:
         run: python malaysia_topic_discovery.py
         continue-on-error: true
 
-      - name: Learn from public Threads posts
+      - name: Belajar daripada post awam
         id: public_learning
         if: ${{ steps.plan.outputs.public_learning == 'true' && steps.access.outputs.enabled == 'true' }}
         env:
@@ -175,7 +176,7 @@ jobs:
         run: python learn.py
         continue-on-error: true
 
-      - name: Learn from affiliate communities and creators
+      - name: Belajar daripada kandungan produk
         id: affiliate_learning
         if: ${{ steps.plan.outputs.affiliate_learning == 'true' && steps.access.outputs.enabled == 'true' }}
         env:
@@ -193,7 +194,7 @@ jobs:
         run: python affiliate_learning.py
         continue-on-error: true
 
-      - name: Comment on relevant public Threads posts
+      - name: Komen pada perbualan yang sesuai
         id: public_comments
         if: ${{ steps.plan.outputs.public_comments == 'true' && steps.access.outputs.enabled == 'true' }}
         env:
@@ -215,7 +216,7 @@ jobs:
         run: python engage.py
         continue-on-error: true
 
-      - name: Save external learning and engagement state
+      - name: Simpan rekod pembelajaran dan komen
         id: save_state
         if: ${{ always() && steps.checkout.outcome == 'success' && steps.access.outputs.enabled == 'true' }}
         env:
@@ -230,7 +231,7 @@ jobs:
             learning_budget.json \
             engagement_state.json
 
-      - name: Summarize external operation outcomes
+      - name: Ringkasan pembelajaran dan komen
         if: ${{ always() }}
         env:
           DISCOVERY_OUTCOME: ${{ steps.malaysia_topics.outcome }}

@@ -1,15 +1,16 @@
 """Collect performance insights for our own Threads posts."""
+
 from __future__ import annotations
 
+import json
 from datetime import datetime, timedelta
 from pathlib import Path
 from urllib.parse import urlsplit
-import json
 
 from analytics import MY_TZ
+from memory import day_one_window, memory, parse_timestamp
 from state_io import save_json
 from threads_api import ThreadsAPI, ThreadsAPIError
-from memory import day_one_window, memory, parse_timestamp
 
 
 def metric_value(item):
@@ -48,7 +49,9 @@ def shopee_clicks(metric):
             host = parsed.hostname or ""
         except ValueError:
             return None
-        if parsed.scheme == "https" and (host == "shopee.com.my" or host.endswith(".shopee.com.my")):
+        if parsed.scheme == "https" and (
+            host == "shopee.com.my" or host.endswith(".shopee.com.my")
+        ):
             clicks[url] = value
     return clicks
 
@@ -66,7 +69,11 @@ def collect_account_history(api, path=ACCOUNT_HISTORY, now=None):
 
     requests = (
         ("followers_count", now, {}),
-        ("clicks", yesterday, {"since": int(yesterday.timestamp()), "until": int(midnight.timestamp()) - 1}),
+        (
+            "clicks",
+            yesterday,
+            {"since": int(yesterday.timestamp()), "until": int(midnight.timestamp()) - 1},
+        ),
     )
     updated = False
     for metric, day, period in requests:
@@ -120,8 +127,7 @@ def main():
                 raw = api.get_post_insights(post_id)
             except ThreadsAPIError as full_error:
                 print(
-                    f"[INFO] Metrik penuh tak tersedia untuk {post_id}; "
-                    "cuba metrik interaksi asas."
+                    f"[INFO] Metrik penuh tak tersedia untuk {post_id}; cuba metrik interaksi asas."
                 )
                 try:
                     raw = api.get_post_insights(
@@ -146,20 +152,11 @@ def main():
 
             # Recover metadata directly from the official Threads post record
             # when older posts are not present in our local publishing memory.
-            created_at = (
-                post.get("timestamp")
-                or own.get("created_at")
-                or own.get("time")
-                or ""
-            )
+            created_at = post.get("timestamp") or own.get("created_at") or own.get("time") or ""
             topic = str(own.get("topic") or "")
             category = str(own.get("mode") or "").strip().lower()
             if category not in {"affiliate", "community"}:
-                category = (
-                    "affiliate"
-                    if "s.shopee.com.my/" in text
-                    else "community"
-                )
+                category = "affiliate" if "s.shopee.com.my/" in text else "community"
 
             memory.record_performance(
                 post_id,
@@ -171,14 +168,16 @@ def main():
                 observed_text=post.get("text"),
             )
             collected += 1
-            print({
-                "post_id": post_id,
-                "views": metrics.get("views"),
-                "likes": metrics.get("likes"),
-                "replies": metrics.get("replies"),
-                "reposts": metrics.get("reposts"),
-                "quotes": metrics.get("quotes"),
-            })
+            print(
+                {
+                    "post_id": post_id,
+                    "views": metrics.get("views"),
+                    "likes": metrics.get("likes"),
+                    "replies": metrics.get("replies"),
+                    "reposts": metrics.get("reposts"),
+                    "quotes": metrics.get("quotes"),
+                }
+            )
         except ThreadsAPIError as exc:
             unavailable += 1
             print(f"[WARN] Insights tak boleh dibaca untuk {post_id}: {str(exc)[:300]}")

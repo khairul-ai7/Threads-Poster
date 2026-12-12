@@ -1,17 +1,15 @@
-
 """Persistent JSON memory for Threads AI Autopilot."""
+
 from __future__ import annotations
 
 import hashlib
 import json
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from threading import RLock
 
-from state_io import save_json
-
 from config import settings
-
+from state_io import save_json
 
 MY_TZ = timezone(timedelta(hours=8))
 _LOCK = RLock()
@@ -77,13 +75,8 @@ def _safe_dict(value):
 
 class Memory:
     def __init__(self, path=None):
-        self.path = Path(
-            path or settings.memory_file
-        )
-        self.path.parent.mkdir(
-            parents=True,
-            exist_ok=True
-        )
+        self.path = Path(path or settings.memory_file)
+        self.path.parent.mkdir(parents=True, exist_ok=True)
 
     def load(self):
         """Load memory and repair missing or invalid sections."""
@@ -92,23 +85,14 @@ class Memory:
                 return empty_memory()
 
             try:
-                raw = self.path.read_text(
-                    encoding="utf-8"
-                )
+                raw = self.path.read_text(encoding="utf-8")
                 data = json.loads(raw)
 
                 if not isinstance(data, dict):
                     raise ValueError("Memory root bukan objek JSON.")
 
-            except (
-                OSError,
-                json.JSONDecodeError,
-                ValueError
-            ) as exc:
-                print(
-                    "[Memory] Amaran: fail memory tidak boleh dibaca: "
-                    + str(exc)
-                )
+            except (OSError, json.JSONDecodeError, ValueError) as exc:
+                print("[Memory] Amaran: fail memory tidak boleh dibaca: " + str(exc))
                 return empty_memory()
 
             base = empty_memory()
@@ -145,15 +129,9 @@ class Memory:
             learning = _safe_dict(data.get("learning"))
 
             base["learning"] = {
-                "successful_hooks": _safe_list(
-                    learning.get("successful_hooks")
-                )[-100:],
-                "topic_scores": _safe_dict(
-                    learning.get("topic_scores")
-                ),
-                "format_scores": _safe_dict(
-                    learning.get("format_scores")
-                ),
+                "successful_hooks": _safe_list(learning.get("successful_hooks"))[-100:],
+                "topic_scores": _safe_dict(learning.get("topic_scores")),
+                "format_scores": _safe_dict(learning.get("format_scores")),
             }
 
             return base
@@ -183,11 +161,7 @@ class Memory:
 
         return False
 
-    def already_processed(
-        self,
-        post_id,
-        category="discovered_posts"
-    ):
+    def already_processed(self, post_id, category="discovered_posts"):
         data = self.load()
         items = data.get(category, [])
 
@@ -196,12 +170,7 @@ class Memory:
 
         return self._contains(items, post_id)
 
-    def record(
-        self,
-        category,
-        post_id,
-        extra=None
-    ):
+    def record(self, category, post_id, extra=None):
         """Record an ID once; return False for duplicates."""
         allowed = {
             "posts",
@@ -212,9 +181,7 @@ class Memory:
         }
 
         if category not in allowed:
-            raise ValueError(
-                f"Kategori memory tidak dibenarkan: {category}"
-            )
+            raise ValueError(f"Kategori memory tidak dibenarkan: {category}")
 
         if post_id is None or str(post_id).strip() == "":
             raise ValueError("ID rekod kosong.")
@@ -252,7 +219,7 @@ class Memory:
             "promoted_products": MAX_PRODUCTS,
         }
 
-        data[category] = items[-limits[category]:]
+        data[category] = items[-limits[category] :]
         self.save(data)
         return True
 
@@ -265,11 +232,13 @@ class Memory:
         data = self.load()
         topics = data.setdefault("topic_history", [])
 
-        topics.append({
-            "topic": topic[:200],
-            "category": str(category)[:50],
-            "time": now_iso(),
-        })
+        topics.append(
+            {
+                "topic": topic[:200],
+                "category": str(category)[:50],
+                "time": now_iso(),
+            }
+        )
 
         data["topic_history"] = topics[-MAX_TOPICS:]
         self.save(data)
@@ -280,34 +249,24 @@ class Memory:
         topics = data.get("topic_history", [])
 
         if category:
-            topics = [
-                item for item in topics
-                if item.get("category") == category
-            ]
+            topics = [item for item in topics if item.get("category") == category]
 
         limit = max(0, min(int(limit), MAX_TOPICS))
 
-        return [
-            item.get("topic", "")
-            for item in topics[-limit:]
-            if isinstance(item, dict)
-        ]
+        return [item.get("topic", "") for item in topics[-limit:] if isinstance(item, dict)]
 
-    def log(
-        self,
-        action,
-        status,
-        details=None
-    ):
+    def log(self, action, status, details=None):
         data = self.load()
         activity = data.setdefault("activity", [])
 
-        activity.append({
-            "action": str(action)[:100],
-            "status": str(status)[:50],
-            "details": str(details or "")[:500],
-            "time": now_iso(),
-        })
+        activity.append(
+            {
+                "action": str(action)[:100],
+                "status": str(status)[:50],
+                "details": str(details or "")[:500],
+                "time": now_iso(),
+            }
+        )
 
         data["activity"] = activity[-MAX_ACTIVITY:]
         self.save(data)
@@ -338,11 +297,7 @@ class Memory:
         ):
             value = metrics.get(key)
 
-            if (
-                isinstance(value, (int, float))
-                and not isinstance(value, bool)
-                and value >= 0
-            ):
+            if isinstance(value, (int, float)) and not isinstance(value, bool) and value >= 0:
                 clean_metrics[key] = value
 
         if not clean_metrics:
@@ -376,9 +331,7 @@ class Memory:
             + merged_metrics.get("shares", 0)
         )
         engagement_rate = (
-            weighted_engagements / views
-            if isinstance(views, (int, float)) and views > 0
-            else None
+            weighted_engagements / views if isinstance(views, (int, float)) and views > 0 else None
         )
         record = {
             "id": str(post_id),
@@ -395,9 +348,15 @@ class Memory:
         if observed_text is not None:
             record["caption_digest"] = caption_digest(observed_text)
         observed = parse_timestamp(record["updated_at"])
-        if ("views" in clean_metrics and not (existing or {}).get("day_one")
-                and day_one_window(parse_timestamp(created_at), observed)):
-            record["day_one"] = {"views": clean_metrics["views"], "observed_at": record["updated_at"]}
+        if (
+            "views" in clean_metrics
+            and not (existing or {}).get("day_one")
+            and day_one_window(parse_timestamp(created_at), observed)
+        ):
+            record["day_one"] = {
+                "views": clean_metrics["views"],
+                "observed_at": record["updated_at"],
+            }
 
         if existing is None:
             history.append(record)
@@ -408,12 +367,7 @@ class Memory:
         self.save(data)
         return True
 
-    def record_successful_hook(
-        self,
-        hook,
-        score=None,
-        category="unknown"
-    ):
+    def record_successful_hook(self, hook, score=None, category="unknown"):
         hook = str(hook or "").strip()
 
         if not hook:
@@ -423,12 +377,14 @@ class Memory:
         learning = data.setdefault("learning", {})
         hooks = learning.setdefault("successful_hooks", [])
 
-        hooks.append({
-            "hook": hook[:200],
-            "score": score,
-            "category": str(category)[:40],
-            "time": now_iso(),
-        })
+        hooks.append(
+            {
+                "hook": hook[:200],
+                "score": score,
+                "category": str(category)[:40],
+                "time": now_iso(),
+            }
+        )
 
         learning["successful_hooks"] = hooks[-100:]
         self.save(data)
@@ -444,8 +400,7 @@ class Memory:
         return [
             item.get("hook", "")
             for item in hooks[-limit:]
-            if isinstance(item, dict)
-            and item.get("hook")
+            if isinstance(item, dict) and item.get("hook")
         ]
 
     def summary(self):
@@ -453,27 +408,13 @@ class Memory:
 
         return {
             "posts": len(data.get("posts", [])),
-            "discovered_posts": len(
-                data.get("discovered_posts", [])
-            ),
-            "commented_posts": len(
-                data.get("commented_posts", [])
-            ),
-            "replied_posts": len(
-                data.get("replied_posts", [])
-            ),
-            "promoted_products": len(
-                data.get("promoted_products", [])
-            ),
+            "discovered_posts": len(data.get("discovered_posts", [])),
+            "commented_posts": len(data.get("commented_posts", [])),
+            "replied_posts": len(data.get("replied_posts", [])),
+            "promoted_products": len(data.get("promoted_products", [])),
             "topics": len(data.get("topic_history", [])),
-            "performance_records": len(
-                data.get("performance", [])
-            ),
-            "successful_hooks": len(
-                data.get("learning", {}).get(
-                    "successful_hooks", []
-                )
-            ),
+            "performance_records": len(data.get("performance", [])),
+            "successful_hooks": len(data.get("learning", {}).get("successful_hooks", [])),
             "updated_at": data.get("updated_at"),
         }
 

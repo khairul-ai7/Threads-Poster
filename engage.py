@@ -1,18 +1,17 @@
-
 """Discover top-ranked public Threads posts and join conversations carefully."""
+
 from __future__ import annotations
 
 import json
 import time
-from pathlib import Path
 from datetime import datetime
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from state_io import save_json
 from ai_brain import AIBrain, GeminiError
+from config import public_commenting_allowed, settings
+from state_io import save_json
 from threads_api import ThreadsAPI, ThreadsAPIError
-from config import settings, public_commenting_allowed
-
 
 STATE_FILE = Path(settings.engagement_state_file)
 KEYWORDS = list(settings.keywords)
@@ -24,9 +23,15 @@ MAX_PER_DAY = settings.max_comments_per_day
 COOLDOWN = settings.comment_cooldown_seconds
 
 BLOCK_TERMS = (
-    "bunuh diri", "self harm", "suicide",
-    "kematian", "kemalangan", "cerai",
-    "scam", "pinjaman segera", "ugut",
+    "bunuh diri",
+    "self harm",
+    "suicide",
+    "kematian",
+    "kemalangan",
+    "cerai",
+    "scam",
+    "pinjaman segera",
+    "ugut",
     "gangguan seksual",
 )
 
@@ -92,11 +97,16 @@ def append_record(state, key, item, limit=3000):
 
 
 def add_activity(state, status, details=""):
-    append_record(state, "activity", {
-        "status": str(status)[:60],
-        "details": str(details)[:500],
-        "time": time.time(),
-    }, limit=300)
+    append_record(
+        state,
+        "activity",
+        {
+            "status": str(status)[:60],
+            "details": str(details)[:500],
+            "time": time.time(),
+        },
+        limit=300,
+    )
 
 
 def run_engagement():
@@ -156,11 +166,7 @@ def run_engagement():
     candidates = list(candidates_by_id.values())
     print("Calon post awam daripada akaun lain:", len(candidates))
 
-    access_blocked = (
-        not candidates
-        and own_result_count > 0
-        and external_result_count == 0
-    )
+    access_blocked = not candidates and own_result_count > 0 and external_result_count == 0
     search_failed = search_success_count == 0 and search_errors > 0
 
     if access_blocked:
@@ -248,7 +254,9 @@ def run_engagement():
             ).strip()
         except GeminiError as exc:
             failed += 1
-            print(f"[WARN] Gemini gagal untuk post {post_id}; akan cuba semula pada sesi lain: {exc}")
+            print(
+                f"[WARN] Gemini gagal untuk post {post_id}; akan cuba semula pada sesi lain: {exc}"
+            )
             continue
 
         record = {
@@ -267,21 +275,30 @@ def run_engagement():
 
         record["status"] = "suggestion_ready"
         record["suggested_reply"] = suggestion[:500]
-        append_record(state, "discovered_posts", {
-            "id": post_id,
-            "author": author,
-            "permalink": post.get("permalink"),
-            "keywords": post.get("_matched_keywords", []),
-            "time": time.time(),
-        })
+        append_record(
+            state,
+            "discovered_posts",
+            {
+                "id": post_id,
+                "author": author,
+                "permalink": post.get("permalink"),
+                "keywords": post.get("_matched_keywords", []),
+                "time": time.time(),
+            },
+        )
 
-        print(json.dumps({
-            "post_id": post_id,
-            "author": author,
-            "permalink": post.get("permalink"),
-            "post_text": str(post.get("text") or "")[:1200],
-            "ai_comment": suggestion,
-        }, ensure_ascii=False))
+        print(
+            json.dumps(
+                {
+                    "post_id": post_id,
+                    "author": author,
+                    "permalink": post.get("permalink"),
+                    "post_text": str(post.get("text") or "")[:1200],
+                    "ai_comment": suggestion,
+                },
+                ensure_ascii=False,
+            )
+        )
         suggestions += 1
 
         if live_commenting and sent < run_limit:
@@ -305,14 +322,18 @@ def run_engagement():
                 authors_today.add(author_key)
                 state["last_comment_at"] = time.time()
 
-                append_record(state, "commented_posts", {
-                    "id": post_id,
-                    "author": author,
-                    "permalink": post.get("permalink"),
-                    "reply_id": published_id,
-                    "status": "published",
-                    "time": time.time(),
-                })
+                append_record(
+                    state,
+                    "commented_posts",
+                    {
+                        "id": post_id,
+                        "author": author,
+                        "permalink": post.get("permalink"),
+                        "reply_id": published_id,
+                        "status": "published",
+                        "time": time.time(),
+                    },
+                )
                 print(f"[LIVE] Komen AI berjaya dihantar kepada @{author} pada post {post_id}.")
             except (ThreadsAPIError, ValueError) as exc:
                 record["status"] = "send_failed_no_retry"
@@ -324,9 +345,12 @@ def run_engagement():
         save_json(STATE_FILE, state)
 
     status = (
-        "external_access_missing" if access_blocked
-        else "search_failed" if search_failed
-        else "no_external_results" if not candidates and external_result_count == 0
+        "external_access_missing"
+        if access_blocked
+        else "search_failed"
+        if search_failed
+        else "no_external_results"
+        if not candidates and external_result_count == 0
         else "completed"
     )
     state["last_search"] = {

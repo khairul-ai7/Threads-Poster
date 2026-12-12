@@ -1,4 +1,5 @@
-"""Qalesya must not publish image, video or carousel containers."""
+"""Qalesya publishes text and reviewed hook images; other media are rejected."""
+
 import unittest
 from unittest.mock import patch
 
@@ -25,9 +26,17 @@ class TextOnlyPublishingTests(unittest.TestCase):
         api = ThreadsAPI(token="test", user_id="123")
         with patch("threads_api.urllib.request.urlopen") as network:
             network.return_value.__enter__.return_value.read.return_value = b'{"id":"1"}'
-            self.assertEqual(api._request("POST", "123/threads", {
-                "media_type": "TEXT", "text": "https://example.com/product",
-            }), {"id": "1"})
+            self.assertEqual(
+                api._request(
+                    "POST",
+                    "123/threads",
+                    {
+                        "media_type": "TEXT",
+                        "text": "https://example.com/product",
+                    },
+                ),
+                {"id": "1"},
+            )
             network.assert_called_once()
 
 

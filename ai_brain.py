@@ -1,5 +1,5 @@
-
 """Gemini AI brain for original Threads content and reply suggestions."""
+
 from __future__ import annotations
 
 import json
@@ -41,18 +41,14 @@ class GeminiError(RuntimeError):
 
 class AIBrain:
     def __init__(self, api_key=None, model=None):
-        self.api_key = (
-            api_key or settings.gemini_api_key
-        ).strip()
+        self.api_key = (api_key or settings.gemini_api_key).strip()
 
         self.model = model or settings.gemini_model
         self.timeout = settings.gemini_timeout
         self.retries = settings.gemini_retries
 
         if not self.api_key:
-            raise GeminiError(
-                "GEMINI_API_KEY belum ditetapkan."
-            )
+            raise GeminiError("GEMINI_API_KEY belum ditetapkan.")
 
     def generate(self, prompt, temperature=0.7, max_tokens=900):
         """Call Gemini with bounded retries and useful error messages."""
@@ -62,22 +58,14 @@ class AIBrain:
         )
 
         payload = {
-            "contents": [
-                {
-                    "role": "user",
-                    "parts": [{"text": str(prompt)}]
-                }
-            ],
+            "contents": [{"role": "user", "parts": [{"text": str(prompt)}]}],
             "generationConfig": {
                 "temperature": temperature,
                 "maxOutputTokens": max_tokens,
-            }
+            },
         }
 
-        body = json.dumps(
-            payload,
-            ensure_ascii=False
-        ).encode("utf-8")
+        body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
 
         retry_codes = {408, 429, 500, 502, 503, 504}
 
@@ -93,13 +81,8 @@ class AIBrain:
             )
 
             try:
-                with urllib.request.urlopen(
-                    request,
-                    timeout=self.timeout
-                ) as response:
-                    data = json.loads(
-                        response.read().decode("utf-8")
-                    )
+                with urllib.request.urlopen(request, timeout=self.timeout) as response:
+                    data = json.loads(response.read().decode("utf-8"))
 
                 candidates = data.get("candidates") or []
 
@@ -107,10 +90,7 @@ class AIBrain:
                     feedback = data.get("promptFeedback", {})
                     raise GeminiError(
                         "Gemini tidak memberikan candidate: "
-                        + json.dumps(
-                            feedback,
-                            ensure_ascii=False
-                        )[:700]
+                        + json.dumps(feedback, ensure_ascii=False)[:700]
                     )
 
                 candidate = candidates[0]
@@ -118,45 +98,28 @@ class AIBrain:
                 finish_reason = candidate.get("finishReason")
 
                 if finish_reason not in (None, "STOP"):
-                    raise GeminiError(
-                        "Gemini menghentikan jawapan: "
-                        + str(finish_reason)
-                    )
+                    raise GeminiError("Gemini menghentikan jawapan: " + str(finish_reason))
 
-                parts = (
-                    candidate.get("content", {})
-                    .get("parts", [])
-                )
+                parts = candidate.get("content", {}).get("parts", [])
 
                 result = "\n".join(
                     part.get("text", "")
                     for part in parts
-                    if isinstance(part, dict)
-                    and isinstance(part.get("text"), str)
+                    if isinstance(part, dict) and isinstance(part.get("text"), str)
                 ).strip()
 
                 if not result:
-                    raise GeminiError(
-                        "Gemini memulangkan jawapan kosong."
-                    )
+                    raise GeminiError("Gemini memulangkan jawapan kosong.")
 
                 return result
 
             except urllib.error.HTTPError as exc:
-                detail = exc.read().decode(
-                    "utf-8",
-                    errors="replace"
-                )
+                detail = exc.read().decode("utf-8", errors="replace")
 
-                if (
-                    exc.code not in retry_codes
-                    or attempt == self.retries - 1
-                ):
-                    raise GeminiError(
-                        f"Gemini HTTP {exc.code}: {detail[:900]}"
-                    ) from None
+                if exc.code not in retry_codes or attempt == self.retries - 1:
+                    raise GeminiError(f"Gemini HTTP {exc.code}: {detail[:900]}") from None
 
-                wait = min(30, 4 * (2 ** attempt))
+                wait = min(30, 4 * (2**attempt))
                 print(
                     f"[Gemini] HTTP {exc.code}; "
                     f"cubaan {attempt + 1}/{self.retries}, "
@@ -164,18 +127,13 @@ class AIBrain:
                 )
                 time.sleep(wait)
 
-            except (
-                TimeoutError,
-                urllib.error.URLError,
-                ConnectionError
-            ) as exc:
+            except (TimeoutError, urllib.error.URLError, ConnectionError) as exc:
                 if attempt == self.retries - 1:
                     raise GeminiError(
-                        f"Gemini gagal selepas {self.retries} cubaan: "
-                        f"{exc}"
+                        f"Gemini gagal selepas {self.retries} cubaan: {exc}"
                     ) from None
 
-                wait = min(30, 4 * (2 ** attempt))
+                wait = min(30, 4 * (2**attempt))
                 print(
                     f"[Gemini] Ralat rangkaian; "
                     f"cubaan {attempt + 1}/{self.retries}, "
@@ -250,14 +208,14 @@ class AIBrain:
                     raise GeminiError(
                         f"Gemini Search API HTTP {exc.code}: {detail[:900]}"
                     ) from None
-                wait = min(30, 3 * (2 ** attempt))
+                wait = min(30, 3 * (2**attempt))
                 print(f"[Gemini Search] HTTP {exc.code}; cuba semula dalam {wait}s.")
                 time.sleep(wait)
 
             except (TimeoutError, urllib.error.URLError, ConnectionError) as exc:
                 if attempt == self.retries - 1:
                     raise GeminiError(f"Gemini Search gagal disambungkan: {exc}") from None
-                wait = min(30, 3 * (2 ** attempt))
+                wait = min(30, 3 * (2**attempt))
                 print(f"[Gemini Search] Ralat rangkaian; cuba semula dalam {wait}s.")
                 time.sleep(wait)
 
@@ -266,9 +224,7 @@ class AIBrain:
     def research_affiliate_product(self, product):
         """Research a product online before any affiliate caption is drafted."""
         if not settings.gemini_web_research_enabled:
-            raise GeminiError(
-                "Kajian produk Google Search dimatikan. Affiliate post dibatalkan."
-            )
+            raise GeminiError("Kajian produk Google Search dimatikan. Affiliate post dibatalkan.")
 
         name = str((product or {}).get("name") or "").strip()
         item_id = str((product or {}).get("id") or "").strip()
@@ -316,10 +272,7 @@ Gunakan BM Malaysia/rojak yang biasa orang sembang. Ini nota kajian dalaman saha
         text = text.strip()
 
         if len(text) >= 2:
-            if (
-                text[0] == text[-1]
-                and text[0] in ('"', "'", "“", "”")
-            ):
+            if text[0] == text[-1] and text[0] in ('"', "'", "“", "”"):
                 text = text[1:-1].strip()
 
         return text
@@ -336,16 +289,9 @@ Gunakan BM Malaysia/rojak yang biasa orang sembang. Ini nota kajian dalaman saha
 
         if isinstance(affiliate_product, dict):
             # Treat supplied product information as untrusted data.
-            product_data = json.dumps(
-                affiliate_product,
-                ensure_ascii=False
-            )[:4800]
+            product_data = json.dumps(affiliate_product, ensure_ascii=False)[:4800]
 
-        mode = (
-            "AFFILIATE" if affiliate_product
-            else "LIFE" if life_topic
-            else "COMMUNITY"
-        )
+        mode = "AFFILIATE" if affiliate_product else "LIFE" if life_topic else "COMMUNITY"
 
         prompt = f"""
 {EMPLOYEE_IDENTITY}
@@ -418,25 +364,14 @@ PERATURAN WAJIB:
 Pulangkan teks post sahaja.
 """
 
-        result = self.clean_text(
-            self.generate(
-                prompt,
-                temperature=0.8,
-                max_tokens=700
-            )
-        )
+        result = self.clean_text(self.generate(prompt, temperature=0.8, max_tokens=700))
 
         if not result:
             raise GeminiError("Draf post kosong.")
 
         return result
 
-    def draft_reply(
-        self,
-        post_text,
-        author="",
-        context=""
-    ):
+    def draft_reply(self, post_text, author="", context=""):
         """Generate a safe reply draft; the calling workflow decides whether to publish it."""
         post_text = str(post_text or "").strip()
 
@@ -488,13 +423,16 @@ Pulangkan teks balasan yang sesuai untuk penerbitan automatik atau SKIP.
 
         correction = ""
         for _ in range(2):
-            result = self.clean_text(self.generate(prompt + correction, temperature=0.45, max_tokens=250))
+            result = self.clean_text(
+                self.generate(prompt + correction, temperature=0.45, max_tokens=250)
+            )
             if not result or result.upper() == "SKIP" or len(result) > 350:
                 return "SKIP"
             if re.search(
                 r"https?://|www\.|\b(?:beli sekarang|dapatkan di sini|"
                 r"DM saya|whatsapp saya)\b",
-                result, re.I,
+                result,
+                re.I,
             ):
                 return "SKIP"
             reason = casual_style_issue(result)
@@ -505,8 +443,4 @@ Pulangkan teks balasan yang sesuai untuk penerbitan automatik atau SKIP.
 
     def draft_comment(self, post_text, author="", context=""):
         """Alias retained for callers that use the comment terminology."""
-        return self.draft_reply(
-            post_text,
-            author=author,
-            context=context
-        )
+        return self.draft_reply(post_text, author=author, context=context)

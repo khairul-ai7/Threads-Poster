@@ -1,4 +1,3 @@
-
 from __future__ import annotations
 
 import csv
@@ -8,22 +7,26 @@ import os
 import random
 import re
 import sys
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timedelta
 from difflib import SequenceMatcher
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from state_io import save_json
-from config import settings, live_posting_allowed
+from affiliate_media import approved_hook_copy, approved_hook_url
 from ai_brain import AIBrain, GeminiError
-from writing_style import casual_style_issue
-from threads_api import ThreadsAPI, ThreadsAPIError
+from config import live_posting_allowed, settings
 from memory import memory
-from affiliate_media import approved_hook_url, approved_hook_copy
-
+from posting_policy import (
+    MY_TZ,
+    AffiliateWindowClosed,
+    affiliate_posting_allowed,
+    require_affiliate_window,
+)
+from state_io import save_json
+from threads_api import ThreadsAPI, ThreadsAPIError
+from writing_style import affiliate_copy_issue, casual_style_issue
 
 VERSION = "V1-AI"
-MY_TZ = timezone(timedelta(hours=8))
 
 DATABASE = settings.database
 STATE_FILE = settings.post_state_file
@@ -71,7 +74,7 @@ LIFE_TOPICS = [
     "Perbualan affiliate: apa maklumat produk yang korang wajib tahu sebelum membeli?",
     "Perbualan affiliate: korang suka tengok perbandingan beberapa produk atau satu review mendalam?",
     "Perbualan affiliate: apa pengalaman korang dengan barang viral yang akhirnya berbaloi atau mengecewakan?",
-    "Perbualan affiliate: berapa pentingnya pendedahan komisen dan kejujuran dalam review?",
+    "Perbualan membeli-belah: korang tengok saiz atau bahan dulu sebelum beli?",
     "Perbualan affiliate: apa kategori barang yang korang selalu cari review sebelum beli?",
     "Perbualan harian: cara orang urus gaji, komitmen dan perbelanjaan kecil",
     "Perbualan harian: rutin selepas balik kerja dan cara recharge tenaga",
@@ -139,21 +142,15 @@ def load_state():
         if not isinstance(state.get(group), dict):
             state[group] = {}
 
-        state[group]["affiliate"] = safe_int(
-            state[group].get("affiliate")
-        )
-        state[group]["community"] = safe_int(
-            state[group].get("community")
-        )
+        state[group]["affiliate"] = safe_int(state[group].get("affiliate"))
+        state[group]["community"] = safe_int(state[group].get("community"))
         state[group]["life"] = safe_int(state[group].get("life"))
 
     if not isinstance(state.get("used_products"), dict):
         state["used_products"] = {}
 
     for category in ("affiliate", "community"):
-        if not isinstance(
-            state["used_products"].get(category), list
-        ):
+        if not isinstance(state["used_products"].get(category), list):
             state["used_products"][category] = []
 
     if not isinstance(state.get("used_topics"), list):
@@ -174,11 +171,7 @@ def choose_mode(state):
     community_count = counts["community"]
 
     if affiliate_count >= TARGET_AFFILIATE:
-        return (
-            "community"
-            if community_count < TARGET_COMMUNITY
-            else None
-        )
+        return "community" if community_count < TARGET_COMMUNITY else None
 
     if community_count >= TARGET_COMMUNITY:
         return "affiliate"
@@ -186,27 +179,15 @@ def choose_mode(state):
     if state.get("community_turn_due") is True:
         return "community"
 
-    affiliate_progress = (
-        affiliate_count / TARGET_AFFILIATE
-        if TARGET_AFFILIATE else 1
-    )
+    affiliate_progress = affiliate_count / TARGET_AFFILIATE if TARGET_AFFILIATE else 1
 
-    community_progress = (
-        community_count / TARGET_COMMUNITY
-        if TARGET_COMMUNITY else 1
-    )
+    community_progress = community_count / TARGET_COMMUNITY if TARGET_COMMUNITY else 1
 
-    return (
-        "affiliate"
-        if affiliate_progress <= community_progress
-        else "community"
-    )
+    return "affiliate" if affiliate_progress <= community_progress else "community"
 
 
 def normalize(value):
-    return " ".join(
-        re.findall(r"\w+", str(value).casefold())
-    )
+    return " ".join(re.findall(r"\w+", str(value).casefold()))
 
 
 def get_hook(text):
@@ -244,23 +225,13 @@ def load_products():
         if not reader.fieldnames:
             raise RuntimeError("products.csv kosong.")
 
-        missing = [
-            field for field in required
-            if field not in reader.fieldnames
-        ]
+        missing = [field for field in required if field not in reader.fieldnames]
 
         if missing:
-            raise RuntimeError(
-                "Kolum products.csv tiada: "
-                + ", ".join(missing)
-            )
+            raise RuntimeError("Kolum products.csv tiada: " + ", ".join(missing))
 
         for row in reader:
-            if (
-                str(row.get("Review Status", ""))
-                .strip()
-                .upper() != "CANDIDATE"
-            ):
+            if str(row.get("Review Status", "")).strip().upper() != "CANDIDATE":
                 continue
 
             link = str(row.get("Offer Link", "")).strip()
@@ -276,19 +247,12 @@ def load_products():
             try:
                 sales = int(row["Sales Minimum"])
                 value = float(row["Sales Value Proxy MYR"])
-                rate = float(
-                    str(row["Commission Rate"])
-                    .strip()
-                    .rstrip("%")
-                )
+                rate = float(str(row["Commission Rate"]).strip().rstrip("%"))
                 price = float(row["Price"])
             except (ValueError, TypeError):
                 continue
 
-            if not all(
-                math.isfinite(number)
-                for number in (value, rate, price)
-            ):
+            if not all(math.isfinite(number) for number in (value, rate, price)):
                 continue
 
             if sales <= 0 or value <= 0 or price <= 0:
@@ -303,31 +267,30 @@ def load_products():
             if not name or not item_id:
                 continue
 
-            products.append({
-                "id": item_id,
-                "name": name,
-                "link": link,
-                "sales": sales,
-                "value": value,
-                "rate": rate,
-                "price": price,
-            })
+            products.append(
+                {
+                    "id": item_id,
+                    "name": name,
+                    "link": link,
+                    "sales": sales,
+                    "value": value,
+                    "rate": rate,
+                    "price": price,
+                }
+            )
 
     return products
 
 
 def choose_product(products, used_links, recent_links):
     eligible = [
-        item for item in products
-        if item["link"] not in used_links
-        and item["link"] not in recent_links
+        item
+        for item in products
+        if item["link"] not in used_links and item["link"] not in recent_links
     ]
 
     if not eligible:
-        eligible = [
-            item for item in products
-            if item["link"] not in used_links
-        ]
+        eligible = [item for item in products if item["link"] not in used_links]
 
     if not eligible:
         return None
@@ -343,10 +306,8 @@ def choose_product(products, used_links, recent_links):
 
     for item in eligible:
         item["score"] = (
-            0.60 * math.log1p(item["value"])
-            / math.log1p(max_value)
-            + 0.25 * math.log1p(item["sales"])
-            / math.log1p(max_sales)
+            0.60 * math.log1p(item["value"]) / math.log1p(max_value)
+            + 0.25 * math.log1p(item["sales"]) / math.log1p(max_sales)
             + 0.15 * item["rate"] / max_rate
         )
 
@@ -358,10 +319,7 @@ def choose_product(products, used_links, recent_links):
 
     return random.choices(
         top,
-        weights=[
-            max(item["score"], 0.01) ** 3
-            for item in top
-        ],
+        weights=[max(item["score"], 0.01) ** 3 for item in top],
         k=1,
     )[0]
 
@@ -371,8 +329,7 @@ def get_recent_posts(api):
         return api.get_own_posts(limit=50)
     except ThreadsAPIError as exc:
         raise RuntimeError(
-            "Tidak dapat membaca post sendiri. "
-            "Penerbitan dibatalkan: " + str(exc)
+            "Tidak dapat membaca post sendiri. Penerbitan dibatalkan: " + str(exc)
         ) from None
 
 
@@ -381,9 +338,7 @@ def get_recent_links(rows):
 
     for row in rows:
         text = str(row.get("text") or "")
-        attachment = str(
-            row.get("link_attachment_url") or ""
-        )
+        attachment = str(row.get("link_attachment_url") or "")
 
         for source in (text, attachment):
             matches = re.findall(
@@ -398,21 +353,16 @@ def get_recent_links(rows):
 
 
 def recent_texts(rows):
-    return [
-        str(row.get("text") or "")
-        for row in rows
-        if row.get("text")
-    ]
+    return [str(row.get("text") or "") for row in rows if row.get("text")]
 
 
-def validate_caption(caption, recent, limit, max_lines=None, require_casual=False, require_emoji=False):
+def validate_caption(
+    caption, recent, limit, max_lines=None, require_casual=False, require_emoji=False
+):
     caption = str(caption or "").strip()
 
     if not 20 <= len(caption) <= limit:
-        return (
-            f"Panjang caption {len(caption)} aksara; "
-            f"had 20 hingga {limit}."
-        )
+        return f"Panjang caption {len(caption)} aksara; had 20 hingga {limit}."
 
     if max_lines is not None and len(caption.splitlines()) > max_lines:
         return f"Caption melebihi had {max_lines} baris."
@@ -497,7 +447,12 @@ def make_topic(mode, product, life_topic=None):
         for session in reversed(sessions if isinstance(sessions, list) else []):
             if not isinstance(session, dict):
                 continue
-            stamp = str(session.get("created_at") or session.get("generated_at") or session.get("date") or "")
+            stamp = str(
+                session.get("created_at")
+                or session.get("generated_at")
+                or session.get("date")
+                or ""
+            )
             try:
                 learned_at = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
                 if learned_at.tzinfo is None:
@@ -508,11 +463,7 @@ def make_topic(mode, product, life_topic=None):
                 continue
             values = session.get(field, [])
             if isinstance(values, list):
-                learned_topics.extend(
-                    str(value).strip()
-                    for value in values
-                    if str(value).strip()
-                )
+                learned_topics.extend(str(value).strip() for value in values if str(value).strip())
             if learned_topics:
                 break
 
@@ -542,10 +493,7 @@ def make_topic(mode, product, life_topic=None):
 
     state = load_state()
     used = {normalize(item) for item in state.get("used_topics", [])}
-    available = [
-        topic for topic in unique_topics
-        if normalize(topic) not in used
-    ]
+    available = [topic for topic in unique_topics if normalize(topic) not in used]
     if not available:
         available = unique_topics
 
@@ -567,16 +515,18 @@ def build_context(mode, recent):
         views = metrics.get("views", 0)
         if interactions <= 0:
             continue
-        top_posts.append({
-            "category": item.get("category", "unknown"),
-            "hook_pattern_reference": item.get("hook", "")[:160],
-            "views": views,
-            "likes": metrics.get("likes", 0),
-            "replies": metrics.get("replies", 0),
-            "reposts": metrics.get("reposts", 0),
-            "weighted_engagements": interactions,
-            "engagement_rate": item.get("engagement_rate"),
-        })
+        top_posts.append(
+            {
+                "category": item.get("category", "unknown"),
+                "hook_pattern_reference": item.get("hook", "")[:160],
+                "views": views,
+                "likes": metrics.get("likes", 0),
+                "replies": metrics.get("replies", 0),
+                "reposts": metrics.get("reposts", 0),
+                "weighted_engagements": interactions,
+                "engagement_rate": item.get("engagement_rate"),
+            }
+        )
     top_posts.sort(
         key=lambda item: (
             item.get("engagement_rate") is not None,
@@ -593,15 +543,15 @@ def build_context(mode, recent):
         learned = {}
     sessions = learned.get("sessions", []) if isinstance(learned, dict) else []
     public_sessions = [
-        item for item in sessions
-        if isinstance(item, dict)
-        and int(item.get("posts_analyzed", 0) or 0) > 0
+        item
+        for item in sessions
+        if isinstance(item, dict) and int(item.get("posts_analyzed", 0) or 0) > 0
     ]
     latest_learning = public_sessions[-1] if public_sessions else {}
     own_sessions = [
-        item for item in sessions
-        if isinstance(item, dict)
-        and item.get("source") == "own_threads_insights"
+        item
+        for item in sessions
+        if isinstance(item, dict) and item.get("source") == "own_threads_insights"
     ]
     latest_own_learning = own_sessions[-1] if own_sessions else {}
 
@@ -613,8 +563,7 @@ def build_context(mode, recent):
     except (OSError, json.JSONDecodeError):
         affiliate_learning = {}
     affiliate_sessions = (
-        affiliate_learning.get("sessions", [])
-        if isinstance(affiliate_learning, dict) else []
+        affiliate_learning.get("sessions", []) if isinstance(affiliate_learning, dict) else []
     )
     latest_affiliate_learning = (
         affiliate_sessions[-1]
@@ -622,11 +571,7 @@ def build_context(mode, recent):
         else {}
     )
 
-    previous_hooks = [
-        get_hook(item)
-        for item in recent[:20]
-        if get_hook(item)
-    ]
+    previous_hooks = [get_hook(item) for item in recent[:20] if get_hook(item)]
 
     context = {
         "mode": mode,
@@ -645,7 +590,9 @@ def build_context(mode, recent):
         "affiliate_learning_hook_formulas": latest_affiliate_learning.get("hook_formulas", [])[:8],
         "affiliate_content_methods": latest_affiliate_learning.get("content_methods", [])[:8],
         "affiliate_learning_lessons": latest_affiliate_learning.get("affiliate_lessons", [])[:8],
-        "affiliate_metrics_to_understand": latest_affiliate_learning.get("metrics_to_understand", [])[:8],
+        "affiliate_metrics_to_understand": latest_affiliate_learning.get(
+            "metrics_to_understand", []
+        )[:8],
         "best_performing_own_posts": top_posts,
         "recent_audience_conversations": [
             {
@@ -655,9 +602,7 @@ def build_context(mode, recent):
             for item in memory_data.get("replied_posts", [])[-30:]
             if isinstance(item, dict) and item.get("original_comment")
         ],
-        "time_in_malaysia": now_local().strftime(
-            "%A, %d %B %Y, %I:%M %p"
-        ),
+        "time_in_malaysia": now_local().strftime("%A, %d %B %Y, %I:%M %p"),
         "style": (
             "Rojak Malay-English Malaysia, casual dan natural macam sembang dengan kawan. "
             "Ada vibe Utara ringan (hang/awat/mai/ja/sat bila sesuai), bukan loghat pekat."
@@ -697,9 +642,7 @@ def generate_caption(brain, mode, product, recent, life_topic=None):
             raise GeminiError("Maklumat produk tiada untuk kajian web.")
         researcher = getattr(brain, "research_affiliate_product", None)
         if not callable(researcher):
-            raise GeminiError(
-                "Fungsi kajian web Gemini tiada. Affiliate post dibatalkan."
-            )
+            raise GeminiError("Fungsi kajian web Gemini tiada. Affiliate post dibatalkan.")
         print("[RESEARCH] Cuba semak produk melalui Google Search sebelum tulis caption...")
         try:
             research_notes = str(researcher(product) or "").strip()
@@ -722,7 +665,8 @@ def generate_caption(brain, mode, product, recent, life_topic=None):
                 "materials, ratings, reviews, performance, stock or buyer "
                 "experience. Use the product name only and write a neutral "
                 "curiosity-led caption without unverified benefits."
-                if not research_notes else "Web research notes follow."
+                if not research_notes
+                else "Web research notes follow."
             ),
             "web_research_notes": research_notes[:5000],
         }
@@ -798,13 +742,12 @@ def generate_caption(brain, mode, product, recent, life_topic=None):
         print(f"[GEMINI RETRY] Draf {attempt}/3 ditolak: {reason}")
 
     raise CaptionValidationError(
-        "Gemini gagal menghasilkan caption yang lulus semakan selepas 3 cubaan: "
-        + last_reason
+        "Gemini gagal menghasilkan caption yang lulus semakan selepas 3 cubaan: " + last_reason
     )
 
 
 def generate_affiliate_reply(brain, product, page_one):
-    """Return only the validated product URL as the second thread reply."""
+    """Return the product URL for Page 3 (or a pending legacy link reply)."""
     url = str(product.get("link") or "").strip()
     parsed = urlsplit(url)
     if (
@@ -822,15 +765,17 @@ def prepare_affiliate_caption(brain, product, recent):
     if not copy:
         raise CaptionValidationError("Gambar atau teks hook belum diluluskan.")
     hook, _ = copy
-    reason = validate_caption(hook, recent, 130, max_lines=1,
-                              require_casual=True, require_emoji=True)
+    reason = validate_caption(
+        hook, recent, 130, max_lines=1, require_casual=True, require_emoji=True
+    )
     if reason:
         raise CaptionValidationError(reason)
     return hook, str(product.get("name") or "affiliate")
 
 
 def generate_affiliate_link(brain, product, page_one):
-    return "Beli di sini: " + generate_affiliate_reply(brain, product, page_one) + "\nPautan affiliate — aku mungkin dapat komisen."
+    """Page 3 is exactly the product URL, matching the owner's layout."""
+    return generate_affiliate_reply(brain, product, page_one)
 
 
 def publish_pending_reply(api, state, pending, number, parent_id):
@@ -853,11 +798,24 @@ def publish_pending_reply(api, state, pending, number, parent_id):
         # A missing result does not prove that the prior publish failed.
         # Fail closed instead of risking a duplicate reply.
         if not existing_id:
-            raise RuntimeError(f"Page {number} belum dapat disahkan; semak Threads sebelum retry manual.")
+            raise RuntimeError(
+                f"Page {number} belum dapat disahkan; semak Threads sebelum retry manual."
+            )
     else:
+        require_affiliate_window(now_local())
+        if number == 2:
+            reason = affiliate_copy_issue(text)
+            if reason:
+                raise CaptionValidationError(reason)
         pending["status"] = f"page{number}_sending"
         save_json(STATE_FILE, state)
-        result = api.create_reply(parent_id, text)
+        try:
+            result = api.create_reply(parent_id, text, affiliate=True)
+        except AffiliateWindowClosed as exc:
+            if not exc.may_have_published:
+                pending["status"] = f"page{number}_ready"
+                save_json(STATE_FILE, state)
+            raise
         existing_id = str(result.get("id") or "") if isinstance(result, dict) else str(result or "")
         if not existing_id:
             raise RuntimeError(f"Threads tidak mengesahkan Page {number}.")
@@ -872,23 +830,49 @@ def complete_three_page_affiliate(api, state, pending):
     root_id = str(pending.get("page_one_id") or "")
     if not root_id or not isinstance(product, dict) or not pending.get("media_attached"):
         raise RuntimeError("Rekod affiliate 3 page tidak lengkap.")
+    # Refresh only unsent copy. A sending record must retain the original text
+    # so recovery can identify a reply after a lost publish response.
+    copy = approved_hook_copy(product.get("id"))
+    if copy and not pending.get("page_two_id") and pending.get("status") != "page2_sending":
+        pending["page_two_text"] = copy[1]
+    if not pending.get("page_three_id") and pending.get("status") != "page3_sending":
+        pending["page_three_text"] = generate_affiliate_link(
+            None, product, pending.get("page_one_text")
+        )
     page2 = publish_pending_reply(api, state, pending, 2, root_id)
     page3 = publish_pending_reply(api, state, pending, 3, page2)
     history = state.setdefault("affiliate_threads", [])
     if not any(str(row.get("page_one_id")) == root_id for row in history if isinstance(row, dict)):
-        history.append({
-            "product_id": product.get("id"), "page_one_id": root_id,
-            "page_two_id": page2, "page_three_id": page3, "format_version": 3,
-            "link_in_reply": True, "media_attached": True,
-            "published_at": pending.get("published_at") or now_local().isoformat(timespec="seconds"),
-        })
+        history.append(
+            {
+                "product_id": product.get("id"),
+                "page_one_id": root_id,
+                "page_two_id": page2,
+                "page_three_id": page3,
+                "format_version": 3,
+                "link_in_reply": True,
+                "media_attached": True,
+                "published_at": pending.get("published_at")
+                or now_local().isoformat(timespec="seconds"),
+            }
+        )
         state["affiliate_threads"] = history[-300:]
         save_json(STATE_FILE, state)
-    full_text = (pending["page_one_text"] + "\n\n[PAGE 2 REPLY]\n" + pending["page_two_text"]
-                 + "\n\n[PAGE 3 REPLY]\n" + pending["page_three_text"])
-    record_published(state, "affiliate", product, root_id, full_text, pending.get("topic") or "affiliate")
-    state["pending_affiliate_threads"] = [row for row in state.get("pending_affiliate_threads", [])
-                                          if str(row.get("page_one_id") or "") != root_id]
+    full_text = (
+        pending["page_one_text"]
+        + "\n\n[PAGE 2 REPLY]\n"
+        + pending["page_two_text"]
+        + "\n\n[PAGE 3 REPLY]\n"
+        + pending["page_three_text"]
+    )
+    record_published(
+        state, "affiliate", product, root_id, full_text, pending.get("topic") or "affiliate"
+    )
+    state["pending_affiliate_threads"] = [
+        row
+        for row in state.get("pending_affiliate_threads", [])
+        if str(row.get("page_one_id") or "") != root_id
+    ]
     save_json(STATE_FILE, state)
     print(f"[AFFILIATE] Page 1 + Page 2 + Page 3 selesai untuk post {root_id}.")
     return full_text
@@ -896,12 +880,17 @@ def complete_three_page_affiliate(api, state, pending):
 
 def complete_pending_affiliate(api, brain, state, pending):
     """Resume new three-page threads or finish an existing legacy two-page thread."""
+    require_affiliate_window(now_local())
     if pending.get("format_version") == 3:
         return complete_three_page_affiliate(api, state, pending)
     product = pending.get("product")
     page_one_id = str(pending.get("page_one_id") or "").strip()
     page_one_text = str(pending.get("page_one_text") or "").strip()
-    topic = str(pending.get("topic") or (product.get("name") if isinstance(product, dict) else "") or "affiliate").strip()
+    topic = str(
+        pending.get("topic")
+        or (product.get("name") if isinstance(product, dict) else "")
+        or "affiliate"
+    ).strip()
     if not isinstance(product, dict) or not page_one_id or not page_one_text:
         raise RuntimeError("Rekod affiliate tertangguh tidak lengkap.")
 
@@ -918,17 +907,29 @@ def complete_pending_affiliate(api, brain, state, pending):
         own_name = settings.account_username.strip().lstrip("@").casefold()
         for item in existing:
             author = str(item.get("username") or "").strip().lstrip("@").casefold()
-            if (not author or author == own_name) and str(item.get("text") or "").strip() == page_two_text:
+            if (not author or author == own_name) and str(
+                item.get("text") or ""
+            ).strip() == page_two_text:
                 page_two_id = str(item.get("id") or "").strip()
                 if page_two_id:
                     break
 
     if not page_two_id:
+        if pending.get("status") == "page2_sending":
+            raise RuntimeError("Page 2 belum dapat disahkan; semak Threads sebelum retry manual.")
         if not page_two_text:
             raise RuntimeError("Teks Page 2 affiliate tidak dijumpai.")
+        page_two_text = generate_affiliate_reply(brain, product, page_one_text)
+        pending["page_two_text"] = page_two_text
         pending["status"] = "page2_sending"
         save_json(STATE_FILE, state)
-        result = api.create_reply(page_one_id, page_two_text)
+        try:
+            result = api.create_reply(page_one_id, page_two_text, affiliate=True)
+        except AffiliateWindowClosed as exc:
+            if not exc.may_have_published:
+                pending["status"] = "page2_ready"
+                save_json(STATE_FILE, state)
+            raise
         page_two_id = str(result.get("id") or "") if isinstance(result, dict) else str(result or "")
         if not page_two_id:
             raise RuntimeError("Threads tidak mengesahkan penerbitan Page 2 affiliate.")
@@ -937,19 +938,29 @@ def complete_pending_affiliate(api, brain, state, pending):
     pending["page_two_id"] = page_two_id
     save_json(STATE_FILE, state)
     affiliate_threads = state.setdefault("affiliate_threads", [])
-    if not any(str(item.get("page_one_id")) == page_one_id for item in affiliate_threads if isinstance(item, dict)):
-        affiliate_threads.append({
-            "product_id": product.get("id"), "page_one_id": page_one_id,
-            "page_two_id": page_two_id, "link_in_reply": True,
-            "media_attached": bool(pending.get("media_attached")),
-            "published_at": pending.get("published_at") or now_local().isoformat(timespec="seconds"),
-        })
+    if not any(
+        str(item.get("page_one_id")) == page_one_id
+        for item in affiliate_threads
+        if isinstance(item, dict)
+    ):
+        affiliate_threads.append(
+            {
+                "product_id": product.get("id"),
+                "page_one_id": page_one_id,
+                "page_two_id": page_two_id,
+                "link_in_reply": True,
+                "media_attached": bool(pending.get("media_attached")),
+                "published_at": pending.get("published_at")
+                or now_local().isoformat(timespec="seconds"),
+            }
+        )
         state["affiliate_threads"] = affiliate_threads[-300:]
         save_json(STATE_FILE, state)
     published_text = page_one_text + "\n\n[PAGE 2 REPLY]\n" + page_two_text
     record_published(state, "affiliate", product, page_one_id, published_text, topic)
     state["pending_affiliate_threads"] = [
-        item for item in state.get("pending_affiliate_threads", [])
+        item
+        for item in state.get("pending_affiliate_threads", [])
         if str(item.get("page_one_id") or "") != page_one_id
     ]
     save_json(STATE_FILE, state)
@@ -959,21 +970,91 @@ def complete_pending_affiliate(api, brain, state, pending):
 
 def select_topic_and_hashtags(mode, product, topic):
     """Choose one Threads topic tag and three relevant visible hashtags."""
-    source = " ".join([
-        str(topic or ""),
-        str(product.get("name", "") if isinstance(product, dict) else ""),
-    ]).casefold()
+    source = " ".join(
+        [
+            str(topic or ""),
+            str(product.get("name", "") if isinstance(product, dict) else ""),
+        ]
+    ).casefold()
 
     topic_rules = [
-        (("telefon", "gajet", "laptop", "tablet", "charger", "earphone", "headphone", "powerbank", "tech", "elektronik"), "Teknologi", ["#Gajet", "#Teknologi", "#Malaysia"]),
-        (("baju", "kasut", "seluar", "dress", "tudung", "fashion", "fesyen", "shirt", "sandal", "beg"), "Fesyen", ["#Fesyen", "#GayaHidup", "#Malaysia"]),
-        (("skincare", "makeup", "kosmetik", "serum", "lip", "beauty", "kecantikan", "tudung"), "Kecantikan dan Penjagaan Diri", ["#Kecantikan", "#PenjagaanDiri", "#Malaysia"]),
-        (("dapur", "rumah", "storage", "organizer", "clean", "pembersih", "perabot", "lampu", "dekorasi"), "Rumah dan Gaya Hidup", ["#BarangRumah", "#GayaHidup", "#Malaysia"]),
-        (("makanan", "food", "snack", "kopi", "minuman", "masak", "kitchen"), "Makanan", ["#Makanan", "#FoodMalaysia", "#Malaysia"]),
-        (("kerja", "pejabat", "office", "kurier", "parcel", "shipping", "courier"), "Kehidupan Harian", ["#TipsHarian", "#KehidupanHarian", "#Malaysia"]),
-        (("travel", "beg luggage", "suitcase", "hotel", "camping", "outdoor"), "Travel", ["#TravelMalaysia", "#Travel", "#Malaysia"]),
-        (("fitness", "gym", "sport", "sukan", "running", "kasut lari"), "Sukan dan Kecergasan", ["#Kecergasan", "#Sukan", "#Malaysia"]),
-        (("kereta", "motor", "car", "automotif", "dashcam", "tayar"), "Automotif", ["#Automotif", "#AksesoriKereta", "#Malaysia"]),
+        (
+            (
+                "telefon",
+                "gajet",
+                "laptop",
+                "tablet",
+                "charger",
+                "earphone",
+                "headphone",
+                "powerbank",
+                "tech",
+                "elektronik",
+            ),
+            "Teknologi",
+            ["#Gajet", "#Teknologi", "#Malaysia"],
+        ),
+        (
+            (
+                "baju",
+                "kasut",
+                "seluar",
+                "dress",
+                "tudung",
+                "fashion",
+                "fesyen",
+                "shirt",
+                "sandal",
+                "beg",
+            ),
+            "Fesyen",
+            ["#Fesyen", "#GayaHidup", "#Malaysia"],
+        ),
+        (
+            ("skincare", "makeup", "kosmetik", "serum", "lip", "beauty", "kecantikan", "tudung"),
+            "Kecantikan dan Penjagaan Diri",
+            ["#Kecantikan", "#PenjagaanDiri", "#Malaysia"],
+        ),
+        (
+            (
+                "dapur",
+                "rumah",
+                "storage",
+                "organizer",
+                "clean",
+                "pembersih",
+                "perabot",
+                "lampu",
+                "dekorasi",
+            ),
+            "Rumah dan Gaya Hidup",
+            ["#BarangRumah", "#GayaHidup", "#Malaysia"],
+        ),
+        (
+            ("makanan", "food", "snack", "kopi", "minuman", "masak", "kitchen"),
+            "Makanan",
+            ["#Makanan", "#FoodMalaysia", "#Malaysia"],
+        ),
+        (
+            ("kerja", "pejabat", "office", "kurier", "parcel", "shipping", "courier"),
+            "Kehidupan Harian",
+            ["#TipsHarian", "#KehidupanHarian", "#Malaysia"],
+        ),
+        (
+            ("travel", "beg luggage", "suitcase", "hotel", "camping", "outdoor"),
+            "Travel",
+            ["#TravelMalaysia", "#Travel", "#Malaysia"],
+        ),
+        (
+            ("fitness", "gym", "sport", "sukan", "running", "kasut lari"),
+            "Sukan dan Kecergasan",
+            ["#Kecergasan", "#Sukan", "#Malaysia"],
+        ),
+        (
+            ("kereta", "motor", "car", "automotif", "dashcam", "tayar"),
+            "Automotif",
+            ["#Automotif", "#AksesoriKereta", "#Malaysia"],
+        ),
     ]
 
     for keywords, topic_tag, hashtags in topic_rules:
@@ -1065,9 +1146,7 @@ def main():
     print("Mod:", "LIVE" if live_mode else "DRY-RUN (tiada post dihantar)")
 
     if not settings.threads_token or not settings.threads_user_id:
-        raise RuntimeError(
-            "THREADS_TOKEN atau THREADS_USER_ID belum ditetapkan."
-        )
+        raise RuntimeError("THREADS_TOKEN atau THREADS_USER_ID belum ditetapkan.")
 
     if not settings.gemini_api_key:
         raise RuntimeError("GEMINI_API_KEY belum ditetapkan.")
@@ -1080,43 +1159,51 @@ def main():
             elapsed = (now_local() - last_published).total_seconds()
             remaining = settings.min_post_interval_seconds - elapsed
             if remaining > 0:
-                print("[COOLDOWN] Post terakhir baru diterbitkan. "
-                      f"Cuba semula dalam kira-kira {int(remaining)} saat.")
+                print(
+                    "[COOLDOWN] Post terakhir baru diterbitkan. "
+                    f"Cuba semula dalam kira-kira {int(remaining)} saat."
+                )
                 return
         except (TypeError, ValueError):
             print("[WARN] Timestamp post terakhir tidak sah; cooldown diabaikan.")
 
     print(
-        "Rekod post hari ini:", json.dumps(state["published"], ensure_ascii=False),
+        "Rekod post hari ini:",
+        json.dumps(state["published"], ensure_ascii=False),
     )
 
     api = ThreadsAPI()
     brain = AIBrain()
+    affiliate_open = affiliate_posting_allowed(now_local())
+    if not affiliate_open:
+        print("[WAKTU] Affiliate ditahan sehingga 7 pagi waktu Malaysia.")
     pending_threads = state.get("pending_affiliate_threads", [])
     if pending_threads:
         if not live_mode:
             print("[DRY-RUN] Thread affiliate tertangguh akan disambung dalam mod live.")
             return
-        print("[RECOVERY] Menyambung thread affiliate yang belum lengkap.")
-        complete_pending_affiliate(api, brain, state, pending_threads[0])
-        return
-    if os.getenv("GITHUB_EVENT_NAME", "").strip().lower() == "schedule":
-        from smart_scheduler import schedule_decision
-        decision = schedule_decision()
-        print("[SMART SCHEDULE]", json.dumps(decision, ensure_ascii=False))
-        if not decision.get("allowed", False):
-            print("[SMART SCHEDULE] Masa ini di luar waktu terbaik berdasarkan analytics sendiri; post ditangguhkan.")
+        if affiliate_open:
+            print("[RECOVERY] Menyambung thread affiliate yang belum lengkap.")
+            complete_pending_affiliate(api, brain, state, pending_threads[0])
             return
-
     mode = choose_mode(state)
+    if mode == "affiliate" and not affiliate_open:
+        mode = "community" if state["published"]["community"] < TARGET_COMMUNITY else None
 
     if mode is None:
-        print(
-            "SASARAN SELESAI: "
-            f"{TARGET_AFFILIATE} affiliate + "
-            f"{TARGET_COMMUNITY} komuniti."
-        )
+        print("Tiada post layak untuk slot ini; semak kuota harian dan waktu affiliate.")
         return
+
+    if os.getenv("GITHUB_EVENT_NAME", "").strip().lower() == "schedule":
+        from smart_scheduler import schedule_decision
+
+        decision = schedule_decision(now=now_local(), affiliate=mode == "affiliate")
+        print("[SMART SCHEDULE]", json.dumps(decision, ensure_ascii=False))
+        if not decision.get("allowed", False):
+            print(
+                "[SMART SCHEDULE] Masa ini di luar waktu terbaik berdasarkan analytics sendiri; post ditangguhkan."
+            )
+            return
 
     rows = get_recent_posts(api)
     recent = recent_texts(rows)
@@ -1132,15 +1219,15 @@ def main():
         print("Produk layak dengan gambar diluluskan:", len(products))
 
         if not products:
-            print("[AFFILIATE] Tiada produk layak dengan gambar dan teks yang diluluskan; tiada post dihantar.")
+            print(
+                "[AFFILIATE] Tiada produk layak dengan gambar dan teks yang diluluskan; tiada post dihantar."
+            )
             if live_mode and state["published"]["community"] < TARGET_COMMUNITY:
                 state["community_turn_due"] = True
                 save_json(STATE_FILE, state)
             return
 
-        used_links = set(
-            state["used_products"]["affiliate"]
-        )
+        used_links = set(state["used_products"]["affiliate"])
 
         product = choose_product(
             products,
@@ -1217,6 +1304,7 @@ def main():
     if live_mode:
         print("\nMenghantar post ke Threads...")
         if mode == "affiliate":
+            require_affiliate_window(now_local())
             post_id = api.create_image_post(caption, image_url, topic_tag=topic_tag)
         else:
             post_id = api.create_text_post(caption, topic_tag=topic_tag)
@@ -1225,11 +1313,18 @@ def main():
         published_text = caption
         if mode == "affiliate":
             pending = {
-                "page_one_id": str(post_id), "page_one_text": caption, "topic": topic,
-                "product": {key: product.get(key) for key in ("id", "name", "link", "price", "sales", "value", "rate")},
+                "page_one_id": str(post_id),
+                "page_one_text": caption,
+                "topic": topic,
+                "product": {
+                    key: product.get(key)
+                    for key in ("id", "name", "link", "price", "sales", "value", "rate")
+                },
                 "status": "page1_published",
-                "media_attached": True, "format_version": 3,
-                "page_two_text": page_two_text, "page_three_text": page_three_text,
+                "media_attached": True,
+                "format_version": 3,
+                "page_two_text": page_two_text,
+                "page_three_text": page_three_text,
                 "published_at": now_local().isoformat(timespec="seconds"),
             }
             state.setdefault("pending_affiliate_threads", []).append(pending)
@@ -1264,6 +1359,8 @@ def main():
 if __name__ == "__main__":
     try:
         main()
+    except AffiliateWindowClosed as exc:
+        print(f"[WAKTU] {exc} Sambung pada slot seterusnya yang layak.")
     except Exception as exc:
         message = str(exc)
 

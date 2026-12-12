@@ -3,19 +3,19 @@
 The company can plan and debate, but it never publishes to Threads directly.
 Publishing remains in the existing, separately guarded workflows.
 """
+
 from __future__ import annotations
 
 import argparse
 import json
 import os
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-from state_io import save_json
-
 from ai_brain import AIBrain, GeminiError
 from config import settings
+from state_io import save_json
 
 MY_TZ = timezone(timedelta(hours=8))
 ROOT = Path(__file__).resolve().parent
@@ -61,12 +61,50 @@ ROLE_MISSION = {
 COMPANY_CHARTER = {
     "version": 2,
     "objective": "Grow a genuine Malaysian Threads audience toward 10,000 followers, prioritizing discovery and views, then followers, meaningful engagement, and affiliate conversion.",
-    "priority_order": ["views_and_discovery", "genuine_followers", "meaningful_engagement", "affiliate_conversion"],
+    "priority_order": [
+        "views_and_discovery",
+        "genuine_followers",
+        "meaningful_engagement",
+        "affiliate_conversion",
+    ],
     "roles": {
-        "ceo": {"title": ROLE_TITLES["ceo"], "owns": ["strategy", "company_goals", "KPI", "final_approval", "risk_and_policy"], "must": "Set direction, resolve disagreements, approve or reject plans, and protect the owner's interests."},
-        "manager": {"title": ROLE_TITLES["manager"], "owns": ["coordination", "work_assignment", "calendar_and_capacity", "quality_control", "meeting_follow_up"], "must": "Translate CEO strategy into tasks, coordinate the two directors, track delivery, and escalate blockers. Cannot override CEO decisions."},
-        "content": {"title": ROLE_TITLES["content"], "owns": ["original_community_posts", "affiliate_storytelling", "hooks_and_captions", "reply_quality"], "must": "Create varied, original Malaysian Malay content; never copy other creators or invent product claims, purchases, or testimonials."},
-        "growth": {"title": ROLE_TITLES["growth"], "owns": ["audience_research", "verified_analytics", "discovery_and_reach_analysis", "experiments", "performance_feedback"], "must": "Separate measured facts from hypotheses, challenge weak ideas, and recommend measurable experiments."},
+        "ceo": {
+            "title": ROLE_TITLES["ceo"],
+            "owns": ["strategy", "company_goals", "KPI", "final_approval", "risk_and_policy"],
+            "must": "Set direction, resolve disagreements, approve or reject plans, and protect the owner's interests.",
+        },
+        "manager": {
+            "title": ROLE_TITLES["manager"],
+            "owns": [
+                "coordination",
+                "work_assignment",
+                "calendar_and_capacity",
+                "quality_control",
+                "meeting_follow_up",
+            ],
+            "must": "Translate CEO strategy into tasks, coordinate the two directors, track delivery, and escalate blockers. Cannot override CEO decisions.",
+        },
+        "content": {
+            "title": ROLE_TITLES["content"],
+            "owns": [
+                "original_community_posts",
+                "affiliate_storytelling",
+                "hooks_and_captions",
+                "reply_quality",
+            ],
+            "must": "Create varied, original Malaysian Malay content; never copy other creators or invent product claims, purchases, or testimonials.",
+        },
+        "growth": {
+            "title": ROLE_TITLES["growth"],
+            "owns": [
+                "audience_research",
+                "verified_analytics",
+                "discovery_and_reach_analysis",
+                "experiments",
+                "performance_feedback",
+            ],
+            "must": "Separate measured facts from hypotheses, challenge weak ideas, and recommend measurable experiments.",
+        },
     },
     "team_rules": [
         "All four roles share this charter and the same approved company memory.",
@@ -113,7 +151,7 @@ def _parse_json_object(text: str, stage: str) -> dict:
         if start < 0 or end <= start:
             raise GeminiError(f"{stage}: AI tidak memulangkan JSON yang sah.")
         try:
-            value = json.loads(raw[start:end + 1], strict=False)
+            value = json.loads(raw[start : end + 1], strict=False)
         except json.JSONDecodeError as exc:
             raise GeminiError(f"{stage}: JSON AI tidak sah: {exc}") from None
     if not isinstance(value, dict):
@@ -226,7 +264,9 @@ PULANGKAN JSON OBJECT SAHAJA. Jangan guna Markdown fence.
         )
         return _parse_json_object(response, stage)
 
-    def run_onboarding_meeting(self, metrics: dict | None = None, audience_context: dict | None = None) -> dict:
+    def run_onboarding_meeting(
+        self, metrics: dict | None = None, audience_context: dict | None = None
+    ) -> dict:
         """Reset active staff context to the canonical charter, then run a cross-role orientation."""
         state = self.store.load()
         # Do not inject old lessons or decisions into onboarding. Keep them intact for audit.
@@ -243,7 +283,12 @@ PULANGKAN JSON OBJECT SAHAJA. Jangan guna Markdown fence.
             "audience_context": audience_context or {},
             "owner_guardrails": {
                 "followers_goal": 10000,
-                "priority_order": ["views_and_discovery", "genuine_followers", "meaningful_engagement", "affiliate_conversion"],
+                "priority_order": [
+                    "views_and_discovery",
+                    "genuine_followers",
+                    "meaningful_engagement",
+                    "affiliate_conversion",
+                ],
                 "no_current_affairs": True,
                 "no_copying_or_fake_engagement": True,
                 "no_paid_api_without_owner_approval": True,
@@ -251,47 +296,72 @@ PULANGKAN JSON OBJECT SAHAJA. Jangan guna Markdown fence.
             },
         }
         kickoff = self._ask(
-            "ceo", "onboarding_kickoff_and_company_direction",
-            {"charter": COMPANY_CHARTER, "context": context,
-             "instruction": "Explain the mission, priority order, authority structure, collaboration rules, and expected conduct to all staff."},
+            "ceo",
+            "onboarding_kickoff_and_company_direction",
+            {
+                "charter": COMPANY_CHARTER,
+                "context": context,
+                "instruction": "Explain the mission, priority order, authority structure, collaboration rules, and expected conduct to all staff.",
+            },
             max_tokens=2200,
         )
         manager_alignment = self._ask(
-            "manager", "staff_onboarding_role_alignment",
-            {"charter": COMPANY_CHARTER, "ceo_kickoff": kickoff,
-             "instruction": "Confirm your own responsibilities, explain how you coordinate Content and Growth, define handoffs, meeting cadence, and escalation to CEO. Identify any ambiguity."},
+            "manager",
+            "staff_onboarding_role_alignment",
+            {
+                "charter": COMPANY_CHARTER,
+                "ceo_kickoff": kickoff,
+                "instruction": "Confirm your own responsibilities, explain how you coordinate Content and Growth, define handoffs, meeting cadence, and escalation to CEO. Identify any ambiguity.",
+            },
             max_tokens=2200,
         )
         content_alignment = self._ask(
-            "content", "staff_onboarding_content_alignment",
-            {"charter": COMPANY_CHARTER, "ceo_kickoff": kickoff,
-             "manager_operating_plan": manager_alignment,
-             "instruction": "Confirm your responsibilities and explain exactly what you need from Manager and Growth, and what deliverables/data you return to them."},
+            "content",
+            "staff_onboarding_content_alignment",
+            {
+                "charter": COMPANY_CHARTER,
+                "ceo_kickoff": kickoff,
+                "manager_operating_plan": manager_alignment,
+                "instruction": "Confirm your responsibilities and explain exactly what you need from Manager and Growth, and what deliverables/data you return to them.",
+            },
             max_tokens=2200,
         )
         growth_alignment = self._ask(
-            "growth", "staff_onboarding_growth_alignment",
-            {"charter": COMPANY_CHARTER, "ceo_kickoff": kickoff,
-             "manager_operating_plan": manager_alignment,
-             "content_operating_plan": content_alignment,
-             "instruction": "Confirm your responsibilities, explain how you research and measure Content work, and state how you challenge ideas without inventing data."},
+            "growth",
+            "staff_onboarding_growth_alignment",
+            {
+                "charter": COMPANY_CHARTER,
+                "ceo_kickoff": kickoff,
+                "manager_operating_plan": manager_alignment,
+                "content_operating_plan": content_alignment,
+                "instruction": "Confirm your responsibilities, explain how you research and measure Content work, and state how you challenge ideas without inventing data.",
+            },
             max_tokens=2200,
         )
         team_review = self._ask(
-            "growth", "cross_teamwork_review",
-            {"charter": COMPANY_CHARTER, "manager": manager_alignment,
-             "content": content_alignment, "growth": growth_alignment,
-             "instruction": "Identify role overlap, missing handoffs, contradictions, and practical teamwork improvements. Do not rewrite the charter."},
+            "growth",
+            "cross_teamwork_review",
+            {
+                "charter": COMPANY_CHARTER,
+                "manager": manager_alignment,
+                "content": content_alignment,
+                "growth": growth_alignment,
+                "instruction": "Identify role overlap, missing handoffs, contradictions, and practical teamwork improvements. Do not rewrite the charter.",
+            },
             max_tokens=1800,
         )
         ceo_decision = self._ask(
-            "ceo", "onboarding_final_charter_and_team_decision",
-            {"authoritative_charter": COMPANY_CHARTER, "kickoff": kickoff,
-             "manager_alignment": manager_alignment,
-             "content_alignment": content_alignment,
-             "growth_alignment": growth_alignment,
-             "cross_team_review": team_review,
-             "instruction": "Issue the final staff onboarding decision. Confirm each role, handoffs, meeting rules, current priorities, and what each worker must never do. Return a clear team operating agreement and any unresolved items."},
+            "ceo",
+            "onboarding_final_charter_and_team_decision",
+            {
+                "authoritative_charter": COMPANY_CHARTER,
+                "kickoff": kickoff,
+                "manager_alignment": manager_alignment,
+                "content_alignment": content_alignment,
+                "growth_alignment": growth_alignment,
+                "cross_team_review": team_review,
+                "instruction": "Issue the final staff onboarding decision. Confirm each role, handoffs, meeting rules, current priorities, and what each worker must never do. Return a clear team operating agreement and any unresolved items.",
+            },
             max_tokens=2600,
         )
         meeting = {
@@ -310,27 +380,42 @@ PULANGKAN JSON OBJECT SAHAJA. Jangan guna Markdown fence.
             "ceo_final_decision": ceo_decision,
         }
         state["active_charter"] = COMPANY_CHARTER
-        state.setdefault("onboarding_history", []).append({
-            "meeting_id": meeting["id"], "created_at": meeting["created_at"],
-            "charter_version": COMPANY_CHARTER["version"],
-            "context_reset": meeting["context_reset"],
-        })
+        state.setdefault("onboarding_history", []).append(
+            {
+                "meeting_id": meeting["id"],
+                "created_at": meeting["created_at"],
+                "charter_version": COMPANY_CHARTER["version"],
+                "context_reset": meeting["context_reset"],
+            }
+        )
         state["active_charter"] = COMPANY_CHARTER
         state["meetings"].append(meeting)
-        state["decisions"].append({
-            "meeting_id": meeting["id"], "created_at": meeting["created_at"],
-            "decision": ceo_decision, "decision_type": "staff_onboarding",
-        })
-        state["lessons"].append({
-            "meeting_id": meeting["id"], "created_at": meeting["created_at"],
-            "lesson": {"active_charter": COMPANY_CHARTER, "ceo_decision": ceo_decision,
-                       "team_review": team_review},
-            "evidence_type": "approved_operating_charter_and_ai_team_review",
-        })
+        state["decisions"].append(
+            {
+                "meeting_id": meeting["id"],
+                "created_at": meeting["created_at"],
+                "decision": ceo_decision,
+                "decision_type": "staff_onboarding",
+            }
+        )
+        state["lessons"].append(
+            {
+                "meeting_id": meeting["id"],
+                "created_at": meeting["created_at"],
+                "lesson": {
+                    "active_charter": COMPANY_CHARTER,
+                    "ceo_decision": ceo_decision,
+                    "team_review": team_review,
+                },
+                "evidence_type": "approved_operating_charter_and_ai_team_review",
+            }
+        )
         self.store.save(state)
         return meeting
 
-    def run_meeting(self, metrics: dict | None = None, audience_context: dict | None = None) -> dict:
+    def run_meeting(
+        self, metrics: dict | None = None, audience_context: dict | None = None
+    ) -> dict:
         """Run a bounded five-step meeting; returns a plan and never publishes."""
         state = self.store.load()
         context = {
@@ -355,16 +440,19 @@ PULANGKAN JSON OBJECT SAHAJA. Jangan guna Markdown fence.
 
         ceo_brief = self._ask("ceo", "strategy_brief", context)
         manager_plan = self._ask(
-            "manager", "meeting_agenda_and_assignments",
+            "manager",
+            "meeting_agenda_and_assignments",
             {"company_context": context, "ceo_brief": ceo_brief},
         )
         content_ideas = self._ask(
-            "content", "content_proposals",
+            "content",
+            "content_proposals",
             {"company_context": context, "ceo_brief": ceo_brief, "manager_plan": manager_plan},
             max_tokens=3500,
         )
         growth_review = self._ask(
-            "growth", "independent_critique_and_scoring",
+            "growth",
+            "independent_critique_and_scoring",
             {
                 "company_context": context,
                 "content_proposals": content_ideas,
@@ -374,7 +462,8 @@ PULANGKAN JSON OBJECT SAHAJA. Jangan guna Markdown fence.
             max_tokens=2500,
         )
         ceo_decision = self._ask(
-            "ceo", "final_decision",
+            "ceo",
+            "final_decision",
             {
                 "initial_brief": ceo_brief,
                 "manager_plan": manager_plan,
@@ -402,21 +491,25 @@ PULANGKAN JSON OBJECT SAHAJA. Jangan guna Markdown fence.
         }
         state["active_charter"] = COMPANY_CHARTER
         state["meetings"].append(meeting)
-        state["decisions"].append({
-            "meeting_id": meeting["id"],
-            "created_at": meeting["created_at"],
-            "decision": ceo_decision,
-        })
-        state["lessons"].append({
-            "meeting_id": meeting["id"],
-            "created_at": meeting["created_at"],
-            "lesson": {
-                "measured_metrics": metrics or {},
-                "ceo_decision": ceo_decision,
-                "growth_review": growth_review,
-            },
-            "evidence_type": "measured_data_and_ai_hypotheses",
-        })
+        state["decisions"].append(
+            {
+                "meeting_id": meeting["id"],
+                "created_at": meeting["created_at"],
+                "decision": ceo_decision,
+            }
+        )
+        state["lessons"].append(
+            {
+                "meeting_id": meeting["id"],
+                "created_at": meeting["created_at"],
+                "lesson": {
+                    "measured_metrics": metrics or {},
+                    "ceo_decision": ceo_decision,
+                    "growth_review": growth_review,
+                },
+                "evidence_type": "measured_data_and_ai_hypotheses",
+            }
+        )
         self.store.save(state)
         return meeting
 
@@ -469,9 +562,17 @@ def dry_run_summary() -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Threads AI Company planning engine")
     group = parser.add_mutually_exclusive_group(required=True)
-    group.add_argument("--dry-run", action="store_true", help="Show company structure without API calls.")
-    group.add_argument("--meeting", action="store_true", help="Run one regular AI planning meeting.")
-    group.add_argument("--onboarding-meeting", action="store_true", help="Reset active staff context to the current charter and run the CEO-led team onboarding.")
+    group.add_argument(
+        "--dry-run", action="store_true", help="Show company structure without API calls."
+    )
+    group.add_argument(
+        "--meeting", action="store_true", help="Run one regular AI planning meeting."
+    )
+    group.add_argument(
+        "--onboarding-meeting",
+        action="store_true",
+        help="Reset active staff context to the current charter and run the CEO-led team onboarding.",
+    )
     args = parser.parse_args()
 
     if args.dry_run:

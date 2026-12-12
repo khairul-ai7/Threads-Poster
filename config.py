@@ -1,5 +1,5 @@
-
 """Central configuration for Threads AI Autopilot."""
+
 from __future__ import annotations
 
 import os
@@ -39,19 +39,12 @@ class Settings:
 
     # API
     threads_base_url: str = os.getenv(
-        "THREADS_GRAPH_BASE",
-        "https://graph.threads.net/v1.0"
+        "THREADS_GRAPH_BASE", "https://graph.threads.net/v1.0"
     ).rstrip("/")
-    gemini_model: str = os.getenv(
-        "GEMINI_MODEL",
-        "gemini-3.5-flash-lite"
-    )
+    gemini_model: str = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
     # Account
-    account_username: str = os.getenv(
-        "THREADS_USERNAME",
-        "qalesyanawra"
-    ).strip().lower()
+    account_username: str = os.getenv("THREADS_USERNAME", "qalesyanawra").strip().lower()
 
     # Posting
     target_affiliate: int = env_int("TARGET_AFFILIATE", 10, 0)
@@ -61,24 +54,12 @@ class Settings:
     enable_auto_post: bool = env_bool("ENABLE_AUTO_POST", False)
 
     # Engagement
-    enable_public_comments: bool = env_bool(
-        "ENABLE_PUBLIC_COMMENTS", False
-    )
-    enable_own_replies: bool = env_bool(
-        "ENABLE_OWN_REPLIES", False
-    )
-    max_comments_per_run: int = env_int(
-        "MAX_PUBLIC_COMMENTS_PER_RUN", 3, 0
-    )
-    max_comments_per_day: int = env_int(
-        "MAX_PUBLIC_COMMENTS_PER_DAY", 100, 0
-    )
-    max_replies_per_run: int = env_int(
-        "MAX_OWN_REPLIES_PER_RUN", 5, 0
-    )
-    comment_cooldown_seconds: int = env_int(
-        "COMMENT_COOLDOWN_SECONDS", 60, 0
-    )
+    enable_public_comments: bool = env_bool("ENABLE_PUBLIC_COMMENTS", False)
+    enable_own_replies: bool = env_bool("ENABLE_OWN_REPLIES", False)
+    max_comments_per_run: int = env_int("MAX_PUBLIC_COMMENTS_PER_RUN", 3, 0)
+    max_comments_per_day: int = env_int("MAX_PUBLIC_COMMENTS_PER_DAY", 100, 0)
+    max_replies_per_run: int = env_int("MAX_OWN_REPLIES_PER_RUN", 5, 0)
+    comment_cooldown_seconds: int = env_int("COMMENT_COOLDOWN_SECONDS", 60, 0)
 
     # AI
     gemini_timeout: int = env_int("GEMINI_TIMEOUT", 90, 10)
@@ -98,8 +79,7 @@ class Settings:
     keywords: tuple[str, ...] = tuple(
         item.strip()
         for item in os.getenv(
-            "THREADS_KEYWORDS",
-            "Malaysia,kerja,gajet,keluarga,beli online"
+            "THREADS_KEYWORDS", "Malaysia,kerja,gajet,keluarga,beli online"
         ).split(",")
         if item.strip()
     )
@@ -121,28 +101,17 @@ def validate_credentials(require_threads: bool = True) -> None:
         missing.append("GEMINI_API_KEY")
 
     if missing:
-        raise RuntimeError(
-            "GitHub Secrets belum lengkap: " + ", ".join(missing)
-        )
+        raise RuntimeError("GitHub Secrets belum lengkap: " + ", ".join(missing))
 
 
 def live_posting_allowed() -> bool:
     """Fail closed: live publishing requires both switches."""
-    return (
-        not settings.dry_run
-        and settings.enable_auto_post
-    )
+    return not settings.dry_run and settings.enable_auto_post
 
 
 def public_commenting_allowed() -> bool:
-    return (
-        not settings.dry_run
-        and settings.enable_public_comments
-    )
+    return not settings.dry_run and settings.enable_public_comments
 
 
 def own_replying_allowed() -> bool:
-    return (
-        not settings.dry_run
-        and settings.enable_own_replies
-    )
+    return not settings.dry_run and settings.enable_own_replies

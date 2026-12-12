@@ -4,6 +4,7 @@ Uses only the official Threads Graph API. A "DONE" reply is a claim, not proof
 that the author followed the account; the API does not expose individual
 follower verification or follow actions.
 """
+
 from __future__ import annotations
 
 import json
@@ -14,9 +15,9 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from state_io import save_json
-from config import settings
 from ai_brain import AIBrain, GeminiError
+from config import settings
+from state_io import save_json
 from threads_api import ThreadsAPI, ThreadsAPIError, ThreadsObjectUnavailable
 from writing_style import PUBLIC_VOICE, casual_style_issue
 
@@ -63,22 +64,26 @@ Pulangkan teks post sahaja. Jangan sertakan tajuk atau penjelasan.
             if not last_reason
             else f"\nDraf tadi ditolak: {last_reason}. Baiki bahagian itu dan tulis semula."
         )
-        draft = brain.clean_text(brain.generate(
-            prompt + extra, temperature=0.65, max_tokens=120
-        ))
+        draft = brain.clean_text(brain.generate(prompt + extra, temperature=0.65, max_tokens=120))
         text = re.sub(r"\n{2,}", "\n", draft).strip()
         lines = [line.strip() for line in text.splitlines() if line.strip()]
         if not 20 <= len(text) <= 140:
             last_reason = f"jumlah aksara {len(text)}; had 20-140"
         elif len(lines) > 2:
             last_reason = f"terlalu banyak baris ({len(lines)}); maksimum 2"
-        elif re.search(r"https?://|www\.|#|\b(auto follow|follow automatik|confirm follow back)\b", text, re.I):
+        elif re.search(
+            r"https?://|www\.|#|\b(auto follow|follow automatik|confirm follow back)\b", text, re.I
+        ):
             last_reason = "ada URL, hashtag atau janji follow automatik"
         elif not re.search(r"\bDONE\b", text, re.I):
             last_reason = "CTA komen DONE tiada"
         elif not re.search(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]", text):
             last_reason = "emoji wajib tiada"
-        elif re.search(r"\b(?:ai|gemini|bot|robot|github|automasi|automatik|automated|manual|sistem|api)\b", text, re.I):
+        elif re.search(
+            r"\b(?:ai|gemini|bot|robot|github|automasi|automatik|automated|manual|sistem|api)\b",
+            text,
+            re.I,
+        ):
             last_reason = "butiran operasi dalaman tidak perlu dalam jemputan"
         elif re.search(r"\b(?:follow[\s-]*back|followback|follow\s+balik|fb)\b", text, re.I):
             last_reason = "jangan janjikan follow-back yang belum disahkan"
@@ -89,7 +94,9 @@ Pulangkan teks post sahaja. Jangan sertakan tajuk atau penjelasan.
             if not last_reason:
                 return text
         print(f"[F4F AI RETRY] Draf {attempt}/3 ditolak: {last_reason}")
-    raise GeminiError("AI gagal hasilkan post Follower Threads yang pendek selepas 3 cubaan: " + last_reason)
+    raise GeminiError(
+        "AI gagal hasilkan post Follower Threads yang pendek selepas 3 cubaan: " + last_reason
+    )
 
 
 def load_state():
@@ -129,12 +136,14 @@ def publish_daily_post(api, brain, state, today):
     post_id = str(api.create_text_post(text, topic_tag=FOLLOWER_TOPIC_TAG) or "")
     if not post_id:
         raise ThreadsAPIError("Threads tidak mengesahkan ID post follow-for-follow.")
-    state["posts"].append({
-        "post_id": post_id,
-        "date": today,
-        "text": text,
-        "published_at": datetime.now(TZ).isoformat(timespec="seconds"),
-    })
+    state["posts"].append(
+        {
+            "post_id": post_id,
+            "date": today,
+            "text": text,
+            "published_at": datetime.now(TZ).isoformat(timespec="seconds"),
+        }
+    )
     state["posts"] = state["posts"][-MAX_ACTIVE_DAYS:]
     state["last_post_date"] = today
     save_state(state)
@@ -171,17 +180,19 @@ def scan_replies(api, state, own_username):
             if not looks_like_follow_claim(comment):
                 continue
             record = state["users"].get(username, {})
-            record.update({
-                "username": username,
-                "latest_comment": comment[:1000],
-                "comment_id": comment_id,
-                "source_post_id": post_id,
-                "claimed_at": str(reply.get("timestamp") or datetime.now(TZ).isoformat()),
-                "status": "follow_claimed_unverified",
-                "follow_verified": False,
-                "follow_back_status": "manual_follow_required",
-                "note": "Komen DONE dikesan. Status follow belum dapat disahkan melalui API rasmi.",
-            })
+            record.update(
+                {
+                    "username": username,
+                    "latest_comment": comment[:1000],
+                    "comment_id": comment_id,
+                    "source_post_id": post_id,
+                    "claimed_at": str(reply.get("timestamp") or datetime.now(TZ).isoformat()),
+                    "status": "follow_claimed_unverified",
+                    "follow_verified": False,
+                    "follow_back_status": "manual_follow_required",
+                    "note": "Komen DONE dikesan. Status follow belum dapat disahkan melalui API rasmi.",
+                }
+            )
             state["users"][username] = record
             seen.add(comment_id)
             new_claims += 1
@@ -207,8 +218,12 @@ def main():
     save_state(state)
     print("Jumlah akaun dikesan:", len(state["users"]))
     print("Komen DONE baharu:", claims)
-    print("Belum disahkan:", sum(1 for u in state["users"].values() if not u.get("follow_verified")))
-    print("Nota: tiada tindakan follow automatik; API rasmi tidak menyokong follow/follower verification.")
+    print(
+        "Belum disahkan:", sum(1 for u in state["users"].values() if not u.get("follow_verified"))
+    )
+    print(
+        "Nota: tiada tindakan follow automatik; API rasmi tidak menyokong follow/follower verification."
+    )
 
 
 if __name__ == "__main__":

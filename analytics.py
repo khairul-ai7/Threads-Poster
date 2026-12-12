@@ -1,13 +1,13 @@
 """Analytics and feedback learning for Threads AI Autopilot."""
+
 from __future__ import annotations
 
 import json
-import math
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from state_io import save_json as write_json
 from config import settings
+from state_io import save_json as write_json
 
 MY_TZ = timezone(timedelta(hours=8))
 ROOT = Path(__file__).resolve().parent
@@ -52,9 +52,7 @@ def engagement_score(metrics):
 def build_learning(performance, own_posts):
     """Learn only from measured results on the account's own published posts."""
     post_by_id = {
-        str(item.get("id")): item
-        for item in own_posts
-        if isinstance(item, dict) and item.get("id")
+        str(item.get("id")): item for item in own_posts if isinstance(item, dict) and item.get("id")
     }
     measured = []
 
@@ -77,34 +75,30 @@ def build_learning(performance, own_posts):
         if not hook:
             hook = str(own.get("text") or "").splitlines()[0][:200]
 
-        posted_at = (
-            item.get("created_at")
-            or own.get("created_at")
-            or own.get("time")
-        )
+        posted_at = item.get("created_at") or own.get("created_at") or own.get("time")
         posting_hour = None
         if posted_at:
             try:
-                parsed_time = datetime.fromisoformat(
-                    str(posted_at).replace("Z", "+00:00")
-                )
+                parsed_time = datetime.fromisoformat(str(posted_at).replace("Z", "+00:00"))
                 if parsed_time.tzinfo is None:
                     parsed_time = parsed_time.replace(tzinfo=MY_TZ)
                 posting_hour = parsed_time.astimezone(MY_TZ).hour
             except (TypeError, ValueError, OverflowError):
                 posting_hour = None
 
-        measured.append({
-            "id": str(item.get("id")),
-            "hook": hook[:200],
-            "category": category,
-            "topic": topic[:160],
-            "posting_hour": posting_hour,
-            "views": views,
-            "weighted_engagements": score,
-            "engagement_rate": rate,
-            "metrics": metrics,
-        })
+        measured.append(
+            {
+                "id": str(item.get("id")),
+                "hook": hook[:200],
+                "category": category,
+                "topic": topic[:160],
+                "posting_hour": posting_hour,
+                "views": views,
+                "weighted_engagements": score,
+                "engagement_rate": rate,
+                "metrics": metrics,
+            }
+        )
 
     measured.sort(
         key=lambda row: (
@@ -117,10 +111,7 @@ def build_learning(performance, own_posts):
     )
 
     # Avoid calling a post successful from a tiny sample.
-    qualified = [
-        row for row in measured
-        if row["views"] >= 20 and row["weighted_engagements"] >= 2
-    ]
+    qualified = [row for row in measured if row["views"] >= 20 and row["weighted_engagements"] >= 2]
     top = qualified[:5]
 
     lessons = []
@@ -153,7 +144,8 @@ def build_learning(performance, own_posts):
             "views": row["views"],
             "engagement_rate": round(row["engagement_rate"], 5),
         }
-        for row in top if row["hook"] and row["engagement_rate"] is not None
+        for row in top
+        if row["hook"] and row["engagement_rate"] is not None
     ]
 
     # Recommend posting windows only when at least two measured posts support
@@ -173,14 +165,14 @@ def build_learning(performance, own_posts):
     for hour, bucket in hourly.items():
         if bucket["posts"] < 2:
             continue
-        posting_windows.append({
-            "hour": hour,
-            "posts": bucket["posts"],
-            "average_engagement_rate": round(
-                sum(bucket["rates"]) / len(bucket["rates"]), 5
-            ),
-            "total_views": bucket["views"],
-        })
+        posting_windows.append(
+            {
+                "hour": hour,
+                "posts": bucket["posts"],
+                "average_engagement_rate": round(sum(bucket["rates"]) / len(bucket["rates"]), 5),
+                "total_views": bucket["views"],
+            }
+        )
     posting_windows.sort(
         key=lambda item: (
             item["average_engagement_rate"],
@@ -191,9 +183,7 @@ def build_learning(performance, own_posts):
     )
 
     formats = []
-    themes = sorted({
-        row["topic"] for row in top if row["topic"]
-    })[:8]
+    themes = sorted({row["topic"] for row in top if row["topic"]})[:8]
 
     return {
         "hook_patterns": hook_patterns,
@@ -269,8 +259,12 @@ def summarise(
     learning, measured = build_learning(performance, own_posts)
 
     totals = {
-        "views": 0, "likes": 0, "replies": 0,
-        "reposts": 0, "quotes": 0, "shares": 0,
+        "views": 0,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0,
     }
     for item in performance:
         if not isinstance(item, dict):
@@ -297,11 +291,11 @@ def summarise(
                 "category": row["category"],
                 "time": now_iso(),
             }
-            for row in learning["top_posts"] if row["hook"]
+            for row in learning["top_posts"]
+            if row["hook"]
         ][:100]
         memory_learning["topic_scores"] = {
-            row["topic"]: row["engagement_rate"]
-            for row in learning["top_posts"] if row["topic"]
+            row["topic"]: row["engagement_rate"] for row in learning["top_posts"] if row["topic"]
         }
         write_json(memory_file, memory_data)
 
@@ -366,7 +360,8 @@ def summarise(
             "topics_recorded": len(memory_data.get("topic_history", [])),
             "successful_hooks": len(
                 memory_data.get("learning", {}).get("successful_hooks", [])
-                if isinstance(memory_data.get("learning"), dict) else []
+                if isinstance(memory_data.get("learning"), dict)
+                else []
             ),
             "performance_records": len(performance),
             "qualified_posts_for_learning": learning["qualified_posts"],

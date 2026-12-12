@@ -1,4 +1,5 @@
 """Atomic UTF-8 JSON writes for workflow state files."""
+
 import json
 import os
 import tempfile

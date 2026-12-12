@@ -1,14 +1,28 @@
 import unittest
-from unittest.mock import Mock, patch, call
+from datetime import datetime
+from unittest.mock import Mock, call, patch
+
 import post
+from posting_policy import MY_TZ
+
 
 class ThreePageAffiliateTests(unittest.TestCase):
+    def setUp(self):
+        self.enterContext(
+            patch.object(post, "now_local", return_value=datetime(2026, 12, 12, 12, tzinfo=MY_TZ))
+        )
+
     def pending(self):
-        return {"format_version": 3, "page_one_id": "root", "page_one_text": "Hook 🥵",
-                "media_attached": True, "product": {"id": "123", "link": "https://s.shopee.com.my/test"},
-                "page_two_text": "Punca dan penyelesaian.",
-                "page_three_text": "Beli di sini: https://s.shopee.com.my/test",
-                "status": "page1_published"}
+        return {
+            "format_version": 3,
+            "page_one_id": "root",
+            "page_one_text": "Hook 🥵",
+            "media_attached": True,
+            "product": {"id": "123", "link": "https://s.shopee.com.my/test"},
+            "page_two_text": "Punca dan penyelesaian.",
+            "page_three_text": "Beli di sini: https://s.shopee.com.my/test",
+            "status": "page1_published",
+        }
 
     def test_reply_chain(self):
         pending = self.pending()
@@ -17,8 +31,13 @@ class ThreePageAffiliateTests(unittest.TestCase):
         api.create_reply.side_effect = [{"id": "second"}, {"id": "third"}]
         with patch.object(post, "save_json"), patch.object(post, "record_published") as record:
             post.complete_pending_affiliate(api, None, state, pending)
-        self.assertEqual(api.create_reply.call_args_list, [
-            call("root", pending["page_two_text"]), call("second", pending["page_three_text"])])
+        self.assertEqual(
+            api.create_reply.call_args_list,
+            [
+                call("root", pending["page_two_text"], affiliate=True),
+                call("second", pending["page_three_text"], affiliate=True),
+            ],
+        )
         self.assertEqual(state["affiliate_threads"][0]["page_three_id"], "third")
         self.assertEqual(state["pending_affiliate_threads"], [])
         record.assert_called_once()
@@ -28,8 +47,13 @@ class ThreePageAffiliateTests(unittest.TestCase):
         pending.update(page_two_id="second", status="page3_sending")
         state = {"pending_affiliate_threads": [pending]}
         api = Mock()
-        api.get_post_replies.return_value = [{"id": "third", "username": post.settings.account_username,
-                                             "text": pending["page_three_text"]}]
+        api.get_post_replies.return_value = [
+            {
+                "id": "third",
+                "username": post.settings.account_username,
+                "text": pending["page_three_text"],
+            }
+        ]
         with patch.object(post, "save_json"), patch.object(post, "record_published"):
             post.complete_pending_affiliate(api, None, state, pending)
         api.create_reply.assert_not_called()
@@ -41,25 +65,50 @@ class ThreePageAffiliateTests(unittest.TestCase):
         api = Mock()
         api.get_post_replies.return_value = []
         with self.assertRaisesRegex(RuntimeError, "belum dapat disahkan"):
-            post.complete_pending_affiliate(api, None, {"pending_affiliate_threads": [pending]}, pending)
+            post.complete_pending_affiliate(
+                api, None, {"pending_affiliate_threads": [pending]}, pending
+            )
         api.create_reply.assert_not_called()
 
-    def test_link_and_disclosure(self):
+    def test_link_only_without_extra_copy(self):
         text = post.generate_affiliate_link(None, self.pending()["product"], "Hook")
-        self.assertTrue(text.startswith("Beli di sini: https://s.shopee.com.my/test"))
-        self.assertIn("komisen", text)
+        self.assertEqual(text, "https://s.shopee.com.my/test")
+
+    def test_unsent_legacy_copy_is_replaced_with_current_link_layout(self):
+        pending = self.pending()
+        pending["page_three_text"] = (
+            "Beli di sini: https://s.shopee.com.my/test\nPautan affiliate — aku mungkin dapat komisen."
+        )
+        api = Mock()
+        api.create_reply.side_effect = [{"id": "second"}, {"id": "third"}]
+        with patch.object(post, "save_json"), patch.object(post, "record_published"):
+            post.complete_pending_affiliate(
+                api, None, {"pending_affiliate_threads": [pending]}, pending
+            )
+        self.assertEqual(
+            api.create_reply.call_args_list[-1],
+            call("second", "https://s.shopee.com.my/test", affiliate=True),
+        )
 
     def test_no_image_never_posts(self):
         state = {"published": {"affiliate": 0, "community": 0}, "used_products": {"affiliate": []}}
-        with patch.object(post, "settings", Mock(threads_token="test", threads_user_id="1", gemini_api_key="test")), \
-             patch.object(post, "live_posting_allowed", return_value=True), \
-             patch.object(post, "load_state", return_value=state), \
-             patch.object(post, "choose_mode", return_value="affiliate"), \
-             patch.object(post, "get_recent_posts", return_value=[]), \
-             patch.object(post, "load_products", return_value=[{"id": "123"}]), \
-             patch.object(post, "approved_hook_copy", return_value=None), \
-             patch.object(post, "save_json"), patch.object(post, "ThreadsAPI") as api, \
-             patch.object(post, "AIBrain"), patch.dict("os.environ", {"GITHUB_EVENT_NAME": "workflow_dispatch"}):
+        with (
+            patch.object(
+                post,
+                "settings",
+                Mock(threads_token="test", threads_user_id="1", gemini_api_key="test"),
+            ),
+            patch.object(post, "live_posting_allowed", return_value=True),
+            patch.object(post, "load_state", return_value=state),
+            patch.object(post, "choose_mode", return_value="affiliate"),
+            patch.object(post, "get_recent_posts", return_value=[]),
+            patch.object(post, "load_products", return_value=[{"id": "123"}]),
+            patch.object(post, "approved_hook_copy", return_value=None),
+            patch.object(post, "save_json"),
+            patch.object(post, "ThreadsAPI") as api,
+            patch.object(post, "AIBrain"),
+            patch.dict("os.environ", {"GITHUB_EVENT_NAME": "workflow_dispatch"}),
+        ):
             post.main()
             api.return_value.create_text_post.assert_not_called()
             api.return_value.create_image_post.assert_not_called()

@@ -1,13 +1,15 @@
 """Sync workflow-owned JSON state into the existing Supabase dashboard snapshot."""
+
 from __future__ import annotations
+
 import json
 import os
 import sys
 import urllib.error
 import urllib.request
-from urllib.parse import urlsplit
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urlsplit
 
 DEFAULT_URL = "https://clrsvlhuaduwelcpsxak.supabase.co"
 SNAPSHOT_ID = 1
@@ -87,7 +89,9 @@ def normalize_supabase_url(value):
     """Accept a project root URL with or without one trailing slash."""
     raw = str(value or "").strip()
     if not raw:
-        raise RuntimeError("SUPABASE_URL kosong; gunakan URL projek https://<project-ref>.supabase.co.")
+        raise RuntimeError(
+            "SUPABASE_URL kosong; gunakan URL projek https://<project-ref>.supabase.co."
+        )
     candidate = raw.rstrip("/")
     parsed = urlsplit(candidate)
     hostname = (parsed.hostname or "").lower()
@@ -114,7 +118,9 @@ def main(argv=None):
     url = normalize_supabase_url(os.getenv("SUPABASE_URL") or DEFAULT_URL)
     service_key = os.getenv("SUPABASE_SERVICE_ROLE_KEY", "").strip()
     if not service_key:
-        print("[SUPABASE] Sync dilangkau: GitHub Secret SUPABASE_SERVICE_ROLE_KEY belum ditetapkan.")
+        print(
+            "[SUPABASE] Sync dilangkau: GitHub Secret SUPABASE_SERVICE_ROLE_KEY belum ditetapkan."
+        )
         return 0
     updates = load_state_files(argv)
     if not updates:
