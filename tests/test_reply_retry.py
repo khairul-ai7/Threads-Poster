@@ -1,4 +1,5 @@
 """Regression tests for retrying failed replies on owned Threads posts."""
+
 import json
 import tempfile
 import unittest
@@ -14,14 +15,19 @@ class ReplyRetryTests(unittest.TestCase):
         class FakeAPI:
             def __init__(self):
                 self.send_attempts = 0
+
             def get_own_posts(self, limit=30):
                 return [{"id": "100"}]
+
             def get_post_replies(self, post_id, limit=50, max_pages=1):
-                return [{
-                    "id": "comment-1",
-                    "username": "public_user",
-                    "text": "Apa pendapat korang tentang topik ni?"
-                }]
+                return [
+                    {
+                        "id": "comment-1",
+                        "username": "public_user",
+                        "text": "Apa pendapat korang tentang topik ni?",
+                    }
+                ]
+
             def create_reply(self, reply_to_id, text):
                 self.send_attempts += 1
                 if self.send_attempts == 1:

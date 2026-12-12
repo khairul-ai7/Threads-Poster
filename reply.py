@@ -1,17 +1,16 @@
-
 """Detect own-post comments independently of the AI reply budget."""
+
 from __future__ import annotations
 
 import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-from state_io import save_json
-from config import settings, own_replying_allowed
-from threads_api import ThreadsAPI, ThreadsAPIError
 from ai_brain import AIBrain, GeminiError
+from config import own_replying_allowed, settings
 from memory import memory
-
+from state_io import save_json
+from threads_api import ThreadsAPI, ThreadsAPIError
 
 STATE_FILE = Path(settings.own_reply_state_file)
 SUGGESTION_FILE = Path("own_reply_suggestions.json")
@@ -26,9 +25,7 @@ FINAL_STATUSES = frozenset({"published", "needs_human_review", "skipped_by_ai"})
 
 def load_state():
     try:
-        data = json.loads(
-            STATE_FILE.read_text(encoding="utf-8")
-        )
+        data = json.loads(STATE_FILE.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         data = {}
 
@@ -43,13 +40,15 @@ def load_state():
 
 def load_suggestions():
     try:
-        data = json.loads(
-            SUGGESTION_FILE.read_text(encoding="utf-8")
-        )
+        data = json.loads(SUGGESTION_FILE.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         data = {}
 
-    return {key: value for key, value in data.items() if isinstance(value, dict)} if isinstance(data, dict) else {}
+    return (
+        {key: value for key, value in data.items() if isinstance(value, dict)}
+        if isinstance(data, dict)
+        else {}
+    )
 
 
 def run_replies():
@@ -114,17 +113,19 @@ def run_replies():
             if record.get("status") in FINAL_STATUSES:
                 handled.add(reply_id)
                 continue
-            record.update({
-                "reply_id": reply_id,
-                "on_post_id": post_id,
-                "author": author,
-                "original_comment": comment[:1500],
-                "post_context": str(own_post.get("text") or "")[:500],
-                "comment_timestamp": str(item.get("timestamp") or ""),
-                "first_seen_at": record.get("first_seen_at") or now,
-                "last_seen_at": now,
-                "status": record.get("status") or "pending",
-            })
+            record.update(
+                {
+                    "reply_id": reply_id,
+                    "on_post_id": post_id,
+                    "author": author,
+                    "original_comment": comment[:1500],
+                    "post_context": str(own_post.get("text") or "")[:500],
+                    "comment_timestamp": str(item.get("timestamp") or ""),
+                    "first_seen_at": record.get("first_seen_at") or now,
+                    "last_seen_at": now,
+                    "status": record.get("status") or "pending",
+                }
+            )
             if not comment or not author:
                 record["status"] = "needs_human_review"
                 record["review_reason"] = "missing comment text or username"
@@ -136,9 +137,11 @@ def run_replies():
     save_json(SUGGESTION_FILE, suggestions)
 
     pending = sorted(
-        (record for key, record in suggestions.items()
-         if key not in handled and record.get("status") in
-         PENDING_STATUSES),
+        (
+            record
+            for key, record in suggestions.items()
+            if key not in handled and record.get("status") in PENDING_STATUSES
+        ),
         key=lambda record: (
             record.get("last_attempt_at") or "",
             record.get("comment_timestamp") or record.get("first_seen_at") or "",
@@ -206,15 +209,18 @@ def run_replies():
         save_json(STATE_FILE, state)
         save_json(SUGGESTION_FILE, suggestions)
         memory.record(
-            "replied_posts", reply_id,
-            {"post_id": post_id, "author": author, "status": record["status"],
-             "original_comment": comment[:1500], "suggested_reply": suggestion[:1000]},
+            "replied_posts",
+            reply_id,
+            {
+                "post_id": post_id,
+                "author": author,
+                "status": record["status"],
+                "original_comment": comment[:1500],
+                "suggested_reply": suggestion[:1000],
+            },
         )
 
-    pending_count = sum(
-        record.get("status") in PENDING_STATUSES
-        for record in suggestions.values()
-    )
+    pending_count = sum(record.get("status") in PENDING_STATUSES for record in suggestions.values())
     state["last_scan"] = {
         "timestamp": now,
         "posts_scanned": scanned_posts,
@@ -228,8 +234,11 @@ def run_replies():
     state["handled"] = sorted(handled)[-5000:]
 
     if len(suggestions) > 1000:
-        waiting = {key: value for key, value in suggestions.items()
-                   if value.get("status") in PENDING_STATUSES}
+        waiting = {
+            key: value
+            for key, value in suggestions.items()
+            if value.get("status") in PENDING_STATUSES
+        }
         completed = [(key, value) for key, value in suggestions.items() if key not in waiting]
         suggestions = dict(completed[-800:])
         suggestions.update(waiting)

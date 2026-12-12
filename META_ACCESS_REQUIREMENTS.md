@@ -2,7 +2,7 @@
 
 Posting, own-post replies, reading replies to the account's own posts and account-owned post insights are separate operations from keyword discovery. The core workflow stays independent from external keyword-search approval.
 
-## Features isolated in Threads External Access Operations
+## Features isolated in 03 Qalesya - Belajar dan Komen Awam
 
 1. Learning from public Threads posts (learn.py).
 2. Learning from affiliate communities and creators (affiliate_learning.py).
@@ -19,7 +19,7 @@ Public commenting also requires the app's normal Threads publishing permission t
 3. Request Advanced Access for threads_keyword_search and complete the review requirements Meta shows.
 4. After approval, reauthorize the Threads user so the access token includes the approved permission.
 5. Replace GitHub Actions Secret THREADS_TOKEN with the newly authorized token.
-6. Run the relevant operation manually in Threads External Access Operations. Confirm logs show posts from external creators before enabling scheduled operations.
+6. Run the relevant operation manually in 03 Qalesya - Belajar dan Komen Awam. Confirm logs show posts from external creators before enabling scheduled operations.
 
 ## Enable scheduled external operations
 

@@ -1,432 +1,2425 @@
 <!doctype html>
 <html lang="ms">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
-<meta name="description" content="Threads Poster live command center">
-<title>Threads Poster · Command Center</title>
-<style>
-:root{color-scheme:light;--bg:#f6f6f6;--surface:#fff;--surface2:#f2f2f2;--ink:#101010;--muted:#707070;--line:#e7e7e7;--soft:#ededed;--green:#15864b;--red:#c43636;--amber:#a46b12;--shadow:0 8px 30px rgba(0,0,0,.045)}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;overflow-x:hidden}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden}
-button,input,select{font:inherit}
-button{cursor:pointer}
-a{color:inherit}
-.shell{max-width:1360px;margin:0 auto;padding:0 24px 64px;min-width:0}
-.topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
-.topbar-inner{max-width:1360px;margin:auto;padding:13px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;min-width:0}
-.brand{display:flex;align-items:center;gap:12px;min-width:0}
-.mark{width:42px;height:42px;border-radius:50%;background:#050505;color:#fff;display:grid;place-items:center;flex:0 0 auto}
-.mark svg{width:25px;height:25px}
-.brand-title{font-weight:850;letter-spacing:-.65px;font-size:17px;line-height:1.15}
-.brand-sub{color:var(--muted);font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-top:4px}
-.actions{display:flex;align-items:center;gap:9px;flex:0 0 auto}
-.connection{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:8px 12px;background:#fff;color:#3d3d3d;font-size:12px;white-space:nowrap}
-.led{width:8px;height:8px;border-radius:50%;background:#999;display:inline-block}
-.refresh{height:38px;border:1px solid #111;background:#111;color:#fff;border-radius:999px;padding:0 15px;font-weight:700;font-size:12px}
-.refresh:hover{background:#303030}
-.hero{padding:28px 0 18px;display:flex;justify-content:space-between;gap:18px;align-items:flex-end}
-.eyebrow{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-weight:800}
-.hero h1{font-size:clamp(25px,4vw,36px);line-height:1.1;letter-spacing:-1.25px;margin:6px 0 7px;font-weight:850}
-.hero p{margin:0;color:var(--muted);font-size:13px}
-.hero-note{color:var(--muted);font-size:11px;text-align:right;max-width:260px}
-.tabs{display:flex;gap:7px;align-items:center;overflow-x:auto;overflow-y:hidden;padding:8px 0 14px;scrollbar-width:none;overscroll-behavior-x:contain}
-.tabs::-webkit-scrollbar{display:none}
-.tab{flex:0 0 auto;border:1px solid transparent;background:transparent;color:#666;border-radius:999px;padding:9px 15px;font-size:12px;font-weight:700;white-space:nowrap}
-.tab:hover{background:#eee;color:#111}
-.tab.active{background:#111;color:#fff;border-color:#111}
-.page{display:none;min-width:0}
-.page.active{display:block}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:19px;padding:17px;min-width:0;box-shadow:var(--shadow)}
-.metric{min-height:120px;position:relative;overflow:hidden}
-.metric .k{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.12em;font-weight:800}
-.metric .v{font-size:32px;line-height:1.12;font-weight:850;letter-spacing:-1.1px;margin-top:12px;overflow-wrap:anywhere}
-.metric .hint{font-size:11px;color:var(--muted);margin-top:7px}
-.section{margin-top:14px}
-.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:0 0 12px}
-.section-head h2,.card h2{font-size:16px;letter-spacing:-.3px;margin:0;font-weight:800}
-.section-head p{margin:3px 0 0;color:var(--muted);font-size:11px}
-.split{display:grid;grid-template-columns:1.08fr .92fr;gap:12px}
-.twocol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.list{display:flex;flex-direction:column;gap:10px}
-.item{padding:13px;border:1px solid var(--line);border-radius:14px;background:#fff;min-width:0}
-.itemtop{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:11px;margin-bottom:8px;align-items:center}
-.itembody{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
-.muted{color:var(--muted)}.small{font-size:11px}.tiny{font-size:10px}
-.tag{display:inline-flex;align-items:center;gap:5px;border:1px solid #ddd;background:#f7f7f7;color:#444;border-radius:999px;padding:4px 9px;font-size:10px;font-weight:700;margin:2px 4px 2px 0;max-width:100%;overflow-wrap:anywhere}
-.tag.good{border-color:#bde4ce;background:#eef9f2;color:#146c3d}
-.tag.warn{border-color:#f0d8a8;background:#fff8e9;color:#86570e}
-.tag.bad{border-color:#edc3c3;background:#fff1f1;color:#a32828}
-.tag.dark{border-color:#111;background:#111;color:#fff}
-.pillrow{display:flex;flex-wrap:wrap;gap:6px}
-.bar{height:8px;background:#ededed;border-radius:999px;overflow:hidden;margin-top:9px}
-.bar i{display:block;height:100%;background:#111;border-radius:999px}
-.empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed #d6d6d6;border-radius:14px;background:#fff;font-size:12px}
-.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
-.search{flex:1 1 230px;min-width:0;height:42px;border:1px solid var(--line);background:#fff;color:#111;border-radius:999px;padding:0 16px;outline:none}
-.search:focus,.select:focus{border-color:#111;box-shadow:0 0 0 3px #0000000d}
-.select{height:40px;border:1px solid var(--line);background:#fff;color:#111;border-radius:999px;padding:0 13px;max-width:100%;outline:none}
-.filterbar{display:flex;gap:6px;flex-wrap:wrap}
-.filter{border:1px solid var(--line);background:#fff;color:#666;border-radius:999px;padding:8px 12px;font-size:11px;font-weight:700}
-.filter.active{background:#111;color:#fff;border-color:#111}
-.record-list{display:flex;flex-direction:column;gap:12px}
-.record{border:1px solid var(--line);background:#fff;border-radius:18px;padding:16px;min-width:0;box-shadow:var(--shadow)}
-.record-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:11px}
-.record-kicker{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
-.record-title{font-weight:800;font-size:13px;overflow-wrap:anywhere}
-.record-date{font-size:11px;color:var(--muted);text-align:right;white-space:nowrap}
-.record-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:13px;margin:8px 0 12px}
-.record-text.compact{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
-.metric-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:12px 0}
-.mini-metric{border:1px solid var(--line);background:#fafafa;border-radius:11px;padding:9px 10px;min-width:0}
-.mini-metric b{display:block;font-size:15px;letter-spacing:-.3px}
-.mini-metric span{color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.08em}
-.record-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
-.ghost-btn{border:1px solid var(--line);background:#fff;color:#222;border-radius:999px;padding:7px 11px;font-size:10px;font-weight:750;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-.ghost-btn:hover{border-color:#aaa;background:#f7f7f7}
-.detail{border-top:1px solid var(--line);margin-top:13px;padding-top:11px}
-.detail summary{font-size:11px;font-weight:800;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.detail summary::-webkit-details-marker{display:none}
-.detail summary:after{content:"＋";font-size:14px;color:#777}
-.detail[open] summary:after{content:"−"}
-.detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
-.detail-cell{border:1px solid var(--line);background:#fafafa;border-radius:10px;padding:9px;min-width:0}
-.detail-cell .label{display:block;color:var(--muted);text-transform:uppercase;font-size:9px;font-weight:800;letter-spacing:.1em;margin-bottom:4px}
-.detail-cell .value{font-size:11px;overflow-wrap:anywhere;white-space:pre-wrap}
-.detail-body{margin-top:12px}
-.detail-body h3{margin:0 0 6px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
-.detail-body pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:#202020}
-.reply-block{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fafafa;margin-top:10px}
-.reply-block .label{font-size:9px;text-transform:uppercase;letter-spacing:.12em;font-weight:850;color:var(--muted);margin-bottom:6px}
-.reply-block .content{font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
-.status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#888;margin-right:5px}
-.tablewrap{overflow:auto;max-width:100%}
-table{border-collapse:collapse;width:100%;font-size:12px}
-th,td{text-align:left;padding:10px 9px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--muted);font-weight:700}
-.logs{max-height:68vh;overflow:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
-.log{display:grid;grid-template-columns:125px 125px minmax(0,1fr);gap:10px;padding:11px 13px;border-bottom:1px solid #eee;font:11px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;min-width:0}
-.log:last-child{border-bottom:0}
-.log .time{color:#777}.log .stage{color:#222;font-weight:700;overflow-wrap:anywhere}.log.error{background:#fff0f0}.log.success{background:#f0faf3}
-.note{border:1px solid #e4e4e4;border-radius:13px;background:#fafafa;color:#555;font-size:11px;padding:12px 14px;line-height:1.6}
-.note strong{color:#111}
-.foot{margin-top:26px;padding-top:15px;border-top:1px solid var(--line);color:#888;font-size:10px;line-height:1.6}
-@media(max-width:950px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}.metric-strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:600px){
- .shell{padding:0 12px 42px}
- .topbar-inner{padding:10px 12px;gap:8px}
- .mark{width:36px;height:36px}
- .brand{gap:9px}
- .brand-title{font-size:14px}
- .brand-sub{font-size:8px;letter-spacing:.08em}
- .connection{font-size:0;padding:9px 10px;gap:0}
- .connection .led{margin:0}
- .refresh{height:36px;padding:0 12px;font-size:11px}
- .hero{padding:22px 0 15px;align-items:flex-start}
- .hero h1{font-size:27px}
- .hero-note{display:none}
- .tabs{margin:0 -12px;padding:7px 12px 12px;gap:5px}
- .tab{padding:8px 12px;font-size:11px}
- .grid{gap:8px}
- .card{padding:13px;border-radius:15px}
- .metric{min-height:104px}
- .metric .v{font-size:26px;margin-top:10px}
- .metric .hint{font-size:10px}
- .twocol{grid-template-columns:1fr}
- .record{padding:13px;border-radius:15px}
- .record-head{gap:8px;flex-wrap:wrap}
- .record-date{white-space:normal;text-align:left;width:100%}
- .metric-strip{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
- .mini-metric{padding:8px}
- .mini-metric b{font-size:14px}
- .detail-grid{grid-template-columns:1fr}
- .log{grid-template-columns:1fr;gap:2px}
- .section-head{align-items:flex-start;flex-direction:column}
- .search{flex-basis:100%}
- .select{flex:1 1 120px}
-}
-</style>
-</head>
-<body>
-<header class="topbar"><div class="topbar-inner">
- <div class="brand"><div class="mark" aria-label="Threads Poster"><svg viewBox="0 0 32 32" fill="none"><path d="M8 23.5c2.1 2.1 5 3.2 8.4 3.2 7.1 0 11.6-4.4 11.6-11.2 0-6.7-4.2-10.7-11.2-10.7-6.2 0-10.4 3.4-10.4 8.4 0 4.3 3.2 7.1 7.8 7.1 3.7 0 6.2-2 6.2-5.1 0-2.7-1.8-4.3-4.7-4.3-2.4 0-4.1 1.3-4.1 3.2 0 1.5 1 2.4 2.7 2.4 1.2 0 2.1-.5 2.7-1.5" stroke="white" stroke-width="2.3" stroke-linecap="round"/><path d="M16.8 16.8c2.3.2 4.6 1 6.5 2.5" stroke="white" stroke-width="2.3" stroke-linecap="round"/></svg></div><div><div class="brand-title">THREADS POSTER</div><div class="brand-sub">AI autopilot · live command center</div></div></div>
- <div class="actions"><div class="connection" id="connection"><span class="led"></span><span id="connectionText">Connecting</span></div><button class="refresh" id="refreshButton">↻ Refresh</button></div>
-</div></header>
-<main class="shell">
- <section class="hero"><div><div class="eyebrow">Malaysia time · operational dashboard</div><h1>Command center</h1><p>Semua post, komen, balasan AI dan aktiviti sistem dalam satu paparan.</p></div><div class="hero-note" id="snapshotUpdated">Menunggu snapshot pertama daripada Supabase…</div></section>
- <nav class="tabs" id="tabs" aria-label="Dashboard sections">
-  <button class="tab active" data-page="overview">Overview</button><button class="tab" data-page="posts">Posts</button><button class="tab" data-page="comments">Comments & replies</button><button class="tab" data-page="learning">AI learning</button><button class="tab" data-page="performance">Performance</button><button class="tab" data-page="analytics">Analytics</button><button class="tab" data-page="logs">Live logs</button><button class="tab" data-page="system">System & memory</button>
- </nav>
- <section class="page active" id="overview">
-  <div class="grid" id="overviewMetrics"></div>
-  <div class="section card">
-   <div class="section-head"><h2>Draf muzik hari ini</h2><a href="https://kworb.net/spotify/country/my_daily.html" target="_blank" rel="noopener noreferrer">Carta Spotify Malaysia ↗</a></div>
-   <div id="musicDraft"></div><div id="musicResult" class="small muted"></div>
-  </div>
-  <div class="section split">
-   <div class="card"><div class="section-head"><div><h2>Posting target</h2><p>Jumlah post yang diterbitkan hari ini berbanding sasaran.</p></div></div><div id="targetProgress"></div></div>
-   <div class="card"><div class="section-head"><div><h2>Latest activity</h2><p>Aktiviti terbaru daripada GitHub Actions.</p></div></div><div id="recentActivity"></div></div>
-  </div>
-  <div class="section card"><div class="section-head"><div><h2>Latest account performance</h2><p>Metrik sebenar yang berjaya dipulangkan oleh Threads API.</p></div></div><div id="overviewAnalytics"></div></div>
-  <div class="section note" id="dataCoverage"></div>
- </section>
- <section class="page" id="posts">
-  <div class="grid" id="postingMetrics"></div>
-  <div class="section card">
-   <div class="section-head"><div><h2>Post archive</h2><p>Setiap post yang direkodkan dalam memory dan performance history.</p></div><span class="tag dark" id="postCount">0 posts</span></div>
-   <div class="toolbar"><input class="search" id="postSearch" type="search" placeholder="Cari teks post, topik atau post ID…"><div class="filterbar" id="postFilters"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="affiliate">Affiliate</button><button class="filter" data-filter="community">Community</button><button class="filter" data-filter="metrics">With metrics</button></div></div>
-   <div class="record-list" id="postHistory"></div>
-  </div>
- </section>
- <section class="page" id="comments">
-  <div class="grid" id="engagementMetrics"></div>
-  <div class="section card">
-   <div class="section-head"><div><h2>Replies to your posts</h2><p>Komen asal, post induk, cadangan AI dan status balasan yang dihantar.</p></div><span class="tag dark" id="ownCommentCount">0 records</span></div>
-   <div class="toolbar"><input class="search" id="ownCommentSearch" type="search" placeholder="Cari username, komen, balasan atau ID…"><select class="select" id="ownCommentStatus"><option value="all">All statuses</option><option value="published">Published</option><option value="preview_ready">Preview ready</option><option value="send_failed_no_retry">Failed</option><option value="skipped_no_reply">Skipped</option><option value="observed">Observed</option></select></div>
-   <div class="record-list" id="ownReplies"></div>
-   <div class="section" id="legacyCommentIds"></div>
-  </div>
-  <div class="section card">
-   <div class="section-head"><div><h2>Discovered Threads posts</h2><p>Rekod post yang ditemui, keyword, teks asal (jika disimpan), cadangan komen dan hasilnya.</p></div><span class="tag" id="discoveredCount">0 records</span></div>
-   <div class="toolbar"><input class="search" id="discoverySearch" type="search" placeholder="Cari post discovery, creator, keyword atau ID…"><select class="select" id="discoveryStatus"><option value="all">All statuses</option><option value="published">Published</option><option value="suggestion_ready">Suggestion ready</option><option value="suggestion_skipped">Skipped</option><option value="send_failed_no_retry">Failed</option></select></div>
-   <div class="record-list" id="publicDiscovery"></div>
-  </div>
- </section>
- <section class="page" id="learning">
-  <div class="grid" id="learningMetrics"></div>
-  <div class="section twocol"><div class="card"><h2>General Threads learning</h2><div id="generalLearning"></div></div><div class="card"><h2>Affiliate community learning</h2><div id="affiliateLearning"></div></div></div>
-  <div class="section card"><h2>Gemini daily budget</h2><div id="aiBudget"></div></div>
- </section>
- <section class="page" id="performance">
-  <div class="grid" id="performanceMetrics"></div>
-  <div class="section card"><div class="section-head"><div><h2>Top performing posts</h2><p>Hanya post yang melepasi syarat sampel pembelajaran akan diranking.</p></div></div><div id="topPosts"></div></div>
-  <div class="section card"><div class="section-head"><div><h2>All performance records</h2><p>Butiran metrik setiap post yang direkodkan.</p></div><span class="tag dark" id="performanceCount">0 records</span></div><div class="record-list" id="performanceRecords"></div></div>
- </section>
- <section class="page" id="analytics"><div class="grid" id="analyticsMetrics"></div>
-  <section class="section card">
-   <div class="section-head"><h2>Follower dan klik Shopee</h2>
-    <label>Tarikh Malaysia <select class="select" id="insightDay" disabled></select></label>
-   </div>
-   <p id="accountFollowers"></p>
-   <div id="accountClicks"></div>
-  </section><div class="section card"><div class="section-head"><div><h2>Analytics history</h2><p>Setiap laporan harian dan ringkasan metrik yang disimpan oleh analytics.py.</p></div><span class="tag dark" id="analyticsCount">0 reports</span></div><div class="record-list" id="analyticsHistory"></div></div></section>
- <section class="page" id="logs">
-  <div class="card"><div class="section-head"><div><h2>Live activity stream</h2><p>Mesej worker penuh, masa Malaysia, stage dan status.</p></div><span class="tag dark" id="logCount">0 events</span></div><div class="toolbar"><input class="search" id="logSearch" type="search" placeholder="Cari mesej log, nama modul atau error…"><select class="select" id="logLevel"><option value="all">All levels</option><option value="error">Errors</option><option value="success">Success</option><option value="info">Info</option></select></div><div class="logs" id="events"></div></div>
- </section>
- <section class="page" id="system">
-  <div class="grid" id="systemMetrics"></div>
-  <div class="section twocol"><div class="card"><h2>AI memory</h2><div id="memorySummary"></div></div><div class="card"><h2>Configuration & safety</h2><div id="systemConfig"></div></div></div>
-  <div class="section card"><h2>Data coverage & limitations</h2><div id="systemDataCoverage"></div></div>
- </section>
- <footer class="foot">Dashboard membaca live snapshot dan live events daripada Supabase. Post preview tidak dikira sebagai post diterbitkan. Metrik yang tidak dikembalikan API dipaparkan sebagai “—”, bukan dianggap sifar. Butiran lama yang tidak disimpan oleh worker tidak direka semula.</footer>
-</main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-let client=null,channel=null,events=[],snapshot={},postFilter='all';
-const $=id=>document.getElementById(id);
-const targetA=10,targetC=10;
-const n=v=>Number(v||0).toLocaleString('en-MY');
-const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const arr=v=>Array.isArray(v)?v:[];
-const obj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
-const card=(label,value,hint='')=>'<div class="card metric"><div class="k">'+esc(label)+'</div><div class="v">'+esc(value)+'</div><div class="hint">'+esc(hint)+'</div></div>';
-const list=(items,fn)=>items.length?'<div class="list">'+items.map(fn).join('')+'</div>':'<div class="empty">Belum ada rekod tersedia.</div>';
-const metricTable=rows=>'<div class="tablewrap"><table><tbody>'+rows.map(r=>'<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>').join('')+'</tbody></table></div>';
-const safeLink=value=>{try{const u=new URL(String(value||''));return u.protocol==='https:'?u.href:''}catch(e){return ''}};
-const fmtDate=value=>{if(!value)return 'Masa tidak direkodkan';const d=new Date(value);if(Number.isNaN(d.getTime()))return String(value);return d.toLocaleString('en-MY',{timeZone:'Asia/Kuala_Lumpur',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true})+' MYT'};
-const fmtShort=value=>{if(!value)return '—';const d=new Date(value);return Number.isNaN(d.getTime())?String(value):d.toLocaleString('en-MY',{timeZone:'Asia/Kuala_Lumpur',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hour12:false})};
-const cell=(label,value)=>'<div class="detail-cell"><span class="label">'+esc(label)+'</span><div class="value">'+esc(value===undefined||value===null||value===''?'—':value)+'</div></div>';
-const metric=(label,value)=>'<div class="mini-metric"><b>'+esc(value===undefined||value===null?'—':n(value))+'</b><span>'+esc(label)+'</span></div>';
-const statusTag=status=>{const s=String(status||'recorded');const cls=['published','success','completed'].includes(s)?'good':['send_failed_no_retry','failed','error'].includes(s)?'bad':['preview_ready','suggestion_ready','observed','suggestion_skipped','skipped_no_reply'].includes(s)?'warn':'';return '<span class="tag '+cls+'">'+esc(s.replaceAll('_',' '))+'</span>'};
-const copyBtn=(value,label)=>'<button class="ghost-btn" data-copy="'+esc(value)+'">Copy '+esc(label||'')+'</button>';
-const postMap=()=>{
- const mem=obj(snapshot.memory),map=new Map();
- for(const p of arr(mem.posts)){const id=String(p.id||'');if(id)map.set(id,{...p,metrics:{}});}
- for(const p of arr(mem.performance)){const id=String(p.id||'');if(!id)continue;const old=map.get(id)||{id,mode:p.category||'unknown',text:'',topic:p.topic||'',created_at:p.created_at||'',status:'performance_only',metrics:{}};map.set(id,{...old,...p,metrics:{...obj(old.metrics),...obj(p.metrics)},text:old.text||p.text||'',topic:old.topic||p.topic||'',mode:old.mode||p.category||'unknown'});}
- const state=obj(snapshot.post_state);for(const id of arr(state.published_ids)){if(!map.has(String(id)))map.set(String(id),{id:String(id),status:'published_id_only',mode:'unknown',text:'',metrics:{}});}
- return map;
-};
-function buildPostRows(){return Array.from(postMap().values()).sort((a,b)=>new Date(b.created_at||b.time||0)-new Date(a.created_at||a.time||0));}
-function allOwnComments(){
- const suggestions=obj(snapshot.own_reply_suggestions),mem=obj(snapshot.memory),replyRows=arr(mem.replied_posts),replyMap=new Map(replyRows.map(x=>[String(x.id),x]));
- const posts=postMap();
- return Object.entries(suggestions).map(([id,x])=>{x=obj(x);const meta=replyMap.get(String(x.reply_id||id))||{};const parent=posts.get(String(x.on_post_id||meta.post_id||''))||{};return {...x,reply_id:String(x.reply_id||id),comment_time:x.comment_timestamp||x.created_at||meta.time||'',parent_post:parent,recorded_status:x.status||meta.status||'recorded'};}).sort((a,b)=>new Date(b.comment_time||0)-new Date(a.comment_time||0));
-}
-function allDiscovery(){
- const eng=obj(snapshot.engagement_state),seen=obj(eng.seen),memRows=arr(obj(snapshot.memory).discovered_posts),map=new Map();
- for(const x of memRows){const id=String(x.id||'');if(id)map.set(id,{...x});}
- for(const [id,x0] of Object.entries(seen)){const x=obj(x0),old=map.get(id)||{};map.set(id,{...old,...x,id,post_text:x.post_text||x.text||old.post_text||old.text||'',post_timestamp:x.post_timestamp||x.timestamp||old.time||''});}
- return Array.from(map.values()).sort((a,b)=>new Date(b.post_timestamp||b.time||b.checked_at||0)-new Date(a.post_timestamp||a.time||a.checked_at||0));
-}
-function setConnection(ok,msg){const el=$('connection');el.querySelector('.led').style.background=ok?'#168b4b':'#c43636';$('connectionText').textContent=msg;}
-function renderLogs(){
- const q=($('logSearch')?.value||'').trim().toLowerCase(),level=$('logLevel')?.value||'all';
- const rows=events.filter(r=>(level==='all'||String(r.level||'info')===level)&&(!q||[r.stage,r.message,r.run_id,r.source,r.level].join(' ').toLowerCase().includes(q)));
- $('logCount').textContent=n(rows.length)+' / '+n(events.length)+' events';
- $('events').innerHTML=rows.length?rows.map(r=>'<div class="log '+esc(r.level||'info')+'"><div class="time">'+esc(fmtDate(r.created_at))+'</div><div class="stage">'+esc(r.stage||'worker')+'<br><span class="muted">'+esc(r.level||'info')+'</span></div><div>'+esc(r.message||'')+'<div class="tiny muted" style="margin-top:5px">Run ID: '+esc(r.run_id||'—')+' · Source: '+esc(r.source||'—')+'</div></div></div>').join(''):'<div class="empty">Tiada log sepadan dengan carian ini.</div>';
-}
-function renderPosts(){
- const q=($('postSearch')?.value||'').trim().toLowerCase(),rows=buildPostRows().filter(x=>{
-  const mode=String(x.mode||x.category||'unknown').toLowerCase(),m=obj(x.metrics);
-  if(postFilter==='affiliate'&&mode!=='affiliate')return false;
-  if(postFilter==='community'&&mode!=='community')return false;
-  if(postFilter==='metrics'&&!Object.keys(m).length)return false;
-  return !q||[x.id,x.text,x.hook,x.topic,x.product_id,x.mode,x.category].join(' ').toLowerCase().includes(q);
- });
- $('postCount').textContent=n(rows.length)+' / '+n(buildPostRows().length)+' posts';
- $('postHistory').innerHTML=rows.length?rows.map(x=>{
-  const m=obj(x.metrics),text=x.text||x.hook||'',mode=x.mode||x.category||'unknown',when=x.created_at||x.time||x.updated_at;
-  const product=obj(snapshot.memory).promoted_products;const productRecord=arr(product).find(p=>String(p.id)===String(x.product_id||''));
-  const urls=(text.match(/https:\/\/s\.shopee\.com\.my\/[^\s]+/g)||[]);const offer=urls.length?urls[0].replace(/[),.]+$/,''):(productRecord?.link||'');
-  const link=safeLink(offer);
-  const metricHtml=['views','likes','replies','reposts','quotes','shares'].map(k=>metric(k,m[k])).join('');
-  const missing=Object.keys(m).length?'Metrik yang dipaparkan ialah nilai yang direkodkan oleh API.':'Belum ada metrik untuk post ini; bukan bermaksud prestasi sifar.';
-  return '<article class="record"><div class="record-head"><div class="record-kicker"><span class="tag dark">'+esc(mode)+'</span>'+statusTag(x.status||'published')+'<span class="record-title">Post #'+esc(x.id)+'</span></div><div class="record-date">'+esc(fmtDate(when))+'</div></div>'+(x.topic?'<div class="small muted">TOPIC · '+esc(x.topic)+'</div>':'')+'<div class="record-text">'+esc(text||'Teks penuh tiada dalam rekod performance lama.')+'</div><div class="metric-strip">'+metricHtml+'</div><div class="small muted">'+esc(missing)+'</div><div class="record-actions">'+copyBtn(x.id,'post ID')+(text?copyBtn(text,'post text'):'')+(link?'<a class="ghost-btn" href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">Open affiliate link ↗</a>':'')+'</div><details class="detail"><summary>Full post details and record metadata</summary><div class="detail-grid">'+cell('Post ID',x.id)+cell('Post type',mode)+cell('Status',x.status||'published')+cell('Topic',x.topic||'—')+cell('Created at',when||'—')+cell('Updated at',x.updated_at||'—')+cell('Product ID',x.product_id||'—')+cell('Performance engagement rate',x.engagement_rate===null||x.engagement_rate===undefined?'Not available':(Number(x.engagement_rate)*100).toFixed(2)+'%')+cell('Weighted engagements',x.weighted_engagements===undefined?'—':x.weighted_engagements)+cell('Last metric update',x.updated_at||'—')+'</div><div class="detail-body"><h3>Complete published text</h3><pre>'+esc(text||'Teks penuh tidak disimpan untuk rekod ini.')+'</pre></div><div class="record-actions">'+copyBtn(text,'complete text')+copyBtn(x.id,'post ID')+'</div></details></article>';
- }).join(''):'<div class="empty">Tiada post sepadan. Cuba tukar filter atau kata carian.</div>';
-}
-function renderOwnReplies(){
- const rows=allOwnComments(),q=($('ownCommentSearch')?.value||'').trim().toLowerCase(),status=$('ownCommentStatus')?.value||'all';
- const filtered=rows.filter(x=>(status==='all'||String(x.recorded_status)===status)&&(!q||[x.author,x.original_comment,x.suggested_reply,x.reply_id,x.published_reply_id,x.on_post_id,x.parent_post.text].join(' ').toLowerCase().includes(q)));
- $('ownCommentCount').textContent=n(filtered.length)+' / '+n(rows.length)+' detailed comments';
- $('ownReplies').innerHTML=filtered.length?filtered.map(x=>{
-  const p=obj(x.parent_post),root=x.root_post_text||p.text||'',reply=x.suggested_reply||'',time=x.comment_time||'';
-  const pTime=x.root_post_timestamp||p.created_at||p.time||'';
-  return '<article class="record"><div class="record-head"><div class="record-kicker">'+statusTag(x.recorded_status)+'<b class="record-title">@'+esc(x.author||'unknown')+'</b><span class="tag">Comment ID '+esc(x.reply_id)+'</span></div><div class="record-date">'+esc(fmtDate(time))+'</div></div><div class="reply-block"><div class="label">Original comment</div><div class="content">'+esc(x.original_comment||'Comment text not stored in this record.')+'</div></div><div class="reply-block"><div class="label">AI reply / suggestion</div><div class="content">'+esc(reply||'Tiada cadangan balasan direkodkan untuk komen ini.')+'</div></div><div class="reply-block"><div class="label">Parent post · '+esc(p.mode||x.root_post_mode||'post')+' · ID '+esc(x.on_post_id||'—')+'</div><div class="content">'+esc(root||'Teks post induk tidak tersedia dalam snapshot lama.')+'</div><div class="tiny muted" style="margin-top:7px">'+esc(p.topic||x.root_post_topic||'')+' '+(pTime?'· '+esc(fmtDate(pTime)):'')+'</div></div><details class="detail"><summary>Full comment, reply and parent-post metadata</summary><div class="detail-grid">'+cell('Comment ID',x.reply_id)+cell('Comment author','@'+(x.author||'unknown'))+cell('Comment timestamp',time||'Not stored')+cell('Comment permalink',x.comment_permalink||'Not stored')+cell('Parent post ID',x.on_post_id||'—')+cell('Parent post type',p.mode||x.root_post_mode||'—')+cell('Parent post timestamp',pTime||'Not stored')+cell('Parent post topic',p.topic||x.root_post_topic||'—')+cell('Published reply ID',x.published_reply_id||'Not published / not recorded')+cell('Status',x.recorded_status)+cell('Send error',x.send_error||'—')+'</div><div class="detail-body"><h3>Raw original comment</h3><pre>'+esc(x.original_comment||'Not stored')+'</pre><h3 style="margin-top:12px">Exact AI reply</h3><pre>'+esc(reply||'Not stored')+'</pre><h3 style="margin-top:12px">Parent post full text</h3><pre>'+esc(root||'Not stored')+'</pre></div><div class="record-actions">'+copyBtn(x.reply_id,'comment ID')+copyBtn(x.original_comment||'','original comment')+copyBtn(reply,'AI reply')+copyBtn(x.on_post_id||'','parent post ID')+'</div></details></article>';
- }).join(''):'<div class="empty">Tiada komen sepadan dengan filter atau carian ini.</div>';
- const handled=arr(obj(snapshot.own_reply_state).handled).map(String),stored=new Set(rows.map(x=>String(x.reply_id))),legacy=handled.filter(id=>!stored.has(id)).reverse();
- $('legacyCommentIds').innerHTML=legacy.length?'<details class="detail"><summary>Legacy handled comment IDs · '+n(legacy.length)+' records without saved text</summary><div class="note" style="margin-top:10px">Worker versi lama hanya menyimpan ID untuk rekod ini. Teks asal, username, post induk dan balasan tidak boleh dipulihkan daripada ID sahaja melalui snapshot ini. Rekod dipaparkan supaya tiada ID yang disembunyikan.</div><div class="pillrow" style="margin-top:10px">'+legacy.map(id=>'<span class="tag">'+esc(id)+'</span>').join('')+'</div></details>':'';
-}
-function renderDiscovery(){
- const rows=allDiscovery(),q=($('discoverySearch')?.value||'').trim().toLowerCase(),status=$('discoveryStatus')?.value||'all';
- const filtered=rows.filter(x=>(status==='all'||String(x.status||'')===status)&&(!q||[x.author,x.post_text,x.text,x.suggested_reply,x.id,x.permalink,arr(x.keywords).join(' '),arr(x.search_sources).join(' ')].join(' ').toLowerCase().includes(q)));
- $('discoveredCount').textContent=n(filtered.length)+' / '+n(rows.length)+' records';
- $('publicDiscovery').innerHTML=filtered.length?filtered.map(x=>{
-  const text=x.post_text||x.text||'',url=safeLink(x.permalink),keywords=arr(x.keywords).join(', '),suggestion=x.suggested_reply||'';
-  return '<article class="record"><div class="record-head"><div class="record-kicker">'+statusTag(x.status||'reviewed')+'<b class="record-title">@'+esc(x.author||'unknown')+'</b><span class="tag">Post ID '+esc(x.id||'—')+'</span></div><div class="record-date">'+esc(fmtDate(x.post_timestamp||x.timestamp||x.time||''))+'</div></div><div class="record-text">'+esc(text||'Teks post asal tidak disimpan dalam rekod lama.')+'</div>'+(suggestion?'<div class="reply-block"><div class="label">Reply suggested / published</div><div class="content">'+esc(suggestion)+'</div></div>':'')+'<div class="pillrow" style="margin-top:10px">'+(keywords?'<span class="tag">Keywords: '+esc(keywords)+'</span>':'')+arr(x.search_sources).map(v=>'<span class="tag">'+esc(v)+'</span>').join('')+'</div><div class="record-actions">'+copyBtn(x.id||'','post ID')+(text?copyBtn(text,'post text'):'')+(url?'<a class="ghost-btn" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Open original Threads post ↗</a>':'')+'</div><details class="detail"><summary>Full discovery record</summary><div class="detail-grid">'+cell('Post ID',x.id||'—')+cell('Author','@'+(x.author||'unknown'))+cell('Status',x.status||'reviewed')+cell('Matched keywords',keywords||'Not stored')+cell('Search source',arr(x.search_sources).join(', ')||'Not stored')+cell('Post timestamp',x.post_timestamp||x.timestamp||x.time||'Not stored')+cell('Checked at',x.checked_at?fmtDate(typeof x.checked_at==='number'?x.checked_at*1000:x.checked_at):'Not stored')+cell('Post permalink',x.permalink||'Not stored')+cell('Published reply ID',x.published_reply_id||'Not published / not stored')+cell('Send error',x.send_error||'—')+'</div><div class="detail-body"><h3>Original post text</h3><pre>'+esc(text||'Not stored')+'</pre><h3 style="margin-top:12px">Reply text</h3><pre>'+esc(suggestion||'No reply was generated')+'</pre></div></details></article>';
- }).join(''):'<div class="empty">Tiada discovery record yang sepadan.</div>';
-}
-function renderMusic() {
- const state = obj(snapshot.music_drafts);
- const drafts = arr(state.drafts);
- const today = new Date().toLocaleDateString('sv-SE', {timeZone:'Asia/Kuala_Lumpur'});
- const draft = drafts.find(d => d.day === today);
- const panel = $('musicDraft');
- if (!draft) {
-  panel.textContent = state.status === 'retry_pending'
-   ? 'Draf ditangguhkan. Sistem akan cuba semula selepas empat jam.'
-   : 'Menunggu pilihan lagu dan caption untuk hari ini.';
- } else {
-  const song = draft.title + ' — ' + draft.artist;
-  const compose = 'https://www.threads.com/intent/post?text=' + encodeURIComponent(draft.caption);
-  const action = draft.result
-   ? '<p class="tag">Caption sepadan dengan post akaun ini</p>'
-   : '<p>Pilih pelekat muzik dalam app Threads dan cari lagu ini sebelum terbit.</p>' +
-     '<div class="actions">' + copyBtn(draft.caption, 'caption') + copyBtn(draft.title + ' ' + draft.artist, 'lagu') +
-     '<a class="ghost-btn" target="_blank" rel="noopener noreferrer" href="' + esc(compose) + '">Buka di Threads ↗</a></div>';
-  panel.innerHTML = '<h3>' + esc(song) + '</h3><p class="small muted">#' + esc(draft.rank) +
-   ' · Pergerakan ' + esc(draft.movement) + ' · Carta ' + esc(draft.chart_date) +
-   '</p><p class="itembody">' + esc(draft.caption) + '</p>' + action;
- }
- const measured = drafts.slice().reverse().find(d => Number.isFinite(d.result?.views));
- let report = '';
- if (measured) {
-  const r = measured.result;
-  report = 'Bacaan terkini · ' + measured.title + ' (' + measured.day + ') · ' + n(r.views) +
-   ' views pada umur 24–30 jam. ' + (Number.isFinite(r.baseline_views)
-    ? 'Median ' + n(r.comparisons) + ' post komuniti pada waktu setara: ' + n(r.baseline_views) + ' views.'
-    : 'Perbandingan menunggu sekurang-kurangnya tiga post komuniti pada waktu setara.');
- }
- $('musicResult').textContent = report;
-}
-function renderAccountDay() {
- const sample = obj(obj(snapshot.account_insights)[$('insightDay').value]);
- $('accountFollowers').textContent = Number.isInteger(sample.followers_count)
-  ? 'Jumlah follower: ' + n(sample.followers_count) : 'Jumlah follower: belum ada bacaan.';
- const totals = sample.shopee_clicks_by_url;
- const rows = Object.entries(obj(totals)).sort((a, b) => b[1] - a[1]);
- $('accountClicks').innerHTML = rows.length ? metricTable(rows) : '<p class="empty">' +
-  (totals == null ? 'Klik Shopee belum tersedia untuk tarikh ini.' :
-   'Meta tidak melaporkan pautan Shopee untuk tarikh ini.') + '</p>';
-}
-function renderAccountHistory() {
- const days = Object.keys(obj(snapshot.account_insights)).sort().reverse();
- const select = $('insightDay');
- const previous = select.value;
- select.replaceChildren(...days.map(day => new Option(day, day)));
- if (days.includes(previous)) select.value = previous;
- select.disabled = !days.length;
- renderAccountDay();
-}
-$('insightDay').addEventListener('change', renderAccountDay);
-function render(){
- renderMusic();
- renderAccountHistory();
- const p=obj(snapshot.post_state),pub=obj(p.published),pre=obj(p.preview),eng=obj(snapshot.engagement_state),seen=obj(eng.seen),mem=obj(snapshot.memory),analytics=arr(snapshot.analytics_history),latest=analytics[analytics.length-1]||{},learn=obj(snapshot.learning_state),aff=obj(snapshot.affiliate_learning_state),budget=obj(snapshot.learning_budget),geminiBudget=obj(snapshot.gemini_budget),perf=arr(mem.performance),posts=arr(mem.posts),suggestions=obj(snapshot.own_reply_suggestions),totals=obj(obj(latest.learning).owned_post_metrics_totals);
- const ownComments=allOwnComments(),discovery=allDiscovery(),postRows=buildPostRows(),publishedCount=Number(pub.affiliate||0)+Number(pub.community||0);
- const statusCounts=Object.values(seen).reduce((a,x)=>{const k=String(obj(x).status||'reviewed');a[k]=(a[k]||0)+1;return a;},{});
- $('overviewMetrics').innerHTML=card('Published today',n(publishedCount),'Affiliate '+n(pub.affiliate||0)+' · Community '+n(pub.community||0))+card('Posts in archive',n(postRows.length),'Memory + performance history')+card('Detailed comments',n(ownComments.length),'Original comment + AI reply record')+card('Handled comment IDs',n(arr(obj(snapshot.own_reply_state).handled).length),'Includes legacy IDs without saved text');
- $('targetProgress').innerHTML=[['Affiliate',Number(pub.affiliate||0),targetA],['Community',Number(pub.community||0),targetC]].map(x=>'<div style="margin:14px 0"><div class="itemtop"><b>'+esc(x[0])+'</b><span>'+n(x[1])+' / '+n(x[2])+'</span></div><div class="bar"><i style="width:'+Math.min(100,x[1]/x[2]*100)+'%"></i></div></div>').join('')+'<div class="small muted">Preview: '+n(pre.affiliate||0)+' affiliate · '+n(pre.community||0)+' community (belum diterbitkan)</div>';
- $('recentActivity').innerHTML=list(events.slice(0,6),r=>'<div class="item"><div class="itemtop"><b>'+esc(r.stage||'worker')+'</b><span>'+esc(fmtShort(r.created_at))+'</span></div><div class="itembody">'+esc(r.message||'')+'</div></div>');
- $('overviewAnalytics').innerHTML=metricTable([['Views',n(totals.views)],['Likes',n(totals.likes)],['Replies',n(totals.replies)],['Reposts',n(totals.reposts)],['Quotes',n(totals.quotes)],['Shares',n(totals.shares)],['Performance records',n(obj(latest.learning).performance_records)]]);
- $('dataCoverage').innerHTML='<strong>Data coverage:</strong> '+n(posts.length)+' post teks penuh tersimpan dalam memory, '+n(perf.length)+' performance rows, '+n(ownComments.length)+' komen dengan teks asal/cadangan yang direkodkan, '+n(discovery.length)+' discovery records. Status discovery: '+Object.entries(statusCounts).map(([k,v])=>esc(k.replaceAll('_',' '))+' '+n(v)).join(' · ')+'. Rekod lama yang hanya menyimpan ID ditandakan berasingan.';
- $('postingMetrics').innerHTML=card('Affiliate published today',n(pub.affiliate||0),'Post live dihantar')+card('Community published today',n(pub.community||0),'Post live dihantar')+card('Affiliate preview',n(pre.affiliate||0),'Belum live')+card('Community preview',n(pre.community||0),'Belum live');
- renderPosts();
- $('engagementMetrics').innerHTML=card('Comments with details',n(ownComments.length),'Original + AI response')+card('Replies published',n(ownComments.filter(x=>x.recorded_status==='published').length),'Status recorded')+card('Handled IDs',n(arr(obj(snapshot.own_reply_state).handled).length),'All IDs tracked')+card('Discovery records',n(discovery.length),'Posts found / reviewed');
- renderOwnReplies();renderDiscovery();
- const sessions=arr(learn.sessions),asessions=arr(aff.sessions),todayMY=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kuala_Lumpur'}).format(new Date()),geminiCalls=geminiBudget.date===todayMY?Number(geminiBudget.calls||0):0,geminiLimit=Number(geminiBudget.daily_limit||48);
- $('learningMetrics').innerHTML=card('General sessions',n(sessions.length),'learning_state.json')+card('Affiliate sessions',n(asessions.length),'affiliate_learning_state.json')+card('Gemini API calls today',n(geminiCalls)+' / '+n(geminiLimit),'Global daily limit')+card('Posts analysed',n(sessions.reduce((s,x)=>s+Number(x.posts_analyzed||0),0)+asessions.reduce((s,x)=>s+Number(x.posts_analyzed||0),0)),'Total learning sample');
- function learningHtml(s,keys){if(!s.length)return '<div class="empty">Belum ada sesi pembelajaran.</div>';const x=s[s.length-1];return '<p class="muted small">Latest session · '+esc(fmtDate(x.created_at||x.generated_at||x.date||''))+' · '+n(x.posts_analyzed||0)+' posts</p>'+keys.map(k=>'<h3 class="small" style="margin:14px 0 6px;text-transform:uppercase">'+esc(k.replaceAll('_',' '))+'</h3><div class="pillrow">'+arr(x[k]).map(v=>'<span class="tag">'+esc(typeof v==='object'?JSON.stringify(v):v)+'</span>').join('')+'</div>').join('')}
- $('generalLearning').innerHTML=learningHtml(sessions,['themes','hook_patterns','formats','lessons','avoid']);
- $('affiliateLearning').innerHTML=learningHtml(asessions,['topics','hook_formulas','content_methods','affiliate_lessons','metrics_to_understand','pitfalls','open_questions']);
- $('aiBudget').innerHTML=metricTable([['Global date',geminiBudget.date||'—'],['Global Gemini calls',n(geminiCalls)+' / '+n(geminiLimit)],['Global remaining',n(Math.max(0,geminiLimit-geminiCalls))],['Last reservation',geminiBudget.last_reserved_at||'—'],['General learning calls',n(obj(budget.calls_by_module)['learn.py']||0)+' / 6'],['Affiliate learning calls',n(obj(budget.calls_by_module)['affiliate_learning.py']||0)+' / 6'],['Learning-only analyses',n(budget.calls_today||0)]]);
- $('performanceMetrics').innerHTML=card('Views',n(totals.views),'Recorded on owned posts')+card('Likes',n(totals.likes),'Recorded on owned posts')+card('Replies',n(totals.replies),'Recorded on owned posts')+card('Performance rows',n(perf.length),'memory.performance');
- const top=arr(obj(latest.learning).top_posts);$('topPosts').innerHTML=list(top,x=>'<div class="item"><div class="itemtop"><b>'+esc(x.category||'post')+' · '+(Number(x.engagement_rate||0)*100).toFixed(2)+'% engagement</b><span>Post '+esc(x.post_id||'—')+'</span></div><div class="itembody">'+esc(x.hook||'')+'</div><div class="metric-strip">'+metric('views',x.views)+metric('likes',x.likes)+metric('replies',x.replies)+metric('reposts',x.reposts)+'</div></div>');
- const perfRows=perf.slice().sort((a,b)=>new Date(b.updated_at||b.created_at||0)-new Date(a.updated_at||a.created_at||0));$('performanceCount').textContent=n(perfRows.length)+' records';
- $('performanceRecords').innerHTML=perfRows.length?perfRows.map(x=>{const m=obj(x.metrics);return '<article class="record"><div class="record-head"><div class="record-kicker"><span class="tag dark">'+esc(x.category||'post')+'</span><b class="record-title">Post '+esc(x.id||'—')+'</b></div><div class="record-date">Updated '+esc(fmtDate(x.updated_at||x.created_at))+'</div></div><div class="record-text">'+esc(x.hook||'Hook not stored in this performance record.')+'</div><div class="metric-strip">'+['views','likes','replies','reposts','quotes','shares'].map(k=>metric(k,m[k])).join('')+'</div><details class="detail"><summary>Metric record details</summary><div class="detail-grid">'+cell('Post ID',x.id||'—')+cell('Category',x.category||'—')+cell('Topic',x.topic||'—')+cell('Created',x.created_at||'—')+cell('Updated',x.updated_at||'—')+cell('Engagement rate',x.engagement_rate===null||x.engagement_rate===undefined?'Not calculated':(Number(x.engagement_rate)*100).toFixed(2)+'%')+cell('Weighted engagements',x.weighted_engagements??'—')+'</div>'+copyBtn(x.id||'','post ID')+'</details></article>'}).join(''):'<div class="empty">Tiada rekod prestasi.</div>';
- const weighted=Number(totals.likes||0)+2*Number(totals.replies||0)+2*Number(totals.reposts||0)+2*Number(totals.quotes||0)+Number(totals.shares||0);
- $('analyticsMetrics').innerHTML=card('Saved reports',n(analytics.length),'analytics_history.json')+card('Views total',n(totals.views),'Latest available report')+card('Weighted interactions',n(weighted),'Likes + weighted replies, reposts and quotes')+card('Qualified posts',n(obj(latest.learning).qualified_posts_for_learning||0),'At least 20 views and 2 weighted interactions');
- $('analyticsCount').textContent=n(analytics.length)+' reports';
- $('analyticsHistory').innerHTML=analytics.length?analytics.slice().reverse().map(x=>{
-  const l=obj(x.learning),e=obj(x.engagement),p=obj(x.posting),m=obj(l.owned_post_metrics_totals),sc=obj(e.status_counts);
-  const top=arr(l.top_posts);
-  return '<article class="record"><div class="record-head"><div class="record-kicker"><span class="tag dark">'+esc(x.date||'Report')+'</span><span class="tag">'+n(l.performance_records||0)+' performance rows</span></div><div class="record-date">'+esc(fmtDate(x.generated_at||''))+'</div></div><div class="metric-strip">'+metric('affiliate',p.published_affiliate)+metric('community',p.published_community)+metric('views',m.views)+metric('likes',m.likes)+metric('replies',m.replies)+metric('comments handled',e.own_comments_handled)+'</div><details class="detail"><summary>Full daily analytics breakdown</summary><div class="detail-grid">'+cell('Report date',x.date||'—')+cell('Generated at',x.generated_at||'—')+cell('Affiliate published',p.published_affiliate??'—')+cell('Community published',p.published_community??'—')+cell('Affiliate preview',p.preview_affiliate??'—')+cell('Community preview',p.preview_community??'—')+cell('Public posts reviewed',e.public_posts_reviewed??'—')+cell('Own comments handled',e.own_comments_handled??'—')+cell('Reviewed status',sc.reviewed??'—')+cell('Suggestions ready',sc.suggestion_ready??'—')+cell('Comments published',sc.published??'—')+cell('Performance records',l.performance_records??'—')+cell('Qualified posts',l.qualified_posts_for_learning??'—')+'</div><div class="metric-strip">'+metric('views',m.views)+metric('likes',m.likes)+metric('replies',m.replies)+metric('reposts',m.reposts)+metric('quotes',m.quotes)+metric('shares',m.shares)+'</div><div class="detail-body"><h3>Learning lessons</h3><pre>'+esc(arr(l.lessons).join('\n')||'No lesson stored')+'</pre><h3 style="margin-top:12px">Top posts in this report</h3><pre>'+esc(top.map(t=>'#'+t.post_id+' · '+(t.category||'post')+' · '+(t.views??'—')+' views · '+(t.likes??'—')+' likes · '+(t.replies??'—')+' replies · '+(Number(t.engagement_rate||0)*100).toFixed(2)+'%').join('\n')||'No qualifying top posts')+'</pre></div></details></article>';
- }).join(''):'<div class="empty">Belum ada laporan analytics.</div>';
- $('systemMetrics').innerHTML=card('Memory posts',n(posts.length),'Full text available for these entries')+card('Discovered posts',n(discovery.length),'Discovery & review records')+card('Activity records',n(arr(mem.activity).length),'AI / system events')+card('Topics saved',n(arr(mem.topic_history).length),'Topic history');
- const lm=obj(mem.learning);$('memorySummary').innerHTML=metricTable([['Memory version',mem.version||'—'],['Created',mem.created_at||'—'],['Updated',mem.updated_at||'—'],['Successful hooks',arr(lm.successful_hooks).length],['Topic score entries',Object.keys(obj(lm.topic_scores)).length],['Format score entries',Object.keys(obj(lm.format_scores)).length],['Promoted products',arr(mem.promoted_products).length],['Posts stored',posts.length],['Performance rows',perf.length]]);
- $('systemConfig').innerHTML=metricTable([['Account','@qalesyanawra'],['Timezone','Asia/Kuala_Lumpur (UTC+8)'],['Autopilot cadence','Every 1 hour · 07:00–00:00 · 18 slots/day'],['Public commenter','Every 30 minutes · 07:00–00:00 · max 1/run, 5/day'],['Own replies','Every 15 minutes · 07:00–00:00 · max 2/run, 15/day'],['Learning cadence','Every 30 minutes · 24 hours/day'],['Affiliate discovery','Every 2 hours when due'],['Daily post target','10 affiliate + 5 community'],['Data source','Threads Graph API + Gemini + GitHub Actions'],['Credentials','Not displayed in dashboard']]);
- $('systemDataCoverage').innerHTML='<div class="note"><strong>Available detail:</strong> '+n(posts.length)+' posts with saved text; '+n(perf.length)+' performance entries; '+n(ownComments.length)+' own-post comment records; '+n(arr(obj(snapshot.own_reply_state).handled).length)+' handled comment IDs; '+n(discovery.length)+' discovery entries.<br><br><strong>Historical gaps:</strong> '+n(Math.max(0,arr(obj(snapshot.own_reply_state).handled).length-ownComments.length))+' handled IDs have no original text/reply record in the current snapshot. Discovery records that do not contain post_text cannot show the original body. These fields will be captured more fully by the updated worker on future runs; old records cannot be reconstructed from IDs alone.</div>';
- renderLogs();
- const updated=snapshot.updated_at||snapshot._updated_at||'';
- $('snapshotUpdated').textContent=updated?'Snapshot updated · '+fmtDate(updated):'Snapshot is live · last update timestamp unavailable';
-}
-async function refreshSnapshot(){try{const r=await client.from('live_snapshots').select('data,updated_at').eq('id',1).single();if(!r.error){snapshot=obj(r.data.data);snapshot.updated_at=r.data.updated_at;render()}}catch(e){console.warn('Snapshot refresh failed',e)}}
-async function refreshAll(){
- try{
-  const cr=await fetch('./config.js',{cache:'no-store'});if(!cr.ok)throw Error('Dashboard config belum dijana.');
-  const cfg=await cr.json();if(!window.supabase)throw Error('Supabase client gagal dimuatkan.');
-  if(!client)client=window.supabase.createClient(cfg.url,cfg.key);
-  const [s,e]=await Promise.all([client.from('live_snapshots').select('data,updated_at').eq('id',1).maybeSingle(),client.from('live_events').select('*').order('created_at',{ascending:false}).limit(250)]);
-  if(s.error)throw s.error;if(e.error)throw e.error;
-  snapshot=obj(s.data?.data);snapshot.updated_at=s.data?.updated_at||'';events=e.data||[];render();setConnection(true,'CONNECTED · '+new Date().toLocaleTimeString('en-MY',{timeZone:'Asia/Kuala_Lumpur'}));
-  if(channel)await client.removeChannel(channel);
-  channel=client.channel('threads-poster-live').on('postgres_changes',{event:'INSERT',schema:'public',table:'live_events'},payload=>{events.unshift(payload.new);events=events.slice(0,250);renderLogs()}).on('postgres_changes',{event:'*',schema:'public',table:'live_snapshots'},()=>refreshSnapshot()).subscribe();
- }catch(e){setConnection(false,'OFFLINE');$('recentActivity').innerHTML='<div class="empty">'+esc(e.message||e)+'</div>'}
-}
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===b.dataset.page));$('tabs').scrollLeft=0}));
-document.getElementById('refreshButton').addEventListener('click',refreshAll);
-document.getElementById('postSearch').addEventListener('input',renderPosts);
-document.getElementById('ownCommentSearch').addEventListener('input',renderOwnReplies);
-document.getElementById('ownCommentStatus').addEventListener('change',renderOwnReplies);
-document.getElementById('discoverySearch').addEventListener('input',renderDiscovery);
-document.getElementById('discoveryStatus').addEventListener('change',renderDiscovery);
-document.getElementById('logSearch').addEventListener('input',renderLogs);
-document.getElementById('logLevel').addEventListener('change',renderLogs);
-document.getElementById('postFilters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;postFilter=b.dataset.filter;document.querySelectorAll('#postFilters .filter').forEach(x=>x.classList.toggle('active',x===b));renderPosts()});
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const value=b.getAttribute('data-copy')||'';try{await navigator.clipboard.writeText(value);const old=b.textContent;b.textContent='Copied ✓';setTimeout(()=>b.textContent=old,1200)}catch(err){const t=document.createElement('textarea');t.value=value;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();const old=b.textContent;b.textContent='Copied ✓';setTimeout(()=>b.textContent=old,1200)}});
-refreshAll();setInterval(refreshAll,60000);
-</script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="description" content="Threads Poster live command center" />
+    <title>Threads Poster · Command Center</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f6f6f6;
+        --surface: #fff;
+        --surface2: #f2f2f2;
+        --ink: #101010;
+        --muted: #707070;
+        --line: #e7e7e7;
+        --soft: #ededed;
+        --green: #15864b;
+        --red: #c43636;
+        --amber: #a46b12;
+        --shadow: 0 8px 30px rgba(0, 0, 0, 0.045);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        overflow-x: hidden;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          14px/1.5 Inter,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          Arial,
+          sans-serif;
+        overflow-x: hidden;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      a {
+        color: inherit;
+      }
+      .shell {
+        max-width: 1360px;
+        margin: 0 auto;
+        padding: 0 24px 64px;
+        min-width: 0;
+      }
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(18px);
+        border-bottom: 1px solid var(--line);
+      }
+      .topbar-inner {
+        max-width: 1360px;
+        margin: auto;
+        padding: 13px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        min-width: 0;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+      }
+      .mark {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: #050505;
+        color: #fff;
+        display: grid;
+        place-items: center;
+        flex: 0 0 auto;
+      }
+      .mark svg {
+        width: 25px;
+        height: 25px;
+      }
+      .brand-title {
+        font-weight: 850;
+        letter-spacing: -0.65px;
+        font-size: 17px;
+        line-height: 1.15;
+      }
+      .brand-sub {
+        color: var(--muted);
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        margin-top: 4px;
+      }
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        flex: 0 0 auto;
+      }
+      .connection {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 8px 12px;
+        background: #fff;
+        color: #3d3d3d;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+      .led {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #999;
+        display: inline-block;
+      }
+      .refresh {
+        height: 38px;
+        border: 1px solid #111;
+        background: #111;
+        color: #fff;
+        border-radius: 999px;
+        padding: 0 15px;
+        font-weight: 700;
+        font-size: 12px;
+      }
+      .refresh:hover {
+        background: #303030;
+      }
+      .hero {
+        padding: 28px 0 18px;
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        align-items: flex-end;
+      }
+      .eyebrow {
+        font-size: 10px;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--muted);
+        font-weight: 800;
+      }
+      .hero h1 {
+        font-size: clamp(25px, 4vw, 36px);
+        line-height: 1.1;
+        letter-spacing: -1.25px;
+        margin: 6px 0 7px;
+        font-weight: 850;
+      }
+      .hero p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .hero-note {
+        color: var(--muted);
+        font-size: 11px;
+        text-align: right;
+        max-width: 260px;
+      }
+      .tabs {
+        display: flex;
+        gap: 7px;
+        align-items: center;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 8px 0 14px;
+        scrollbar-width: none;
+        overscroll-behavior-x: contain;
+      }
+      .tabs::-webkit-scrollbar {
+        display: none;
+      }
+      .tab {
+        flex: 0 0 auto;
+        border: 1px solid transparent;
+        background: transparent;
+        color: #666;
+        border-radius: 999px;
+        padding: 9px 15px;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .tab:hover {
+        background: #eee;
+        color: #111;
+      }
+      .tab.active {
+        background: #111;
+        color: #fff;
+        border-color: #111;
+      }
+      .page {
+        display: none;
+        min-width: 0;
+      }
+      .page.active {
+        display: block;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 19px;
+        padding: 17px;
+        min-width: 0;
+        box-shadow: var(--shadow);
+      }
+      .metric {
+        min-height: 120px;
+        position: relative;
+        overflow: hidden;
+      }
+      .metric .k {
+        color: var(--muted);
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        font-weight: 800;
+      }
+      .metric .v {
+        font-size: 32px;
+        line-height: 1.12;
+        font-weight: 850;
+        letter-spacing: -1.1px;
+        margin-top: 12px;
+        overflow-wrap: anywhere;
+      }
+      .metric .hint {
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 7px;
+      }
+      .section {
+        margin-top: 14px;
+      }
+      .section-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 0 0 12px;
+      }
+      .section-head h2,
+      .card h2 {
+        font-size: 16px;
+        letter-spacing: -0.3px;
+        margin: 0;
+        font-weight: 800;
+      }
+      .section-head p {
+        margin: 3px 0 0;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .split {
+        display: grid;
+        grid-template-columns: 1.08fr 0.92fr;
+        gap: 12px;
+      }
+      .twocol {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .item {
+        padding: 13px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: #fff;
+        min-width: 0;
+      }
+      .itemtop {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        color: var(--muted);
+        font-size: 11px;
+        margin-bottom: 8px;
+        align-items: center;
+      }
+      .itembody {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        line-height: 1.55;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .small {
+        font-size: 11px;
+      }
+      .tiny {
+        font-size: 10px;
+      }
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        border: 1px solid #ddd;
+        background: #f7f7f7;
+        color: #444;
+        border-radius: 999px;
+        padding: 4px 9px;
+        font-size: 10px;
+        font-weight: 700;
+        margin: 2px 4px 2px 0;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+      }
+      .tag.good {
+        border-color: #bde4ce;
+        background: #eef9f2;
+        color: #146c3d;
+      }
+      .tag.warn {
+        border-color: #f0d8a8;
+        background: #fff8e9;
+        color: #86570e;
+      }
+      .tag.bad {
+        border-color: #edc3c3;
+        background: #fff1f1;
+        color: #a32828;
+      }
+      .tag.dark {
+        border-color: #111;
+        background: #111;
+        color: #fff;
+      }
+      .pillrow {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .bar {
+        height: 8px;
+        background: #ededed;
+        border-radius: 999px;
+        overflow: hidden;
+        margin-top: 9px;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        background: #111;
+        border-radius: 999px;
+      }
+      .empty {
+        padding: 24px;
+        text-align: center;
+        color: var(--muted);
+        border: 1px dashed #d6d6d6;
+        border-radius: 14px;
+        background: #fff;
+        font-size: 12px;
+      }
+      .toolbar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin: 12px 0;
+      }
+      .search {
+        flex: 1 1 230px;
+        min-width: 0;
+        height: 42px;
+        border: 1px solid var(--line);
+        background: #fff;
+        color: #111;
+        border-radius: 999px;
+        padding: 0 16px;
+        outline: none;
+      }
+      .search:focus,
+      .select:focus {
+        border-color: #111;
+        box-shadow: 0 0 0 3px #0000000d;
+      }
+      .select {
+        height: 40px;
+        border: 1px solid var(--line);
+        background: #fff;
+        color: #111;
+        border-radius: 999px;
+        padding: 0 13px;
+        max-width: 100%;
+        outline: none;
+      }
+      .filterbar {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .filter {
+        border: 1px solid var(--line);
+        background: #fff;
+        color: #666;
+        border-radius: 999px;
+        padding: 8px 12px;
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .filter.active {
+        background: #111;
+        color: #fff;
+        border-color: #111;
+      }
+      .record-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .record {
+        border: 1px solid var(--line);
+        background: #fff;
+        border-radius: 18px;
+        padding: 16px;
+        min-width: 0;
+        box-shadow: var(--shadow);
+      }
+      .record-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 11px;
+      }
+      .record-kicker {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+        min-width: 0;
+      }
+      .record-title {
+        font-weight: 800;
+        font-size: 13px;
+        overflow-wrap: anywhere;
+      }
+      .record-date {
+        font-size: 11px;
+        color: var(--muted);
+        text-align: right;
+        white-space: nowrap;
+      }
+      .record-text {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        line-height: 1.65;
+        font-size: 13px;
+        margin: 8px 0 12px;
+      }
+      .record-text.compact {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 5;
+        overflow: hidden;
+      }
+      .metric-strip {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 7px;
+        margin: 12px 0;
+      }
+      .mini-metric {
+        border: 1px solid var(--line);
+        background: #fafafa;
+        border-radius: 11px;
+        padding: 9px 10px;
+        min-width: 0;
+      }
+      .mini-metric b {
+        display: block;
+        font-size: 15px;
+        letter-spacing: -0.3px;
+      }
+      .mini-metric span {
+        color: var(--muted);
+        font-size: 9px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .record-actions {
+        display: flex;
+        gap: 7px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+      }
+      .ghost-btn {
+        border: 1px solid var(--line);
+        background: #fff;
+        color: #222;
+        border-radius: 999px;
+        padding: 7px 11px;
+        font-size: 10px;
+        font-weight: 750;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+      }
+      .ghost-btn:hover {
+        border-color: #aaa;
+        background: #f7f7f7;
+      }
+      .detail {
+        border-top: 1px solid var(--line);
+        margin-top: 13px;
+        padding-top: 11px;
+      }
+      .detail summary {
+        font-size: 11px;
+        font-weight: 800;
+        cursor: pointer;
+        list-style: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .detail summary::-webkit-details-marker {
+        display: none;
+      }
+      .detail summary:after {
+        content: "＋";
+        font-size: 14px;
+        color: #777;
+      }
+      .detail[open] summary:after {
+        content: "−";
+      }
+      .detail-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .detail-cell {
+        border: 1px solid var(--line);
+        background: #fafafa;
+        border-radius: 10px;
+        padding: 9px;
+        min-width: 0;
+      }
+      .detail-cell .label {
+        display: block;
+        color: var(--muted);
+        text-transform: uppercase;
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        margin-bottom: 4px;
+      }
+      .detail-cell .value {
+        font-size: 11px;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+      }
+      .detail-body {
+        margin-top: 12px;
+      }
+      .detail-body h3 {
+        margin: 0 0 6px;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+      }
+      .detail-body pre {
+        margin: 0;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        font:
+          12px/1.6 ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          monospace;
+        color: #202020;
+      }
+      .reply-block {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px;
+        background: #fafafa;
+        margin-top: 10px;
+      }
+      .reply-block .label {
+        font-size: 9px;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        font-weight: 850;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      .reply-block .content {
+        font-size: 12px;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        line-height: 1.6;
+      }
+      .status-dot {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #888;
+        margin-right: 5px;
+      }
+      .tablewrap {
+        overflow: auto;
+        max-width: 100%;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 12px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 10px 9px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+      th {
+        color: var(--muted);
+        font-weight: 700;
+      }
+      .logs {
+        max-height: 68vh;
+        overflow: auto;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: #fff;
+      }
+      .log {
+        display: grid;
+        grid-template-columns: 125px 125px minmax(0, 1fr);
+        gap: 10px;
+        padding: 11px 13px;
+        border-bottom: 1px solid #eee;
+        font:
+          11px/1.5 ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          monospace;
+        min-width: 0;
+      }
+      .log:last-child {
+        border-bottom: 0;
+      }
+      .log .time {
+        color: #777;
+      }
+      .log .stage {
+        color: #222;
+        font-weight: 700;
+        overflow-wrap: anywhere;
+      }
+      .log.error {
+        background: #fff0f0;
+      }
+      .log.success {
+        background: #f0faf3;
+      }
+      .note {
+        border: 1px solid #e4e4e4;
+        border-radius: 13px;
+        background: #fafafa;
+        color: #555;
+        font-size: 11px;
+        padding: 12px 14px;
+        line-height: 1.6;
+      }
+      .note strong {
+        color: #111;
+      }
+      .foot {
+        margin-top: 26px;
+        padding-top: 15px;
+        border-top: 1px solid var(--line);
+        color: #888;
+        font-size: 10px;
+        line-height: 1.6;
+      }
+      @media (max-width: 950px) {
+        .grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .split {
+          grid-template-columns: 1fr;
+        }
+        .metric-strip {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 600px) {
+        .shell {
+          padding: 0 12px 42px;
+        }
+        .topbar-inner {
+          padding: 10px 12px;
+          gap: 8px;
+        }
+        .mark {
+          width: 36px;
+          height: 36px;
+        }
+        .brand {
+          gap: 9px;
+        }
+        .brand-title {
+          font-size: 14px;
+        }
+        .brand-sub {
+          font-size: 8px;
+          letter-spacing: 0.08em;
+        }
+        .connection {
+          font-size: 0;
+          padding: 9px 10px;
+          gap: 0;
+        }
+        .connection .led {
+          margin: 0;
+        }
+        .refresh {
+          height: 36px;
+          padding: 0 12px;
+          font-size: 11px;
+        }
+        .hero {
+          padding: 22px 0 15px;
+          align-items: flex-start;
+        }
+        .hero h1 {
+          font-size: 27px;
+        }
+        .hero-note {
+          display: none;
+        }
+        .tabs {
+          margin: 0 -12px;
+          padding: 7px 12px 12px;
+          gap: 5px;
+        }
+        .tab {
+          padding: 8px 12px;
+          font-size: 11px;
+        }
+        .grid {
+          gap: 8px;
+        }
+        .card {
+          padding: 13px;
+          border-radius: 15px;
+        }
+        .metric {
+          min-height: 104px;
+        }
+        .metric .v {
+          font-size: 26px;
+          margin-top: 10px;
+        }
+        .metric .hint {
+          font-size: 10px;
+        }
+        .twocol {
+          grid-template-columns: 1fr;
+        }
+        .record {
+          padding: 13px;
+          border-radius: 15px;
+        }
+        .record-head {
+          gap: 8px;
+          flex-wrap: wrap;
+        }
+        .record-date {
+          white-space: normal;
+          text-align: left;
+          width: 100%;
+        }
+        .metric-strip {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 6px;
+        }
+        .mini-metric {
+          padding: 8px;
+        }
+        .mini-metric b {
+          font-size: 14px;
+        }
+        .detail-grid {
+          grid-template-columns: 1fr;
+        }
+        .log {
+          grid-template-columns: 1fr;
+          gap: 2px;
+        }
+        .section-head {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        .search {
+          flex-basis: 100%;
+        }
+        .select {
+          flex: 1 1 120px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="mark" aria-label="Threads Poster">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path
+                d="M8 23.5c2.1 2.1 5 3.2 8.4 3.2 7.1 0 11.6-4.4 11.6-11.2 0-6.7-4.2-10.7-11.2-10.7-6.2 0-10.4 3.4-10.4 8.4 0 4.3 3.2 7.1 7.8 7.1 3.7 0 6.2-2 6.2-5.1 0-2.7-1.8-4.3-4.7-4.3-2.4 0-4.1 1.3-4.1 3.2 0 1.5 1 2.4 2.7 2.4 1.2 0 2.1-.5 2.7-1.5"
+                stroke="white"
+                stroke-width="2.3"
+                stroke-linecap="round"
+              />
+              <path
+                d="M16.8 16.8c2.3.2 4.6 1 6.5 2.5"
+                stroke="white"
+                stroke-width="2.3"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">THREADS POSTER</div>
+            <div class="brand-sub">AI autopilot · live command center</div>
+          </div>
+        </div>
+        <div class="actions">
+          <div class="connection" id="connection">
+            <span class="led"></span><span id="connectionText">Connecting</span>
+          </div>
+          <button class="refresh" id="refreshButton">↻ Refresh</button>
+        </div>
+      </div>
+    </header>
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <div class="eyebrow">Malaysia time · operational dashboard</div>
+          <h1>Command center</h1>
+          <p>
+            Semua post, komen, balasan AI dan aktiviti sistem dalam satu
+            paparan.
+          </p>
+        </div>
+        <div class="hero-note" id="snapshotUpdated">
+          Menunggu snapshot pertama daripada Supabase…
+        </div>
+      </section>
+      <nav class="tabs" id="tabs" aria-label="Dashboard sections">
+        <button class="tab active" data-page="overview">Overview</button
+        ><button class="tab" data-page="posts">Posts</button
+        ><button class="tab" data-page="comments">Comments & replies</button
+        ><button class="tab" data-page="learning">AI learning</button
+        ><button class="tab" data-page="performance">Performance</button
+        ><button class="tab" data-page="analytics">Analytics</button
+        ><button class="tab" data-page="logs">Live logs</button
+        ><button class="tab" data-page="system">System & memory</button>
+      </nav>
+      <section class="page active" id="overview">
+        <div class="grid" id="overviewMetrics"></div>
+        <div class="section card">
+          <div class="section-head"><h2>Post produk Qalesya</h2></div>
+          <p>7 pagi hingga 12 malam · waktu Malaysia</p>
+          <p>
+            1. Masalah + gambar &nbsp; 2. Solusi ringkas &nbsp; 3. Link produk
+            sahaja
+          </p>
+        </div>
+        <div class="section split">
+          <div class="card">
+            <div class="section-head">
+              <div>
+                <h2>Posting target</h2>
+                <p>Jumlah post yang diterbitkan hari ini berbanding sasaran.</p>
+              </div>
+            </div>
+            <div id="targetProgress"></div>
+          </div>
+          <div class="card">
+            <div class="section-head">
+              <div>
+                <h2>Latest activity</h2>
+                <p>Aktiviti terbaru daripada GitHub Actions.</p>
+              </div>
+            </div>
+            <div id="recentActivity"></div>
+          </div>
+        </div>
+        <div class="section card">
+          <div class="section-head">
+            <div>
+              <h2>Latest account performance</h2>
+              <p>Metrik sebenar yang berjaya dipulangkan oleh Threads API.</p>
+            </div>
+          </div>
+          <div id="overviewAnalytics"></div>
+        </div>
+        <div class="section note" id="dataCoverage"></div>
+      </section>
+      <section class="page" id="posts">
+        <div class="grid" id="postingMetrics"></div>
+        <div class="section card">
+          <div class="section-head">
+            <div>
+              <h2>Post archive</h2>
+              <p>
+                Setiap post yang direkodkan dalam memory dan performance
+                history.
+              </p>
+            </div>
+            <span class="tag dark" id="postCount">0 posts</span>
+          </div>
+          <div class="toolbar">
+            <input
+              class="search"
+              id="postSearch"
+              type="search"
+              placeholder="Cari teks post, topik atau post ID…"
+            />
+            <div class="filterbar" id="postFilters">
+              <button class="filter active" data-filter="all">All</button
+              ><button class="filter" data-filter="affiliate">Affiliate</button
+              ><button class="filter" data-filter="community">Community</button
+              ><button class="filter" data-filter="metrics">
+                With metrics
+              </button>
+            </div>
+          </div>
+          <div class="record-list" id="postHistory"></div>
+        </div>
+      </section>
+      <section class="page" id="comments">
+        <div class="grid" id="engagementMetrics"></div>
+        <div class="section card">
+          <div class="section-head">
+            <div>
+              <h2>Replies to your posts</h2>
+              <p>
+                Komen asal, post induk, cadangan AI dan status balasan yang
+                dihantar.
+              </p>
+            </div>
+            <span class="tag dark" id="ownCommentCount">0 records</span>
+          </div>
+          <div class="toolbar">
+            <input
+              class="search"
+              id="ownCommentSearch"
+              type="search"
+              placeholder="Cari username, komen, balasan atau ID…"
+            /><select class="select" id="ownCommentStatus">
+              <option value="all">All statuses</option>
+              <option value="published">Published</option>
+              <option value="preview_ready">Preview ready</option>
+              <option value="send_failed_no_retry">Failed</option>
+              <option value="skipped_no_reply">Skipped</option>
+              <option value="observed">Observed</option>
+            </select>
+          </div>
+          <div class="record-list" id="ownReplies"></div>
+          <div class="section" id="legacyCommentIds"></div>
+        </div>
+        <div class="section card">
+          <div class="section-head">
+            <div>
+              <h2>Discovered Threads posts</h2>
+              <p>
+                Rekod post yang ditemui, keyword, teks asal (jika disimpan),
+                cadangan komen dan hasilnya.
+              </p>
+            </div>
+            <span class="tag" id="discoveredCount">0 records</span>
+          </div>
+          <div class="toolbar">
+            <input
+              class="search"
+              id="discoverySearch"
+              type="search"
+              placeholder="Cari post discovery, creator, keyword atau ID…"
+            /><select class="select" id="discoveryStatus">
+              <option value="all">All statuses</option>
+              <option value="published">Published</option>
+              <option value="suggestion_ready">Suggestion ready</option>
+              <option value="suggestion_skipped">Skipped</option>
+              <option value="send_failed_no_retry">Failed</option>
+            </select>
+          </div>
+          <div class="record-list" id="publicDiscovery"></div>
+        </div>
+      </section>
+      <section class="page" id="learning">
+        <div class="grid" id="learningMetrics"></div>
+        <div class="section twocol">
+          <div class="card">
+            <h2>General Threads learning</h2>
+            <div id="generalLearning"></div>
+          </div>
+          <div class="card">
+            <h2>Affiliate community learning</h2>
+            <div id="affiliateLearning"></div>
+          </div>
+        </div>
+        <div class="section card">
+          <h2>Gemini daily budget</h2>
+          <div id="aiBudget"></div>
+        </div>
+      </section>
+      <section class="page" id="performance">
+        <div class="grid" id="performanceMetrics"></div>
+        <div class="section card">
+          <div class="section-head">
+            <div>
+              <h2>Top performing posts</h2>
+              <p>
+                Hanya post yang melepasi syarat sampel pembelajaran akan
+                diranking.
+              </p>
+            </div>
+          </div>
+          <div id="topPosts"></div>
+        </div>
+        <div class="section card">
+          <div class="section-head">
+            <div>
+              <h2>All performance records</h2>
+              <p>Butiran metrik setiap post yang direkodkan.</p>
+            </div>
+            <span class="tag dark" id="performanceCount">0 records</span>
+          </div>
+          <div class="record-list" id="performanceRecords"></div>
+        </div>
+      </section>
+      <section class="page" id="analytics">
+        <div class="grid" id="analyticsMetrics"></div>
+        <section class="section card">
+          <div class="section-head">
+            <h2>Follower dan klik Shopee</h2>
+            <label
+              >Tarikh Malaysia
+              <select class="select" id="insightDay" disabled></select
+            ></label>
+          </div>
+          <p id="accountFollowers"></p>
+          <div id="accountClicks"></div>
+        </section>
+        <div class="section card">
+          <div class="section-head">
+            <div>
+              <h2>Analytics history</h2>
+              <p>
+                Setiap laporan harian dan ringkasan metrik yang disimpan oleh
+                analytics.py.
+              </p>
+            </div>
+            <span class="tag dark" id="analyticsCount">0 reports</span>
+          </div>
+          <div class="record-list" id="analyticsHistory"></div>
+        </div>
+      </section>
+      <section class="page" id="logs">
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <h2>Live activity stream</h2>
+              <p>Mesej worker penuh, masa Malaysia, stage dan status.</p>
+            </div>
+            <span class="tag dark" id="logCount">0 events</span>
+          </div>
+          <div class="toolbar">
+            <input
+              class="search"
+              id="logSearch"
+              type="search"
+              placeholder="Cari mesej log, nama modul atau error…"
+            /><select class="select" id="logLevel">
+              <option value="all">All levels</option>
+              <option value="error">Errors</option>
+              <option value="success">Success</option>
+              <option value="info">Info</option>
+            </select>
+          </div>
+          <div class="logs" id="events"></div>
+        </div>
+      </section>
+      <section class="page" id="system">
+        <div class="grid" id="systemMetrics"></div>
+        <div class="section twocol">
+          <div class="card">
+            <h2>AI memory</h2>
+            <div id="memorySummary"></div>
+          </div>
+          <div class="card">
+            <h2>Configuration & safety</h2>
+            <div id="systemConfig"></div>
+          </div>
+        </div>
+        <div class="section card">
+          <h2>Data coverage & limitations</h2>
+          <div id="systemDataCoverage"></div>
+        </div>
+      </section>
+      <footer class="foot">
+        Dashboard membaca live snapshot dan live events daripada Supabase. Post
+        preview tidak dikira sebagai post diterbitkan. Metrik yang tidak
+        dikembalikan API dipaparkan sebagai “—”, bukan dianggap sifar. Butiran
+        lama yang tidak disimpan oleh worker tidak direka semula.
+      </footer>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+      let client = null,
+        channel = null,
+        events = [],
+        snapshot = {},
+        postFilter = "all";
+      const $ = (id) => document.getElementById(id);
+      const targetA = 10,
+        targetC = 10;
+      const n = (v) => Number(v || 0).toLocaleString("en-MY");
+      const esc = (v) =>
+        String(v ?? "").replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      const arr = (v) => (Array.isArray(v) ? v : []);
+      const obj = (v) =>
+        v && typeof v === "object" && !Array.isArray(v) ? v : {};
+      const card = (label, value, hint = "") =>
+        '<div class="card metric"><div class="k">' +
+        esc(label) +
+        '</div><div class="v">' +
+        esc(value) +
+        '</div><div class="hint">' +
+        esc(hint) +
+        "</div></div>";
+      const list = (items, fn) =>
+        items.length
+          ? '<div class="list">' + items.map(fn).join("") + "</div>"
+          : '<div class="empty">Belum ada rekod tersedia.</div>';
+      const metricTable = (rows) =>
+        '<div class="tablewrap"><table><tbody>' +
+        rows
+          .map(
+            (r) =>
+              "<tr><th>" + esc(r[0]) + "</th><td>" + esc(r[1]) + "</td></tr>",
+          )
+          .join("") +
+        "</tbody></table></div>";
+      const safeLink = (value) => {
+        try {
+          const u = new URL(String(value || ""));
+          return u.protocol === "https:" ? u.href : "";
+        } catch (e) {
+          return "";
+        }
+      };
+      const fmtDate = (value) => {
+        if (!value) return "Masa tidak direkodkan";
+        const d = new Date(value);
+        if (Number.isNaN(d.getTime())) return String(value);
+        return (
+          d.toLocaleString("en-MY", {
+            timeZone: "Asia/Kuala_Lumpur",
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: true,
+          }) + " MYT"
+        );
+      };
+      const fmtShort = (value) => {
+        if (!value) return "—";
+        const d = new Date(value);
+        return Number.isNaN(d.getTime())
+          ? String(value)
+          : d.toLocaleString("en-MY", {
+              timeZone: "Asia/Kuala_Lumpur",
+              day: "2-digit",
+              month: "short",
+              hour: "2-digit",
+              minute: "2-digit",
+              hour12: false,
+            });
+      };
+      const cell = (label, value) =>
+        '<div class="detail-cell"><span class="label">' +
+        esc(label) +
+        '</span><div class="value">' +
+        esc(
+          value === undefined || value === null || value === "" ? "—" : value,
+        ) +
+        "</div></div>";
+      const metric = (label, value) =>
+        '<div class="mini-metric"><b>' +
+        esc(value === undefined || value === null ? "—" : n(value)) +
+        "</b><span>" +
+        esc(label) +
+        "</span></div>";
+      const statusTag = (status) => {
+        const s = String(status || "recorded");
+        const cls = ["published", "success", "completed"].includes(s)
+          ? "good"
+          : ["send_failed_no_retry", "failed", "error"].includes(s)
+            ? "bad"
+            : [
+                  "preview_ready",
+                  "suggestion_ready",
+                  "observed",
+                  "suggestion_skipped",
+                  "skipped_no_reply",
+                ].includes(s)
+              ? "warn"
+              : "";
+        return (
+          '<span class="tag ' +
+          cls +
+          '">' +
+          esc(s.replaceAll("_", " ")) +
+          "</span>"
+        );
+      };
+      const copyBtn = (value, label) =>
+        '<button class="ghost-btn" data-copy="' +
+        esc(value) +
+        '">Copy ' +
+        esc(label || "") +
+        "</button>";
+      const postMap = () => {
+        const mem = obj(snapshot.memory),
+          map = new Map();
+        for (const p of arr(mem.posts)) {
+          const id = String(p.id || "");
+          if (id) map.set(id, { ...p, metrics: {} });
+        }
+        for (const p of arr(mem.performance)) {
+          const id = String(p.id || "");
+          if (!id) continue;
+          const old = map.get(id) || {
+            id,
+            mode: p.category || "unknown",
+            text: "",
+            topic: p.topic || "",
+            created_at: p.created_at || "",
+            status: "performance_only",
+            metrics: {},
+          };
+          map.set(id, {
+            ...old,
+            ...p,
+            metrics: { ...obj(old.metrics), ...obj(p.metrics) },
+            text: old.text || p.text || "",
+            topic: old.topic || p.topic || "",
+            mode: old.mode || p.category || "unknown",
+          });
+        }
+        const state = obj(snapshot.post_state);
+        for (const id of arr(state.published_ids)) {
+          if (!map.has(String(id)))
+            map.set(String(id), {
+              id: String(id),
+              status: "published_id_only",
+              mode: "unknown",
+              text: "",
+              metrics: {},
+            });
+        }
+        return map;
+      };
+      function buildPostRows() {
+        return Array.from(postMap().values()).sort(
+          (a, b) =>
+            new Date(b.created_at || b.time || 0) -
+            new Date(a.created_at || a.time || 0),
+        );
+      }
+      function allOwnComments() {
+        const suggestions = obj(snapshot.own_reply_suggestions),
+          mem = obj(snapshot.memory),
+          replyRows = arr(mem.replied_posts),
+          replyMap = new Map(replyRows.map((x) => [String(x.id), x]));
+        const posts = postMap();
+        return Object.entries(suggestions)
+          .map(([id, x]) => {
+            x = obj(x);
+            const meta = replyMap.get(String(x.reply_id || id)) || {};
+            const parent =
+              posts.get(String(x.on_post_id || meta.post_id || "")) || {};
+            return {
+              ...x,
+              reply_id: String(x.reply_id || id),
+              comment_time:
+                x.comment_timestamp || x.created_at || meta.time || "",
+              parent_post: parent,
+              recorded_status: x.status || meta.status || "recorded",
+            };
+          })
+          .sort(
+            (a, b) =>
+              new Date(b.comment_time || 0) - new Date(a.comment_time || 0),
+          );
+      }
+      function allDiscovery() {
+        const eng = obj(snapshot.engagement_state),
+          seen = obj(eng.seen),
+          memRows = arr(obj(snapshot.memory).discovered_posts),
+          map = new Map();
+        for (const x of memRows) {
+          const id = String(x.id || "");
+          if (id) map.set(id, { ...x });
+        }
+        for (const [id, x0] of Object.entries(seen)) {
+          const x = obj(x0),
+            old = map.get(id) || {};
+          map.set(id, {
+            ...old,
+            ...x,
+            id,
+            post_text: x.post_text || x.text || old.post_text || old.text || "",
+            post_timestamp: x.post_timestamp || x.timestamp || old.time || "",
+          });
+        }
+        return Array.from(map.values()).sort(
+          (a, b) =>
+            new Date(b.post_timestamp || b.time || b.checked_at || 0) -
+            new Date(a.post_timestamp || a.time || a.checked_at || 0),
+        );
+      }
+      function setConnection(ok, msg) {
+        const el = $("connection");
+        el.querySelector(".led").style.background = ok ? "#168b4b" : "#c43636";
+        $("connectionText").textContent = msg;
+      }
+      function renderLogs() {
+        const q = ($("logSearch")?.value || "").trim().toLowerCase(),
+          level = $("logLevel")?.value || "all";
+        const rows = events.filter(
+          (r) =>
+            (level === "all" || String(r.level || "info") === level) &&
+            (!q ||
+              [r.stage, r.message, r.run_id, r.source, r.level]
+                .join(" ")
+                .toLowerCase()
+                .includes(q)),
+        );
+        $("logCount").textContent =
+          n(rows.length) + " / " + n(events.length) + " events";
+        $("events").innerHTML = rows.length
+          ? rows
+              .map(
+                (r) =>
+                  '<div class="log ' +
+                  esc(r.level || "info") +
+                  '"><div class="time">' +
+                  esc(fmtDate(r.created_at)) +
+                  '</div><div class="stage">' +
+                  esc(r.stage || "worker") +
+                  '<br><span class="muted">' +
+                  esc(r.level || "info") +
+                  "</span></div><div>" +
+                  esc(r.message || "") +
+                  '<div class="tiny muted" style="margin-top:5px">Run ID: ' +
+                  esc(r.run_id || "—") +
+                  " · Source: " +
+                  esc(r.source || "—") +
+                  "</div></div></div>",
+              )
+              .join("")
+          : '<div class="empty">Tiada log sepadan dengan carian ini.</div>';
+      }
+      function renderPosts() {
+        const q = ($("postSearch")?.value || "").trim().toLowerCase(),
+          rows = buildPostRows().filter((x) => {
+            const mode = String(
+                x.mode || x.category || "unknown",
+              ).toLowerCase(),
+              m = obj(x.metrics);
+            if (postFilter === "affiliate" && mode !== "affiliate")
+              return false;
+            if (postFilter === "community" && mode !== "community")
+              return false;
+            if (postFilter === "metrics" && !Object.keys(m).length)
+              return false;
+            return (
+              !q ||
+              [x.id, x.text, x.hook, x.topic, x.product_id, x.mode, x.category]
+                .join(" ")
+                .toLowerCase()
+                .includes(q)
+            );
+          });
+        $("postCount").textContent =
+          n(rows.length) + " / " + n(buildPostRows().length) + " posts";
+        $("postHistory").innerHTML = rows.length
+          ? rows
+              .map((x) => {
+                const m = obj(x.metrics),
+                  text = x.text || x.hook || "",
+                  mode = x.mode || x.category || "unknown",
+                  when = x.created_at || x.time || x.updated_at;
+                const product = obj(snapshot.memory).promoted_products;
+                const productRecord = arr(product).find(
+                  (p) => String(p.id) === String(x.product_id || ""),
+                );
+                const urls =
+                  text.match(/https:\/\/s\.shopee\.com\.my\/[^\s]+/g) || [];
+                const offer = urls.length
+                  ? urls[0].replace(/[),.]+$/, "")
+                  : productRecord?.link || "";
+                const link = safeLink(offer);
+                const metricHtml = [
+                  "views",
+                  "likes",
+                  "replies",
+                  "reposts",
+                  "quotes",
+                  "shares",
+                ]
+                  .map((k) => metric(k, m[k]))
+                  .join("");
+                const missing = Object.keys(m).length
+                  ? "Metrik yang dipaparkan ialah nilai yang direkodkan oleh API."
+                  : "Belum ada metrik untuk post ini; bukan bermaksud prestasi sifar.";
+                return (
+                  '<article class="record"><div class="record-head"><div class="record-kicker"><span class="tag dark">' +
+                  esc(mode) +
+                  "</span>" +
+                  statusTag(x.status || "published") +
+                  '<span class="record-title">Post #' +
+                  esc(x.id) +
+                  '</span></div><div class="record-date">' +
+                  esc(fmtDate(when)) +
+                  "</div></div>" +
+                  (x.topic
+                    ? '<div class="small muted">TOPIC · ' +
+                      esc(x.topic) +
+                      "</div>"
+                    : "") +
+                  '<div class="record-text">' +
+                  esc(
+                    text || "Teks penuh tiada dalam rekod performance lama.",
+                  ) +
+                  '</div><div class="metric-strip">' +
+                  metricHtml +
+                  '</div><div class="small muted">' +
+                  esc(missing) +
+                  '</div><div class="record-actions">' +
+                  copyBtn(x.id, "post ID") +
+                  (text ? copyBtn(text, "post text") : "") +
+                  (link
+                    ? '<a class="ghost-btn" href="' +
+                      esc(link) +
+                      '" target="_blank" rel="noopener noreferrer">Open affiliate link ↗</a>'
+                    : "") +
+                  '</div><details class="detail"><summary>Full post details and record metadata</summary><div class="detail-grid">' +
+                  cell("Post ID", x.id) +
+                  cell("Post type", mode) +
+                  cell("Status", x.status || "published") +
+                  cell("Topic", x.topic || "—") +
+                  cell("Created at", when || "—") +
+                  cell("Updated at", x.updated_at || "—") +
+                  cell("Product ID", x.product_id || "—") +
+                  cell(
+                    "Performance engagement rate",
+                    x.engagement_rate === null ||
+                      x.engagement_rate === undefined
+                      ? "Not available"
+                      : (Number(x.engagement_rate) * 100).toFixed(2) + "%",
+                  ) +
+                  cell(
+                    "Weighted engagements",
+                    x.weighted_engagements === undefined
+                      ? "—"
+                      : x.weighted_engagements,
+                  ) +
+                  cell("Last metric update", x.updated_at || "—") +
+                  '</div><div class="detail-body"><h3>Complete published text</h3><pre>' +
+                  esc(text || "Teks penuh tidak disimpan untuk rekod ini.") +
+                  '</pre></div><div class="record-actions">' +
+                  copyBtn(text, "complete text") +
+                  copyBtn(x.id, "post ID") +
+                  "</div></details></article>"
+                );
+              })
+              .join("")
+          : '<div class="empty">Tiada post sepadan. Cuba tukar filter atau kata carian.</div>';
+      }
+      function renderOwnReplies() {
+        const rows = allOwnComments(),
+          q = ($("ownCommentSearch")?.value || "").trim().toLowerCase(),
+          status = $("ownCommentStatus")?.value || "all";
+        const filtered = rows.filter(
+          (x) =>
+            (status === "all" || String(x.recorded_status) === status) &&
+            (!q ||
+              [
+                x.author,
+                x.original_comment,
+                x.suggested_reply,
+                x.reply_id,
+                x.published_reply_id,
+                x.on_post_id,
+                x.parent_post.text,
+              ]
+                .join(" ")
+                .toLowerCase()
+                .includes(q)),
+        );
+        $("ownCommentCount").textContent =
+          n(filtered.length) + " / " + n(rows.length) + " detailed comments";
+        $("ownReplies").innerHTML = filtered.length
+          ? filtered
+              .map((x) => {
+                const p = obj(x.parent_post),
+                  root = x.root_post_text || p.text || "",
+                  reply = x.suggested_reply || "",
+                  time = x.comment_time || "";
+                const pTime =
+                  x.root_post_timestamp || p.created_at || p.time || "";
+                return (
+                  '<article class="record"><div class="record-head"><div class="record-kicker">' +
+                  statusTag(x.recorded_status) +
+                  '<b class="record-title">@' +
+                  esc(x.author || "unknown") +
+                  '</b><span class="tag">Comment ID ' +
+                  esc(x.reply_id) +
+                  '</span></div><div class="record-date">' +
+                  esc(fmtDate(time)) +
+                  '</div></div><div class="reply-block"><div class="label">Original comment</div><div class="content">' +
+                  esc(
+                    x.original_comment ||
+                      "Comment text not stored in this record.",
+                  ) +
+                  '</div></div><div class="reply-block"><div class="label">AI reply / suggestion</div><div class="content">' +
+                  esc(
+                    reply ||
+                      "Tiada cadangan balasan direkodkan untuk komen ini.",
+                  ) +
+                  '</div></div><div class="reply-block"><div class="label">Parent post · ' +
+                  esc(p.mode || x.root_post_mode || "post") +
+                  " · ID " +
+                  esc(x.on_post_id || "—") +
+                  '</div><div class="content">' +
+                  esc(
+                    root ||
+                      "Teks post induk tidak tersedia dalam snapshot lama.",
+                  ) +
+                  '</div><div class="tiny muted" style="margin-top:7px">' +
+                  esc(p.topic || x.root_post_topic || "") +
+                  " " +
+                  (pTime ? "· " + esc(fmtDate(pTime)) : "") +
+                  '</div></div><details class="detail"><summary>Full comment, reply and parent-post metadata</summary><div class="detail-grid">' +
+                  cell("Comment ID", x.reply_id) +
+                  cell("Comment author", "@" + (x.author || "unknown")) +
+                  cell("Comment timestamp", time || "Not stored") +
+                  cell(
+                    "Comment permalink",
+                    x.comment_permalink || "Not stored",
+                  ) +
+                  cell("Parent post ID", x.on_post_id || "—") +
+                  cell("Parent post type", p.mode || x.root_post_mode || "—") +
+                  cell("Parent post timestamp", pTime || "Not stored") +
+                  cell(
+                    "Parent post topic",
+                    p.topic || x.root_post_topic || "—",
+                  ) +
+                  cell(
+                    "Published reply ID",
+                    x.published_reply_id || "Not published / not recorded",
+                  ) +
+                  cell("Status", x.recorded_status) +
+                  cell("Send error", x.send_error || "—") +
+                  '</div><div class="detail-body"><h3>Raw original comment</h3><pre>' +
+                  esc(x.original_comment || "Not stored") +
+                  '</pre><h3 style="margin-top:12px">Exact AI reply</h3><pre>' +
+                  esc(reply || "Not stored") +
+                  '</pre><h3 style="margin-top:12px">Parent post full text</h3><pre>' +
+                  esc(root || "Not stored") +
+                  '</pre></div><div class="record-actions">' +
+                  copyBtn(x.reply_id, "comment ID") +
+                  copyBtn(x.original_comment || "", "original comment") +
+                  copyBtn(reply, "AI reply") +
+                  copyBtn(x.on_post_id || "", "parent post ID") +
+                  "</div></details></article>"
+                );
+              })
+              .join("")
+          : '<div class="empty">Tiada komen sepadan dengan filter atau carian ini.</div>';
+        const handled = arr(obj(snapshot.own_reply_state).handled).map(String),
+          stored = new Set(rows.map((x) => String(x.reply_id))),
+          legacy = handled.filter((id) => !stored.has(id)).reverse();
+        $("legacyCommentIds").innerHTML = legacy.length
+          ? '<details class="detail"><summary>Legacy handled comment IDs · ' +
+            n(legacy.length) +
+            ' records without saved text</summary><div class="note" style="margin-top:10px">Worker versi lama hanya menyimpan ID untuk rekod ini. Teks asal, username, post induk dan balasan tidak boleh dipulihkan daripada ID sahaja melalui snapshot ini. Rekod dipaparkan supaya tiada ID yang disembunyikan.</div><div class="pillrow" style="margin-top:10px">' +
+            legacy
+              .map((id) => '<span class="tag">' + esc(id) + "</span>")
+              .join("") +
+            "</div></details>"
+          : "";
+      }
+      function renderDiscovery() {
+        const rows = allDiscovery(),
+          q = ($("discoverySearch")?.value || "").trim().toLowerCase(),
+          status = $("discoveryStatus")?.value || "all";
+        const filtered = rows.filter(
+          (x) =>
+            (status === "all" || String(x.status || "") === status) &&
+            (!q ||
+              [
+                x.author,
+                x.post_text,
+                x.text,
+                x.suggested_reply,
+                x.id,
+                x.permalink,
+                arr(x.keywords).join(" "),
+                arr(x.search_sources).join(" "),
+              ]
+                .join(" ")
+                .toLowerCase()
+                .includes(q)),
+        );
+        $("discoveredCount").textContent =
+          n(filtered.length) + " / " + n(rows.length) + " records";
+        $("publicDiscovery").innerHTML = filtered.length
+          ? filtered
+              .map((x) => {
+                const text = x.post_text || x.text || "",
+                  url = safeLink(x.permalink),
+                  keywords = arr(x.keywords).join(", "),
+                  suggestion = x.suggested_reply || "";
+                return (
+                  '<article class="record"><div class="record-head"><div class="record-kicker">' +
+                  statusTag(x.status || "reviewed") +
+                  '<b class="record-title">@' +
+                  esc(x.author || "unknown") +
+                  '</b><span class="tag">Post ID ' +
+                  esc(x.id || "—") +
+                  '</span></div><div class="record-date">' +
+                  esc(
+                    fmtDate(x.post_timestamp || x.timestamp || x.time || ""),
+                  ) +
+                  '</div></div><div class="record-text">' +
+                  esc(
+                    text || "Teks post asal tidak disimpan dalam rekod lama.",
+                  ) +
+                  "</div>" +
+                  (suggestion
+                    ? '<div class="reply-block"><div class="label">Reply suggested / published</div><div class="content">' +
+                      esc(suggestion) +
+                      "</div></div>"
+                    : "") +
+                  '<div class="pillrow" style="margin-top:10px">' +
+                  (keywords
+                    ? '<span class="tag">Keywords: ' + esc(keywords) + "</span>"
+                    : "") +
+                  arr(x.search_sources)
+                    .map((v) => '<span class="tag">' + esc(v) + "</span>")
+                    .join("") +
+                  '</div><div class="record-actions">' +
+                  copyBtn(x.id || "", "post ID") +
+                  (text ? copyBtn(text, "post text") : "") +
+                  (url
+                    ? '<a class="ghost-btn" href="' +
+                      esc(url) +
+                      '" target="_blank" rel="noopener noreferrer">Open original Threads post ↗</a>'
+                    : "") +
+                  '</div><details class="detail"><summary>Full discovery record</summary><div class="detail-grid">' +
+                  cell("Post ID", x.id || "—") +
+                  cell("Author", "@" + (x.author || "unknown")) +
+                  cell("Status", x.status || "reviewed") +
+                  cell("Matched keywords", keywords || "Not stored") +
+                  cell(
+                    "Search source",
+                    arr(x.search_sources).join(", ") || "Not stored",
+                  ) +
+                  cell(
+                    "Post timestamp",
+                    x.post_timestamp || x.timestamp || x.time || "Not stored",
+                  ) +
+                  cell(
+                    "Checked at",
+                    x.checked_at
+                      ? fmtDate(
+                          typeof x.checked_at === "number"
+                            ? x.checked_at * 1000
+                            : x.checked_at,
+                        )
+                      : "Not stored",
+                  ) +
+                  cell("Post permalink", x.permalink || "Not stored") +
+                  cell(
+                    "Published reply ID",
+                    x.published_reply_id || "Not published / not stored",
+                  ) +
+                  cell("Send error", x.send_error || "—") +
+                  '</div><div class="detail-body"><h3>Original post text</h3><pre>' +
+                  esc(text || "Not stored") +
+                  '</pre><h3 style="margin-top:12px">Reply text</h3><pre>' +
+                  esc(suggestion || "No reply was generated") +
+                  "</pre></div></details></article>"
+                );
+              })
+              .join("")
+          : '<div class="empty">Tiada discovery record yang sepadan.</div>';
+      }
+      function renderAccountDay() {
+        const sample = obj(
+          obj(snapshot.account_insights)[$("insightDay").value],
+        );
+        $("accountFollowers").textContent = Number.isInteger(
+          sample.followers_count,
+        )
+          ? "Jumlah follower: " + n(sample.followers_count)
+          : "Jumlah follower: belum ada bacaan.";
+        const totals = sample.shopee_clicks_by_url;
+        const rows = Object.entries(obj(totals)).sort((a, b) => b[1] - a[1]);
+        $("accountClicks").innerHTML = rows.length
+          ? metricTable(rows)
+          : '<p class="empty">' +
+            (totals == null
+              ? "Klik Shopee belum tersedia untuk tarikh ini."
+              : "Meta tidak melaporkan pautan Shopee untuk tarikh ini.") +
+            "</p>";
+      }
+      function renderAccountHistory() {
+        const days = Object.keys(obj(snapshot.account_insights))
+          .sort()
+          .reverse();
+        const select = $("insightDay");
+        const previous = select.value;
+        select.replaceChildren(...days.map((day) => new Option(day, day)));
+        if (days.includes(previous)) select.value = previous;
+        select.disabled = !days.length;
+        renderAccountDay();
+      }
+      $("insightDay").addEventListener("change", renderAccountDay);
+      function render() {
+        renderAccountHistory();
+        const p = obj(snapshot.post_state),
+          pub = obj(p.published),
+          pre = obj(p.preview),
+          eng = obj(snapshot.engagement_state),
+          seen = obj(eng.seen),
+          mem = obj(snapshot.memory),
+          analytics = arr(snapshot.analytics_history),
+          latest = analytics[analytics.length - 1] || {},
+          learn = obj(snapshot.learning_state),
+          aff = obj(snapshot.affiliate_learning_state),
+          budget = obj(snapshot.learning_budget),
+          geminiBudget = obj(snapshot.gemini_budget),
+          perf = arr(mem.performance),
+          posts = arr(mem.posts),
+          suggestions = obj(snapshot.own_reply_suggestions),
+          totals = obj(obj(latest.learning).owned_post_metrics_totals);
+        const ownComments = allOwnComments(),
+          discovery = allDiscovery(),
+          postRows = buildPostRows(),
+          publishedCount =
+            Number(pub.affiliate || 0) + Number(pub.community || 0);
+        const statusCounts = Object.values(seen).reduce((a, x) => {
+          const k = String(obj(x).status || "reviewed");
+          a[k] = (a[k] || 0) + 1;
+          return a;
+        }, {});
+        $("overviewMetrics").innerHTML =
+          card(
+            "Published today",
+            n(publishedCount),
+            "Affiliate " +
+              n(pub.affiliate || 0) +
+              " · Community " +
+              n(pub.community || 0),
+          ) +
+          card(
+            "Posts in archive",
+            n(postRows.length),
+            "Memory + performance history",
+          ) +
+          card(
+            "Detailed comments",
+            n(ownComments.length),
+            "Original comment + AI reply record",
+          ) +
+          card(
+            "Handled comment IDs",
+            n(arr(obj(snapshot.own_reply_state).handled).length),
+            "Includes legacy IDs without saved text",
+          );
+        $("targetProgress").innerHTML =
+          [
+            ["Affiliate", Number(pub.affiliate || 0), targetA],
+            ["Community", Number(pub.community || 0), targetC],
+          ]
+            .map(
+              (x) =>
+                '<div style="margin:14px 0"><div class="itemtop"><b>' +
+                esc(x[0]) +
+                "</b><span>" +
+                n(x[1]) +
+                " / " +
+                n(x[2]) +
+                '</span></div><div class="bar"><i style="width:' +
+                Math.min(100, (x[1] / x[2]) * 100) +
+                '%"></i></div></div>',
+            )
+            .join("") +
+          '<div class="small muted">Preview: ' +
+          n(pre.affiliate || 0) +
+          " affiliate · " +
+          n(pre.community || 0) +
+          " community (belum diterbitkan)</div>";
+        $("recentActivity").innerHTML = list(
+          events.slice(0, 6),
+          (r) =>
+            '<div class="item"><div class="itemtop"><b>' +
+            esc(r.stage || "worker") +
+            "</b><span>" +
+            esc(fmtShort(r.created_at)) +
+            '</span></div><div class="itembody">' +
+            esc(r.message || "") +
+            "</div></div>",
+        );
+        $("overviewAnalytics").innerHTML = metricTable([
+          ["Views", n(totals.views)],
+          ["Likes", n(totals.likes)],
+          ["Replies", n(totals.replies)],
+          ["Reposts", n(totals.reposts)],
+          ["Quotes", n(totals.quotes)],
+          ["Shares", n(totals.shares)],
+          ["Performance records", n(obj(latest.learning).performance_records)],
+        ]);
+        $("dataCoverage").innerHTML =
+          "<strong>Data coverage:</strong> " +
+          n(posts.length) +
+          " post teks penuh tersimpan dalam memory, " +
+          n(perf.length) +
+          " performance rows, " +
+          n(ownComments.length) +
+          " komen dengan teks asal/cadangan yang direkodkan, " +
+          n(discovery.length) +
+          " discovery records. Status discovery: " +
+          Object.entries(statusCounts)
+            .map(([k, v]) => esc(k.replaceAll("_", " ")) + " " + n(v))
+            .join(" · ") +
+          ". Rekod lama yang hanya menyimpan ID ditandakan berasingan.";
+        $("postingMetrics").innerHTML =
+          card(
+            "Affiliate published today",
+            n(pub.affiliate || 0),
+            "Post live dihantar",
+          ) +
+          card(
+            "Community published today",
+            n(pub.community || 0),
+            "Post live dihantar",
+          ) +
+          card("Affiliate preview", n(pre.affiliate || 0), "Belum live") +
+          card("Community preview", n(pre.community || 0), "Belum live");
+        renderPosts();
+        $("engagementMetrics").innerHTML =
+          card(
+            "Comments with details",
+            n(ownComments.length),
+            "Original + AI response",
+          ) +
+          card(
+            "Replies published",
+            n(
+              ownComments.filter((x) => x.recorded_status === "published")
+                .length,
+            ),
+            "Status recorded",
+          ) +
+          card(
+            "Handled IDs",
+            n(arr(obj(snapshot.own_reply_state).handled).length),
+            "All IDs tracked",
+          ) +
+          card(
+            "Discovery records",
+            n(discovery.length),
+            "Posts found / reviewed",
+          );
+        renderOwnReplies();
+        renderDiscovery();
+        const sessions = arr(learn.sessions),
+          asessions = arr(aff.sessions),
+          todayMY = new Intl.DateTimeFormat("en-CA", {
+            timeZone: "Asia/Kuala_Lumpur",
+          }).format(new Date()),
+          geminiCalls =
+            geminiBudget.date === todayMY ? Number(geminiBudget.calls || 0) : 0,
+          geminiLimit = Number(geminiBudget.daily_limit || 48);
+        $("learningMetrics").innerHTML =
+          card("General sessions", n(sessions.length), "learning_state.json") +
+          card(
+            "Affiliate sessions",
+            n(asessions.length),
+            "affiliate_learning_state.json",
+          ) +
+          card(
+            "Gemini API calls today",
+            n(geminiCalls) + " / " + n(geminiLimit),
+            "Global daily limit",
+          ) +
+          card(
+            "Posts analysed",
+            n(
+              sessions.reduce((s, x) => s + Number(x.posts_analyzed || 0), 0) +
+                asessions.reduce(
+                  (s, x) => s + Number(x.posts_analyzed || 0),
+                  0,
+                ),
+            ),
+            "Total learning sample",
+          );
+        function learningHtml(s, keys) {
+          if (!s.length)
+            return '<div class="empty">Belum ada sesi pembelajaran.</div>';
+          const x = s[s.length - 1];
+          return (
+            '<p class="muted small">Latest session · ' +
+            esc(fmtDate(x.created_at || x.generated_at || x.date || "")) +
+            " · " +
+            n(x.posts_analyzed || 0) +
+            " posts</p>" +
+            keys
+              .map(
+                (k) =>
+                  '<h3 class="small" style="margin:14px 0 6px;text-transform:uppercase">' +
+                  esc(k.replaceAll("_", " ")) +
+                  '</h3><div class="pillrow">' +
+                  arr(x[k])
+                    .map(
+                      (v) =>
+                        '<span class="tag">' +
+                        esc(typeof v === "object" ? JSON.stringify(v) : v) +
+                        "</span>",
+                    )
+                    .join("") +
+                  "</div>",
+              )
+              .join("")
+          );
+        }
+        $("generalLearning").innerHTML = learningHtml(sessions, [
+          "themes",
+          "hook_patterns",
+          "formats",
+          "lessons",
+          "avoid",
+        ]);
+        $("affiliateLearning").innerHTML = learningHtml(asessions, [
+          "topics",
+          "hook_formulas",
+          "content_methods",
+          "affiliate_lessons",
+          "metrics_to_understand",
+          "pitfalls",
+          "open_questions",
+        ]);
+        $("aiBudget").innerHTML = metricTable([
+          ["Global date", geminiBudget.date || "—"],
+          ["Global Gemini calls", n(geminiCalls) + " / " + n(geminiLimit)],
+          ["Global remaining", n(Math.max(0, geminiLimit - geminiCalls))],
+          ["Last reservation", geminiBudget.last_reserved_at || "—"],
+          [
+            "General learning calls",
+            n(obj(budget.calls_by_module)["learn.py"] || 0) + " / 6",
+          ],
+          [
+            "Affiliate learning calls",
+            n(obj(budget.calls_by_module)["affiliate_learning.py"] || 0) +
+              " / 6",
+          ],
+          ["Learning-only analyses", n(budget.calls_today || 0)],
+        ]);
+        $("performanceMetrics").innerHTML =
+          card("Views", n(totals.views), "Recorded on owned posts") +
+          card("Likes", n(totals.likes), "Recorded on owned posts") +
+          card("Replies", n(totals.replies), "Recorded on owned posts") +
+          card("Performance rows", n(perf.length), "memory.performance");
+        const top = arr(obj(latest.learning).top_posts);
+        $("topPosts").innerHTML = list(
+          top,
+          (x) =>
+            '<div class="item"><div class="itemtop"><b>' +
+            esc(x.category || "post") +
+            " · " +
+            (Number(x.engagement_rate || 0) * 100).toFixed(2) +
+            "% engagement</b><span>Post " +
+            esc(x.post_id || "—") +
+            '</span></div><div class="itembody">' +
+            esc(x.hook || "") +
+            '</div><div class="metric-strip">' +
+            metric("views", x.views) +
+            metric("likes", x.likes) +
+            metric("replies", x.replies) +
+            metric("reposts", x.reposts) +
+            "</div></div>",
+        );
+        const perfRows = perf
+          .slice()
+          .sort(
+            (a, b) =>
+              new Date(b.updated_at || b.created_at || 0) -
+              new Date(a.updated_at || a.created_at || 0),
+          );
+        $("performanceCount").textContent = n(perfRows.length) + " records";
+        $("performanceRecords").innerHTML = perfRows.length
+          ? perfRows
+              .map((x) => {
+                const m = obj(x.metrics);
+                return (
+                  '<article class="record"><div class="record-head"><div class="record-kicker"><span class="tag dark">' +
+                  esc(x.category || "post") +
+                  '</span><b class="record-title">Post ' +
+                  esc(x.id || "—") +
+                  '</b></div><div class="record-date">Updated ' +
+                  esc(fmtDate(x.updated_at || x.created_at)) +
+                  '</div></div><div class="record-text">' +
+                  esc(x.hook || "Hook not stored in this performance record.") +
+                  '</div><div class="metric-strip">' +
+                  ["views", "likes", "replies", "reposts", "quotes", "shares"]
+                    .map((k) => metric(k, m[k]))
+                    .join("") +
+                  '</div><details class="detail"><summary>Metric record details</summary><div class="detail-grid">' +
+                  cell("Post ID", x.id || "—") +
+                  cell("Category", x.category || "—") +
+                  cell("Topic", x.topic || "—") +
+                  cell("Created", x.created_at || "—") +
+                  cell("Updated", x.updated_at || "—") +
+                  cell(
+                    "Engagement rate",
+                    x.engagement_rate === null ||
+                      x.engagement_rate === undefined
+                      ? "Not calculated"
+                      : (Number(x.engagement_rate) * 100).toFixed(2) + "%",
+                  ) +
+                  cell("Weighted engagements", x.weighted_engagements ?? "—") +
+                  "</div>" +
+                  copyBtn(x.id || "", "post ID") +
+                  "</details></article>"
+                );
+              })
+              .join("")
+          : '<div class="empty">Tiada rekod prestasi.</div>';
+        const weighted =
+          Number(totals.likes || 0) +
+          2 * Number(totals.replies || 0) +
+          2 * Number(totals.reposts || 0) +
+          2 * Number(totals.quotes || 0) +
+          Number(totals.shares || 0);
+        $("analyticsMetrics").innerHTML =
+          card("Saved reports", n(analytics.length), "analytics_history.json") +
+          card("Views total", n(totals.views), "Latest available report") +
+          card(
+            "Weighted interactions",
+            n(weighted),
+            "Likes + weighted replies, reposts and quotes",
+          ) +
+          card(
+            "Qualified posts",
+            n(obj(latest.learning).qualified_posts_for_learning || 0),
+            "At least 20 views and 2 weighted interactions",
+          );
+        $("analyticsCount").textContent = n(analytics.length) + " reports";
+        $("analyticsHistory").innerHTML = analytics.length
+          ? analytics
+              .slice()
+              .reverse()
+              .map((x) => {
+                const l = obj(x.learning),
+                  e = obj(x.engagement),
+                  p = obj(x.posting),
+                  m = obj(l.owned_post_metrics_totals),
+                  sc = obj(e.status_counts);
+                const top = arr(l.top_posts);
+                return (
+                  '<article class="record"><div class="record-head"><div class="record-kicker"><span class="tag dark">' +
+                  esc(x.date || "Report") +
+                  '</span><span class="tag">' +
+                  n(l.performance_records || 0) +
+                  ' performance rows</span></div><div class="record-date">' +
+                  esc(fmtDate(x.generated_at || "")) +
+                  '</div></div><div class="metric-strip">' +
+                  metric("affiliate", p.published_affiliate) +
+                  metric("community", p.published_community) +
+                  metric("views", m.views) +
+                  metric("likes", m.likes) +
+                  metric("replies", m.replies) +
+                  metric("comments handled", e.own_comments_handled) +
+                  '</div><details class="detail"><summary>Full daily analytics breakdown</summary><div class="detail-grid">' +
+                  cell("Report date", x.date || "—") +
+                  cell("Generated at", x.generated_at || "—") +
+                  cell("Affiliate published", p.published_affiliate ?? "—") +
+                  cell("Community published", p.published_community ?? "—") +
+                  cell("Affiliate preview", p.preview_affiliate ?? "—") +
+                  cell("Community preview", p.preview_community ?? "—") +
+                  cell(
+                    "Public posts reviewed",
+                    e.public_posts_reviewed ?? "—",
+                  ) +
+                  cell("Own comments handled", e.own_comments_handled ?? "—") +
+                  cell("Reviewed status", sc.reviewed ?? "—") +
+                  cell("Suggestions ready", sc.suggestion_ready ?? "—") +
+                  cell("Comments published", sc.published ?? "—") +
+                  cell("Performance records", l.performance_records ?? "—") +
+                  cell(
+                    "Qualified posts",
+                    l.qualified_posts_for_learning ?? "—",
+                  ) +
+                  '</div><div class="metric-strip">' +
+                  metric("views", m.views) +
+                  metric("likes", m.likes) +
+                  metric("replies", m.replies) +
+                  metric("reposts", m.reposts) +
+                  metric("quotes", m.quotes) +
+                  metric("shares", m.shares) +
+                  '</div><div class="detail-body"><h3>Learning lessons</h3><pre>' +
+                  esc(arr(l.lessons).join("\n") || "No lesson stored") +
+                  '</pre><h3 style="margin-top:12px">Top posts in this report</h3><pre>' +
+                  esc(
+                    top
+                      .map(
+                        (t) =>
+                          "#" +
+                          t.post_id +
+                          " · " +
+                          (t.category || "post") +
+                          " · " +
+                          (t.views ?? "—") +
+                          " views · " +
+                          (t.likes ?? "—") +
+                          " likes · " +
+                          (t.replies ?? "—") +
+                          " replies · " +
+                          (Number(t.engagement_rate || 0) * 100).toFixed(2) +
+                          "%",
+                      )
+                      .join("\n") || "No qualifying top posts",
+                  ) +
+                  "</pre></div></details></article>"
+                );
+              })
+              .join("")
+          : '<div class="empty">Belum ada laporan analytics.</div>';
+        $("systemMetrics").innerHTML =
+          card(
+            "Memory posts",
+            n(posts.length),
+            "Full text available for these entries",
+          ) +
+          card(
+            "Discovered posts",
+            n(discovery.length),
+            "Discovery & review records",
+          ) +
+          card(
+            "Activity records",
+            n(arr(mem.activity).length),
+            "AI / system events",
+          ) +
+          card(
+            "Topics saved",
+            n(arr(mem.topic_history).length),
+            "Topic history",
+          );
+        const lm = obj(mem.learning);
+        $("memorySummary").innerHTML = metricTable([
+          ["Memory version", mem.version || "—"],
+          ["Created", mem.created_at || "—"],
+          ["Updated", mem.updated_at || "—"],
+          ["Successful hooks", arr(lm.successful_hooks).length],
+          ["Topic score entries", Object.keys(obj(lm.topic_scores)).length],
+          ["Format score entries", Object.keys(obj(lm.format_scores)).length],
+          ["Promoted products", arr(mem.promoted_products).length],
+          ["Posts stored", posts.length],
+          ["Performance rows", perf.length],
+        ]);
+        $("systemConfig").innerHTML = metricTable([
+          ["Account", "@qalesyanawra"],
+          ["Timezone", "Asia/Kuala_Lumpur (UTC+8)"],
+          ["Autopilot cadence", "Every 1 hour · 07:00–00:00 · 18 slots/day"],
+          [
+            "Public commenter",
+            "Every 30 minutes · 07:00–00:00 · max 1/run, 5/day",
+          ],
+          ["Own replies", "Every 15 minutes · 07:00–00:00 · max 2/run, 15/day"],
+          ["Learning cadence", "Every 30 minutes · 24 hours/day"],
+          ["Affiliate discovery", "Every 2 hours when due"],
+          ["Daily post target", "10 affiliate + 5 community"],
+          ["Data source", "Threads Graph API + Gemini + GitHub Actions"],
+          ["Credentials", "Not displayed in dashboard"],
+        ]);
+        $("systemDataCoverage").innerHTML =
+          '<div class="note"><strong>Available detail:</strong> ' +
+          n(posts.length) +
+          " posts with saved text; " +
+          n(perf.length) +
+          " performance entries; " +
+          n(ownComments.length) +
+          " own-post comment records; " +
+          n(arr(obj(snapshot.own_reply_state).handled).length) +
+          " handled comment IDs; " +
+          n(discovery.length) +
+          " discovery entries.<br><br><strong>Historical gaps:</strong> " +
+          n(
+            Math.max(
+              0,
+              arr(obj(snapshot.own_reply_state).handled).length -
+                ownComments.length,
+            ),
+          ) +
+          " handled IDs have no original text/reply record in the current snapshot. Discovery records that do not contain post_text cannot show the original body. These fields will be captured more fully by the updated worker on future runs; old records cannot be reconstructed from IDs alone.</div>";
+        renderLogs();
+        const updated = snapshot.updated_at || snapshot._updated_at || "";
+        $("snapshotUpdated").textContent = updated
+          ? "Snapshot updated · " + fmtDate(updated)
+          : "Snapshot is live · last update timestamp unavailable";
+      }
+      async function refreshSnapshot() {
+        try {
+          const r = await client
+            .from("live_snapshots")
+            .select("data,updated_at")
+            .eq("id", 1)
+            .single();
+          if (!r.error) {
+            snapshot = obj(r.data.data);
+            snapshot.updated_at = r.data.updated_at;
+            render();
+          }
+        } catch (e) {
+          console.warn("Snapshot refresh failed", e);
+        }
+      }
+      async function refreshAll() {
+        try {
+          const cr = await fetch("./config.js", { cache: "no-store" });
+          if (!cr.ok) throw Error("Dashboard config belum dijana.");
+          const cfg = await cr.json();
+          if (!window.supabase) throw Error("Supabase client gagal dimuatkan.");
+          if (!client) client = window.supabase.createClient(cfg.url, cfg.key);
+          const [s, e] = await Promise.all([
+            client
+              .from("live_snapshots")
+              .select("data,updated_at")
+              .eq("id", 1)
+              .maybeSingle(),
+            client
+              .from("live_events")
+              .select("*")
+              .order("created_at", { ascending: false })
+              .limit(250),
+          ]);
+          if (s.error) throw s.error;
+          if (e.error) throw e.error;
+          snapshot = obj(s.data?.data);
+          snapshot.updated_at = s.data?.updated_at || "";
+          events = e.data || [];
+          render();
+          setConnection(
+            true,
+            "CONNECTED · " +
+              new Date().toLocaleTimeString("en-MY", {
+                timeZone: "Asia/Kuala_Lumpur",
+              }),
+          );
+          if (channel) await client.removeChannel(channel);
+          channel = client
+            .channel("threads-poster-live")
+            .on(
+              "postgres_changes",
+              { event: "INSERT", schema: "public", table: "live_events" },
+              (payload) => {
+                events.unshift(payload.new);
+                events = events.slice(0, 250);
+                renderLogs();
+              },
+            )
+            .on(
+              "postgres_changes",
+              { event: "*", schema: "public", table: "live_snapshots" },
+              () => refreshSnapshot(),
+            )
+            .subscribe();
+        } catch (e) {
+          setConnection(false, "OFFLINE");
+          $("recentActivity").innerHTML =
+            '<div class="empty">' + esc(e.message || e) + "</div>";
+        }
+      }
+      document.querySelectorAll(".tab").forEach((b) =>
+        b.addEventListener("click", () => {
+          document
+            .querySelectorAll(".tab")
+            .forEach((x) => x.classList.toggle("active", x === b));
+          document
+            .querySelectorAll(".page")
+            .forEach((x) =>
+              x.classList.toggle("active", x.id === b.dataset.page),
+            );
+          $("tabs").scrollLeft = 0;
+        }),
+      );
+      document
+        .getElementById("refreshButton")
+        .addEventListener("click", refreshAll);
+      document
+        .getElementById("postSearch")
+        .addEventListener("input", renderPosts);
+      document
+        .getElementById("ownCommentSearch")
+        .addEventListener("input", renderOwnReplies);
+      document
+        .getElementById("ownCommentStatus")
+        .addEventListener("change", renderOwnReplies);
+      document
+        .getElementById("discoverySearch")
+        .addEventListener("input", renderDiscovery);
+      document
+        .getElementById("discoveryStatus")
+        .addEventListener("change", renderDiscovery);
+      document
+        .getElementById("logSearch")
+        .addEventListener("input", renderLogs);
+      document
+        .getElementById("logLevel")
+        .addEventListener("change", renderLogs);
+      document.getElementById("postFilters").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-filter]");
+        if (!b) return;
+        postFilter = b.dataset.filter;
+        document
+          .querySelectorAll("#postFilters .filter")
+          .forEach((x) => x.classList.toggle("active", x === b));
+        renderPosts();
+      });
+      document.addEventListener("click", async (e) => {
+        const b = e.target.closest("[data-copy]");
+        if (!b) return;
+        const value = b.getAttribute("data-copy") || "";
+        try {
+          await navigator.clipboard.writeText(value);
+          const old = b.textContent;
+          b.textContent = "Copied ✓";
+          setTimeout(() => (b.textContent = old), 1200);
+        } catch (err) {
+          const t = document.createElement("textarea");
+          t.value = value;
+          document.body.appendChild(t);
+          t.select();
+          document.execCommand("copy");
+          t.remove();
+          const old = b.textContent;
+          b.textContent = "Copied ✓";
+          setTimeout(() => (b.textContent = old), 1200);
+        }
+      });
+      refreshAll();
+      setInterval(refreshAll, 60000);
+    </script>
+  </body>
 </html>

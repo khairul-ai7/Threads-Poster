@@ -12,7 +12,11 @@ except ImportError:
 @unittest.skipIf(Image is None, "Pillow not installed")
 class PhotoBudgetTests(unittest.TestCase):
     def sample(self):
-        image = Image.effect_noise((1440, 1080), 90).convert("RGB")
+        # A repeatable raster scene; random sensor noise can legitimately exceed
+        # the size cap even at the lowest supported JPEG quality.
+        image = Image.new("RGB", (1440, 1080), (180, 200, 220))
+        for x in range(0, 1440, 120):
+            image.paste((x % 256, 100, 160), (x, 360, x + 60, 900))
         raw = io.BytesIO()
         image.save(raw, "PNG")
         return raw.getvalue()

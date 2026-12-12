@@ -1,4 +1,5 @@
 """Check local credentials or verify the connected Threads account."""
+
 import argparse
 
 from config import settings, validate_credentials
@@ -10,7 +11,10 @@ def verify_account():
         raise ValueError("THREADS_TOKEN dan THREADS_USER_ID diperlukan.")
     profile = ThreadsAPI().get_profile()
     username = str(profile.get("username", "")).casefold()
-    if username != settings.account_username or str(profile.get("id", "")) != settings.threads_user_id:
+    if (
+        username != settings.account_username
+        or str(profile.get("id", "")) != settings.threads_user_id
+    ):
         raise ValueError("Akaun Threads tidak sepadan.")
     print(f"Akaun Threads disahkan: @{username}")
 

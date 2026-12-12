@@ -1,4 +1,5 @@
 """Workflow structure regressions for the Qalesya control plane."""
+
 import unittest
 from pathlib import Path
 
@@ -19,15 +20,19 @@ class WorkflowCleanupTests(unittest.TestCase):
             self.assertIn("group: threads-ai-control-center", source)
             self.assertIn("ref: main", source)
         core = (WORKFLOWS / "threads-ai-control-center.yml").read_text()
-        self.assertIn('$(git rev-parse HEAD)', core)
-        self.assertIn('cron: \'22,52 * * * *\'', core)
-        reply = core.split("      - name: Reply to comments on own posts")[1].split("      - name:")[0]
+        self.assertIn("$(git rev-parse HEAD)", core)
+        self.assertIn("cron: '22,52 * * * *'", core)
+        reply = core.split("      - name: Balas komen pada post sendiri")[1].split("      - name:")[
+            0
+        ]
         self.assertIn('ENABLE_AUTO_POST: "false"', reply)
         self.assertIn('ENABLE_OWN_REPLIES: "true"', reply)
 
     def test_external_state_save_requires_access(self):
         source = (WORKFLOWS / "threads-external-access.yml").read_text()
-        save = source.split("      - name: Save external learning and engagement state")[1].split("      - name:")[0]
+        save = source.split("      - name: Simpan rekod pembelajaran dan komen")[1].split(
+            "      - name:"
+        )[0]
         self.assertIn("steps.access.outputs.enabled == 'true'", save)
 
 

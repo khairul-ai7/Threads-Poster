@@ -1,4 +1,4 @@
-name: Threads Master Control
+name: 01 Qalesya - Kawalan Manual
 
 on:
   workflow_dispatch:
@@ -31,11 +31,11 @@ concurrency:
 
 jobs:
   checks:
-    name: Python syntax and regression tests
+    name: Ujian kod
     uses: ./.github/workflows/python-checks.yml
 
   core:
-    name: Core posting, replies, performance and follow tracker
+    name: Post, balasan dan prestasi
     needs: checks
     uses: ./.github/workflows/threads-ai-control-center.yml
     with:
@@ -44,7 +44,7 @@ jobs:
     secrets: inherit
 
   external:
-    name: Malaysia discovery, affiliate learning and public comments
+    name: Topik, pembelajaran dan komen awam
     if: ${{ inputs.mode == 'all' && inputs.run_external }}
     needs: core
     uses: ./.github/workflows/threads-external-access.yml
@@ -53,7 +53,7 @@ jobs:
     secrets: inherit
 
   company-meeting:
-    name: Four-worker AI Company meeting
+    name: Mesyuarat empat peranan AI
     if: ${{ inputs.mode == 'all' && inputs.run_company_meeting }}
     needs: core
     uses: ./.github/workflows/threads-ai-control-center.yml

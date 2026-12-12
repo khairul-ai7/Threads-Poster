@@ -1,4 +1,5 @@
 """Offline audit and optional, explicitly authorised generation of unique hook photos."""
+
 import argparse
 import base64
 import csv
@@ -6,14 +7,15 @@ import hashlib
 import io
 import json
 import os
-from pathlib import Path
 import urllib.error
 import urllib.request
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 FOLDER = ROOT / "assets/affiliate/real-hooks"
 INDEX = FOLDER / "index.json"
 MODEL = "gemini-3.1-flash-lite-image"
+
 
 def entries():
     index = json.loads(INDEX.read_text(encoding="utf-8"))
@@ -35,12 +37,15 @@ def entries():
             raise ValueError("Invalid image path")
     return index, rows
 
+
 MAX_IMAGE_BYTES = 100_000
 MAX_IMAGE_EDGE = 1080
 MIN_IMAGE_EDGE = 640
 
+
 def image_data(raw):
     from PIL import Image, ImageOps
+
     with Image.open(io.BytesIO(raw)) as source:
         if source.format not in ("JPEG", "PNG", "WEBP"):
             raise ValueError("Use actual raster photos, not SVG or other files")
@@ -64,18 +69,25 @@ def image_data(raw):
         im = im.resize(new_size, Image.Resampling.LANCZOS)
     raise ValueError("Cannot compress photo below 100 KB at acceptable dimensions")
 
+
 def image_fingerprint(raw):
     from PIL import Image, ImageOps
+
     with Image.open(io.BytesIO(raw)) as source:
         im = ImageOps.exif_transpose(source).convert("RGB")
     gray = im.convert("L").resize((9, 8), Image.Resampling.LANCZOS)
     pixels = list(gray.getdata())
-    dhash = sum(int(pixels[y*9+x] > pixels[y*9+x+1]) << (y*8+x)
-                for y in range(8) for x in range(8))
+    dhash = sum(
+        int(pixels[y * 9 + x] > pixels[y * 9 + x + 1]) << (y * 8 + x)
+        for y in range(8)
+        for x in range(8)
+    )
     return hashlib.sha256(im.tobytes()).hexdigest(), dhash
+
 
 def audit_photo(raw):
     from PIL import Image
+
     if len(raw) > MAX_IMAGE_BYTES:
         raise ValueError("Stored image exceeds 100 KB")
     with Image.open(io.BytesIO(raw)) as im:
@@ -83,17 +95,31 @@ def audit_photo(raw):
             raise ValueError("Stored photo must be JPEG, 640–1080 px")
     return image_fingerprint(raw)
 
+
 def ensure_unique(item_id, pixel_hash, dhash, known):
     for other_id, (other_hash, other_dhash) in known.items():
-        if item_id != other_id and (pixel_hash == other_hash or (dhash ^ other_dhash).bit_count() <= 6):
+        if item_id != other_id and (
+            pixel_hash == other_hash or (dhash ^ other_dhash).bit_count() <= 6
+        ):
             raise ValueError(f"Duplicate or similar photo: {item_id}, {other_id}")
+
 
 def prompt_for(row):
     h = int(hashlib.sha256(row["item_id"].encode()).hexdigest()[:12], 16)
-    angles = ["candid eye-level view", "close-up detail", "three-quarter view",
-              "natural overhead view", "wide environmental view"]
-    lights = ["soft window daylight", "overcast daylight", "ordinary warm room lighting",
-              "bright indirect morning light", "natural late afternoon light"]
+    angles = [
+        "candid eye-level view",
+        "close-up detail",
+        "three-quarter view",
+        "natural overhead view",
+        "wide environmental view",
+    ]
+    lights = [
+        "soft window daylight",
+        "overcast daylight",
+        "ordinary warm room lighting",
+        "bright indirect morning light",
+        "natural late afternoon light",
+    ]
     return (
         "Generate exactly one photorealistic candid smartphone-style photo, landscape 4:3, "
         "for a fictional everyday Malaysian lifestyle scenario. The product listing name below "
@@ -109,32 +135,46 @@ def prompt_for(row):
         f"Listing name: {json.dumps(row['item_name'], ensure_ascii=False)}"
     )
 
+
 def generate(row, key):
     request = urllib.request.Request(
         "https://generativelanguage.googleapis.com/v1beta/models/" + MODEL + ":generateContent",
-        data=json.dumps({"contents":[{"parts":[{"text":prompt_for(row)}]}],
-                         "generationConfig":{"responseModalities":["IMAGE"],
-                                             "imageConfig":{"aspectRatio":"4:3"}}}).encode(),
-        headers={"Content-Type":"application/json","x-goog-api-key":key},
-        method="POST")
+        data=json.dumps(
+            {
+                "contents": [{"parts": [{"text": prompt_for(row)}]}],
+                "generationConfig": {
+                    "responseModalities": ["IMAGE"],
+                    "imageConfig": {"aspectRatio": "4:3"},
+                },
+            }
+        ).encode(),
+        headers={"Content-Type": "application/json", "x-goog-api-key": key},
+        method="POST",
+    )
     try:
         with urllib.request.urlopen(request, timeout=180) as response:
             result = json.load(response)
     except urllib.error.HTTPError as exc:
         raise RuntimeError(f"Image API HTTP {exc.code}; stop without retry") from None
-    parts = [p for c in result.get("candidates", [])
-             for p in c.get("content", {}).get("parts", [])
-             if "inlineData" in p and p["inlineData"].get("mimeType", "").startswith("image/")]
+    parts = [
+        p
+        for c in result.get("candidates", [])
+        for p in c.get("content", {}).get("parts", [])
+        if "inlineData" in p and p["inlineData"].get("mimeType", "").startswith("image/")
+    ]
     if len(parts) != 1:
         raise ValueError("Expected exactly one image, stop without retry")
     return base64.b64decode(parts[0]["inlineData"]["data"], validate=True)
+
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--generate", action="store_true")
     p.add_argument("--accept-paid-api", action="store_true")
     p.add_argument("--max-requests", type=int, default=0)
-    p.add_argument("--import-dir", type=Path, help="Directory of original photos named ITEM_ID.jpg or .png")
+    p.add_argument(
+        "--import-dir", type=Path, help="Directory of original photos named ITEM_ID.jpg or .png"
+    )
     args = p.parse_args()
     if args.generate and args.import_dir:
         p.error("Select one operation")
@@ -148,6 +188,7 @@ def main():
             ph, dh = audit_photo(dest.read_bytes())
             ensure_unique(row["item_id"], ph, dh, known)
             known[row["item_id"]] = (ph, dh)
+
     def record(row, raw):
         dest = ROOT / row["planned_path"]
         jpg, ph, dh = image_data(raw)
@@ -159,6 +200,7 @@ def main():
         tmp.write_bytes(jpg)
         tmp.replace(dest)
         known[row["item_id"]] = (ph, dh)
+
     if args.import_dir:
         for row in rows:
             if row["item_id"] in known:
@@ -187,10 +229,13 @@ def main():
     index["pending"] = len(rows) - len(known)
     if args.generate or args.import_dir:
         INDEX.write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Photos present: {len(known)}/{len(rows)}; pending: {len(rows)-len(known)}")
-    total_bytes = sum((ROOT / row["planned_path"]).stat().st_size for row in rows if row["item_id"] in known)
+    print(f"Photos present: {len(known)}/{len(rows)}; pending: {len(rows) - len(known)}")
+    total_bytes = sum(
+        (ROOT / row["planned_path"]).stat().st_size for row in rows if row["item_id"] in known
+    )
     print(f"Stored image size: {total_bytes:,} bytes; cap per image: {MAX_IMAGE_BYTES:,} bytes")
     print("Visual relevance and similarity still require human review. No Threads publishing.")
+
 
 if __name__ == "__main__":
     main()

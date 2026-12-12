@@ -1,4 +1,4 @@
-name: Python Checks
+name: 04 Qalesya - Semakan Kod
 
 on:
   workflow_call:
@@ -12,14 +12,21 @@ permissions:
 
 jobs:
   checks:
+    name: Format, sintaks dan ujian
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Checkout repository
+      - name: Ambil kod terkini
         uses: actions/checkout@v4
-      - name: Setup Python
+      - name: Sediakan Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Check syntax and run regression tests
+      - name: Pasang alat semakan kod
+        run: python -m pip install -r requirements-dev.txt
+      - name: Semak format dan lint
+        run: |
+          python -m ruff check .
+          python -m ruff format --check .
+      - name: Semak sintaks dan jalankan ujian
         run: bash .github/scripts/check.sh

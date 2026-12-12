@@ -5,9 +5,8 @@ from pathlib import Path
 from unittest.mock import patch
 
 from company_ai import (
-    CompanyStateStore,
-    ROLE_ENV,
     ROLE_ORDER,
+    CompanyStateStore,
     ThreadsAICompany,
     dry_run_summary,
 )
@@ -20,12 +19,15 @@ class FakeBrain:
 
     def generate(self, prompt, temperature=0.7, max_tokens=900):
         self.calls.append(prompt)
-        return json.dumps({
-            "worker": self.name,
-            "stage_result": "Cadangan ujian berdasarkan data yang tersedia.",
-            "approved_tests": ["Uji post pendek"],
-            "reasons": ["Perlu ukur dahulu"],
-        }, ensure_ascii=False)
+        return json.dumps(
+            {
+                "worker": self.name,
+                "stage_result": "Cadangan ujian berdasarkan data yang tersedia.",
+                "approved_tests": ["Uji post pendek"],
+                "reasons": ["Perlu ukur dahulu"],
+            },
+            ensure_ascii=False,
+        )
 
 
 class ThreadsAICompanyTests(unittest.TestCase):
@@ -63,12 +65,14 @@ class ThreadsAICompanyTests(unittest.TestCase):
     def test_onboarding_resets_active_context_but_preserves_old_history(self):
         with tempfile.TemporaryDirectory() as folder:
             store = CompanyStateStore(Path(folder) / "company_state.json")
-            store.save({
-                "meetings": [{"id": "old-meeting"}],
-                "lessons": [{"lesson": "STALE_INSTRUCTION_SHOULD_NOT_ENTER_ONBOARDING"}],
-                "decisions": [{"decision": "OLD_DECISION"}],
-                "worker_scores": {},
-            })
+            store.save(
+                {
+                    "meetings": [{"id": "old-meeting"}],
+                    "lessons": [{"lesson": "STALE_INSTRUCTION_SHOULD_NOT_ENTER_ONBOARDING"}],
+                    "decisions": [{"decision": "OLD_DECISION"}],
+                    "worker_scores": {},
+                }
+            )
             workers = {role: FakeBrain(role) for role in ROLE_ORDER}
             company = ThreadsAICompany(workers, store)
             result = company.run_onboarding_meeting(
@@ -83,7 +87,9 @@ class ThreadsAICompanyTests(unittest.TestCase):
         self.assertTrue(result["context_reset"]["legacy_history_preserved"])
         self.assertEqual(len(saved["meetings"]), 2)
         self.assertEqual(saved["meetings"][0]["id"], "old-meeting")
-        self.assertEqual(saved["lessons"][0]["lesson"], "STALE_INSTRUCTION_SHOULD_NOT_ENTER_ONBOARDING")
+        self.assertEqual(
+            saved["lessons"][0]["lesson"], "STALE_INSTRUCTION_SHOULD_NOT_ENTER_ONBOARDING"
+        )
         self.assertEqual(saved["decisions"][0]["decision"], "OLD_DECISION")
         self.assertEqual(saved["active_charter"]["priority_order"][0], "views_and_discovery")
         self.assertEqual(len(workers["ceo"].calls), 2)
@@ -97,15 +103,26 @@ class ThreadsAICompanyTests(unittest.TestCase):
 
     def test_latest_analytics_loads_real_report_and_missing_data_is_not_zero(self):
         from company_ai import load_latest_analytics
+
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "analytics_history.json"
             missing = load_latest_analytics(path)
             self.assertEqual(missing["availability"], "no_verified_analytics_yet")
-            path.write_text(json.dumps([{
-                "generated_at": "2026-12-09T19:00:00+08:00",
-                "learning": {"measured_posts": 3, "owned_post_metrics_totals": {"views": 47}},
-                "engagement": {"public_posts_reviewed": 2},
-            }]), encoding="utf-8")
+            path.write_text(
+                json.dumps(
+                    [
+                        {
+                            "generated_at": "2026-12-09T19:00:00+08:00",
+                            "learning": {
+                                "measured_posts": 3,
+                                "owned_post_metrics_totals": {"views": 47},
+                            },
+                            "engagement": {"public_posts_reviewed": 2},
+                        }
+                    ]
+                ),
+                encoding="utf-8",
+            )
             loaded = load_latest_analytics(path)
         self.assertEqual(loaded["availability"], "verified_report_loaded")
         self.assertEqual(loaded["learning"]["owned_post_metrics_totals"]["views"], 47)
@@ -117,7 +134,9 @@ class ThreadsAICompanyTests(unittest.TestCase):
                 company = ThreadsAICompany.from_environment()
         self.assertEqual(set(company.workers), set(ROLE_ORDER))
         self.assertEqual(brain.call_count, 4)
-        self.assertTrue(all(call.kwargs["api_key"] == "existing-key" for call in brain.call_args_list))
+        self.assertTrue(
+            all(call.kwargs["api_key"] == "existing-key" for call in brain.call_args_list)
+        )
 
     def test_role_specific_key_overrides_shared_key(self):
         env = {"GEMINI_API_KEY": "shared-key", "GEMINI_API_KEY_CONTENT": "content-key"}
@@ -135,12 +154,14 @@ class ThreadsAICompanyTests(unittest.TestCase):
 
     def test_json_parser_tolerates_unescaped_control_characters_in_strings(self):
         from company_ai import _parse_json_object
+
         parsed = _parse_json_object('{"message": "baris pertama\nbaris kedua"}', "test")
         self.assertEqual(parsed["message"], "baris pertama\nbaris kedua")
 
     def test_json_parser_rejects_non_object(self):
-        from company_ai import _parse_json_object
         from ai_brain import GeminiError
+        from company_ai import _parse_json_object
+
         with self.assertRaises(GeminiError):
             _parse_json_object('["not", "an", "object"]', "test")
 

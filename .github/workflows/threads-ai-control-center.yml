@@ -1,10 +1,10 @@
-name: Threads AI Control Center
+name: 02 Qalesya - Post dan Balasan
 
 on:
   workflow_call:
     inputs:
       tested_sha:
-        description: Commit that passed Python Checks in the calling workflow
+        description: Commit that passed 04 Qalesya - Semakan Kod in the calling workflow
         type: string
         default: ""
       mode:
@@ -29,7 +29,10 @@ on:
   schedule:
     # Use off-peak minutes. The event cron identifies the operation even if
     # GitHub starts the scheduled run later than requested.
-    - cron: '7,37 * * * *'
+    # 07:00-24:00 MYT: affiliate and ordinary posts (GitHub cron uses UTC).
+    - cron: '7,37 0-15,23 * * *'
+    # 00:00-07:00 MYT: ordinary posts only; post.py also checks actual time.
+    - cron: '7,37 16-22 * * *'
     - cron: '22,52 * * * *'
     - cron: '23 */6 * * *'
 
@@ -43,22 +46,25 @@ concurrency:
 jobs:
   control-center:
     if: ${{ github.ref == 'refs/heads/main' }}
+    name: Post dan balasan Qalesya
     runs-on: ubuntu-latest
+    env:
+      TZ: Asia/Kuala_Lumpur
     timeout-minutes: 90
     steps:
-      - name: Checkout repository
+      - name: Ambil kod terkini
         id: checkout
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
           ref: main
 
-      - name: Setup Python
+      - name: Sediakan Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Build execution plan
+      - name: Susun operasi untuk sesi ini
         id: plan
         shell: bash
         env:
@@ -91,7 +97,7 @@ jobs:
             # Match the cron event itself, not the runner's current clock.
             # GitHub can delay scheduled events beyond a small startup window.
             case "${SCHEDULED_CRON:-}" in
-              "7,37 * * * *") autopilot=true; own_replies=true ;;
+              "7,37 0-15,23 * * *"|"7,37 16-22 * * *") autopilot=true; own_replies=true ;;
               "22,52 * * * *") own_replies=true ;;
               "23 */6 * * *") follow_tracker=true ;;
               *)
@@ -116,7 +122,7 @@ jobs:
           echo "  Company onboarding: $onboarding"
           echo "  Company meeting: $meeting"
 
-      - name: Check the actual checked-out revision
+      - name: Uji kod sebelum operasi
         env:
           TESTED_SHA: ${{ inputs.tested_sha }}
         run: |
@@ -125,7 +131,7 @@ jobs:
             bash .github/scripts/check.sh
           fi
 
-      - name: Verify Threads account
+      - name: Sahkan akaun Qalesya
         id: account
         if: ${{ steps.plan.outputs.autopilot == 'true' || steps.plan.outputs.own_replies == 'true' || steps.plan.outputs.follow_tracker == 'true' }}
         env:
@@ -134,7 +140,7 @@ jobs:
           THREADS_USERNAME: qalesyanawra
         run: python validate_setup.py --verify-account
 
-      - name: Company staff onboarding (four Gemini workers)
+      - name: Taklimat empat peranan AI
         id: onboarding
         if: ${{ steps.plan.outputs.onboarding == 'true' }}
         env:
@@ -150,7 +156,7 @@ jobs:
         run: python company_ai.py --onboarding-meeting
         continue-on-error: true
 
-      - name: Company strategy meeting (four Gemini workers)
+      - name: Mesyuarat strategi AI
         id: company_meeting
         if: ${{ steps.plan.outputs.meeting == 'true' }}
         env:
@@ -166,7 +172,7 @@ jobs:
         run: python company_ai.py --meeting
         continue-on-error: true
 
-      - name: Reply to comments on own posts
+      - name: Balas komen pada post sendiri
         id: own_replies
         if: ${{ steps.plan.outputs.own_replies == 'true' }}
         env:
@@ -184,7 +190,7 @@ jobs:
         run: python reply.py
         continue-on-error: true
 
-      - name: Publish one scheduled Threads post
+      - name: Terbit satu post mengikut giliran dan waktu
         id: autopilot
         if: ${{ steps.plan.outputs.autopilot == 'true' }}
         env:
@@ -205,7 +211,7 @@ jobs:
         run: python post.py
         continue-on-error: true
 
-      - name: Collect performance insights
+      - name: Kumpul prestasi akaun
         id: performance
         if: ${{ steps.plan.outputs.autopilot == 'true' }}
         env:
@@ -215,23 +221,13 @@ jobs:
         run: python performance.py
         continue-on-error: true
 
-      - name: Prepare community music draft
-        id: music
-        if: ${{ steps.plan.outputs.autopilot == 'true' }}
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_CONTENT || secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL_CONTENT || 'gemini-3.5-flash-lite' }}
-          GEMINI_RETRIES: "2"
-        run: python music_drafts.py
-        continue-on-error: true
-
-      - name: Generate analytics report
+      - name: Sediakan laporan prestasi
         id: analytics
         if: ${{ steps.plan.outputs.autopilot == 'true' }}
         run: python analytics.py
         continue-on-error: true
 
-      - name: Run follow-for-follow invitation tracker
+      - name: Semak jemputan dan rekod follower
         id: follow_tracker
         if: ${{ steps.plan.outputs.follow_tracker == 'true' }}
         env:
@@ -247,7 +243,7 @@ jobs:
         run: python follow_for_follow.py
         continue-on-error: true
 
-      - name: Save all workflow state once
+      - name: Simpan rekod operasi
         id: save_state
         if: ${{ always() && steps.checkout.outcome == 'success' }}
         env:
@@ -260,7 +256,6 @@ jobs:
             memory.json \
             own_reply_state.json \
             own_reply_suggestions.json \
-            music_drafts.json \
             account_insights.json \
             analytics_history.json \
             company_state.json \
@@ -270,7 +265,7 @@ jobs:
             engagement_state.json \
             follow_for_follow_state.json
 
-      - name: Write execution summary
+      - name: Ringkasan operasi
         if: ${{ always() }}
         env:
           ONBOARDING_PLANNED: ${{ steps.plan.outputs.onboarding }}
@@ -282,7 +277,6 @@ jobs:
           REPLIES_PLANNED: ${{ steps.plan.outputs.own_replies }}
           REPLIES_OUTCOME: ${{ steps.own_replies.outcome }}
           PERFORMANCE_OUTCOME: ${{ steps.performance.outcome }}
-          MUSIC_OUTCOME: ${{ steps.music.outcome }}
           ANALYTICS_OUTCOME: ${{ steps.analytics.outcome }}
           FOLLOW_PLANNED: ${{ steps.plan.outputs.follow_tracker }}
           FOLLOW_OUTCOME: ${{ steps.follow_tracker.outcome }}
@@ -303,14 +297,13 @@ jobs:
             fi
           }
           {
-            echo "## Threads AI Control Center"
+            echo "## 02 Qalesya - Post dan Balasan"
             report_stage "Company onboarding" "$ONBOARDING_PLANNED" "$ONBOARDING_OUTCOME"
             report_stage "Company meeting" "$MEETING_PLANNED" "$MEETING_OUTCOME"
             report_stage "Autopilot post" "$AUTOPILOT_PLANNED" "$AUTOPILOT_OUTCOME"
             report_stage "Replies to own posts" "$REPLIES_PLANNED" "$REPLIES_OUTCOME"
             if [[ "$AUTOPILOT_PLANNED" == "true" ]]; then
               report_stage "Performance insights" "true" "$PERFORMANCE_OUTCOME"
-              report_stage "Draf muzik komuniti" "true" "$MUSIC_OUTCOME"
               report_stage "Analytics" "true" "$ANALYTICS_OUTCOME"
             fi
             report_stage "Follow invitation tracker" "$FOLLOW_PLANNED" "$FOLLOW_OUTCOME"

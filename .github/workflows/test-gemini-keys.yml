@@ -1,4 +1,4 @@
-name: Gemini API Key Diagnostics
+name: 05 Qalesya - Semakan Kunci Gemini
 
 on:
   workflow_dispatch:
@@ -8,17 +8,17 @@ permissions:
 
 jobs:
   test-keys:
-    name: Test configured Gemini keys
+    name: Uji kunci Gemini
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Checkout repository
+      - name: Ambil kod terkini
         uses: actions/checkout@v4
-      - name: Setup Python
+      - name: Sediakan Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Test each configured key without printing secrets
+      - name: Uji kunci tanpa memaparkan rahsia
         shell: bash
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
