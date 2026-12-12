@@ -68,7 +68,8 @@
       "offer_link": "https://s.shopee.com.my/8VB4w4E1o9",
       "review_status": "CANDIDATE",
       "planned_path": "assets/affiliate/real-hooks/26995028407.jpg",
-      "status": "pending"
+      "status": "photo_present_review_required",
+      "image_source": "ChatGPT generated fictional hook scene"
     },
     {
       "item_id": "54966882664",
@@ -76,7 +77,8 @@
       "offer_link": "https://s.shopee.com.my/3g5pB8cvxL",
       "review_status": "CANDIDATE",
       "planned_path": "assets/affiliate/real-hooks/54966882664.jpg",
-      "status": "pending"
+      "status": "photo_present_review_required",
+      "image_source": "ChatGPT generated fictional hook scene"
     },
     {
       "item_id": "54760768144",
@@ -1164,7 +1166,8 @@
       "offer_link": "https://s.shopee.com.my/3qPFZhC3WL",
       "review_status": "CANDIDATE",
       "planned_path": "assets/affiliate/real-hooks/26138438414.jpg",
-      "status": "pending"
+      "status": "photo_present_review_required",
+      "image_source": "ChatGPT generated fictional hook scene"
     },
     {
       "item_id": "56855066862",
@@ -1172,7 +1175,8 @@
       "offer_link": "https://s.shopee.com.my/3LSyymDxXG",
       "review_status": "CANDIDATE",
       "planned_path": "assets/affiliate/real-hooks/56855066862.jpg",
-      "status": "pending"
+      "status": "photo_present_review_required",
+      "image_source": "ChatGPT generated fictional hook scene"
     },
     {
       "item_id": "42707152341",
@@ -6975,6 +6979,6 @@
       "status": "pending"
     }
   ],
-  "present": 1,
-  "pending": 870
+  "present": 5,
+  "pending": 866
 }
