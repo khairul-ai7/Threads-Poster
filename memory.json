@@ -1,7 +1,7 @@
 {
   "version": 2,
   "created_at": "2026-12-07T18:12:48+08:00",
-  "updated_at": "2026-12-12T22:50:07+08:00",
+  "updated_at": "2026-12-12T22:51:57+08:00",
   "posts": [
     {
       "id": "18120269234115840",
@@ -2143,6 +2143,12 @@
       "status": "completed",
       "details": "generated=0; skipped=0; failed=0; processed=0; detected=0; pending=0",
       "time": "2026-12-12T22:49:58+08:00"
+    },
+    {
+      "action": "own_reply_review",
+      "status": "completed",
+      "details": "generated=0; skipped=0; failed=0; processed=0; detected=0; pending=0",
+      "time": "2026-12-12T22:51:57+08:00"
     }
   ],
   "performance": [
