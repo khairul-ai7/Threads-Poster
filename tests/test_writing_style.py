@@ -18,6 +18,8 @@ class PublicWritingStyleTests(unittest.TestCase):
             "Sedap juga makan sup panas masa hujan.",
             "Pandan wangi, bau dia best bila masuk dalam nasi.",
             "Terima kasih, yang ni memang senang nak cari!",
+            "Bila family datang rumah, meja pun tak cukup.",
+            "Cek saiz dulu, baru senang nak pilih.",
         ):
             with self.subTest(text=text):
                 self.assertIsNone(casual_style_issue(text))
@@ -25,6 +27,10 @@ class PublicWritingStyleTests(unittest.TestCase):
             "APAKAH pilihan korang?",
             "Sehubungan\n dengan itu, jom komen.",
             "Terima kasih atas maklum balas yang diberi.",
+            "Bagi memudahkan urusan, pilih beg ini.",
+            "Pastikan ukuran bersesuaian.",
+            "Bila saudara datang makan, guna meja ni.",
+            "Produk ini sangat praktikal.",
         ):
             with self.subTest(text=text):
                 self.assertIsNotNone(casual_style_issue(text))
