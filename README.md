@@ -8,7 +8,7 @@ Akaun ini menggunakan **GitHub Actions + Threads Graph API**, tanpa Zernio. Muzi
 
 - **Page 1:** cerita satu masalah harian dalam ayat santai + gambar yang sudah diluluskan; satu baris, maksimum 130 aksara.
 - **Page 2:** satu solusi yang berkaitan dengan barang; dua ayat pendek dengan baris kosong di tengah, maksimum 140 aksara. Tiada dakwaan pengalaman guna, harga atau diskaun rekaan.
-- **Page 3:** cadangan barang dan soalan ringkas, diikuti pendedahan komisen dan URL Shopee pada baris terakhir.
+- **Page 3:** pilih soalan daripada `closings` mengikut situasi gambar dan tip produk yang sama. Letak satu baris kosong sebelum URL Shopee.
 - Ayat masalah dan solusi datang daripada `assets/affiliate/real-hooks/approved.json`, dipadankan dengan gambar serta disemak sebelum post.
 - **Affiliate hanya 07:00 hingga sebelum 00:00 waktu Malaysia (`Asia/Kuala_Lumpur`).** Semakan waktu terpakai kepada run berjadual, run manual, page sambungan dan cubaan semula rangkaian. Semakan dibuat sebelum permintaan penerbitan dihantar; masa paparan akhir masih bergantung pada Meta.
 - Jika tengah malam tiba sebelum thread lengkap, page yang belum dihantar menunggu slot selepas 07:00. Respons penerbitan yang tidak pasti disemak terlebih dahulu supaya reply tidak digandakan.

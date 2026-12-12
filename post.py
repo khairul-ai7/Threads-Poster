@@ -776,8 +776,8 @@ def prepare_affiliate_caption(brain, product, recent):
 def generate_affiliate_link(brain, product, page_one):
     """Keep the Shopee URL on its own final line."""
     url = generate_affiliate_reply(brain, product, page_one)
-    suggestion = affiliate_recommendation(product.get("id"))
-    text = f"{suggestion}\n\nAku mungkin dapat komisen.\n{url}"
+    suggestion = affiliate_recommendation(product.get("id"), now_local().date())
+    text = f"{suggestion}\n\n{url}"
     if len(text.encode("utf-8")) > 500:
         raise CaptionValidationError("Teks Page 3 terlalu panjang.")
     return text

@@ -73,10 +73,22 @@ class ThreePageAffiliateTests(unittest.TestCase):
     def test_suggestion_and_question_before_link(self):
         product = dict(self.pending()["product"], id="54966882664")
         text = post.generate_affiliate_link(None, product, "Hook")
-        self.assertIn("kipas mini", text)
         self.assertIn("?", text)
-        self.assertIn("mungkin dapat komisen", text)
-        self.assertEqual(text.splitlines()[-1], "https://s.shopee.com.my/test")
+        self.assertNotRegex(text.lower(), "komisen|affiliate|mangkuk")
+        self.assertEqual(text.split("\n\n")[-1], product["link"])
+
+    def test_closings_match_the_reviewed_scenes(self):
+        for item, topic, count in [
+            ("54966882664", "bas|kipas|beg", 7),
+            ("51871327134", "bilas|cuci|sental|sisa|rendam", 8),
+        ]:
+            variants = {
+                post.affiliate_recommendation(item, datetime(2026, 12, day).date())
+                for day in range(1, count + 1)
+            }
+            self.assertEqual(len(variants), count)
+            for closing in variants:
+                self.assertRegex(closing.lower(), topic)
 
     def test_unsent_legacy_copy_is_replaced_with_current_link_layout(self):
         pending = self.pending()

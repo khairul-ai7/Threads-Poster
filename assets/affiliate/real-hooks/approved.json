@@ -6,7 +6,16 @@
     "note": "Generated illustrative cat feeding scene, not official product photo. Existing product eligibility rules remain in effect.",
     "hook": "Si bulus dah habis makan, yang tinggal tu kerak kat tepi mangkuk 😅",
     "solution": "Lepas si bulus makan, terus bilas mangkuk.\n\nKalau dah kering, rendam kejap bagi sisa makanan tu lembut.",
-    "recommendation": "Aku suggest mangkuk stainless steel ni. Korang lagi suka jenis cetek ke dalam?"
+    "closings": [
+      "Aku jumpa mangkuk ni. Korang rasa senang tak nak cuci bahagian tepi dia?",
+      "Korang rasa yang ni okay tak kalau si bulus selalu tinggalkan sisa kat tepi?",
+      "Yang ni nampak menarik jugak 👀 Agak-agak senang tak nak bilas lepas makan?",
+      "Ada siapa pernah cuba mangkuk ni? Senang tak nak tanggal sisa makanan yang dah kering?",
+      "Kalau nak mudahkan kerja cuci lepas si bulus makan, korang pilih yang ni tak?",
+      "Korang rasa yang ni boleh bantu tak kalau selalu kena sental tepi mangkuk?",
+      "Ada yang guna mangkuk macam ni tak? Korang terus bilas ke rendam dulu?",
+      "Kalau pakai yang ni, masih kena sental lama tak bila makanan dah kering? 😅"
+    ]
   },
   "54966882664": {
     "sha256": "496476d18fa33495e0c0a1ff93d655257afc83aa0c28b936071a22037391b828",
@@ -15,6 +24,14 @@
     "hook": "Bas tak sampai lagi, tiket dah lembik sebab buat kipas 🥵",
     "solution": "Kalau selalu tunggu bas tengah panas, cari tempat teduh dulu.\n\nNak bawa kipas pun, cek saiznya dulu supaya muat dalam beg.",
     "note": "AI-generated illustrative situation, not a customer experience or official product photo.",
-    "recommendation": "Aku cadangkan kipas mini ni. Korang suka yang boleh pegang atau yang boleh sangkut kat leher?"
+    "closings": [
+      "Korang pernah nampak kipas mini ni tak? Muat tak dalam poket tepi beg?",
+      "Kalau hari-hari tunggu bas tengah panas, berbaloi tak beli kipas mini ni?",
+      "Kalau bawa yang ni masa tunggu bas, boleh pencen dah tiket tu kan? 😂",
+      "Ada yang dah pakai kipas ni? Share sikit, makan ruang dalam beg tak?",
+      "Aku jumpa yang ni dekat Shopee. Korang rasa muat tak dalam beg kecil?",
+      "Korang rasa praktikal tak bawa kipas ni hari-hari naik bas?",
+      "Yang ni nampak menarik 👀 Kalau beg dah penuh, korang masih bawak kipas ke?"
+    ]
   }
 }
