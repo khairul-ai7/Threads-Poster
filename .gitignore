@@ -5,3 +5,11 @@ __pycache__/
 .env
 .env.*
 !.env.example
+# Local development artifacts
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
