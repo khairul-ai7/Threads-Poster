@@ -25,3 +25,15 @@ Contoh 10 permintaan yang diluluskan:
 Had permintaan bukan had kos mutlak. Tiada cubaan semula automatik atau fallback berbayar.
 Jika gambar gagal, proses berhenti dan gambar yang sudah disimpan boleh disemak semula offline.
 Ulang secara manual selepas semakan, kemudian commit fail sebenar ke GitHub. Fail yang gagal had saiz atau terlalu serupa tidak disimpan. Audit tidak membuat panggilan API dan memeriksa saiz fail sebenar; gambar sedia ada tidak ditulis semula secara automatik.
+
+## Batch untuk semua baki foto
+
+Sediakan JSONL secara offline (tiada caj):
+`python affiliate_real_images.py --export-batch /tmp/hooks-requests.jsonl`
+
+Selepas pemilik meluluskan caj dan mempunyai API key berbayar, gunakan Gemini Batch API dengan model `gemini-3.1-flash-lite-image` untuk fail tersebut. Rujuk https://ai.google.dev/gemini-api/docs/batch-api. Simpan fail keputusan di luar Git; jangan commit respons mentah base64.
+
+Import fail hasil batch secara offline:
+`python affiliate_real_images.py --import-batch /tmp/hooks-results.jsonl`
+
+Import hanya menyimpan JPEG yang memenuhi had dan semakan duplikasi. Jalankan audit dan semak foto sebelum commit. Tiada job dihantar secara automatik dan tiada penerbitan Threads.
