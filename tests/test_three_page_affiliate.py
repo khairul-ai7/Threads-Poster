@@ -70,9 +70,13 @@ class ThreePageAffiliateTests(unittest.TestCase):
             )
         api.create_reply.assert_not_called()
 
-    def test_link_only_without_extra_copy(self):
-        text = post.generate_affiliate_link(None, self.pending()["product"], "Hook")
-        self.assertEqual(text, "https://s.shopee.com.my/test")
+    def test_suggestion_and_question_before_link(self):
+        product = dict(self.pending()["product"], id="54966882664")
+        text = post.generate_affiliate_link(None, product, "Hook")
+        self.assertIn("kipas mini", text)
+        self.assertIn("?", text)
+        self.assertIn("mungkin dapat komisen", text)
+        self.assertEqual(text.splitlines()[-1], "https://s.shopee.com.my/test")
 
     def test_unsent_legacy_copy_is_replaced_with_current_link_layout(self):
         pending = self.pending()
@@ -87,8 +91,9 @@ class ThreePageAffiliateTests(unittest.TestCase):
             )
         self.assertEqual(
             api.create_reply.call_args_list[-1],
-            call("second", "https://s.shopee.com.my/test", affiliate=True),
+            call("second", pending["page_three_text"], affiliate=True),
         )
+        self.assertTrue(pending["page_three_text"].endswith("\nhttps://s.shopee.com.my/test"))
 
     def test_no_image_never_posts(self):
         state = {"published": {"affiliate": 0, "community": 0}, "used_products": {"affiliate": []}}

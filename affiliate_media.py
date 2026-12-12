@@ -65,3 +65,13 @@ def approved_hook_copy(item_id):
         return hook, solution
     except (OSError, ValueError, TypeError, KeyError):
         return None
+
+
+def affiliate_recommendation(item_id):
+    """Read the closing question for this product, including on pending replies."""
+    entries = json.loads((FOLDER / "approved.json").read_text(encoding="utf-8"))
+    entry = entries.get(str(item_id), {})
+    text = entry.get("recommendation", "Aku suggest yang ni. Korang rasa macam mana?")
+    if affiliate_copy_issue(text) or not text.endswith("?"):
+        raise ValueError("Semak cadangan dan soalan Page 3.")
+    return text

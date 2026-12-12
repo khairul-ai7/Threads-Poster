@@ -36,7 +36,7 @@ def affiliate_copy_issue(text, *, limit=140):
     """Keep reviewed problem/solution copy short and conversational."""
     if not isinstance(text, str) or not text.strip():
         return "Teks masalah atau solusi kosong."
-    if len(text) > limit or len(text.splitlines()) > 2:
+    if len(text) > limit or len(text.replace("\n\n", "\n").splitlines()) > 2:
         return f"Ayat terlalu panjang; maksimum {limit} aksara dan dua baris."
     if re.search(
         r"https?://|\b(?:affiliate|komis(?:en|ion)|komesyen|commission|iklan|sponsored)\b",
