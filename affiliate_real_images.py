@@ -135,8 +135,10 @@ def main():
     p.add_argument("--accept-paid-api", action="store_true")
     p.add_argument("--max-requests", type=int, default=0)
     p.add_argument("--import-dir", type=Path, help="Directory of original photos named ITEM_ID.jpg or .png")
+    p.add_argument("--export-batch", type=Path, help="Write pending image requests to JSONL, offline and free")
+    p.add_argument("--import-batch", type=Path, help="Import Gemini batch results JSONL, offline")
     args = p.parse_args()
-    if args.generate and args.import_dir:
+    if sum(bool(x) for x in (args.generate, args.import_dir, args.export_batch, args.import_batch)) > 1:
         p.error("Select one operation")
     if args.generate and (not args.accept_paid_api or not 1 <= args.max_requests <= 871):
         p.error("Generation requires explicit paid API approval and a request cap of 1–871")
@@ -159,6 +161,43 @@ def main():
         tmp.write_bytes(jpg)
         tmp.replace(dest)
         known[row["item_id"]] = (ph, dh)
+    if args.export_batch:
+        with args.export_batch.open("x", encoding="utf-8") as stream:
+            for row in rows:
+                if row["item_id"] not in known:
+                    request = {
+                        "contents": [{"role": "user", "parts": [{"text": prompt_for(row)}]}],
+                        "generationConfig": {"responseModalities": ["IMAGE"],
+                                             "imageConfig": {"aspectRatio": "4:3"}}
+                    }
+                    stream.write(json.dumps({"key": row["item_id"], "request": request}, ensure_ascii=False) + "\n")
+        print(f"Exported {len(rows)-len(known)} pending requests. No API calls made.")
+    failures = []
+    if args.import_batch:
+        lookup = {row["item_id"]: row for row in rows}
+        seen = set()
+        with args.import_batch.open(encoding="utf-8") as stream:
+            for number, line in enumerate(stream, 1):
+                if not line.strip():
+                    continue
+                try:
+                    result = json.loads(line)
+                    item_id = result["key"]
+                    if item_id not in lookup or item_id in seen:
+                        raise ValueError("Unknown or repeated batch key")
+                    seen.add(item_id)
+                    if item_id in known:
+                        continue
+                    response = result["response"]
+                    parts = [p for c in response.get("candidates", [])
+                             for p in c.get("content", {}).get("parts", [])
+                             if p.get("inlineData", {}).get("mimeType", "").startswith("image/")]
+                    if len(parts) != 1:
+                        raise ValueError("Expected exactly one returned image")
+                    raw = base64.b64decode(parts[0]["inlineData"]["data"], validate=True)
+                    record(lookup[item_id], raw)
+                except (ValueError, KeyError, TypeError, OSError) as exc:
+                    failures.append(f"Batch row {number}: {type(exc).__name__}")
     if args.import_dir:
         for row in rows:
             if row["item_id"] in known:
@@ -185,12 +224,15 @@ def main():
         row["status"] = "photo_present_review_required" if row["item_id"] in known else "pending"
     index["present"] = len(known)
     index["pending"] = len(rows) - len(known)
-    if args.generate or args.import_dir:
+    if args.generate or args.import_dir or args.import_batch:
         INDEX.write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Photos present: {len(known)}/{len(rows)}; pending: {len(rows)-len(known)}")
     total_bytes = sum((ROOT / row["planned_path"]).stat().st_size for row in rows if row["item_id"] in known)
     print(f"Stored image size: {total_bytes:,} bytes; cap per image: {MAX_IMAGE_BYTES:,} bytes")
     print("Visual relevance and similarity still require human review. No Threads publishing.")
+    if failures:
+        print("\n".join(failures))
+        raise SystemExit(1)
 
 if __name__ == "__main__":
     main()
