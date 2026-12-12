@@ -842,7 +842,7 @@ Pulangkan JSON sahaja: {{"solution": "...", "image_idea": "..."}}
             image_idea = str(data.get("image_idea") or "").strip() if isinstance(data, dict) else ""
         except (ValueError, TypeError):
             solution, image_idea = "", ""
-        if not 20 <= len(solution) <= 230 or len(solution.encode("utf-8")) > 470:
+        if not 20 <= len(solution) <= 230 or len(solution.encode("utf-8")) > 470 or len(solution.splitlines()) > 2:
             reason = "Page 2 mesti padat, antara 20 dan 230 aksara."
         elif re.search(r"https?://|www\.|\b(?:affiliate|komisen|commission)\b", solution, re.I):
             reason = "Page 2 tidak boleh mengandungi link atau istilah promosi."
@@ -914,8 +914,7 @@ def complete_three_page_affiliate(api, state, pending):
         save_json(STATE_FILE, state)
     text = "\n\n[PAGE 2 REPLY]\n".join((pending["page_one_text"], pending["page_two_text"]))
     text += "\n\n[PAGE 3 REPLY]\n" + pending["page_three_text"]
-    record_published(state, "affiliate", product, root_id, text, pending.get("topic") or product.get("name"))
-    memory.record("posts", root_id, {
+    record_published(state, "affiliate", product, root_id, text, pending.get("topic") or product.get("name"), extra={
         "image_idea": pending.get("image_idea"),
         "image_source": pending.get("image_source"),
         "image_reference": pending.get("image_reference"),
@@ -1026,7 +1025,7 @@ def select_topic_and_hashtags(mode, product, topic):
     return "Shopping", ["#ShoppingMalaysia", "#PilihanBijak", "#Malaysia"]
 
 
-def record_published(state, mode, product, post_id, caption, topic):
+def record_published(state, mode, product, post_id, caption, topic, extra=None):
     post_id = str(post_id)
     if post_id in {str(value) for value in state.get("published_ids", [])}:
         print(f"[STATE] Post {post_id} sudah direkod; elak kiraan berganda.")
@@ -1067,6 +1066,7 @@ def record_published(state, mode, product, post_id, caption, topic):
             "status": "published",
             "product_id": product["id"] if product else None,
             "created_at": published_at,
+            **(extra or {}),
         },
     )
 
