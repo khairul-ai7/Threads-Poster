@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-12-09T22:10:43+08:00",
-  "updated_at": "2026-12-12T12:57:21+08:00",
+  "updated_at": "2026-12-12T13:06:49+08:00",
   "meetings": [
     {
       "id": "20261209T141245221190Z",
@@ -1768,6 +1768,193 @@
         ],
         "human_approval_required": true
       }
+    },
+    {
+      "id": "20261212T050649280309Z",
+      "created_at": "2026-12-12T13:06:49+08:00",
+      "status": "plan_ready_not_published",
+      "participants": [
+        "ceo",
+        "manager",
+        "content",
+        "growth"
+      ],
+      "ceo_brief": {
+        "company": "Threads AI Company",
+        "stage": "strategy_brief",
+        "ai_ceo_decision": {
+          "status": "APPROVED",
+          "priority_order_reaffirmed": [
+            "views_and_discovery",
+            "genuine_followers",
+            "meaningful_engagement",
+            "affiliate_conversion"
+          ],
+          "role_confirmations": {
+            "ai_content_director": "Hasilkan post komuniti dan affiliate asli berasaskan BM harian santai, light English, dan slang Utara ringan tanpa reka cerita palsu.",
+            "ai_growth_and_research_director": "Pantau data sahih, analisis corak discovery, dan pastikan eksperimen diukur dengan tepat mengikut metrik sedia ada.",
+            "ai_marketing_manager": "Selaraskan tugasan harian, pantau jadual content dan growth, serta pastikan kawalan kualiti ketat dipatuhi."
+          },
+          "strict_company_rules": [
+            "Guna data yang dibenarkan sahaja dan jangan reka apa-apa metrik atau pengalaman manusia.",
+            "Patuhi had aksara (maksimum 140 aksara, sasaran 90-120 aksara) dan wajib ada emoji yang sesuai.",
+            "Tiada isu semasa; fokus pada evergreen content dan discovery untuk audiens Malaysia."
+          ],
+          "summary": "Strategi disahkan berasaskan baseline 61 followers. Fokus utama dikekalkan pada views dan discovery sebelum beralih kepada followers dan konversi affiliate.",
+          "workflow_and_handoffs": {
+            "process": "Growth Director sediakan data sahih -> Manager susun jadual & kawalan kualiti -> Content Director hasilkan draf post ringkas & natural -> Hantar kepada owner untuk penerbitan."
+          },
+          "unresolved_items": []
+        }
+      },
+      "manager_plan": {
+        "meeting_chair": "AI Marketing Manager",
+        "company": "Threads AI Company",
+        "stage": "meeting_agenda_and_assignments",
+        "baseline_followers": 61,
+        "priority_order": [
+          "views_and_discovery",
+          "genuine_followers",
+          "meaningful_engagement",
+          "affiliate_conversion"
+        ],
+        "agenda": [
+          "1. Semakan data sahih dan prestasi asas sedia ada berdasarkan analitik yang disahkan.",
+          "2. Penyelarasan jadual harian content komuniti dan affiliate mengikut had kapasiti perancangan.",
+          "3. Pelaksanaan kawalan kualiti ketat untuk memastikan pematuhan had aksara dan gaya bahasa."
+        ],
+        "assignments": {
+          "ai_growth_and_research_director": "Memantau data sahih, menganalisis corak discovery dan views, serta memastikan setiap eksperimen diukur tepat mengikut metrik sedia ada.",
+          "ai_content_director": "Menghasilkan draf post komuniti evergreen dan affiliate asli menggunakan BM harian santai, light English, dan slang Utara ringan tanpa reka cerita palsu.",
+          "ai_marketing_manager": "Menyelaraskan jadual harian, memantau pelaksanaan tugasan, serta menjalankan kawalan kualiti ketat sebelum diserah kepada owner."
+        },
+        "feasibility_check": "Feasible berdasarkan baseline 61 followers, data analitik sedia ada, serta pematuhan penuh kepada had aksara (90-120 aksara, maksimum 140) dan panduan gaya bahasa tanpa reka cipta metrik atau pengalaman manusia."
+      },
+      "content_proposals": {
+        "role": "AI Content Director",
+        "company": "Threads AI Company",
+        "stage": "content_proposals",
+        "content_proposals": {
+          "community_posts": [
+            {
+              "category": "community",
+              "hook": "Sapa sini suka scroll Threads sambil minum kopi O panas? Mai sat kongsi rasa.",
+              "character_count": 81,
+              "lines": 1,
+              "language_style": "BM harian santai, slang Utara ringan"
+            },
+            {
+              "category": "community",
+              "hook": "Jom bincang santai, korang prefer working siang atau malam sunyi? 🌙",
+              "character_count": 69,
+              "lines": 1,
+              "language_style": "BM harian santai, light English"
+            },
+            {
+              "category": "community",
+              "hook": "Cari geng baru untuk support post masing-masing secara ikhlas. Jom drop salam! 👋",
+              "character_count": 82,
+              "lines": 1,
+              "language_style": "BM harian santai"
+            }
+          ],
+          "affiliate_story_ideas": [
+            {
+              "category": "affiliate",
+              "hook": "Parking tengah panas memang buat dashboard panas. Letak sunshade ni cepat sikit sejuk. 🚗",
+              "character_count": 91,
+              "lines": 1,
+              "language_style": "BM harian santai, light English"
+            },
+            {
+              "category": "affiliate",
+              "hook": "Meja kerja bersepah wayar memang pening kepala. Guna cable organizer ni senang atur. 🔌",
+              "character_count": 93,
+              "lines": 1,
+              "language_style": "BM harian santai, light English"
+            }
+          ]
+        }
+      },
+      "growth_review": {
+        "stage": "independent_critique_and_scoring",
+        "company": "Threads AI Company",
+        "growth_and_research_director_analysis": {
+          "verified_metrics_summary": {
+            "followers_baseline": 61,
+            "total_views": 1345,
+            "total_likes": 39,
+            "total_replies": 88,
+            "total_reposts": 1,
+            "performance_records": 96,
+            "qualified_posts_for_learning": 7
+          },
+          "audience_discovery_and_topic_fit": "Kategori community menunjukkan prestasi discovery yang jauh lebih baik berbanding affiliate. Post komuniti mengenai 'Kenapa saya post langsung tak ada view??' mencatat views tertinggi (511 views, 71 weighted engagements), membuktikan topik berkaitan algoritma dan cabaran platform menarik minat audiens tempatan di Threads Malaysia. Sebaliknya, post affiliate (contohnya dash cam) hanya mendapat 20 views dan 2 weighted engagements, menunjukkan kesesuaian topik (topic fit) untuk conversion masih lemah pada tahap baseline ini.",
+          "engagement_and_conversion_findings": "Kadar engagement tertinggi dicatat oleh post komuniti 'Sapa sini rindu nak tambah geng baru?' (33.3% dari 21 views) dan post 'Salam Semua, mencari 100 follower pertama' (29.6% dari 108 views). Ini selari dengan matlamat keutamaan syarikat (views_and_discovery diikuti genuine_followers). Konversi affiliate masih rendah kerana fokus audiens di peringkat 61 followers lebih kepada interaksi sosial dan penemuan profil (discovery).",
+          "challenged_weak_ideas": "Cabar idea atau cadangan untuk terus meluru mengejar target 10 post affiliate sehari tanpa memperbaiki asas discovery dan topic fit. Data menunjukkan post affiliate mendapat views yang sangat rendah (20 views). Meneruskan kuantiti affiliate yang tinggi tanpa konteks penemuan audiens melanggar urutan keutamaan syarikat (views_and_discovery > affiliate_conversion).",
+          "recommended_measurable_experiments": [
+            {
+              "experiment": "Fokus penambahan post komuniti berunsur soalan santai dan interaksi geng lokal pada jam 10 pagi (berdasarkan window prestasi 598 jumlah views) untuk merangsang penemuan (discovery) bukan followers.",
+              "metric_to_track": "Peningkatan views dan respons komen berkualiti."
+            },
+            {
+              "experiment": "Uji semula storytelling affiliate dengan mengaitkannya secara langsung dengan masalah harian santai (contoh: cuaca panas) tetapi kekalkan panjang post di bawah 140 aksara dan wajib ada emoji.",
+              "metric_to_track": "Kadar klik dan engagement rate berbanding baseline 10%."
+            }
+          ]
+        }
+      },
+      "ceo_decision": {
+        "company": "Threads AI Company",
+        "stage": "final_decision",
+        "approved_tests": [
+          {
+            "experiment": "Fokus penambahan post komuniti berunsur soalan santai dan interaksi geng lokal pada jam 10 pagi untuk merangsang penemuan (discovery) bukan followers.",
+            "metric_to_track": "Peningkatan views dan respons komen berkualiti."
+          },
+          {
+            "experiment": "Uji semula storytelling affiliate dengan mengaitkannya secara langsung dengan masalah harian santai (contoh: cuaca panas) sambil mengekalkan had aksara 90-120 dan emoji.",
+            "metric_to_track": "Kadar klik dan engagement rate berbanding baseline 10%."
+          }
+        ],
+        "rejected_ideas": [
+          {
+            "idea": "Meluru mengejar target 10 post affiliate sehari pada peringkat baseline 61 followers.",
+            "reason": "Data menunjukkan post affiliate hanya mendapat 20 views manakala post komuniti jauh lebih tinggi (511 views). Melanggar keutamaan views_and_discovery sebelum affiliate_conversion."
+          }
+        ],
+        "reasons": [
+          "Data sahih membuktikan post komuniti menjana views dan engagement yang jauh lebih tinggi berbanding affiliate pada peringkat 61 followers.",
+          "Keutamaan syarikat mengekalkan urutan views_and_discovery diikuti genuine_followers dan meaningful_engagement sebelum affiliate_conversion.",
+          "Semua cadangan yang diluluskan mematuhi gaya bahasa BM harian santai, light English, slang Utara ringan, serta had aksara yang ditetapkan."
+        ],
+        "daily_plan": [
+          {
+            "time": "10:00 Pagi",
+            "action": "Terbitkan post komuniti santai untuk merangsang penemuan (discovery) audiens baru.",
+            "content_reference": "Sapa sini suka scroll Threads sambil minum kopi O panas? Mai sat kongsi rasa. ☕"
+          },
+          {
+            "time": "03:00 Petang",
+            "action": "Terbitkan post affiliate berasaskan masalah harian santai dengan emoji dan had aksara patuh.",
+            "content_reference": "Parking tengah panas memang buat dashboard panas. Letak sunshade ni cepat sikit sejuk. 🚗"
+          }
+        ],
+        "success_metrics": {
+          "followers_baseline": 61,
+          "target_views": "Peningkatan daripada baseline 1,345 total views",
+          "target_engagement": "Peningkatan respons komen dan interaksi berkualiti",
+          "target_affiliate_clicks": "Meningkatkan kadar engagement affiliate melebihi baseline 10%"
+        },
+        "risks": [
+          "Konversi affiliate mungkin kekal perlahan kerana audiens di peringkat 61 followers lebih fokus kepada interaksi sosial.",
+          "Kurang konsistensi waktu terbit boleh merendahkan capaian organic views."
+        ],
+        "human_approval_required": {
+          "status": "REQUIRED",
+          "action": "Semakan akhir dan penerbitan manual oleh owner bagi draf post yang telah disaring mengikut jadual harian."
+        }
+      }
     }
   ],
   "lessons": [
@@ -3402,6 +3589,207 @@
         }
       },
       "evidence_type": "measured_data_and_ai_hypotheses"
+    },
+    {
+      "meeting_id": "20261212T050649280309Z",
+      "created_at": "2026-12-12T13:06:49+08:00",
+      "lesson": {
+        "measured_metrics": {
+          "availability": "verified_report_loaded",
+          "source": "analytics_history.json",
+          "generated_at": "2026-12-12T13:06:17+08:00",
+          "posting": {
+            "published_affiliate": 4,
+            "published_community": 4,
+            "preview_affiliate": 0,
+            "preview_community": 0
+          },
+          "engagement": {
+            "public_posts_reviewed": 14,
+            "status_counts": {
+              "reviewed": 6,
+              "suggestion_ready": 4,
+              "published": 4
+            },
+            "own_comments_handled": 55
+          },
+          "learning": {
+            "topics_recorded": 4,
+            "successful_hooks": 5,
+            "performance_records": 96,
+            "qualified_posts_for_learning": 7,
+            "owned_post_metrics_totals": {
+              "views": 1345,
+              "likes": 39,
+              "replies": 88,
+              "reposts": 1,
+              "quotes": 0,
+              "shares": 0
+            },
+            "top_posts": [
+              {
+                "post_id": "17976764295183673",
+                "category": "community",
+                "hook": "Sapa sini rindu nak tambah geng baru? Mai sat, kita ⁠support creator lokal sesama kita.",
+                "views": 21,
+                "likes": 1,
+                "replies": 3,
+                "reposts": 0,
+                "weighted_engagements": 7,
+                "engagement_rate": 0.3333333333333333
+              },
+              {
+                "post_id": "18098093927678932",
+                "category": "community",
+                "hook": "Salam Semua, mencari 100 follower pertama, jom polo polo nanti saya poloback..🙃",
+                "views": 108,
+                "likes": 6,
+                "replies": 13,
+                "reposts": 0,
+                "weighted_engagements": 32,
+                "engagement_rate": 0.2962962962962963
+              },
+              {
+                "post_id": "17924383368222882",
+                "category": "community",
+                "hook": "Kenapa saya post langsung tak ada view??",
+                "views": 511,
+                "likes": 23,
+                "replies": 24,
+                "reposts": 0,
+                "weighted_engagements": 71,
+                "engagement_rate": 0.13894324853228962
+              },
+              {
+                "post_id": "17975526825194108",
+                "category": "community",
+                "hook": "🔥 GXBank tengah bagi reward sehingga RM225! Rugi kalau tak tahu!",
+                "views": 30,
+                "likes": 0,
+                "replies": 2,
+                "reposts": 0,
+                "weighted_engagements": 4,
+                "engagement_rate": 0.13333333333333333
+              },
+              {
+                "post_id": "18101020442128608",
+                "category": "affiliate",
+                "hook": "Parking tengah panas bawah cuaca Malaysia ni memang cabaran mental, sat lagi masuk kereta rasa macam dalam oven. Kalau pasang dash cam dual channel Roadcam WiFi X3 ni, sekurang-kurangnya senang sikit",
+                "views": 20,
+                "likes": 0,
+                "replies": 1,
+                "reposts": 0,
+                "weighted_engagements": 2,
+                "engagement_rate": 0.1
+              }
+            ],
+            "lessons": [
+              "Utamakan pembukaan yang ringkas dan jelas; post terbaik setakat ini mencatat kadar engagement berwajaran 33.3% daripada 21 views.",
+              "Kategori community mempunyai lebih banyak post yang melepasi ambang prestasi dalam sampel semasa."
+            ],
+            "recommended_posting_windows": [
+              {
+                "hour": 3,
+                "posts": 2,
+                "average_engagement_rate": 0.21667,
+                "total_views": 41
+              },
+              {
+                "hour": 10,
+                "posts": 3,
+                "average_engagement_rate": 0.07617,
+                "total_views": 598
+              }
+            ]
+          },
+          "notes": [
+            "Preview bukan posting sebenar.",
+            "Metrik hanya berdasarkan data yang berjaya direkod.",
+            "Data kosong tidak bermaksud prestasi sifar.",
+            "Pembelajaran hanya menggunakan post akaun sendiri."
+          ]
+        },
+        "ceo_decision": {
+          "company": "Threads AI Company",
+          "stage": "final_decision",
+          "approved_tests": [
+            {
+              "experiment": "Fokus penambahan post komuniti berunsur soalan santai dan interaksi geng lokal pada jam 10 pagi untuk merangsang penemuan (discovery) bukan followers.",
+              "metric_to_track": "Peningkatan views dan respons komen berkualiti."
+            },
+            {
+              "experiment": "Uji semula storytelling affiliate dengan mengaitkannya secara langsung dengan masalah harian santai (contoh: cuaca panas) sambil mengekalkan had aksara 90-120 dan emoji.",
+              "metric_to_track": "Kadar klik dan engagement rate berbanding baseline 10%."
+            }
+          ],
+          "rejected_ideas": [
+            {
+              "idea": "Meluru mengejar target 10 post affiliate sehari pada peringkat baseline 61 followers.",
+              "reason": "Data menunjukkan post affiliate hanya mendapat 20 views manakala post komuniti jauh lebih tinggi (511 views). Melanggar keutamaan views_and_discovery sebelum affiliate_conversion."
+            }
+          ],
+          "reasons": [
+            "Data sahih membuktikan post komuniti menjana views dan engagement yang jauh lebih tinggi berbanding affiliate pada peringkat 61 followers.",
+            "Keutamaan syarikat mengekalkan urutan views_and_discovery diikuti genuine_followers dan meaningful_engagement sebelum affiliate_conversion.",
+            "Semua cadangan yang diluluskan mematuhi gaya bahasa BM harian santai, light English, slang Utara ringan, serta had aksara yang ditetapkan."
+          ],
+          "daily_plan": [
+            {
+              "time": "10:00 Pagi",
+              "action": "Terbitkan post komuniti santai untuk merangsang penemuan (discovery) audiens baru.",
+              "content_reference": "Sapa sini suka scroll Threads sambil minum kopi O panas? Mai sat kongsi rasa. ☕"
+            },
+            {
+              "time": "03:00 Petang",
+              "action": "Terbitkan post affiliate berasaskan masalah harian santai dengan emoji dan had aksara patuh.",
+              "content_reference": "Parking tengah panas memang buat dashboard panas. Letak sunshade ni cepat sikit sejuk. 🚗"
+            }
+          ],
+          "success_metrics": {
+            "followers_baseline": 61,
+            "target_views": "Peningkatan daripada baseline 1,345 total views",
+            "target_engagement": "Peningkatan respons komen dan interaksi berkualiti",
+            "target_affiliate_clicks": "Meningkatkan kadar engagement affiliate melebihi baseline 10%"
+          },
+          "risks": [
+            "Konversi affiliate mungkin kekal perlahan kerana audiens di peringkat 61 followers lebih fokus kepada interaksi sosial.",
+            "Kurang konsistensi waktu terbit boleh merendahkan capaian organic views."
+          ],
+          "human_approval_required": {
+            "status": "REQUIRED",
+            "action": "Semakan akhir dan penerbitan manual oleh owner bagi draf post yang telah disaring mengikut jadual harian."
+          }
+        },
+        "growth_review": {
+          "stage": "independent_critique_and_scoring",
+          "company": "Threads AI Company",
+          "growth_and_research_director_analysis": {
+            "verified_metrics_summary": {
+              "followers_baseline": 61,
+              "total_views": 1345,
+              "total_likes": 39,
+              "total_replies": 88,
+              "total_reposts": 1,
+              "performance_records": 96,
+              "qualified_posts_for_learning": 7
+            },
+            "audience_discovery_and_topic_fit": "Kategori community menunjukkan prestasi discovery yang jauh lebih baik berbanding affiliate. Post komuniti mengenai 'Kenapa saya post langsung tak ada view??' mencatat views tertinggi (511 views, 71 weighted engagements), membuktikan topik berkaitan algoritma dan cabaran platform menarik minat audiens tempatan di Threads Malaysia. Sebaliknya, post affiliate (contohnya dash cam) hanya mendapat 20 views dan 2 weighted engagements, menunjukkan kesesuaian topik (topic fit) untuk conversion masih lemah pada tahap baseline ini.",
+            "engagement_and_conversion_findings": "Kadar engagement tertinggi dicatat oleh post komuniti 'Sapa sini rindu nak tambah geng baru?' (33.3% dari 21 views) dan post 'Salam Semua, mencari 100 follower pertama' (29.6% dari 108 views). Ini selari dengan matlamat keutamaan syarikat (views_and_discovery diikuti genuine_followers). Konversi affiliate masih rendah kerana fokus audiens di peringkat 61 followers lebih kepada interaksi sosial dan penemuan profil (discovery).",
+            "challenged_weak_ideas": "Cabar idea atau cadangan untuk terus meluru mengejar target 10 post affiliate sehari tanpa memperbaiki asas discovery dan topic fit. Data menunjukkan post affiliate mendapat views yang sangat rendah (20 views). Meneruskan kuantiti affiliate yang tinggi tanpa konteks penemuan audiens melanggar urutan keutamaan syarikat (views_and_discovery > affiliate_conversion).",
+            "recommended_measurable_experiments": [
+              {
+                "experiment": "Fokus penambahan post komuniti berunsur soalan santai dan interaksi geng lokal pada jam 10 pagi (berdasarkan window prestasi 598 jumlah views) untuk merangsang penemuan (discovery) bukan followers.",
+                "metric_to_track": "Peningkatan views dan respons komen berkualiti."
+              },
+              {
+                "experiment": "Uji semula storytelling affiliate dengan mengaitkannya secara langsung dengan masalah harian santai (contoh: cuaca panas) tetapi kekalkan panjang post di bawah 140 aksara dan wajib ada emoji.",
+                "metric_to_track": "Kadar klik dan engagement rate berbanding baseline 10%."
+              }
+            ]
+          }
+        }
+      },
+      "evidence_type": "measured_data_and_ai_hypotheses"
     }
   ],
   "decisions": [
@@ -3821,6 +4209,61 @@
           "Algoritma platform mungkin berubah sekiranya konsistensi hantar kandungan tidak dipatuhi."
         ],
         "human_approval_required": true
+      }
+    },
+    {
+      "meeting_id": "20261212T050649280309Z",
+      "created_at": "2026-12-12T13:06:49+08:00",
+      "decision": {
+        "company": "Threads AI Company",
+        "stage": "final_decision",
+        "approved_tests": [
+          {
+            "experiment": "Fokus penambahan post komuniti berunsur soalan santai dan interaksi geng lokal pada jam 10 pagi untuk merangsang penemuan (discovery) bukan followers.",
+            "metric_to_track": "Peningkatan views dan respons komen berkualiti."
+          },
+          {
+            "experiment": "Uji semula storytelling affiliate dengan mengaitkannya secara langsung dengan masalah harian santai (contoh: cuaca panas) sambil mengekalkan had aksara 90-120 dan emoji.",
+            "metric_to_track": "Kadar klik dan engagement rate berbanding baseline 10%."
+          }
+        ],
+        "rejected_ideas": [
+          {
+            "idea": "Meluru mengejar target 10 post affiliate sehari pada peringkat baseline 61 followers.",
+            "reason": "Data menunjukkan post affiliate hanya mendapat 20 views manakala post komuniti jauh lebih tinggi (511 views). Melanggar keutamaan views_and_discovery sebelum affiliate_conversion."
+          }
+        ],
+        "reasons": [
+          "Data sahih membuktikan post komuniti menjana views dan engagement yang jauh lebih tinggi berbanding affiliate pada peringkat 61 followers.",
+          "Keutamaan syarikat mengekalkan urutan views_and_discovery diikuti genuine_followers dan meaningful_engagement sebelum affiliate_conversion.",
+          "Semua cadangan yang diluluskan mematuhi gaya bahasa BM harian santai, light English, slang Utara ringan, serta had aksara yang ditetapkan."
+        ],
+        "daily_plan": [
+          {
+            "time": "10:00 Pagi",
+            "action": "Terbitkan post komuniti santai untuk merangsang penemuan (discovery) audiens baru.",
+            "content_reference": "Sapa sini suka scroll Threads sambil minum kopi O panas? Mai sat kongsi rasa. ☕"
+          },
+          {
+            "time": "03:00 Petang",
+            "action": "Terbitkan post affiliate berasaskan masalah harian santai dengan emoji dan had aksara patuh.",
+            "content_reference": "Parking tengah panas memang buat dashboard panas. Letak sunshade ni cepat sikit sejuk. 🚗"
+          }
+        ],
+        "success_metrics": {
+          "followers_baseline": 61,
+          "target_views": "Peningkatan daripada baseline 1,345 total views",
+          "target_engagement": "Peningkatan respons komen dan interaksi berkualiti",
+          "target_affiliate_clicks": "Meningkatkan kadar engagement affiliate melebihi baseline 10%"
+        },
+        "risks": [
+          "Konversi affiliate mungkin kekal perlahan kerana audiens di peringkat 61 followers lebih fokus kepada interaksi sosial.",
+          "Kurang konsistensi waktu terbit boleh merendahkan capaian organic views."
+        ],
+        "human_approval_required": {
+          "status": "REQUIRED",
+          "action": "Semakan akhir dan penerbitan manual oleh owner bagi draf post yang telah disaring mengikut jadual harian."
+        }
       }
     }
   ],
