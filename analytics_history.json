@@ -8312,5 +8312,119 @@
       "Data kosong tidak bermaksud prestasi sifar.",
       "Pembelajaran hanya menggunakan post akaun sendiri."
     ]
+  },
+  {
+    "generated_at": "2026-12-12T18:25:25+08:00",
+    "date": "2026-12-12",
+    "posting": {
+      "published_affiliate": 5,
+      "published_community": 5,
+      "preview_affiliate": 0,
+      "preview_community": 0
+    },
+    "engagement": {
+      "public_posts_reviewed": 14,
+      "status_counts": {
+        "reviewed": 6,
+        "suggestion_ready": 4,
+        "published": 4
+      },
+      "own_comments_handled": 56
+    },
+    "learning": {
+      "topics_recorded": 4,
+      "successful_hooks": 5,
+      "performance_records": 98,
+      "qualified_posts_for_learning": 7,
+      "owned_post_metrics_totals": {
+        "views": 1357,
+        "likes": 39,
+        "replies": 92,
+        "reposts": 1,
+        "quotes": 0,
+        "shares": 0
+      },
+      "top_posts": [
+        {
+          "post_id": "17976764295183673",
+          "category": "community",
+          "hook": "Sapa sini rindu nak tambah geng baru? Mai sat, kita ⁠support creator lokal sesama kita.",
+          "views": 21,
+          "likes": 1,
+          "replies": 3,
+          "reposts": 0,
+          "weighted_engagements": 7,
+          "engagement_rate": 0.3333333333333333
+        },
+        {
+          "post_id": "18098093927678932",
+          "category": "community",
+          "hook": "Salam Semua, mencari 100 follower pertama, jom polo polo nanti saya poloback..🙃",
+          "views": 108,
+          "likes": 6,
+          "replies": 13,
+          "reposts": 0,
+          "weighted_engagements": 32,
+          "engagement_rate": 0.2962962962962963
+        },
+        {
+          "post_id": "17924383368222882",
+          "category": "community",
+          "hook": "Kenapa saya post langsung tak ada view??",
+          "views": 511,
+          "likes": 23,
+          "replies": 24,
+          "reposts": 0,
+          "weighted_engagements": 71,
+          "engagement_rate": 0.13894324853228962
+        },
+        {
+          "post_id": "17975526825194108",
+          "category": "community",
+          "hook": "🔥 GXBank tengah bagi reward sehingga RM225! Rugi kalau tak tahu!",
+          "views": 30,
+          "likes": 0,
+          "replies": 2,
+          "reposts": 0,
+          "weighted_engagements": 4,
+          "engagement_rate": 0.13333333333333333
+        },
+        {
+          "post_id": "18101020442128608",
+          "category": "affiliate",
+          "hook": "Parking tengah panas bawah cuaca Malaysia ni memang cabaran mental, sat lagi masuk kereta rasa macam dalam oven. Kalau pasang dash cam dual channel Roadcam WiFi X3 ni, sekurang-kurangnya senang sikit",
+          "views": 20,
+          "likes": 0,
+          "replies": 1,
+          "reposts": 0,
+          "weighted_engagements": 2,
+          "engagement_rate": 0.1
+        }
+      ],
+      "lessons": [
+        "Utamakan pembukaan yang ringkas dan jelas; post terbaik setakat ini mencatat kadar engagement berwajaran 33.3% daripada 21 views.",
+        "Kategori community mempunyai lebih banyak post yang melepasi ambang prestasi dalam sampel semasa."
+      ],
+      "recommended_posting_windows": [
+        {
+          "hour": 3,
+          "posts": 2,
+          "average_engagement_rate": 0.21667,
+          "total_views": 41
+        },
+        {
+          "hour": 10,
+          "posts": 3,
+          "average_engagement_rate": 0.07617,
+          "total_views": 598
+        }
+      ]
+    },
+    "notes": [
+      "Preview bukan posting sebenar.",
+      "Metrik hanya berdasarkan data yang berjaya direkod.",
+      "Data kosong tidak bermaksud prestasi sifar.",
+      "Pembelajaran hanya menggunakan post akaun sendiri."
+    ]
   }
 ]
