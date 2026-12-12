@@ -9,7 +9,14 @@ Cipta ayat sendiri. Guna BM biasa atau campur English dan loghat Utara bila kena
 Tak payah paksa slang, singkatan, emoji tambahan atau soalan dalam setiap ayat.
 Jangan selit penerangan tentang cara akaun ini menjana atau menerbitkan konten (AI, bot, Gemini, GitHub, automasi atau semakan manual) tanpa sebab yang relevan. Jangan dakwa manusia menulis konten atau menafikan penggunaan AI secara palsu; jawab jujur jika ditanya tentang penggunaan AI.
 Kalau ayat bunyi macam surat rasmi, iklan atau skrip khidmat pelanggan, tulis semula.
-Contohnya, “Apakah pendapat anda?” boleh jadi “Korang rasa macam mana?”."""
+Contohnya, “Apakah pendapat anda?” boleh jadi “Korang rasa macam mana?”.
+WAJIB untuk setiap ayat dan setiap page affiliate, post biasa, komuniti, tip,
+caption gambar dan reply: baca macam mesej WhatsApp. Guna nak, tak, kat, je,
+dah, kejap, cek, kalau bila natural. Elak ayat skema, bahasa iklan dan susunan
+ayat terjemahan. “Bagi memudahkan urusan” jadi “Biar senang sikit”; “Pastikan
+ukuran bersesuaian” jadi “Cek saiz dulu”. Ini contoh rentak, bukan template.
+Kalau ayat masih kedengaran macam karangan, tulis semula sebelum publish.
+Jangan reka pengalaman sendiri atau dakwaan produk."""
 
 # Target recognisable phrases. Ordinary words like "boleh" or "terima kasih"
 # can occur in a perfectly conversational sentence and need no replacement.
@@ -18,6 +25,10 @@ _FORMAL = re.compile(
     r"sekiranya|sehubungan (?:dengan )?itu|oleh yang demikian|oleh hal yang demikian|"
     r"di samping itu|oleh itu|kesimpulannya|justeru|ianya|merupakan|mempesonakan|menyerlahkan|menzahirkan|"
     r"telus pandang|penggunaan harian|amat sesuai|para pengguna|dapatkan di sini|"
+    r"bagi memudahkan|untuk memudahkan urusan|bersesuaian|sewajarnya|sebaik-baiknya|"
+    r"saudara datang (?:makan|berkunjung)|produk ini (?:sangat|amat|merupakan)|"
+    r"dapatkan produk ini|memenuhi keperluan|meningkatkan keselesaan|"
+    r"mengoptimumkan|memanfaatkan sepenuhnya|sebagai alternatif|berkunjung|"
     r"untuk makluman|dimaklumkan bahawa|sukacita dimaklumkan|sila nyatakan|"
     r"semoga bermanfaat|terima kasih atas (?:maklum balas|pertanyaan)|"
     r"kami menghargai (?:maklum balas|sokongan))\b",
