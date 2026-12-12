@@ -35,23 +35,53 @@ def entries():
             raise ValueError("Invalid image path")
     return index, rows
 
+MAX_IMAGE_BYTES = 100_000
+MAX_IMAGE_EDGE = 1080
+MIN_IMAGE_EDGE = 640
+
 def image_data(raw):
     from PIL import Image, ImageOps
     with Image.open(io.BytesIO(raw)) as source:
         if source.format not in ("JPEG", "PNG", "WEBP"):
             raise ValueError("Use actual raster photos, not SVG or other files")
         im = ImageOps.exif_transpose(source).convert("RGB")
-    if min(im.size) < 640:
+    if min(im.size) < MIN_IMAGE_EDGE:
         raise ValueError("Photo resolution too low")
+    im.thumbnail((MAX_IMAGE_EDGE, MAX_IMAGE_EDGE), Image.Resampling.LANCZOS)
+    while min(im.size) >= MIN_IMAGE_EDGE:
+        for quality in (85, 80, 75, 70, 65, 60, 55, 50, 45, 40):
+            buf = io.BytesIO()
+            im.save(buf, "JPEG", quality=quality, optimize=True, progressive=True)
+            encoded = buf.getvalue()
+            if len(encoded) <= MAX_IMAGE_BYTES:
+                ph, dh = image_fingerprint(encoded)
+                return encoded, ph, dh
+        # Reduce dimensions only if quality alone cannot reach the hard cap.
+        scale = max(0.85, MIN_IMAGE_EDGE / min(im.size))
+        new_size = tuple(max(MIN_IMAGE_EDGE, round(d * scale)) for d in im.size)
+        if new_size == im.size:
+            break
+        im = im.resize(new_size, Image.Resampling.LANCZOS)
+    raise ValueError("Cannot compress photo below 100 KB at acceptable dimensions")
+
+def image_fingerprint(raw):
+    from PIL import Image, ImageOps
+    with Image.open(io.BytesIO(raw)) as source:
+        im = ImageOps.exif_transpose(source).convert("RGB")
     gray = im.convert("L").resize((9, 8), Image.Resampling.LANCZOS)
     pixels = list(gray.getdata())
     dhash = sum(int(pixels[y*9+x] > pixels[y*9+x+1]) << (y*8+x)
                 for y in range(8) for x in range(8))
-    pixel_hash = hashlib.sha256(im.tobytes()).hexdigest()
-    im.thumbnail((1440, 1440))
-    buf = io.BytesIO()
-    im.save(buf, "JPEG", quality=88, optimize=True)
-    return buf.getvalue(), pixel_hash, dhash
+    return hashlib.sha256(im.tobytes()).hexdigest(), dhash
+
+def audit_photo(raw):
+    from PIL import Image
+    if len(raw) > MAX_IMAGE_BYTES:
+        raise ValueError("Stored image exceeds 100 KB")
+    with Image.open(io.BytesIO(raw)) as im:
+        if im.format != "JPEG" or max(im.size) > MAX_IMAGE_EDGE or min(im.size) < MIN_IMAGE_EDGE:
+            raise ValueError("Stored photo must be JPEG, 640–1080 px")
+    return image_fingerprint(raw)
 
 def ensure_unique(item_id, pixel_hash, dhash, known):
     for other_id, (other_hash, other_dhash) in known.items():
@@ -115,13 +145,13 @@ def main():
     for row in rows:
         dest = ROOT / row["planned_path"]
         if dest.exists():
-            _, ph, dh = image_data(dest.read_bytes())
+            ph, dh = audit_photo(dest.read_bytes())
             ensure_unique(row["item_id"], ph, dh, known)
             known[row["item_id"]] = (ph, dh)
     def record(row, raw):
         dest = ROOT / row["planned_path"]
-        jpg, _, _ = image_data(raw)
-        _, ph, dh = image_data(jpg)
+        jpg, ph, dh = image_data(raw)
+        audit_photo(jpg)
         ensure_unique(row["item_id"], ph, dh, known)
         if dest.exists():
             raise ValueError("Refusing to overwrite existing image")
@@ -133,7 +163,7 @@ def main():
         for row in rows:
             if row["item_id"] in known:
                 continue
-            for suffix in (".jpg", ".png", ".jpeg"):
+            for suffix in (".jpg", ".png", ".jpeg", ".webp"):
                 path = args.import_dir / (row["item_id"] + suffix)
                 if path.is_file():
                     record(row, path.read_bytes())
@@ -158,6 +188,8 @@ def main():
     if args.generate or args.import_dir:
         INDEX.write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Photos present: {len(known)}/{len(rows)}; pending: {len(rows)-len(known)}")
+    total_bytes = sum((ROOT / row["planned_path"]).stat().st_size for row in rows if row["item_id"] in known)
+    print(f"Stored image size: {total_bytes:,} bytes; cap per image: {MAX_IMAGE_BYTES:,} bytes")
     print("Visual relevance and similarity still require human review. No Threads publishing.")
 
 if __name__ == "__main__":
