@@ -41,3 +41,20 @@ def is_approved_hook_url(url):
         return False
     match = re.fullmatch(r"([0-9]+)\.jpg", url[len(RAW_PREFIX):])
     return bool(match and approved_hook_url(match.group(1)) == url)
+
+def approved_hook_copy(item_id):
+    """Reviewed copy tied to the specific image; no claims of personal use."""
+    if not approved_hook_url(item_id):
+        return None
+    try:
+        item = json.loads((FOLDER / "approved.json").read_text(encoding="utf-8"))[str(item_id)]
+        hook, solution = item["hook"], item["solution"]
+        if not all(isinstance(value, str) and value.strip() for value in (hook, solution)):
+            return None
+        hook, solution = hook.strip(), solution.strip()
+        if ("\n" in hook or len(hook) > 130 or len(solution.encode("utf-8")) > 500
+                or any(re.search(r"https?://", value, re.I) for value in (hook, solution))):
+            return None
+        return hook, solution
+    except (OSError, ValueError, TypeError, KeyError):
+        return None

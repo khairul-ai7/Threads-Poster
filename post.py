@@ -19,7 +19,7 @@ from ai_brain import AIBrain, GeminiError
 from writing_style import casual_style_issue
 from threads_api import ThreadsAPI, ThreadsAPIError
 from memory import memory
-from affiliate_media import approved_hook_url
+from affiliate_media import approved_hook_url, approved_hook_copy
 
 
 VERSION = "V1-AI"
@@ -817,8 +817,87 @@ def generate_affiliate_reply(brain, product, page_one):
     return url
 
 
+def prepare_affiliate_caption(brain, product, recent):
+    copy = approved_hook_copy(product.get("id"))
+    if not copy:
+        raise CaptionValidationError("Gambar atau teks hook belum diluluskan.")
+    hook, _ = copy
+    reason = validate_caption(hook, recent, 130, max_lines=1,
+                              require_casual=True, require_emoji=True)
+    if reason:
+        raise CaptionValidationError(reason)
+    return hook, str(product.get("name") or "affiliate")
+
+
+def generate_affiliate_link(brain, product, page_one):
+    return "Beli di sini: " + generate_affiliate_reply(brain, product, page_one) + "\nPautan affiliate — aku mungkin dapat komisen."
+
+
+def publish_pending_reply(api, state, pending, number, parent_id):
+    key = "page_two" if number == 2 else "page_three"
+    text = str(pending.get(key + "_text") or "").strip()
+    if not text:
+        raise RuntimeError("Teks Page " + str(number) + " affiliate tidak dijumpai.")
+    existing_id = str(pending.get(key + "_id") or "").strip()
+    if existing_id:
+        return existing_id
+    if pending.get("status") == f"page{number}_sending":
+        # Check own replies before any retry after a lost publish response.
+        own_name = settings.account_username.strip().lstrip("@").casefold()
+        for reply in api.get_post_replies(parent_id, limit=100, max_pages=5):
+            author = str(reply.get("username") or "").strip().lstrip("@").casefold()
+            if author == own_name and str(reply.get("text") or "").strip() == text:
+                existing_id = str(reply.get("id") or "").strip()
+                if existing_id:
+                    break
+        # A missing result does not prove that the prior publish failed.
+        # Fail closed instead of risking a duplicate reply.
+        if not existing_id:
+            raise RuntimeError(f"Page {number} belum dapat disahkan; semak Threads sebelum retry manual.")
+    else:
+        pending["status"] = f"page{number}_sending"
+        save_json(STATE_FILE, state)
+        result = api.create_reply(parent_id, text)
+        existing_id = str(result.get("id") or "") if isinstance(result, dict) else str(result or "")
+        if not existing_id:
+            raise RuntimeError(f"Threads tidak mengesahkan Page {number}.")
+    pending[key + "_id"] = existing_id
+    pending["status"] = f"page{number}_published"
+    save_json(STATE_FILE, state)
+    return existing_id
+
+
+def complete_three_page_affiliate(api, state, pending):
+    product = pending.get("product")
+    root_id = str(pending.get("page_one_id") or "")
+    if not root_id or not isinstance(product, dict) or not pending.get("media_attached"):
+        raise RuntimeError("Rekod affiliate 3 page tidak lengkap.")
+    page2 = publish_pending_reply(api, state, pending, 2, root_id)
+    page3 = publish_pending_reply(api, state, pending, 3, page2)
+    history = state.setdefault("affiliate_threads", [])
+    if not any(str(row.get("page_one_id")) == root_id for row in history if isinstance(row, dict)):
+        history.append({
+            "product_id": product.get("id"), "page_one_id": root_id,
+            "page_two_id": page2, "page_three_id": page3, "format_version": 3,
+            "link_in_reply": True, "media_attached": True,
+            "published_at": pending.get("published_at") or now_local().isoformat(timespec="seconds"),
+        })
+        state["affiliate_threads"] = history[-300:]
+        save_json(STATE_FILE, state)
+    full_text = (pending["page_one_text"] + "\n\n[PAGE 2 REPLY]\n" + pending["page_two_text"]
+                 + "\n\n[PAGE 3 REPLY]\n" + pending["page_three_text"])
+    record_published(state, "affiliate", product, root_id, full_text, pending.get("topic") or "affiliate")
+    state["pending_affiliate_threads"] = [row for row in state.get("pending_affiliate_threads", [])
+                                          if str(row.get("page_one_id") or "") != root_id]
+    save_json(STATE_FILE, state)
+    print(f"[AFFILIATE] Page 1 + Page 2 + Page 3 selesai untuk post {root_id}.")
+    return full_text
+
+
 def complete_pending_affiliate(api, brain, state, pending):
-    """Resume a saved affiliate thread; look for an already-published reply before retrying."""
+    """Resume new three-page threads or finish an existing legacy two-page thread."""
+    if pending.get("format_version") == 3:
+        return complete_three_page_affiliate(api, state, pending)
     product = pending.get("product")
     page_one_id = str(pending.get("page_one_id") or "").strip()
     page_one_text = str(pending.get("page_one_text") or "").strip()
@@ -1048,12 +1127,16 @@ def main():
     product = None
 
     if mode == "affiliate":
-        products = load_products()
+        products = [item for item in load_products() if approved_hook_copy(item.get("id"))]
 
-        print("Produk layak:", len(products))
+        print("Produk layak dengan gambar diluluskan:", len(products))
 
         if not products:
-            raise RuntimeError("Tiada produk affiliate yang layak.")
+            print("[AFFILIATE] Tiada produk layak dengan gambar dan teks yang diluluskan; tiada post dihantar.")
+            if live_mode and state["published"]["community"] < TARGET_COMMUNITY:
+                state["community_turn_due"] = True
+                save_json(STATE_FILE, state)
+            return
 
         used_links = set(
             state["used_products"]["affiliate"]
@@ -1061,14 +1144,16 @@ def main():
 
         product = choose_product(
             products,
-            used_links,
+            used_links | recent_links,
             recent_links,
         )
 
         if product is None:
-            raise RuntimeError(
-                "Tiada produk unik yang boleh dipilih."
-            )
+            print("[AFFILIATE] Tiada produk bergambar yang belum digunakan; tiada post dihantar.")
+            if live_mode and state["published"]["community"] < TARGET_COMMUNITY:
+                state["community_turn_due"] = True
+                save_json(STATE_FILE, state)
+            return
 
         print("Produk dipilih:", product["name"])
         print("ID produk:", product["id"])
@@ -1089,7 +1174,10 @@ def main():
         save_json(STATE_FILE, state)
 
     try:
-        caption, topic = generate_caption(brain, mode, product, recent, life_topic=life_topic)
+        if mode == "affiliate":
+            caption, topic = prepare_affiliate_caption(brain, product, recent)
+        else:
+            caption, topic = generate_caption(brain, mode, product, recent, life_topic=life_topic)
     except CaptionValidationError:
         if live_mode and mode == "affiliate" and state["published"]["community"] < TARGET_COMMUNITY:
             state["community_turn_due"] = True
@@ -1106,20 +1194,31 @@ def main():
     if len(caption) > 500:
         raise RuntimeError("Caption melebihi had 500 aksara.")
 
+    image_url, page_two_text, page_three_text = None, None, None
+    if mode == "affiliate":
+        image_url = approved_hook_url(product.get("id"))
+        approved_copy = approved_hook_copy(product.get("id"))
+        if not image_url or not approved_copy:
+            raise RuntimeError("Affiliate mesti ada gambar hook diluluskan.")
+        page_two_text = approved_copy[1]
+        page_three_text = generate_affiliate_link(brain, product, caption)
+        if len(page_three_text.encode("utf-8")) > 500:
+            raise RuntimeError("Page 3 melebihi had.")
     print("\n========== KANDUNGAN ==========")
     print(caption)
+    if mode == "affiliate":
+        print("Page 1 gambar:", image_url)
+        print("Page 2:", page_two_text)
+        print("Page 3:", page_three_text)
     print("================================")
     print("Tag topik:", topic_tag)
     print("Panjang:", len(caption), "/ 500")
 
     if live_mode:
         print("\nMenghantar post ke Threads...")
-        image_url = approved_hook_url(product.get("id")) if mode == "affiliate" and product else None
-        if image_url:
+        if mode == "affiliate":
             post_id = api.create_image_post(caption, image_url, topic_tag=topic_tag)
         else:
-            if mode == "affiliate":
-                print("[AFFILIATE] Tiada gambar yang lulus semakan; post teks sahaja.")
             post_id = api.create_text_post(caption, topic_tag=topic_tag)
         if not post_id:
             raise RuntimeError("Threads tidak mengesahkan penerbitan.")
@@ -1129,7 +1228,8 @@ def main():
                 "page_one_id": str(post_id), "page_one_text": caption, "topic": topic,
                 "product": {key: product.get(key) for key in ("id", "name", "link", "price", "sales", "value", "rate")},
                 "status": "page1_published",
-                "media_attached": bool(image_url),
+                "media_attached": True, "format_version": 3,
+                "page_two_text": page_two_text, "page_three_text": page_three_text,
                 "published_at": now_local().isoformat(timespec="seconds"),
             }
             state.setdefault("pending_affiliate_threads", []).append(pending)

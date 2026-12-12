@@ -53,6 +53,10 @@ class PostingTurnTests(unittest.TestCase):
         product = {"id": "1", "name": "Kopi", "link": "https://s.shopee.com.my/test",
                    "value": 10, "sales": 5, "rate": 1}
         self.enterContext(patch.object(post, "load_products", return_value=[product]))
+        self.enterContext(patch.object(post, "approved_hook_copy", return_value=("Hook 😅", "Penyelesaian.")))
+        self.enterContext(patch.object(post, "approved_hook_url", return_value="https://example.com/1.jpg"))
+        self.enterContext(patch.object(post, "prepare_affiliate_caption",
+                                      side_effect=lambda brain, product, recent: post.generate_caption(brain, "affiliate", product, recent)))
 
     def test_three_rejections_give_next_eligible_live_slot_to_community(self):
         with self.assertRaises(post.CaptionValidationError):
