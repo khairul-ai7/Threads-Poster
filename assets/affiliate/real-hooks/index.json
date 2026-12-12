@@ -11,7 +11,8 @@
       "offer_link": "https://s.shopee.com.my/20xbCAQ0nJ",
       "review_status": "CANDIDATE",
       "planned_path": "assets/affiliate/real-hooks/46111491954.jpg",
-      "status": "pending"
+      "status": "photo_present_review_required",
+      "image_source": "ChatGPT generated fictional hook scene"
     },
     {
       "item_id": "22668114662",
@@ -6973,5 +6974,7 @@
       "planned_path": "assets/affiliate/real-hooks/8161414992.jpg",
       "status": "pending"
     }
-  ]
+  ],
+  "present": 1,
+  "pending": 870
 }
