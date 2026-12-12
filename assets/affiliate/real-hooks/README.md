@@ -25,3 +25,7 @@ Contoh 10 permintaan yang diluluskan:
 Had permintaan bukan had kos mutlak. Tiada cubaan semula automatik atau fallback berbayar.
 Jika gambar gagal, proses berhenti dan gambar yang sudah disimpan boleh disemak semula offline.
 Ulang secara manual selepas semakan, kemudian commit fail sebenar ke GitHub. Fail yang gagal had saiz atau terlalu serupa tidak disimpan. Audit tidak membuat panggilan API dan memeriksa saiz fail sebenar; gambar sedia ada tidak ditulis semula secara automatik.
+
+## Publishing approved affiliate hooks
+
+The posting script prefers eligible products with an approved image. `approved.json` records visually reviewed hook files with dimensions and SHA-256. Keep draft archives outside this folder. Only matching files under 100 KB may be attached; otherwise affiliate posts remain text-only. Community posts and replies remain text-only. Image publishing checks the live account is qalesyanawra. Existing sales, cooldown and posting controls are unchanged.

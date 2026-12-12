@@ -19,6 +19,7 @@ from ai_brain import AIBrain, GeminiError
 from writing_style import casual_style_issue
 from threads_api import ThreadsAPI, ThreadsAPIError
 from memory import memory
+from affiliate_media import approved_hook_url
 
 
 VERSION = "V1-AI"
@@ -330,6 +331,11 @@ def choose_product(products, used_links, recent_links):
 
     if not eligible:
         return None
+
+    # Prefer unused, eligible products with reviewed images; never reuse a draft.
+    with_images = [item for item in eligible if approved_hook_url(item.get("id"))]
+    if with_images:
+        eligible = with_images
 
     max_value = max(item["value"] for item in eligible)
     max_sales = max(item["sales"] for item in eligible)
@@ -856,7 +862,7 @@ def complete_pending_affiliate(api, brain, state, pending):
         affiliate_threads.append({
             "product_id": product.get("id"), "page_one_id": page_one_id,
             "page_two_id": page_two_id, "link_in_reply": True,
-            "media_attached": False,
+            "media_attached": bool(pending.get("media_attached")),
             "published_at": pending.get("published_at") or now_local().isoformat(timespec="seconds"),
         })
         state["affiliate_threads"] = affiliate_threads[-300:]
@@ -1108,7 +1114,13 @@ def main():
 
     if live_mode:
         print("\nMenghantar post ke Threads...")
-        post_id = api.create_text_post(caption, topic_tag=topic_tag)
+        image_url = approved_hook_url(product.get("id")) if mode == "affiliate" and product else None
+        if image_url:
+            post_id = api.create_image_post(caption, image_url, topic_tag=topic_tag)
+        else:
+            if mode == "affiliate":
+                print("[AFFILIATE] Tiada gambar yang lulus semakan; post teks sahaja.")
+            post_id = api.create_text_post(caption, topic_tag=topic_tag)
         if not post_id:
             raise RuntimeError("Threads tidak mengesahkan penerbitan.")
         published_text = caption
@@ -1117,6 +1129,7 @@ def main():
                 "page_one_id": str(post_id), "page_one_text": caption, "topic": topic,
                 "product": {key: product.get(key) for key in ("id", "name", "link", "price", "sales", "value", "rate")},
                 "status": "page1_published",
+                "media_attached": bool(image_url),
                 "published_at": now_local().isoformat(timespec="seconds"),
             }
             state.setdefault("pending_affiliate_threads", []).append(pending)

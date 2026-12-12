@@ -9,6 +9,7 @@ import urllib.parse
 import urllib.request
 
 from config import settings
+from affiliate_media import is_approved_hook_url
 
 
 class ThreadsAPIError(RuntimeError):
@@ -42,13 +43,19 @@ class ThreadsAPI:
     def _request(self, method: str, path: str, params=None):
         method = method.upper()
         params = dict(params or {})
-        # Qalesya publishes text only, including replies and affiliate posts.
-        # Reading media metadata remains allowed for learning and analytics.
+        # Only text or an explicitly reviewed affiliate hook may be published.
         if method == "POST" and path.strip("/") == f"{self.user_id}/threads":
-            if params.get("media_type") != "TEXT" or any(
+            media = params.get("media_type")
+            image_ok = (
+                media == "IMAGE"
+                and is_approved_hook_url(params.get("image_url"))
+                and not any(key in params for key in ("video_url", "children", "is_carousel_item", "reply_to_id"))
+            )
+            text_ok = media == "TEXT" and not any(
                 key in params for key in ("image_url", "video_url", "children", "is_carousel_item")
-            ):
-                raise ValueError("Qalesya hanya membenarkan post teks tanpa lampiran media.")
+            )
+            if not (image_ok or text_ok):
+                raise ValueError("Qalesya hanya membenarkan post teks atau gambar affiliate yang diluluskan.")
         params["access_token"] = self.token
 
         url = f"{self.base_url}/{path.lstrip('/')}"
@@ -321,6 +328,41 @@ class ThreadsAPI:
             )
 
         return post_id
+
+    def create_image_post(self, text, image_url, topic_tag=None):
+        """Publish a reviewed affiliate hook after Meta finishes processing it."""
+        text = (text or "").strip()
+        if not text or len(text.encode("utf-8")) > 500:
+            raise ValueError("Teks post gambar tidak sah.")
+        if not is_approved_hook_url(image_url):
+            raise ValueError("Gambar affiliate belum diluluskan.")
+        profile = self.get_profile()
+        if str(profile.get("username", "")).strip().lstrip("@").casefold() != "qalesyanawra":
+            raise ThreadsAPIError("Akaun bukan Qalesya; penerbitan gambar dibatalkan.")
+        params = {"media_type": "IMAGE", "image_url": image_url, "text": text,
+                  "alt_text": "Ilustrasi situasi harian berkaitan produk."}
+        if topic_tag:
+            tag = str(topic_tag).strip()
+            if not 1 <= len(tag) <= 50 or "." in tag or "&" in tag:
+                raise ValueError("Tag topik tidak sah.")
+            params["topic_tag"] = tag
+        container = self._request("POST", f"{self.user_id}/threads", params)
+        creation_id = container.get("id")
+        if not creation_id:
+            raise ThreadsAPIError("Container gambar tiada ID.")
+        for _ in range(12):
+            time.sleep(5)
+            status = self._request("GET", str(creation_id), {"fields": "status,error_message"})
+            if status.get("status") == "FINISHED":
+                break
+            if status.get("status") in ("ERROR", "EXPIRED", "PUBLISHED"):
+                raise ThreadsAPIError("Container gambar tidak boleh diterbitkan: " + str(status.get("status")))
+        else:
+            raise ThreadsAPIError("Gambar belum selesai diproses; tiada post dihantar.")
+        published = self._request("POST", f"{self.user_id}/threads_publish", {"creation_id": creation_id})
+        if not published.get("id"):
+            raise ThreadsAPIError("Threads tidak mengesahkan penerbitan gambar.")
+        return published["id"]
 
     def create_reply(self, reply_to_id, text):
         """Publish a reply directly to the supplied post or comment ID."""
