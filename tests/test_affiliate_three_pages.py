@@ -27,11 +27,12 @@ class ThreePageAffiliateTests(unittest.TestCase):
         self.api = Mock()
 
     def test_link_and_photo_advice(self):
-        self.assertTrue(self.pages["page_one_text"].startswith("Iklan: "))
+        self.assertEqual(self.pages["page_one_text"], "Wayar charger atas meja serabut betul 😩")
+        self.assertFalse(self.pages["page_two_text"].startswith("Iklan: "))
         self.assertNotIn("https://", self.pages["page_two_text"])
         self.assertEqual(self.pages["page_three_text"].splitlines()[-2:],
-                         ["Cuba dapatkan disini..", self.product["link"]])
-        self.assertIn("mungkin dapat bayaran", self.pages["page_three_text"])
+                         ["Beli disini:", self.product["link"]])
+        self.assertEqual(self.pages["page_three_text"].splitlines()[0], "Pautan berkomisen.")
         self.assertIn("foto sendiri", self.pages["image_idea"])
         self.assertNotIn(self.pages["image_idea"], self.pages["page_one_text"])
 
