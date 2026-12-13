@@ -692,8 +692,11 @@
     "post_context": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
     "comment_timestamp": "2026-12-13T11:21:54+0000",
     "first_seen_at": "2026-12-13T11:50:29.787802+00:00",
-    "last_seen_at": "2026-12-13T19:52:50.338350+00:00",
-    "status": "pending"
+    "last_seen_at": "2026-12-13T20:02:27.681203+00:00",
+    "status": "published",
+    "last_attempt_at": "2026-12-13T20:02:27.681203+00:00",
+    "suggested_reply": "Terima kasih! Sat lagi Qalesya & Nawra terjah profil hang pi follow balik ya ✨",
+    "published_reply_id": "18657876985049798"
   },
   "17882532624634541": {
     "reply_id": "17882532624634541",
@@ -703,8 +706,11 @@
     "post_context": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
     "comment_timestamp": "2026-12-13T11:04:09+0000",
     "first_seen_at": "2026-12-13T11:50:29.787802+00:00",
-    "last_seen_at": "2026-12-13T19:52:50.338350+00:00",
-    "status": "pending"
+    "last_seen_at": "2026-12-13T20:02:27.681203+00:00",
+    "status": "published",
+    "last_attempt_at": "2026-12-13T20:02:27.681203+00:00",
+    "suggested_reply": "Terima kasih! Sat lagi Qalesya semak dan *follow* balik ya ✨",
+    "published_reply_id": "17924448615465873"
   },
   "18000471525083337": {
     "reply_id": "18000471525083337",
@@ -714,7 +720,7 @@
     "post_context": "Ada orang suka lipat baju terus simpan, ada yang jenis tumpuk atas kerusi dulu. Korang team mana? 🧺",
     "comment_timestamp": "2026-12-13T16:23:03+0000",
     "first_seen_at": "2026-12-13T16:46:49.750939+00:00",
-    "last_seen_at": "2026-12-13T19:52:50.338350+00:00",
+    "last_seen_at": "2026-12-13T20:02:27.681203+00:00",
     "status": "pending"
   },
   "17914932243581472": {
@@ -725,7 +731,7 @@
     "post_context": "Nak cari geng baru kat sini. Dah follow, komen done ya 🤍",
     "comment_timestamp": "2026-12-13T19:48:08+0000",
     "first_seen_at": "2026-12-13T19:52:50.338350+00:00",
-    "last_seen_at": "2026-12-13T19:52:50.338350+00:00",
+    "last_seen_at": "2026-12-13T20:02:27.681203+00:00",
     "status": "pending"
   }
 }
