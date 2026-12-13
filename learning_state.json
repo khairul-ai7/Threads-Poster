@@ -418,7 +418,7 @@
       "measured_posts": 95
     },
     {
-      "generated_at": "2026-12-14T06:12:27+08:00",
+      "generated_at": "2026-12-14T07:31:19+08:00",
       "source": "own_threads_insights",
       "hook_patterns": [
         {
@@ -436,8 +436,8 @@
         {
           "category": "community",
           "hook_reference": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
-          "views": 1106,
-          "engagement_rate": 0.18535
+          "views": 1108,
+          "engagement_rate": 0.18682
         },
         {
           "category": "community",
@@ -447,9 +447,9 @@
         },
         {
           "category": "community",
-          "hook_reference": "Kenapa saya post langsung tak ada view??",
-          "views": 511,
-          "engagement_rate": 0.13894
+          "hook_reference": "Nak cari geng baru kat sini. Dah follow, komen done ya 🤍",
+          "views": 22,
+          "engagement_rate": 0.18182
         }
       ],
       "lessons": [
@@ -462,14 +462,14 @@
         {
           "hour": 3,
           "posts": 2,
-          "average_engagement_rate": 0.20909,
-          "total_views": 42
+          "average_engagement_rate": 0.25,
+          "total_views": 44
         },
         {
           "hour": 10,
           "posts": 5,
-          "average_engagement_rate": 0.102,
-          "total_views": 1756
+          "average_engagement_rate": 0.10229,
+          "total_views": 1758
         }
       ],
       "qualified_posts": 10,
