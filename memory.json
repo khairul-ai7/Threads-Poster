@@ -1,7 +1,7 @@
 {
   "version": 2,
   "created_at": "2026-12-07T18:12:48+08:00",
-  "updated_at": "2026-12-13T14:46:39+08:00",
+  "updated_at": "2026-12-13T15:23:19+08:00",
   "posts": [
     {
       "id": "18120269234115840",
@@ -688,6 +688,24 @@
       "status": "published",
       "original_comment": "Done follow..fb ye",
       "suggested_reply": "Terima kasih Kak Long! Dah follow balik tadi ✨"
+    },
+    {
+      "id": "18192148567422864",
+      "time": "2026-12-13T15:23:08+08:00",
+      "post_id": "18140917699784937",
+      "author": "rafi_eduhub",
+      "status": "published",
+      "original_comment": "Done✌🏻",
+      "suggested_reply": "Welcome on board! Dah siap follow, nanti kita borak-borak kat sini ya ✨"
+    },
+    {
+      "id": "17981084874160468",
+      "time": "2026-12-13T15:23:19+08:00",
+      "post_id": "18140917699784937",
+      "author": "hanamystgemsvault1",
+      "status": "published",
+      "original_comment": "Done follow 🤗",
+      "suggested_reply": "Terima kasih support! Jom kita tambah ramai lagi kawan kat sini ✨"
     }
   ],
   "promoted_products": [
@@ -2056,6 +2074,12 @@
       "status": "completed",
       "details": "generated=2; skipped=0; failed=0; processed=2; detected=0; pending=9",
       "time": "2026-12-13T14:46:31+08:00"
+    },
+    {
+      "action": "own_reply_review",
+      "status": "completed",
+      "details": "generated=2; skipped=0; failed=0; processed=2; detected=0; pending=7",
+      "time": "2026-12-13T15:23:19+08:00"
     }
   ],
   "performance": [
