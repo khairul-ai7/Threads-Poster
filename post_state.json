@@ -2,9 +2,9 @@
   "date": "2026-12-14",
   "published": {
     "affiliate": 0,
-    "community": 4,
+    "community": 5,
     "life": 0,
-    "conversation": 4
+    "conversation": 5
   },
   "preview": {
     "affiliate": 0,
@@ -19,7 +19,8 @@
     "17970671817231409",
     "17889839172510819",
     "17998210239096397",
-    "17960104962027732"
+    "17960104962027732",
+    "18137106868834618"
   ],
   "used_topics": [
     "Pilihan produk mampu milik",
@@ -29,9 +30,10 @@
     "Life / Cerita Kehidupan: Perbualan santai: pendapat berbeza tentang perkara kecil dalam kehidupan",
     "Life / Cerita Kehidupan: Perbualan membeli-belah: korang tengok saiz atau bahan dulu sebelum beli?",
     "Life / Cerita Kehidupan: Perbualan affiliate: apa maklumat produk yang korang wajib tahu sebelum membeli?",
-    "Life / Cerita Kehidupan: Perbualan santai: perkara kecil yang orang harap lebih ramai faham"
+    "Life / Cerita Kehidupan: Perbualan santai: perkara kecil yang orang harap lebih ramai faham",
+    "Life / Cerita Kehidupan: Perbualan santai: tip praktikal rumah, keluarga, kerja dan kehidupan"
   ],
-  "last_published_at": "2026-12-14T05:00:54+08:00",
+  "last_published_at": "2026-12-14T06:12:14+08:00",
   "pending_affiliate_threads": [],
   "community_turn_due": false
 }
