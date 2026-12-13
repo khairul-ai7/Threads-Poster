@@ -107,5 +107,51 @@
     "last_attempt_at": "2026-12-13T02:21:50.590177+00:00",
     "suggested_reply": "Terima kasih! Dah masuk list, satgi Qalesya & Nawra semak. ✨",
     "published_reply_id": "18472959295186400"
+  },
+  "18130833088934584": {
+    "reply_id": "18130833088934584",
+    "on_post_id": "18140917699784937",
+    "author": "_nshdtl",
+    "original_comment": "done follow 😬",
+    "post_context": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
+    "comment_timestamp": "2026-12-13T03:04:13+0000",
+    "first_seen_at": "2026-12-13T03:06:31.484944+00:00",
+    "last_seen_at": "2026-12-13T03:06:31.484944+00:00",
+    "status": "pending"
+  },
+  "17923774422539412": {
+    "reply_id": "17923774422539412",
+    "on_post_id": "18140917699784937",
+    "author": "fadilhisham",
+    "original_comment": "Done",
+    "post_context": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
+    "comment_timestamp": "2026-12-13T03:03:42+0000",
+    "first_seen_at": "2026-12-13T03:06:31.484944+00:00",
+    "last_seen_at": "2026-12-13T03:06:31.484944+00:00",
+    "status": "pending"
+  },
+  "17959778841032444": {
+    "reply_id": "17959778841032444",
+    "on_post_id": "18140917699784937",
+    "author": "cocovanila",
+    "original_comment": "Done",
+    "post_context": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
+    "comment_timestamp": "2026-12-13T03:01:50+0000",
+    "first_seen_at": "2026-12-13T03:06:31.484944+00:00",
+    "last_seen_at": "2026-12-13T03:06:31.484944+00:00",
+    "status": "skipped_by_ai",
+    "last_attempt_at": "2026-12-13T03:06:31.484944+00:00"
+  },
+  "18094055813309321": {
+    "reply_id": "18094055813309321",
+    "on_post_id": "18140917699784937",
+    "author": "eventequipment67",
+    "original_comment": "Done",
+    "post_context": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
+    "comment_timestamp": "2026-12-13T02:39:31+0000",
+    "first_seen_at": "2026-12-13T03:06:31.484944+00:00",
+    "last_seen_at": "2026-12-13T03:06:31.484944+00:00",
+    "status": "skipped_by_ai",
+    "last_attempt_at": "2026-12-13T03:06:31.484944+00:00"
   }
 }
