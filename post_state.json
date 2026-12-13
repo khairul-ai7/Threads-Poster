@@ -2,7 +2,7 @@
   "date": "2026-12-13",
   "published": {
     "affiliate": 1,
-    "community": 1,
+    "community": 2,
     "life": 0
   },
   "preview": {
@@ -18,14 +18,15 @@
   },
   "published_ids": [
     "17923718271526776",
-    "17920157979513001"
+    "17920157979513001",
+    "18125548174965223"
   ],
   "used_topics": [
-    "Pilihan produk mampu milik"
+    "Pilihan produk mampu milik",
+    "Pengurusan dan organisasi rumah"
   ],
-  "last_published_at": "2026-12-13T12:24:31+08:00",
+  "last_published_at": "2026-12-13T17:00:03+08:00",
   "pending_affiliate_threads": [],
-  "community_turn_due": true,
   "affiliate_threads": [
     {
       "product_id": "54966882664",

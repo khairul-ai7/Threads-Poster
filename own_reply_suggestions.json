@@ -166,7 +166,7 @@
     "post_context": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
     "comment_timestamp": "2026-12-13T03:56:56+0000",
     "first_seen_at": "2026-12-13T04:24:04.149420+00:00",
-    "last_seen_at": "2026-12-13T07:22:50.297072+00:00",
+    "last_seen_at": "2026-12-13T08:59:28.861031+00:00",
     "status": "pending"
   },
   "17988172241904124": {
@@ -177,7 +177,7 @@
     "post_context": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
     "comment_timestamp": "2026-12-13T03:54:10+0000",
     "first_seen_at": "2026-12-13T04:24:04.149420+00:00",
-    "last_seen_at": "2026-12-13T07:22:50.297072+00:00",
+    "last_seen_at": "2026-12-13T08:59:28.861031+00:00",
     "status": "pending"
   },
   "18139802332815670": {
@@ -188,8 +188,9 @@
     "post_context": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
     "comment_timestamp": "2026-12-13T03:45:37+0000",
     "first_seen_at": "2026-12-13T04:24:04.149420+00:00",
-    "last_seen_at": "2026-12-13T07:22:50.297072+00:00",
-    "status": "pending"
+    "last_seen_at": "2026-12-13T08:59:28.861031+00:00",
+    "status": "skipped_by_ai",
+    "last_attempt_at": "2026-12-13T08:59:28.861031+00:00"
   },
   "17983351835919557": {
     "reply_id": "17983351835919557",
@@ -199,8 +200,11 @@
     "post_context": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
     "comment_timestamp": "2026-12-13T03:42:21+0000",
     "first_seen_at": "2026-12-13T04:24:04.149420+00:00",
-    "last_seen_at": "2026-12-13T07:22:50.297072+00:00",
-    "status": "pending"
+    "last_seen_at": "2026-12-13T08:59:28.861031+00:00",
+    "status": "published",
+    "last_attempt_at": "2026-12-13T08:59:28.861031+00:00",
+    "suggested_reply": "Dah follow balik tau. Sat lagi kita tambah geng ramai-ramai kat sini ✨",
+    "published_reply_id": "18108462677645027"
   },
   "17981084874160468": {
     "reply_id": "17981084874160468",
@@ -292,7 +296,7 @@
     "post_context": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
     "comment_timestamp": "2026-12-13T04:52:00+0000",
     "first_seen_at": "2026-12-13T05:21:31.290554+00:00",
-    "last_seen_at": "2026-12-13T07:22:50.297072+00:00",
+    "last_seen_at": "2026-12-13T08:59:28.861031+00:00",
     "status": "pending"
   },
   "18093013775292273": {
@@ -303,7 +307,7 @@
     "post_context": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
     "comment_timestamp": "2026-12-13T04:41:39+0000",
     "first_seen_at": "2026-12-13T05:21:31.290554+00:00",
-    "last_seen_at": "2026-12-13T07:22:50.297072+00:00",
+    "last_seen_at": "2026-12-13T08:59:28.861031+00:00",
     "status": "pending"
   },
   "17917981266589935": {
@@ -314,7 +318,106 @@
     "post_context": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
     "comment_timestamp": "2026-12-13T04:38:51+0000",
     "first_seen_at": "2026-12-13T05:21:31.290554+00:00",
-    "last_seen_at": "2026-12-13T07:22:50.297072+00:00",
+    "last_seen_at": "2026-12-13T08:59:28.861031+00:00",
+    "status": "pending"
+  },
+  "18159397642533540": {
+    "reply_id": "18159397642533540",
+    "on_post_id": "18140917699784937",
+    "author": "hanie_mirrorart21",
+    "original_comment": "done follow",
+    "post_context": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
+    "comment_timestamp": "2026-12-13T08:37:47+0000",
+    "first_seen_at": "2026-12-13T08:59:28.861031+00:00",
+    "last_seen_at": "2026-12-13T08:59:28.861031+00:00",
+    "status": "pending"
+  },
+  "18098734328706386": {
+    "reply_id": "18098734328706386",
+    "on_post_id": "18140917699784937",
+    "author": "auliyaazman",
+    "original_comment": "Done",
+    "post_context": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
+    "comment_timestamp": "2026-12-13T08:37:08+0000",
+    "first_seen_at": "2026-12-13T08:59:28.861031+00:00",
+    "last_seen_at": "2026-12-13T08:59:28.861031+00:00",
+    "status": "pending"
+  },
+  "18103908101544650": {
+    "reply_id": "18103908101544650",
+    "on_post_id": "18140917699784937",
+    "author": "ansconcept.co",
+    "original_comment": "doneee",
+    "post_context": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
+    "comment_timestamp": "2026-12-13T08:23:50+0000",
+    "first_seen_at": "2026-12-13T08:59:28.861031+00:00",
+    "last_seen_at": "2026-12-13T08:59:28.861031+00:00",
+    "status": "pending"
+  },
+  "18129784253296519": {
+    "reply_id": "18129784253296519",
+    "on_post_id": "18140917699784937",
+    "author": "alhafiz1489",
+    "original_comment": "Hadir! ✔️\nDone follow! ✔️ \nFollow back ya! 😎",
+    "post_context": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
+    "comment_timestamp": "2026-12-13T08:21:53+0000",
+    "first_seen_at": "2026-12-13T08:59:28.861031+00:00",
+    "last_seen_at": "2026-12-13T08:59:28.861031+00:00",
+    "status": "pending"
+  },
+  "18013205603996092": {
+    "reply_id": "18013205603996092",
+    "on_post_id": "18140917699784937",
+    "author": "bismillahhomekt",
+    "original_comment": "Done",
+    "post_context": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
+    "comment_timestamp": "2026-12-13T08:02:51+0000",
+    "first_seen_at": "2026-12-13T08:59:28.861031+00:00",
+    "last_seen_at": "2026-12-13T08:59:28.861031+00:00",
+    "status": "pending"
+  },
+  "18130447243898628": {
+    "reply_id": "18130447243898628",
+    "on_post_id": "18140917699784937",
+    "author": "fatinfatihah_567",
+    "original_comment": "Done",
+    "post_context": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
+    "comment_timestamp": "2026-12-13T07:57:43+0000",
+    "first_seen_at": "2026-12-13T08:59:28.861031+00:00",
+    "last_seen_at": "2026-12-13T08:59:28.861031+00:00",
+    "status": "pending"
+  },
+  "18133755700843234": {
+    "reply_id": "18133755700843234",
+    "on_post_id": "18140917699784937",
+    "author": "murniafdalina",
+    "original_comment": "Donee",
+    "post_context": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
+    "comment_timestamp": "2026-12-13T07:56:59+0000",
+    "first_seen_at": "2026-12-13T08:59:28.861031+00:00",
+    "last_seen_at": "2026-12-13T08:59:28.861031+00:00",
+    "status": "pending"
+  },
+  "18125328955746576": {
+    "reply_id": "18125328955746576",
+    "on_post_id": "18140917699784937",
+    "author": "adiladaisy",
+    "original_comment": "Done",
+    "post_context": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
+    "comment_timestamp": "2026-12-13T07:51:42+0000",
+    "first_seen_at": "2026-12-13T08:59:28.861031+00:00",
+    "last_seen_at": "2026-12-13T08:59:28.861031+00:00",
+    "status": "pending"
+  },
+  "18140608738629883": {
+    "reply_id": "18140608738629883",
+    "on_post_id": "18140917699784937",
+    "author": "nurathrhhhhh_",
+    "original_comment": "Done",
+    "post_context": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
+    "comment_timestamp": "2026-12-13T07:41:01+0000",
+    "first_seen_at": "2026-12-13T08:59:28.861031+00:00",
+    "last_seen_at": "2026-12-13T08:59:28.861031+00:00",
     "status": "pending"
   }
 }
