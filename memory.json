@@ -1,7 +1,7 @@
 {
   "version": 2,
   "created_at": "2026-12-07T18:12:48+08:00",
-  "updated_at": "2026-12-13T21:25:58+08:00",
+  "updated_at": "2026-12-13T21:52:48+08:00",
   "posts": [
     {
       "id": "18120269234115840",
@@ -780,6 +780,15 @@
       "status": "published",
       "original_comment": "doneee",
       "suggested_reply": "Terima kasih! Dah masuk list geng baru kita ✨"
+    },
+    {
+      "id": "18159397642533540",
+      "time": "2026-12-13T21:52:48+08:00",
+      "post_id": "18140917699784937",
+      "author": "hanie_mirrorart21",
+      "status": "published",
+      "original_comment": "done follow",
+      "suggested_reply": "Terima kasih @hanie_mirrorart21! Jom kita tambah geng ramai-ramai kat sini ✨"
     }
   ],
   "promoted_products": [
@@ -2208,6 +2217,12 @@
       "status": "completed",
       "details": "generated=2; skipped=1; failed=0; processed=2; detected=0; pending=22",
       "time": "2026-12-13T21:25:50+08:00"
+    },
+    {
+      "action": "own_reply_review",
+      "status": "completed",
+      "details": "generated=1; skipped=1; failed=0; processed=2; detected=0; pending=20",
+      "time": "2026-12-13T21:52:48+08:00"
     }
   ],
   "performance": [
