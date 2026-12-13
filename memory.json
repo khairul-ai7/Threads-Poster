@@ -1,7 +1,7 @@
 {
   "version": 2,
   "created_at": "2026-12-07T18:12:48+08:00",
-  "updated_at": "2026-12-14T00:10:31+08:00",
+  "updated_at": "2026-12-14T00:47:19+08:00",
   "posts": [
     {
       "id": "18120269234115840",
@@ -845,6 +845,24 @@
       "status": "published",
       "original_comment": "Done followwww 💋",
       "suggested_reply": "Terima kasih support! Jom kita meriahkan lagi Threads Malaysia ni ✨"
+    },
+    {
+      "id": "18126153043989262",
+      "time": "2026-12-14T00:47:07+08:00",
+      "post_id": "18140917699784937",
+      "author": "aina.tasya01",
+      "status": "published",
+      "original_comment": "Done followwww,mehlah followback saya",
+      "suggested_reply": "Dah followback sat ni, hang cek la kalau masuk dah 🤝✨"
+    },
+    {
+      "id": "18492210451119338",
+      "time": "2026-12-14T00:47:19+08:00",
+      "post_id": "18140917699784937",
+      "author": "zuraidah_wahid69",
+      "status": "published",
+      "original_comment": "Done follow",
+      "suggested_reply": "Terima kasih @zuraidah_wahid69! Dah follow back satgi ya ✨"
     }
   ],
   "promoted_products": [
@@ -2309,6 +2327,12 @@
       "status": "success",
       "details": "mode=community; post_id=17970671817231409; topic=Life / Cerita Kehidupan: Perbualan santai: pendapat berbeza tentang perkara kecil dalam kehidupan",
       "time": "2026-12-14T00:10:26+08:00"
+    },
+    {
+      "action": "own_reply_review",
+      "status": "completed",
+      "details": "generated=2; skipped=0; failed=0; processed=2; detected=1; pending=13",
+      "time": "2026-12-14T00:47:19+08:00"
     }
   ],
   "performance": [

@@ -482,7 +482,7 @@
     "post_context": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
     "comment_timestamp": "2026-12-13T10:29:39+0000",
     "first_seen_at": "2026-12-13T10:32:32.654674+00:00",
-    "last_seen_at": "2026-12-13T16:09:58.746250+00:00",
+    "last_seen_at": "2026-12-13T16:46:49.750939+00:00",
     "status": "pending"
   },
   "18356047351249810": {
@@ -493,7 +493,7 @@
     "post_context": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
     "comment_timestamp": "2026-12-13T10:26:13+0000",
     "first_seen_at": "2026-12-13T10:32:32.654674+00:00",
-    "last_seen_at": "2026-12-13T16:09:58.746250+00:00",
+    "last_seen_at": "2026-12-13T16:46:49.750939+00:00",
     "status": "pending"
   },
   "17959979127343650": {
@@ -504,7 +504,7 @@
     "post_context": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
     "comment_timestamp": "2026-12-13T10:19:33+0000",
     "first_seen_at": "2026-12-13T10:32:32.654674+00:00",
-    "last_seen_at": "2026-12-13T16:09:58.746250+00:00",
+    "last_seen_at": "2026-12-13T16:46:49.750939+00:00",
     "status": "pending"
   },
   "18184806559448090": {
@@ -515,7 +515,7 @@
     "post_context": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
     "comment_timestamp": "2026-12-13T10:15:04+0000",
     "first_seen_at": "2026-12-13T10:32:32.654674+00:00",
-    "last_seen_at": "2026-12-13T16:09:58.746250+00:00",
+    "last_seen_at": "2026-12-13T16:46:49.750939+00:00",
     "status": "pending"
   },
   "17958313743042611": {
@@ -526,7 +526,7 @@
     "post_context": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
     "comment_timestamp": "2026-12-13T10:13:56+0000",
     "first_seen_at": "2026-12-13T10:32:32.654674+00:00",
-    "last_seen_at": "2026-12-13T16:09:58.746250+00:00",
+    "last_seen_at": "2026-12-13T16:46:49.750939+00:00",
     "status": "pending"
   },
   "18162075454523729": {
@@ -537,7 +537,7 @@
     "post_context": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
     "comment_timestamp": "2026-12-13T10:11:20+0000",
     "first_seen_at": "2026-12-13T10:32:32.654674+00:00",
-    "last_seen_at": "2026-12-13T16:09:58.746250+00:00",
+    "last_seen_at": "2026-12-13T16:46:49.750939+00:00",
     "status": "pending"
   },
   "18138015712815352": {
@@ -548,7 +548,7 @@
     "post_context": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
     "comment_timestamp": "2026-12-13T10:09:50+0000",
     "first_seen_at": "2026-12-13T10:32:32.654674+00:00",
-    "last_seen_at": "2026-12-13T16:09:58.746250+00:00",
+    "last_seen_at": "2026-12-13T16:46:49.750939+00:00",
     "status": "pending"
   },
   "18492210451119338": {
@@ -559,8 +559,11 @@
     "post_context": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
     "comment_timestamp": "2026-12-13T10:05:36+0000",
     "first_seen_at": "2026-12-13T10:32:32.654674+00:00",
-    "last_seen_at": "2026-12-13T16:09:58.746250+00:00",
-    "status": "pending"
+    "last_seen_at": "2026-12-13T16:46:49.750939+00:00",
+    "status": "published",
+    "last_attempt_at": "2026-12-13T16:46:49.750939+00:00",
+    "suggested_reply": "Terima kasih @zuraidah_wahid69! Dah follow back satgi ya ✨",
+    "published_reply_id": "18113303390190955"
   },
   "18126153043989262": {
     "reply_id": "18126153043989262",
@@ -570,8 +573,11 @@
     "post_context": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
     "comment_timestamp": "2026-12-13T09:58:30+0000",
     "first_seen_at": "2026-12-13T10:32:32.654674+00:00",
-    "last_seen_at": "2026-12-13T16:09:58.746250+00:00",
-    "status": "pending"
+    "last_seen_at": "2026-12-13T16:46:49.750939+00:00",
+    "status": "published",
+    "last_attempt_at": "2026-12-13T16:46:49.750939+00:00",
+    "suggested_reply": "Dah followback sat ni, hang cek la kalau masuk dah 🤝✨",
+    "published_reply_id": "18137830546664121"
   },
   "17944296129404622": {
     "reply_id": "17944296129404622",
@@ -633,7 +639,7 @@
     "post_context": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
     "comment_timestamp": "2026-12-13T10:38:04+0000",
     "first_seen_at": "2026-12-13T11:00:24.515999+00:00",
-    "last_seen_at": "2026-12-13T16:09:58.746250+00:00",
+    "last_seen_at": "2026-12-13T16:46:49.750939+00:00",
     "status": "pending"
   },
   "18578506291073557": {
@@ -644,7 +650,7 @@
     "post_context": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
     "comment_timestamp": "2026-12-13T10:35:11+0000",
     "first_seen_at": "2026-12-13T11:00:24.515999+00:00",
-    "last_seen_at": "2026-12-13T16:09:58.746250+00:00",
+    "last_seen_at": "2026-12-13T16:46:49.750939+00:00",
     "status": "pending"
   },
   "18104574401388990": {
@@ -655,7 +661,7 @@
     "post_context": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
     "comment_timestamp": "2026-12-13T10:34:48+0000",
     "first_seen_at": "2026-12-13T11:00:24.515999+00:00",
-    "last_seen_at": "2026-12-13T16:09:58.746250+00:00",
+    "last_seen_at": "2026-12-13T16:46:49.750939+00:00",
     "status": "pending"
   },
   "18087430058375617": {
@@ -666,7 +672,7 @@
     "post_context": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
     "comment_timestamp": "2026-12-13T11:21:54+0000",
     "first_seen_at": "2026-12-13T11:50:29.787802+00:00",
-    "last_seen_at": "2026-12-13T16:09:58.746250+00:00",
+    "last_seen_at": "2026-12-13T16:46:49.750939+00:00",
     "status": "pending"
   },
   "17882532624634541": {
@@ -677,7 +683,18 @@
     "post_context": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
     "comment_timestamp": "2026-12-13T11:04:09+0000",
     "first_seen_at": "2026-12-13T11:50:29.787802+00:00",
-    "last_seen_at": "2026-12-13T16:09:58.746250+00:00",
+    "last_seen_at": "2026-12-13T16:46:49.750939+00:00",
+    "status": "pending"
+  },
+  "18000471525083337": {
+    "reply_id": "18000471525083337",
+    "on_post_id": "17970671817231409",
+    "author": "aideenaza",
+    "original_comment": "Baju byk yg sangkut hanger je, klu lipat tu mcm kain batik tu je, jadi terus simpan je",
+    "post_context": "Ada orang suka lipat baju terus simpan, ada yang jenis tumpuk atas kerusi dulu. Korang team mana? 🧺",
+    "comment_timestamp": "2026-12-13T16:23:03+0000",
+    "first_seen_at": "2026-12-13T16:46:49.750939+00:00",
+    "last_seen_at": "2026-12-13T16:46:49.750939+00:00",
     "status": "pending"
   }
 }
