@@ -1,7 +1,7 @@
 {
   "version": 2,
   "created_at": "2026-12-07T18:12:48+08:00",
-  "updated_at": "2026-12-13T23:30:49+08:00",
+  "updated_at": "2026-12-14T00:10:31+08:00",
   "posts": [
     {
       "id": "18120269234115840",
@@ -512,6 +512,16 @@
       "status": "published",
       "product_id": null,
       "created_at": "2026-12-13T22:49:51+08:00"
+    },
+    {
+      "id": "17970671817231409",
+      "time": "2026-12-14T00:10:26+08:00",
+      "mode": "community",
+      "topic": "Life / Cerita Kehidupan: Perbualan santai: pendapat berbeza tentang perkara kecil dalam kehidupan",
+      "text": "Ada orang suka lipat baju terus simpan, ada yang jenis tumpuk atas kerusi dulu. Korang team mana? 🧺",
+      "status": "published",
+      "product_id": null,
+      "created_at": "2026-12-14T00:10:26+08:00"
     }
   ],
   "discovered_posts": [
@@ -826,6 +836,15 @@
       "status": "published",
       "original_comment": "Done follow",
       "suggested_reply": "Welcome to the gang! Dah follow balik tau ✨"
+    },
+    {
+      "id": "17995187037091135",
+      "time": "2026-12-14T00:10:14+08:00",
+      "post_id": "18140917699784937",
+      "author": "heyhanelee",
+      "status": "published",
+      "original_comment": "Done followwww 💋",
+      "suggested_reply": "Terima kasih support! Jom kita meriahkan lagi Threads Malaysia ni ✨"
     }
   ],
   "promoted_products": [
@@ -2278,6 +2297,18 @@
       "status": "completed",
       "details": "generated=1; skipped=1; failed=0; processed=2; detected=0; pending=16",
       "time": "2026-12-13T23:30:49+08:00"
+    },
+    {
+      "action": "own_reply_review",
+      "status": "completed",
+      "details": "generated=1; skipped=1; failed=0; processed=2; detected=0; pending=14",
+      "time": "2026-12-14T00:10:14+08:00"
+    },
+    {
+      "action": "post_publish",
+      "status": "success",
+      "details": "mode=community; post_id=17970671817231409; topic=Life / Cerita Kehidupan: Perbualan santai: pendapat berbeza tentang perkara kecil dalam kehidupan",
+      "time": "2026-12-14T00:10:26+08:00"
     }
   ],
   "performance": [
@@ -3590,7 +3621,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.3333333333333333,
-      "updated_at": "2026-12-13T22:49:59+08:00",
+      "updated_at": "2026-12-14T00:10:31+08:00",
       "caption_digest": "4545ed914f7e1850917fb2a16b21c18145e386f197e5207d3e1a596b30fc9353",
       "day_one": {
         "views": 4,
@@ -3613,7 +3644,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-13T22:49:59+08:00",
+      "updated_at": "2026-12-14T00:10:31+08:00",
       "caption_digest": "ed8cf5a70033628c844e4c94a171212c594fe15dbfd996e206f17ca4206ca5ec",
       "day_one": {
         "views": 2,
@@ -3636,7 +3667,7 @@
       },
       "weighted_engagements": 7,
       "engagement_rate": 0.3181818181818182,
-      "updated_at": "2026-12-13T22:49:58+08:00",
+      "updated_at": "2026-12-14T00:10:31+08:00",
       "caption_digest": "0e34c7959350bce12a8d430feb5321eb623bc21b4492410563b9142be477b5f9",
       "day_one": {
         "views": 21,
@@ -3659,7 +3690,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.4,
-      "updated_at": "2026-12-13T22:49:58+08:00",
+      "updated_at": "2026-12-14T00:10:31+08:00",
       "caption_digest": "84baffb9644802620504807e49720a810032b748def3c4256d8b01f256623752",
       "day_one": {
         "views": 4,
@@ -3682,7 +3713,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.15384615384615385,
-      "updated_at": "2026-12-13T22:49:57+08:00",
+      "updated_at": "2026-12-14T00:10:30+08:00",
       "caption_digest": "b7a0bc6a89ad2defc66e72ac9ad790a3169047e2c3c853a25a37363402c26d37",
       "day_one": {
         "views": 10,
@@ -3705,7 +3736,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.18181818181818182,
-      "updated_at": "2026-12-13T22:49:57+08:00",
+      "updated_at": "2026-12-14T00:10:30+08:00",
       "caption_digest": "c26f7f52f3a29118b933f47130c724f1f6ee623c5c75bb451feba53dbe796b4e",
       "day_one": {
         "views": 7,
@@ -3728,7 +3759,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-13T22:49:56+08:00",
+      "updated_at": "2026-12-14T00:10:30+08:00",
       "caption_digest": "d7fb8b89b558f2db01d58d54485dfb32690751d9481a47aeb7d4a6409ac01706",
       "day_one": {
         "views": 3,
@@ -3751,7 +3782,7 @@
       },
       "weighted_engagements": 32,
       "engagement_rate": 0.2857142857142857,
-      "updated_at": "2026-12-13T22:49:57+08:00",
+      "updated_at": "2026-12-14T00:10:30+08:00",
       "caption_digest": "03e5980877b034b1d4f103e8f703a33b35cc5674683aa5776b08ccb1e2c97228",
       "day_one": {
         "views": 108,
@@ -3774,7 +3805,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.16666666666666666,
-      "updated_at": "2026-12-13T22:49:56+08:00",
+      "updated_at": "2026-12-14T00:10:30+08:00",
       "caption_digest": "937d885fb16ee72a60e4e3a30e922732a8a549336c2e6ffe91941be1c55e8d02",
       "day_one": {
         "views": 9,
@@ -3797,7 +3828,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-13T22:49:56+08:00",
+      "updated_at": "2026-12-14T00:10:29+08:00",
       "caption_digest": "b8dd56f622f335a346fb6d0223d2e824f35728da6a029d51dff0bcf3c7b732e9",
       "day_one": {
         "views": 15,
@@ -3820,7 +3851,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.18181818181818182,
-      "updated_at": "2026-12-13T22:49:56+08:00",
+      "updated_at": "2026-12-14T00:10:29+08:00",
       "caption_digest": "920e3690e90a8270b8004074d451783dab26d3af3233238012943b2483946e0a",
       "day_one": {
         "views": 8,
@@ -3834,25 +3865,6 @@
       "topic": "PERFUME WANITA EDP (PALING LARIS 2025)",
       "created_at": "2026-12-11T17:37:40+0000",
       "metrics": {
-        "views": 9,
-        "likes": 0,
-        "replies": 1,
-        "reposts": 0,
-        "quotes": 0,
-        "shares": 0
-      },
-      "weighted_engagements": 2,
-      "engagement_rate": 0.2222222222222222,
-      "updated_at": "2026-12-13T22:49:55+08:00",
-      "caption_digest": "2c79534022af159f5ce431af4e174823c92515b144a530f014edd68cbd33ba1c"
-    },
-    {
-      "id": "18135855364772756",
-      "category": "affiliate",
-      "hook": "Nak pilih stokin Silvy Mesir ni panjang ka pendek, hangpa selesa pakai yang mana satu? 🧦",
-      "topic": "Silvy Original PANJAG & PENDEK Mesir Stokin stoking Muslimah socks",
-      "created_at": "2026-12-11T20:50:41+0000",
-      "metrics": {
         "views": 10,
         "likes": 0,
         "replies": 1,
@@ -3862,7 +3874,26 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.2,
-      "updated_at": "2026-12-13T22:49:55+08:00",
+      "updated_at": "2026-12-14T00:10:29+08:00",
+      "caption_digest": "2c79534022af159f5ce431af4e174823c92515b144a530f014edd68cbd33ba1c"
+    },
+    {
+      "id": "18135855364772756",
+      "category": "affiliate",
+      "hook": "Nak pilih stokin Silvy Mesir ni panjang ka pendek, hangpa selesa pakai yang mana satu? 🧦",
+      "topic": "Silvy Original PANJAG & PENDEK Mesir Stokin stoking Muslimah socks",
+      "created_at": "2026-12-11T20:50:41+0000",
+      "metrics": {
+        "views": 11,
+        "likes": 0,
+        "replies": 1,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 2,
+      "engagement_rate": 0.18181818181818182,
+      "updated_at": "2026-12-14T00:10:29+08:00",
       "caption_digest": "ef1488d3d001499d728399051f90e8ab143eed13541a0d8535b045147f8e2132",
       "day_one": {
         "views": 6,
@@ -3895,7 +3926,7 @@
       "topic": "《Mega Deal》Ice Silk Seamless Underwear Middle Waist Panties Women Clothing",
       "created_at": "2026-12-11T23:40:29+0000",
       "metrics": {
-        "views": 7,
+        "views": 8,
         "likes": 0,
         "replies": 1,
         "reposts": 0,
@@ -3903,8 +3934,8 @@
         "shares": 0
       },
       "weighted_engagements": 2,
-      "engagement_rate": 0.2857142857142857,
-      "updated_at": "2026-12-13T22:49:55+08:00",
+      "engagement_rate": 0.25,
+      "updated_at": "2026-12-14T00:10:29+08:00",
       "caption_digest": "56302008478abdbd42777418589e3425b3dae719bc52613f80f627918c18fcc1",
       "day_one": {
         "views": 4,
@@ -3927,7 +3958,7 @@
       },
       "weighted_engagements": 5,
       "engagement_rate": 0.3125,
-      "updated_at": "2026-12-13T22:49:54+08:00",
+      "updated_at": "2026-12-14T00:10:28+08:00",
       "caption_digest": "2968757a388d7a43aa3fb7b1042459c8cfdf8f103dfacff2689b98730920b289",
       "day_one": {
         "views": 12,
@@ -3950,7 +3981,7 @@
       },
       "weighted_engagements": 11,
       "engagement_rate": 0.7857142857142857,
-      "updated_at": "2026-12-13T22:49:54+08:00",
+      "updated_at": "2026-12-14T00:10:28+08:00",
       "caption_digest": "d7a7840bbaa018eef9acd333a9e97c1ab3876b47520894bba8c4040e3a1a9134",
       "day_one": {
         "views": 9,
@@ -3973,7 +4004,7 @@
       },
       "weighted_engagements": 10,
       "engagement_rate": 0.18518518518518517,
-      "updated_at": "2026-12-13T22:49:54+08:00",
+      "updated_at": "2026-12-14T00:10:28+08:00",
       "caption_digest": "d3ef3b8362371b4b7307c2696511a247eaae98979d1fb23381a83f5db29959eb",
       "day_one": {
         "views": 51,
@@ -3996,7 +4027,7 @@
       },
       "weighted_engagements": 5,
       "engagement_rate": 0.1,
-      "updated_at": "2026-12-13T22:49:53+08:00",
+      "updated_at": "2026-12-14T00:10:28+08:00",
       "caption_digest": "188834d924dcbb7566312d0a1c5a4eb875c3fb117b2e6ce9fe6e9d4cf0ec6ad4"
     },
     {
@@ -4006,16 +4037,16 @@
       "topic": "",
       "created_at": "2026-12-13T02:11:35+0000",
       "metrics": {
-        "views": 1096,
+        "views": 1102,
         "likes": 35,
-        "replies": 70,
+        "replies": 74,
         "reposts": 2,
         "quotes": 0,
         "shares": 0
       },
-      "weighted_engagements": 179,
-      "engagement_rate": 0.1633211678832117,
-      "updated_at": "2026-12-13T22:49:53+08:00",
+      "weighted_engagements": 187,
+      "engagement_rate": 0.16969147005444646,
+      "updated_at": "2026-12-14T00:10:28+08:00",
       "caption_digest": "340b99e5e6611c9edf7a783952d8987cf9322a322bfcebc72b3e3db793b651de"
     },
     {
@@ -4034,7 +4065,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-13T22:49:53+08:00",
+      "updated_at": "2026-12-14T00:10:27+08:00",
       "caption_digest": "ac7b6dd6860059ef8970aa73af9462e42adca9e945564267f7aab0600a8bef91"
     },
     {
@@ -4063,7 +4094,7 @@
       "topic": "Kecantikan dan solekan",
       "created_at": "2026-12-13T11:50:56+0000",
       "metrics": {
-        "views": 14,
+        "views": 15,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -4072,7 +4103,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-13T22:49:53+08:00",
+      "updated_at": "2026-12-14T00:10:27+08:00",
       "caption_digest": "3d33dca6117f7ddb6ff375bbf5283e9d4ee02a18a878cccca6b063fd99ef9db1"
     },
     {
@@ -4081,6 +4112,25 @@
       "hook": "Baju dah lipat tapi malas pulak nak angkat masuk almari 🥱",
       "topic": "Gaya hidup harian",
       "created_at": "2026-12-13T14:49:49+0000",
+      "metrics": {
+        "views": 15,
+        "likes": 1,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 1,
+      "engagement_rate": 0.06666666666666667,
+      "updated_at": "2026-12-14T00:10:27+08:00",
+      "caption_digest": "67f3cd9bca9d69270cca30662f6c36c40f81ab0fa1e2d9fd15822f20f8aa9dc2"
+    },
+    {
+      "id": "17970671817231409",
+      "category": "community",
+      "hook": "Ada orang suka lipat baju terus simpan, ada yang jenis tumpuk atas kerusi dulu. Korang team mana? 🧺",
+      "topic": "Life / Cerita Kehidupan: Perbualan santai: pendapat berbeza tentang perkara kecil dalam kehidupan",
+      "created_at": "2026-12-13T16:10:23+0000",
       "metrics": {
         "views": 0,
         "likes": 0,
@@ -4091,8 +4141,8 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": null,
-      "updated_at": "2026-12-13T22:49:52+08:00",
-      "caption_digest": "67f3cd9bca9d69270cca30662f6c36c40f81ab0fa1e2d9fd15822f20f8aa9dc2"
+      "updated_at": "2026-12-14T00:10:27+08:00",
+      "caption_digest": "1c7af05f4ef6ffebeefec42781e10d7194ea147ca69cc11988aab356d13c6087"
     }
   ],
   "learning": {
@@ -4101,31 +4151,31 @@
         "hook": "Sapa sini rindu nak tambah geng baru? Mai sat, kita ⁠support creator lokal sesama kita.",
         "score": 0.3181818181818182,
         "category": "community",
-        "time": "2026-12-13T22:50:00+08:00"
+        "time": "2026-12-14T00:10:32+08:00"
       },
       {
         "hook": "Salam Semua, mencari 100 follower pertama, jom polo polo nanti saya poloback..🙃",
         "score": 0.2857142857142857,
         "category": "community",
-        "time": "2026-12-13T22:50:00+08:00"
+        "time": "2026-12-14T00:10:32+08:00"
       },
       {
         "hook": "affiliate creator korang post link dekat mana?",
         "score": 0.18518518518518517,
         "category": "community",
-        "time": "2026-12-13T22:50:00+08:00"
+        "time": "2026-12-14T00:10:32+08:00"
       },
       {
         "hook": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
-        "score": 0.1633211678832117,
+        "score": 0.16969147005444646,
         "category": "community",
-        "time": "2026-12-13T22:50:00+08:00"
+        "time": "2026-12-14T00:10:32+08:00"
       },
       {
         "hook": "Kenapa saya post langsung tak ada view??",
         "score": 0.13894324853228962,
         "category": "community",
-        "time": "2026-12-13T22:50:00+08:00"
+        "time": "2026-12-14T00:10:32+08:00"
       }
     ],
     "topic_scores": {},
