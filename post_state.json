@@ -2,7 +2,7 @@
   "date": "2026-12-13",
   "published": {
     "affiliate": 1,
-    "community": 0,
+    "community": 1,
     "life": 0
   },
   "preview": {
@@ -17,10 +17,13 @@
     "community": []
   },
   "published_ids": [
-    "17923718271526776"
+    "17923718271526776",
+    "17920157979513001"
   ],
-  "used_topics": [],
-  "last_published_at": "2026-12-13T10:22:54+08:00",
+  "used_topics": [
+    "Pilihan produk mampu milik"
+  ],
+  "last_published_at": "2026-12-13T12:24:31+08:00",
   "pending_affiliate_threads": [],
   "community_turn_due": false,
   "affiliate_threads": [
