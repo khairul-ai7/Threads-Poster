@@ -2,7 +2,7 @@
   "date": "2026-12-13",
   "published": {
     "affiliate": 1,
-    "community": 3,
+    "community": 4,
     "life": 0
   },
   "preview": {
@@ -20,14 +20,16 @@
     "17923718271526776",
     "17920157979513001",
     "18125548174965223",
-    "18105346784418591"
+    "18105346784418591",
+    "18142813849647206"
   ],
   "used_topics": [
     "Pilihan produk mampu milik",
     "Pengurusan dan organisasi rumah",
-    "Kecantikan dan solekan"
+    "Kecantikan dan solekan",
+    "Gaya hidup harian"
   ],
-  "last_published_at": "2026-12-13T19:50:58+08:00",
+  "last_published_at": "2026-12-13T22:49:51+08:00",
   "pending_affiliate_threads": [],
   "affiliate_threads": [
     {
@@ -40,6 +42,5 @@
       "media_attached": true,
       "published_at": "2026-12-13T10:22:28+08:00"
     }
-  ],
-  "community_turn_due": true
+  ]
 }
