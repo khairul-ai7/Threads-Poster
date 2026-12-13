@@ -366,7 +366,7 @@
       "measured_posts": 101
     },
     {
-      "generated_at": "2026-12-13T12:24:36+08:00",
+      "generated_at": "2026-12-13T14:46:40+08:00",
       "source": "own_threads_insights",
       "hook_patterns": [
         {
@@ -378,26 +378,26 @@
         {
           "category": "community",
           "hook_reference": "Salam Semua, mencari 100 follower pertama, jom polo polo nanti saya poloback..🙃",
-          "views": 109,
-          "engagement_rate": 0.29358
+          "views": 111,
+          "engagement_rate": 0.28829
         },
         {
-          "category": "community",
-          "hook_reference": "affiliate creator korang post link dekat mana?",
-          "views": 44,
+          "category": "affiliate",
+          "hook_reference": "Bas tak sampai lagi, tiket dah lembik sebab buat kipas 🥵",
+          "views": 22,
           "engagement_rate": 0.22727
         },
         {
           "category": "community",
-          "hook_reference": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
-          "views": 270,
-          "engagement_rate": 0.17037
+          "hook_reference": "affiliate creator korang post link dekat mana?",
+          "views": 45,
+          "engagement_rate": 0.22222
         },
         {
           "category": "community",
-          "hook_reference": "Kenapa saya post langsung tak ada view??",
-          "views": 511,
-          "engagement_rate": 0.13894
+          "hook_reference": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
+          "views": 381,
+          "engagement_rate": 0.1601
         }
       ],
       "lessons": [
@@ -409,12 +409,12 @@
       "posting_windows": [
         {
           "hour": 10,
-          "posts": 4,
-          "average_engagement_rate": 0.09972,
-          "total_views": 868
+          "posts": 5,
+          "average_engagement_rate": 0.12317,
+          "total_views": 1001
         }
       ],
-      "qualified_posts": 8,
+      "qualified_posts": 9,
       "measured_posts": 92
     }
   ],
