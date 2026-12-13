@@ -1,7 +1,7 @@
 {
   "version": 2,
   "created_at": "2026-12-07T18:12:48+08:00",
-  "updated_at": "2026-12-13T19:51:04+08:00",
+  "updated_at": "2026-12-13T20:22:09+08:00",
   "posts": [
     {
       "id": "18120269234115840",
@@ -2178,6 +2178,12 @@
       "status": "success",
       "details": "mode=community; post_id=18105346784418591; topic=Kecantikan dan solekan",
       "time": "2026-12-13T19:50:58+08:00"
+    },
+    {
+      "action": "own_reply_review",
+      "status": "completed",
+      "details": "generated=0; skipped=2; failed=0; processed=2; detected=0; pending=24",
+      "time": "2026-12-13T20:22:09+08:00"
     }
   ],
   "performance": [
