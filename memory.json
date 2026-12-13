@@ -1,7 +1,7 @@
 {
   "version": 2,
   "created_at": "2026-12-07T18:12:48+08:00",
-  "updated_at": "2026-12-13T19:00:29+08:00",
+  "updated_at": "2026-12-13T19:51:04+08:00",
   "posts": [
     {
       "id": "18120269234115840",
@@ -492,6 +492,16 @@
       "status": "published",
       "product_id": null,
       "created_at": "2026-12-13T17:00:03+08:00"
+    },
+    {
+      "id": "18105346784418591",
+      "time": "2026-12-13T19:50:58+08:00",
+      "mode": "community",
+      "topic": "Kecantikan dan solekan",
+      "text": "Taktik pakai concealer ni kalau salah ratakan, nampak kelabu pulak bawah mata 🫠",
+      "status": "published",
+      "product_id": null,
+      "created_at": "2026-12-13T19:50:58+08:00"
     }
   ],
   "discovered_posts": [
@@ -743,6 +753,15 @@
       "status": "published",
       "original_comment": "Done follow",
       "suggested_reply": "Terima kasih Eyka! Dah mai check list geng baru kita ya ✨"
+    },
+    {
+      "id": "18133755700843234",
+      "time": "2026-12-13T19:50:47+08:00",
+      "post_id": "18140917699784937",
+      "author": "murniafdalina",
+      "status": "published",
+      "original_comment": "Donee",
+      "suggested_reply": "Terima kasih! Satgi kami check list, terus follow balik na ✨"
     }
   ],
   "promoted_products": [
@@ -2147,6 +2166,18 @@
       "status": "completed",
       "details": "generated=0; skipped=2; failed=0; processed=2; detected=3; pending=26",
       "time": "2026-12-13T19:00:29+08:00"
+    },
+    {
+      "action": "own_reply_review",
+      "status": "completed",
+      "details": "generated=1; skipped=1; failed=0; processed=2; detected=2; pending=26",
+      "time": "2026-12-13T19:50:47+08:00"
+    },
+    {
+      "action": "post_publish",
+      "status": "success",
+      "details": "mode=community; post_id=18105346784418591; topic=Kecantikan dan solekan",
+      "time": "2026-12-13T19:50:58+08:00"
     }
   ],
   "performance": [
@@ -3349,7 +3380,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.18181818181818182,
-      "updated_at": "2026-12-13T18:32:52+08:00",
+      "updated_at": "2026-12-13T19:51:04+08:00",
       "caption_digest": "749ce771f0670355448d24f09f831ecc69227c81094762b750675375324d5f87"
     },
     {
@@ -3368,7 +3399,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-13T18:32:52+08:00",
+      "updated_at": "2026-12-13T19:51:04+08:00",
       "caption_digest": "e1e25ee245a3e2d6833b3e06005c659c6f687c3b94759e6d64cfa8ff919764ee"
     },
     {
@@ -3459,7 +3490,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.3333333333333333,
-      "updated_at": "2026-12-13T18:32:51+08:00",
+      "updated_at": "2026-12-13T19:51:04+08:00",
       "caption_digest": "4545ed914f7e1850917fb2a16b21c18145e386f197e5207d3e1a596b30fc9353",
       "day_one": {
         "views": 4,
@@ -3482,7 +3513,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-13T18:32:51+08:00",
+      "updated_at": "2026-12-13T19:51:03+08:00",
       "caption_digest": "ed8cf5a70033628c844e4c94a171212c594fe15dbfd996e206f17ca4206ca5ec",
       "day_one": {
         "views": 2,
@@ -3505,7 +3536,7 @@
       },
       "weighted_engagements": 7,
       "engagement_rate": 0.3181818181818182,
-      "updated_at": "2026-12-13T18:32:51+08:00",
+      "updated_at": "2026-12-13T19:51:03+08:00",
       "caption_digest": "0e34c7959350bce12a8d430feb5321eb623bc21b4492410563b9142be477b5f9",
       "day_one": {
         "views": 21,
@@ -3528,7 +3559,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.4,
-      "updated_at": "2026-12-13T18:32:51+08:00",
+      "updated_at": "2026-12-13T19:51:03+08:00",
       "caption_digest": "84baffb9644802620504807e49720a810032b748def3c4256d8b01f256623752",
       "day_one": {
         "views": 4,
@@ -3551,7 +3582,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.15384615384615385,
-      "updated_at": "2026-12-13T18:32:51+08:00",
+      "updated_at": "2026-12-13T19:51:03+08:00",
       "caption_digest": "b7a0bc6a89ad2defc66e72ac9ad790a3169047e2c3c853a25a37363402c26d37",
       "day_one": {
         "views": 10,
@@ -3574,7 +3605,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.18181818181818182,
-      "updated_at": "2026-12-13T18:32:50+08:00",
+      "updated_at": "2026-12-13T19:51:02+08:00",
       "caption_digest": "c26f7f52f3a29118b933f47130c724f1f6ee623c5c75bb451feba53dbe796b4e",
       "day_one": {
         "views": 7,
@@ -3597,7 +3628,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-13T18:32:50+08:00",
+      "updated_at": "2026-12-13T19:51:02+08:00",
       "caption_digest": "d7fb8b89b558f2db01d58d54485dfb32690751d9481a47aeb7d4a6409ac01706",
       "day_one": {
         "views": 3,
@@ -3620,7 +3651,7 @@
       },
       "weighted_engagements": 32,
       "engagement_rate": 0.2857142857142857,
-      "updated_at": "2026-12-13T18:32:50+08:00",
+      "updated_at": "2026-12-13T19:51:02+08:00",
       "caption_digest": "03e5980877b034b1d4f103e8f703a33b35cc5674683aa5776b08ccb1e2c97228",
       "day_one": {
         "views": 108,
@@ -3643,7 +3674,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.16666666666666666,
-      "updated_at": "2026-12-13T18:32:50+08:00",
+      "updated_at": "2026-12-13T19:51:02+08:00",
       "caption_digest": "937d885fb16ee72a60e4e3a30e922732a8a549336c2e6ffe91941be1c55e8d02",
       "day_one": {
         "views": 9,
@@ -3657,7 +3688,7 @@
       "topic": "",
       "created_at": "2026-12-11T11:44:04+0000",
       "metrics": {
-        "views": 17,
+        "views": 18,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -3666,7 +3697,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-13T18:32:49+08:00",
+      "updated_at": "2026-12-13T19:51:02+08:00",
       "caption_digest": "b8dd56f622f335a346fb6d0223d2e824f35728da6a029d51dff0bcf3c7b732e9",
       "day_one": {
         "views": 15,
@@ -3689,7 +3720,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.18181818181818182,
-      "updated_at": "2026-12-13T18:32:49+08:00",
+      "updated_at": "2026-12-13T19:51:01+08:00",
       "caption_digest": "920e3690e90a8270b8004074d451783dab26d3af3233238012943b2483946e0a",
       "day_one": {
         "views": 8,
@@ -3712,7 +3743,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.25,
-      "updated_at": "2026-12-13T18:32:49+08:00",
+      "updated_at": "2026-12-13T19:51:01+08:00",
       "caption_digest": "2c79534022af159f5ce431af4e174823c92515b144a530f014edd68cbd33ba1c"
     },
     {
@@ -3722,7 +3753,7 @@
       "topic": "Silvy Original PANJAG & PENDEK Mesir Stokin stoking Muslimah socks",
       "created_at": "2026-12-11T20:50:41+0000",
       "metrics": {
-        "views": 9,
+        "views": 10,
         "likes": 0,
         "replies": 1,
         "reposts": 0,
@@ -3730,8 +3761,8 @@
         "shares": 0
       },
       "weighted_engagements": 2,
-      "engagement_rate": 0.2222222222222222,
-      "updated_at": "2026-12-13T18:32:49+08:00",
+      "engagement_rate": 0.2,
+      "updated_at": "2026-12-13T19:51:00+08:00",
       "caption_digest": "ef1488d3d001499d728399051f90e8ab143eed13541a0d8535b045147f8e2132",
       "day_one": {
         "views": 6,
@@ -3773,7 +3804,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.3333333333333333,
-      "updated_at": "2026-12-13T18:32:49+08:00",
+      "updated_at": "2026-12-13T19:51:00+08:00",
       "caption_digest": "56302008478abdbd42777418589e3425b3dae719bc52613f80f627918c18fcc1",
       "day_one": {
         "views": 4,
@@ -3796,7 +3827,7 @@
       },
       "weighted_engagements": 5,
       "engagement_rate": 0.3333333333333333,
-      "updated_at": "2026-12-13T18:32:49+08:00",
+      "updated_at": "2026-12-13T19:51:00+08:00",
       "caption_digest": "2968757a388d7a43aa3fb7b1042459c8cfdf8f103dfacff2689b98730920b289",
       "day_one": {
         "views": 12,
@@ -3810,7 +3841,7 @@
       "topic": "INBEX IF01 Batik Sticker Macaron Mini Portable Fan Handheld Kipas 17000 RPM LED Display 199 Adjustable Wind Speeds Power",
       "created_at": "2026-12-12T06:35:24+0000",
       "metrics": {
-        "views": 11,
+        "views": 12,
         "likes": 1,
         "replies": 4,
         "reposts": 1,
@@ -3818,8 +3849,8 @@
         "shares": 0
       },
       "weighted_engagements": 11,
-      "engagement_rate": 1.0,
-      "updated_at": "2026-12-13T18:32:48+08:00",
+      "engagement_rate": 0.9166666666666666,
+      "updated_at": "2026-12-13T19:51:00+08:00",
       "caption_digest": "d7a7840bbaa018eef9acd333a9e97c1ab3876b47520894bba8c4040e3a1a9134",
       "day_one": {
         "views": 9,
@@ -3833,7 +3864,7 @@
       "topic": "",
       "created_at": "2026-12-12T11:09:31+0000",
       "metrics": {
-        "views": 48,
+        "views": 51,
         "likes": 2,
         "replies": 4,
         "reposts": 0,
@@ -3841,9 +3872,13 @@
         "shares": 0
       },
       "weighted_engagements": 10,
-      "engagement_rate": 0.20833333333333334,
-      "updated_at": "2026-12-13T18:32:48+08:00",
-      "caption_digest": "d3ef3b8362371b4b7307c2696511a247eaae98979d1fb23381a83f5db29959eb"
+      "engagement_rate": 0.19607843137254902,
+      "updated_at": "2026-12-13T19:50:59+08:00",
+      "caption_digest": "d3ef3b8362371b4b7307c2696511a247eaae98979d1fb23381a83f5db29959eb",
+      "day_one": {
+        "views": 51,
+        "observed_at": "2026-12-13T19:50:59+08:00"
+      }
     },
     {
       "id": "17923718271526776",
@@ -3852,7 +3887,7 @@
       "topic": "INBEX IF01 Batik Sticker Macaron Mini Portable Fan Handheld Kipas 17000 RPM LED Display 199 Adjustable Wind Speeds Power",
       "created_at": "2026-12-13T02:22:25+0000",
       "metrics": {
-        "views": 33,
+        "views": 43,
         "likes": 1,
         "replies": 2,
         "reposts": 0,
@@ -3860,8 +3895,8 @@
         "shares": 0
       },
       "weighted_engagements": 5,
-      "engagement_rate": 0.15151515151515152,
-      "updated_at": "2026-12-13T18:32:48+08:00",
+      "engagement_rate": 0.11627906976744186,
+      "updated_at": "2026-12-13T19:50:59+08:00",
       "caption_digest": "188834d924dcbb7566312d0a1c5a4eb875c3fb117b2e6ce9fe6e9d4cf0ec6ad4"
     },
     {
@@ -3871,16 +3906,16 @@
       "topic": "",
       "created_at": "2026-12-13T02:11:35+0000",
       "metrics": {
-        "views": 664,
-        "likes": 27,
-        "replies": 55,
-        "reposts": 1,
+        "views": 1049,
+        "likes": 34,
+        "replies": 62,
+        "reposts": 2,
         "quotes": 0,
         "shares": 0
       },
-      "weighted_engagements": 139,
-      "engagement_rate": 0.20933734939759036,
-      "updated_at": "2026-12-13T18:32:48+08:00",
+      "weighted_engagements": 162,
+      "engagement_rate": 0.1544327931363203,
+      "updated_at": "2026-12-13T19:50:59+08:00",
       "caption_digest": "340b99e5e6611c9edf7a783952d8987cf9322a322bfcebc72b3e3db793b651de"
     },
     {
@@ -3890,7 +3925,7 @@
       "topic": "Pilihan produk mampu milik",
       "created_at": "2026-12-13T04:24:28+0000",
       "metrics": {
-        "views": 19,
+        "views": 27,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -3899,7 +3934,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-13T18:32:48+08:00",
+      "updated_at": "2026-12-13T19:50:59+08:00",
       "caption_digest": "ac7b6dd6860059ef8970aa73af9462e42adca9e945564267f7aab0600a8bef91"
     },
     {
@@ -3920,6 +3955,25 @@
       "engagement_rate": null,
       "updated_at": "2026-12-13T17:00:04+08:00",
       "caption_digest": "9279bf40d7ce4bc8b4ca0b8b1c47b3476aea1e246231831012666a38fa8b0ee4"
+    },
+    {
+      "id": "18105346784418591",
+      "category": "community",
+      "hook": "Taktik pakai concealer ni kalau salah ratakan, nampak kelabu pulak bawah mata 🫠",
+      "topic": "Kecantikan dan solekan",
+      "created_at": "2026-12-13T11:50:56+0000",
+      "metrics": {
+        "views": 0,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 0,
+      "engagement_rate": null,
+      "updated_at": "2026-12-13T19:50:59+08:00",
+      "caption_digest": "3d33dca6117f7ddb6ff375bbf5283e9d4ee02a18a878cccca6b063fd99ef9db1"
     }
   ],
   "learning": {
@@ -3928,36 +3982,34 @@
         "hook": "Sapa sini rindu nak tambah geng baru? Mai sat, kita ⁠support creator lokal sesama kita.",
         "score": 0.3181818181818182,
         "category": "community",
-        "time": "2026-12-13T18:32:53+08:00"
+        "time": "2026-12-13T19:51:05+08:00"
       },
       {
         "hook": "Salam Semua, mencari 100 follower pertama, jom polo polo nanti saya poloback..🙃",
         "score": 0.2857142857142857,
         "category": "community",
-        "time": "2026-12-13T18:32:53+08:00"
-      },
-      {
-        "hook": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
-        "score": 0.20933734939759036,
-        "category": "community",
-        "time": "2026-12-13T18:32:53+08:00"
+        "time": "2026-12-13T19:51:05+08:00"
       },
       {
         "hook": "affiliate creator korang post link dekat mana?",
-        "score": 0.20833333333333334,
+        "score": 0.19607843137254902,
         "category": "community",
-        "time": "2026-12-13T18:32:53+08:00"
+        "time": "2026-12-13T19:51:05+08:00"
       },
       {
-        "hook": "Bas tak sampai lagi, tiket dah lembik sebab buat kipas 🥵",
-        "score": 0.15151515151515152,
-        "category": "affiliate",
-        "time": "2026-12-13T18:32:53+08:00"
+        "hook": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
+        "score": 0.1544327931363203,
+        "category": "community",
+        "time": "2026-12-13T19:51:05+08:00"
+      },
+      {
+        "hook": "Kenapa saya post langsung tak ada view??",
+        "score": 0.13894324853228962,
+        "category": "community",
+        "time": "2026-12-13T19:51:05+08:00"
       }
     ],
-    "topic_scores": {
-      "INBEX IF01 Batik Sticker Macaron Mini Portable Fan Handheld Kipas 17000 RPM LED Display 199 Adjustable Wind Speeds Power": 0.15151515151515152
-    },
+    "topic_scores": {},
     "format_scores": {}
   }
 }
