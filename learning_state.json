@@ -366,7 +366,7 @@
       "measured_posts": 101
     },
     {
-      "generated_at": "2026-12-13T19:51:05+08:00",
+      "generated_at": "2026-12-13T21:25:59+08:00",
       "source": "own_threads_insights",
       "hook_patterns": [
         {
@@ -384,14 +384,14 @@
         {
           "category": "community",
           "hook_reference": "affiliate creator korang post link dekat mana?",
-          "views": 51,
-          "engagement_rate": 0.19608
+          "views": 54,
+          "engagement_rate": 0.18519
         },
         {
           "category": "community",
           "hook_reference": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
-          "views": 1049,
-          "engagement_rate": 0.15443
+          "views": 1087,
+          "engagement_rate": 0.15547
         },
         {
           "category": "community",
@@ -410,8 +410,8 @@
         {
           "hour": 10,
           "posts": 5,
-          "average_engagement_rate": 0.09984,
-          "total_views": 1690
+          "average_engagement_rate": 0.09807,
+          "total_views": 1732
         }
       ],
       "qualified_posts": 9,
