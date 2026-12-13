@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "published": {
-    "affiliate": 5,
-    "community": 7,
+    "affiliate": 1,
+    "community": 0,
     "life": 0
   },
   "preview": {
@@ -12,73 +12,27 @@
   },
   "used_products": {
     "affiliate": [
-      "https://s.shopee.com.my/1154EkA53g",
-      "https://s.shopee.com.my/4VewPOVJD7",
-      "https://s.shopee.com.my/8AYEm1tAXc",
-      "https://s.shopee.com.my/gSDqRGwUj",
       "https://s.shopee.com.my/3g5pB8cvxL"
     ],
     "community": []
   },
   "published_ids": [
-    "18129174766714031",
-    "18085594871422224",
-    "18135855364772756",
-    "18110399039206054",
-    "18005151945105080",
-    "18051893498826990",
-    "17970122492980529",
-    "18030459686922543",
-    "17977621050243760",
-    "18135774688684686",
-    "17952113937071012",
-    "17958166245346134"
+    "17923718271526776"
   ],
-  "last_published_at": "2026-12-12T22:49:27+08:00",
-  "pending_affiliate_threads": [],
   "used_topics": [],
+  "last_published_at": "2026-12-13T10:22:54+08:00",
+  "pending_affiliate_threads": [],
+  "community_turn_due": false,
   "affiliate_threads": [
     {
-      "product_id": "29262586649",
-      "page_one_id": "18129174766714031",
-      "page_two_id": "18659247055041613",
-      "link_in_reply": true,
-      "media_attached": false,
-      "published_at": "2026-12-12T01:37:43+08:00"
-    },
-    {
-      "product_id": "1477094864",
-      "page_one_id": "18135855364772756",
-      "page_two_id": "18151193122571716",
-      "link_in_reply": true,
-      "media_attached": false,
-      "published_at": "2026-12-12T04:50:44+08:00"
-    },
-    {
-      "product_id": "2167390081",
-      "page_one_id": "18005151945105080",
-      "page_two_id": "18069521096544191",
-      "link_in_reply": true,
-      "media_attached": false,
-      "published_at": "2026-12-12T07:40:32+08:00"
-    },
-    {
-      "product_id": "24881317224",
-      "page_one_id": "17970122492980529",
-      "page_two_id": "18059330345590307",
-      "link_in_reply": true,
-      "media_attached": false,
-      "published_at": "2026-12-12T11:33:04+08:00"
-    },
-    {
       "product_id": "54966882664",
-      "page_one_id": "17977621050243760",
-      "page_two_id": "18437393434149321",
-      "page_three_id": "17882745369565157",
+      "page_one_id": "17923718271526776",
+      "page_two_id": "18233712976330544",
+      "page_three_id": "17898464472435336",
       "format_version": 3,
       "link_in_reply": true,
       "media_attached": true,
-      "published_at": "2026-12-12T14:35:26+08:00"
+      "published_at": "2026-12-13T10:22:28+08:00"
     }
   ]
 }
