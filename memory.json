@@ -1,7 +1,7 @@
 {
   "version": 2,
   "created_at": "2026-12-07T18:12:48+08:00",
-  "updated_at": "2026-12-14T20:47:07+08:00",
+  "updated_at": "2026-12-14T22:18:10+08:00",
   "posts": [
     {
       "id": "18120269234115840",
@@ -1004,6 +1004,15 @@
       "status": "published",
       "original_comment": "meh follow akaun sy, kt sini ada gadget murah2 n berpatutan",
       "suggested_reply": "Welcome geng baru! Meriah la s\nikit feed kat sini nanti."
+    },
+    {
+      "id": "17883365505663413",
+      "time": "2026-12-14T22:18:10+08:00",
+      "post_id": "18146047342616891",
+      "author": "superciyoo",
+      "status": "published",
+      "original_comment": "Nak konsisten buat affiliate tapi tak cukup masa nak edit video? Saya boleh bantu siapkan stok content korang pakai AI, 40 video custom RM20 je, konsep dan karakter boleh pilih sendiri. Pm",
+      "suggested_reply": "Betul tu, bab nak konsisten edit video ni memang menguji iman sikit kalau\n masa tak banyak 😅"
     }
   ],
   "promoted_products": [
@@ -2660,6 +2669,12 @@
       "status": "completed",
       "details": "generated=0; skipped=0; failed=0; processed=0; detected=0; pending=0",
       "time": "2026-12-14T20:47:03+08:00"
+    },
+    {
+      "action": "own_reply_review",
+      "status": "completed",
+      "details": "generated=1; skipped=0; failed=0; processed=1; detected=1; pending=0",
+      "time": "2026-12-14T22:18:10+08:00"
     }
   ],
   "performance": [
