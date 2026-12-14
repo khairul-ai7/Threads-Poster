@@ -1,7 +1,7 @@
 {
   "version": 2,
   "created_at": "2026-12-07T18:12:48+08:00",
-  "updated_at": "2026-12-14T11:03:01+08:00",
+  "updated_at": "2026-12-14T11:42:32+08:00",
   "posts": [
     {
       "id": "18120269234115840",
@@ -2590,6 +2590,12 @@
       "status": "completed",
       "details": "generated=0; skipped=0; failed=0; processed=0; detected=0; pending=0",
       "time": "2026-12-14T11:03:01+08:00"
+    },
+    {
+      "action": "own_reply_review",
+      "status": "completed",
+      "details": "generated=0; skipped=0; failed=0; processed=0; detected=0; pending=0",
+      "time": "2026-12-14T11:42:25+08:00"
     }
   ],
   "performance": [
@@ -4040,7 +4046,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-14T09:43:26+08:00",
+      "updated_at": "2026-12-14T11:42:32+08:00",
       "caption_digest": "d7fb8b89b558f2db01d58d54485dfb32690751d9481a47aeb7d4a6409ac01706",
       "day_one": {
         "views": 3,
@@ -4063,7 +4069,7 @@
       },
       "weighted_engagements": 32,
       "engagement_rate": 0.2831858407079646,
-      "updated_at": "2026-12-14T09:43:26+08:00",
+      "updated_at": "2026-12-14T11:42:32+08:00",
       "caption_digest": "03e5980877b034b1d4f103e8f703a33b35cc5674683aa5776b08ccb1e2c97228",
       "day_one": {
         "views": 108,
@@ -4086,7 +4092,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.15384615384615385,
-      "updated_at": "2026-12-14T09:43:25+08:00",
+      "updated_at": "2026-12-14T11:42:31+08:00",
       "caption_digest": "937d885fb16ee72a60e4e3a30e922732a8a549336c2e6ffe91941be1c55e8d02",
       "day_one": {
         "views": 9,
@@ -4109,7 +4115,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-14T09:43:25+08:00",
+      "updated_at": "2026-12-14T11:42:31+08:00",
       "caption_digest": "b8dd56f622f335a346fb6d0223d2e824f35728da6a029d51dff0bcf3c7b732e9",
       "day_one": {
         "views": 15,
@@ -4132,7 +4138,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.16666666666666666,
-      "updated_at": "2026-12-14T09:43:25+08:00",
+      "updated_at": "2026-12-14T11:42:31+08:00",
       "caption_digest": "920e3690e90a8270b8004074d451783dab26d3af3233238012943b2483946e0a",
       "day_one": {
         "views": 8,
@@ -4155,7 +4161,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.2,
-      "updated_at": "2026-12-14T09:43:25+08:00",
+      "updated_at": "2026-12-14T11:42:31+08:00",
       "caption_digest": "2c79534022af159f5ce431af4e174823c92515b144a530f014edd68cbd33ba1c"
     },
     {
@@ -4174,7 +4180,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.18181818181818182,
-      "updated_at": "2026-12-14T09:43:24+08:00",
+      "updated_at": "2026-12-14T11:42:30+08:00",
       "caption_digest": "ef1488d3d001499d728399051f90e8ab143eed13541a0d8535b045147f8e2132",
       "day_one": {
         "views": 6,
@@ -4216,7 +4222,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.25,
-      "updated_at": "2026-12-14T09:43:24+08:00",
+      "updated_at": "2026-12-14T11:42:30+08:00",
       "caption_digest": "56302008478abdbd42777418589e3425b3dae719bc52613f80f627918c18fcc1",
       "day_one": {
         "views": 4,
@@ -4239,7 +4245,7 @@
       },
       "weighted_engagements": 5,
       "engagement_rate": 0.29411764705882354,
-      "updated_at": "2026-12-14T09:43:24+08:00",
+      "updated_at": "2026-12-14T11:42:30+08:00",
       "caption_digest": "2968757a388d7a43aa3fb7b1042459c8cfdf8f103dfacff2689b98730920b289",
       "day_one": {
         "views": 12,
@@ -4262,7 +4268,7 @@
       },
       "weighted_engagements": 11,
       "engagement_rate": 0.7333333333333333,
-      "updated_at": "2026-12-14T09:43:24+08:00",
+      "updated_at": "2026-12-14T11:42:29+08:00",
       "caption_digest": "d7a7840bbaa018eef9acd333a9e97c1ab3876b47520894bba8c4040e3a1a9134",
       "day_one": {
         "views": 9,
@@ -4285,7 +4291,7 @@
       },
       "weighted_engagements": 10,
       "engagement_rate": 0.18181818181818182,
-      "updated_at": "2026-12-14T09:43:23+08:00",
+      "updated_at": "2026-12-14T11:42:29+08:00",
       "caption_digest": "d3ef3b8362371b4b7307c2696511a247eaae98979d1fb23381a83f5db29959eb",
       "day_one": {
         "views": 51,
@@ -4308,8 +4314,12 @@
       },
       "weighted_engagements": 5,
       "engagement_rate": 0.09615384615384616,
-      "updated_at": "2026-12-14T09:43:23+08:00",
-      "caption_digest": "188834d924dcbb7566312d0a1c5a4eb875c3fb117b2e6ce9fe6e9d4cf0ec6ad4"
+      "updated_at": "2026-12-14T11:42:29+08:00",
+      "caption_digest": "188834d924dcbb7566312d0a1c5a4eb875c3fb117b2e6ce9fe6e9d4cf0ec6ad4",
+      "day_one": {
+        "views": 52,
+        "observed_at": "2026-12-14T11:42:29+08:00"
+      }
     },
     {
       "id": "18140917699784937",
@@ -4318,7 +4328,7 @@
       "topic": "",
       "created_at": "2026-12-13T02:11:35+0000",
       "metrics": {
-        "views": 1115,
+        "views": 1119,
         "likes": 35,
         "replies": 85,
         "reposts": 2,
@@ -4326,9 +4336,13 @@
         "shares": 0
       },
       "weighted_engagements": 209,
-      "engagement_rate": 0.18744394618834082,
-      "updated_at": "2026-12-14T09:43:23+08:00",
-      "caption_digest": "340b99e5e6611c9edf7a783952d8987cf9322a322bfcebc72b3e3db793b651de"
+      "engagement_rate": 0.1867739052725648,
+      "updated_at": "2026-12-14T11:42:29+08:00",
+      "caption_digest": "340b99e5e6611c9edf7a783952d8987cf9322a322bfcebc72b3e3db793b651de",
+      "day_one": {
+        "views": 1119,
+        "observed_at": "2026-12-14T11:42:29+08:00"
+      }
     },
     {
       "id": "17920157979513001",
@@ -4346,7 +4360,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-14T09:43:23+08:00",
+      "updated_at": "2026-12-14T11:42:28+08:00",
       "caption_digest": "ac7b6dd6860059ef8970aa73af9462e42adca9e945564267f7aab0600a8bef91"
     },
     {
@@ -4384,7 +4398,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-14T09:43:22+08:00",
+      "updated_at": "2026-12-14T11:42:28+08:00",
       "caption_digest": "3d33dca6117f7ddb6ff375bbf5283e9d4ee02a18a878cccca6b063fd99ef9db1"
     },
     {
@@ -4394,7 +4408,7 @@
       "topic": "Gaya hidup harian",
       "created_at": "2026-12-13T14:49:49+0000",
       "metrics": {
-        "views": 17,
+        "views": 18,
         "likes": 1,
         "replies": 0,
         "reposts": 0,
@@ -4402,8 +4416,8 @@
         "shares": 0
       },
       "weighted_engagements": 1,
-      "engagement_rate": 0.058823529411764705,
-      "updated_at": "2026-12-14T09:43:22+08:00",
+      "engagement_rate": 0.05555555555555555,
+      "updated_at": "2026-12-14T11:42:28+08:00",
       "caption_digest": "67f3cd9bca9d69270cca30662f6c36c40f81ab0fa1e2d9fd15822f20f8aa9dc2"
     },
     {
@@ -4413,7 +4427,7 @@
       "topic": "Life / Cerita Kehidupan: Perbualan santai: pendapat berbeza tentang perkara kecil dalam kehidupan",
       "created_at": "2026-12-13T16:10:23+0000",
       "metrics": {
-        "views": 21,
+        "views": 24,
         "likes": 1,
         "replies": 3,
         "reposts": 0,
@@ -4421,8 +4435,8 @@
         "shares": 0
       },
       "weighted_engagements": 7,
-      "engagement_rate": 0.3333333333333333,
-      "updated_at": "2026-12-14T09:43:22+08:00",
+      "engagement_rate": 0.2916666666666667,
+      "updated_at": "2026-12-14T11:42:28+08:00",
       "caption_digest": "1c7af05f4ef6ffebeefec42781e10d7194ea147ca69cc11988aab356d13c6087"
     },
     {
@@ -4441,7 +4455,7 @@
       },
       "weighted_engagements": 1,
       "engagement_rate": 0.1111111111111111,
-      "updated_at": "2026-12-14T09:43:21+08:00",
+      "updated_at": "2026-12-14T11:42:27+08:00",
       "caption_digest": "2929db240a2da800f9434186dc2003e9a2fc4b1fd456476a4a80385a62d94532"
     },
     {
@@ -4451,7 +4465,7 @@
       "topic": "Life / Cerita Kehidupan: Perbualan affiliate: apa maklumat produk yang korang wajib tahu sebelum membeli?",
       "created_at": "2026-12-13T19:53:44+0000",
       "metrics": {
-        "views": 6,
+        "views": 8,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -4460,7 +4474,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-14T09:43:21+08:00",
+      "updated_at": "2026-12-14T11:42:27+08:00",
       "caption_digest": "150b77b1c112a43e75efa376bc63afbfbf58553eb2d8babf322e6b2bae3832d5"
     },
     {
@@ -4470,7 +4484,7 @@
       "topic": "",
       "created_at": "2026-12-13T19:41:25+0000",
       "metrics": {
-        "views": 34,
+        "views": 42,
         "likes": 1,
         "replies": 5,
         "reposts": 0,
@@ -4478,8 +4492,8 @@
         "shares": 0
       },
       "weighted_engagements": 11,
-      "engagement_rate": 0.3235294117647059,
-      "updated_at": "2026-12-14T09:43:21+08:00",
+      "engagement_rate": 0.2619047619047619,
+      "updated_at": "2026-12-14T11:42:27+08:00",
       "caption_digest": "7c668911d4b6b261fb09157c869e9103c5f7b4dc1def22205b87b51c846161ac"
     },
     {
@@ -4489,7 +4503,7 @@
       "topic": "Life / Cerita Kehidupan: Perbualan santai: perkara kecil yang orang harap lebih ramai faham",
       "created_at": "2026-12-13T21:00:51+0000",
       "metrics": {
-        "views": 9,
+        "views": 10,
         "likes": 2,
         "replies": 0,
         "reposts": 0,
@@ -4497,8 +4511,8 @@
         "shares": 0
       },
       "weighted_engagements": 2,
-      "engagement_rate": 0.2222222222222222,
-      "updated_at": "2026-12-14T09:43:21+08:00",
+      "engagement_rate": 0.2,
+      "updated_at": "2026-12-14T11:42:27+08:00",
       "caption_digest": "572b070fe7442bb46c64ad528111744e691e20952c24615f71464c1dbf88b7bc"
     },
     {
@@ -4527,7 +4541,7 @@
       "topic": "Life / Cerita Kehidupan: Perbualan affiliate: apa yang buat orang yakin sebelum beli barang melalui link affiliate?",
       "created_at": "2026-12-14T00:02:51+0000",
       "metrics": {
-        "views": 3,
+        "views": 5,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -4536,45 +4550,45 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-14T09:43:20+08:00",
+      "updated_at": "2026-12-14T11:42:26+08:00",
       "caption_digest": "77ed233ceaea5b09f6f6948fc8241247a49e126272729025fd10ae56dfc47bc5"
     }
   ],
   "learning": {
     "successful_hooks": [
       {
-        "hook": "Ada orang suka lipat baju terus simpan, ada yang jenis tumpuk atas kerusi dulu. Korang team mana? 🧺",
-        "score": 0.3333333333333333,
-        "category": "community",
-        "time": "2026-12-14T09:43:27+08:00"
-      },
-      {
-        "hook": "Nak cari geng baru kat sini. Dah follow, komen done ya 🤍",
-        "score": 0.3235294117647059,
-        "category": "community",
-        "time": "2026-12-14T09:43:27+08:00"
-      },
-      {
         "hook": "Sapa sini rindu nak tambah geng baru? Mai sat, kita ⁠support creator lokal sesama kita.",
         "score": 0.3181818181818182,
         "category": "community",
-        "time": "2026-12-14T09:43:27+08:00"
+        "time": "2026-12-14T11:42:33+08:00"
+      },
+      {
+        "hook": "Ada orang suka lipat baju terus simpan, ada yang jenis tumpuk atas kerusi dulu. Korang team mana? 🧺",
+        "score": 0.2916666666666667,
+        "category": "community",
+        "time": "2026-12-14T11:42:33+08:00"
       },
       {
         "hook": "Salam Semua, mencari 100 follower pertama, jom polo polo nanti saya poloback..🙃",
         "score": 0.2831858407079646,
         "category": "community",
-        "time": "2026-12-14T09:43:27+08:00"
+        "time": "2026-12-14T11:42:33+08:00"
+      },
+      {
+        "hook": "Nak cari geng baru kat sini. Dah follow, komen done ya 🤍",
+        "score": 0.2619047619047619,
+        "category": "community",
+        "time": "2026-12-14T11:42:33+08:00"
       },
       {
         "hook": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
-        "score": 0.18744394618834082,
+        "score": 0.1867739052725648,
         "category": "community",
-        "time": "2026-12-14T09:43:27+08:00"
+        "time": "2026-12-14T11:42:33+08:00"
       }
     ],
     "topic_scores": {
-      "Life / Cerita Kehidupan: Perbualan santai: pendapat berbeza tentang perkara kecil dalam kehidupan": 0.3333333333333333
+      "Life / Cerita Kehidupan: Perbualan santai: pendapat berbeza tentang perkara kecil dalam kehidupan": 0.2916666666666667
     },
     "format_scores": {}
   }
