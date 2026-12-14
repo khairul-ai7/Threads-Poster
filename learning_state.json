@@ -418,7 +418,7 @@
       "measured_posts": 95
     },
     {
-      "generated_at": "2026-12-14T16:23:03+08:00",
+      "generated_at": "2026-12-14T18:39:32+08:00",
       "source": "own_threads_insights",
       "hook_patterns": [
         {
@@ -430,20 +430,20 @@
         {
           "category": "community",
           "hook_reference": "Ada orang suka lipat baju terus simpan, ada yang jenis tumpuk atas kerusi dulu. Korang team mana? 🧺",
-          "views": 24,
-          "engagement_rate": 0.29167
+          "views": 26,
+          "engagement_rate": 0.26923
         },
         {
           "category": "community",
           "hook_reference": "Nak cari geng baru kat sini. Dah follow, komen done ya 🤍",
-          "views": 42,
-          "engagement_rate": 0.2381
+          "views": 44,
+          "engagement_rate": 0.25
         },
         {
           "category": "community",
           "hook_reference": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
-          "views": 1119,
-          "engagement_rate": 0.18499
+          "views": 1127,
+          "engagement_rate": 0.18456
         },
         {
           "category": "community",
@@ -464,20 +464,20 @@
         {
           "hour": 3,
           "posts": 2,
-          "average_engagement_rate": 0.27814,
-          "total_views": 64
+          "average_engagement_rate": 0.28409,
+          "total_views": 66
         },
         {
           "hour": 0,
           "posts": 2,
-          "average_engagement_rate": 0.2125,
-          "total_views": 54
+          "average_engagement_rate": 0.20128,
+          "total_views": 56
         },
         {
           "hour": 10,
           "posts": 5,
-          "average_engagement_rate": 0.10193,
-          "total_views": 1769
+          "average_engagement_rate": 0.10047,
+          "total_views": 1781
         }
       ],
       "qualified_posts": 10,
