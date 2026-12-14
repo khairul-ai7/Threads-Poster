@@ -418,9 +418,15 @@
       "measured_posts": 95
     },
     {
-      "generated_at": "2026-12-14T20:47:08+08:00",
+      "generated_at": "2026-12-14T22:59:17+08:00",
       "source": "own_threads_insights",
       "hook_patterns": [
+        {
+          "category": "community",
+          "hook_reference": "Nak cari geng baru kat sini. Dah follow, komen done ya 🤍",
+          "views": 49,
+          "engagement_rate": 0.34694
+        },
         {
           "category": "community",
           "hook_reference": "Sapa sini rindu nak tambah geng baru? Mai sat, kita ⁠support creator lokal sesama kita.",
@@ -432,12 +438,6 @@
           "hook_reference": "Ada orang suka lipat baju terus simpan, ada yang jenis tumpuk atas kerusi dulu. Korang team mana? 🧺",
           "views": 28,
           "engagement_rate": 0.25
-        },
-        {
-          "category": "community",
-          "hook_reference": "Nak cari geng baru kat sini. Dah follow, komen done ya 🤍",
-          "views": 45,
-          "engagement_rate": 0.24444
         },
         {
           "category": "community",
@@ -453,7 +453,7 @@
         }
       ],
       "lessons": [
-        "Utamakan pembukaan yang ringkas dan jelas; post terbaik setakat ini mencatat kadar engagement berwajaran 31.8% daripada 22 views.",
+        "Utamakan pembukaan yang ringkas dan jelas; post terbaik setakat ini mencatat kadar engagement berwajaran 34.7% daripada 49 views.",
         "Kategori community mempunyai lebih banyak post yang melepasi ambang prestasi dalam sampel semasa."
       ],
       "formats": [],
@@ -464,8 +464,8 @@
         {
           "hour": 3,
           "posts": 2,
-          "average_engagement_rate": 0.28131,
-          "total_views": 67
+          "average_engagement_rate": 0.33256,
+          "total_views": 71
         },
         {
           "hour": 0,
@@ -480,7 +480,7 @@
           "total_views": 1786
         }
       ],
-      "qualified_posts": 10,
+      "qualified_posts": 11,
       "measured_posts": 103
     }
   ],
