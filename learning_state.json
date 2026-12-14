@@ -418,7 +418,7 @@
       "measured_posts": 95
     },
     {
-      "generated_at": "2026-12-14T13:54:46+08:00",
+      "generated_at": "2026-12-14T16:23:03+08:00",
       "source": "own_threads_insights",
       "hook_patterns": [
         {
@@ -429,27 +429,27 @@
         },
         {
           "category": "community",
-          "hook_reference": "Kenapa saya post langsung tak ada view??",
-          "views": 511,
-          "engagement_rate": 0.13894
+          "hook_reference": "Ada orang suka lipat baju terus simpan, ada yang jenis tumpuk atas kerusi dulu. Korang team mana? 🧺",
+          "views": 24,
+          "engagement_rate": 0.29167
         },
         {
           "category": "community",
-          "hook_reference": "🔥 GXBank tengah bagi reward sehingga RM225! Rugi kalau tak tahu!",
-          "views": 30,
-          "engagement_rate": 0.13333
+          "hook_reference": "Nak cari geng baru kat sini. Dah follow, komen done ya 🤍",
+          "views": 42,
+          "engagement_rate": 0.2381
         },
         {
           "category": "community",
-          "hook_reference": "Nanti bila korang dah famous, jangan lupa aku yang ajak mutual masa follower kita ciput ni 😂🤝",
-          "views": 67,
-          "engagement_rate": 0.08955
+          "hook_reference": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
+          "views": 1119,
+          "engagement_rate": 0.18499
         },
         {
           "category": "community",
-          "hook_reference": "Bila dah cuba-cuba jadi developer, kena siapkan juga, walaupun pening kepala.. #app #developer",
-          "views": 95,
-          "engagement_rate": 0.04211
+          "hook_reference": "affiliate creator korang post link dekat mana?",
+          "views": 55,
+          "engagement_rate": 0.18182
         }
       ],
       "lessons": [
@@ -457,17 +457,31 @@
         "Kategori community mempunyai lebih banyak post yang melepasi ambang prestasi dalam sampel semasa."
       ],
       "formats": [],
-      "themes": [],
+      "themes": [
+        "Life / Cerita Kehidupan: Perbualan santai: pendapat berbeza tentang perkara kecil dalam kehidupan"
+      ],
       "posting_windows": [
         {
+          "hour": 3,
+          "posts": 2,
+          "average_engagement_rate": 0.27814,
+          "total_views": 64
+        },
+        {
+          "hour": 0,
+          "posts": 2,
+          "average_engagement_rate": 0.2125,
+          "total_views": 54
+        },
+        {
           "hour": 10,
-          "posts": 3,
-          "average_engagement_rate": 0.07617,
-          "total_views": 598
+          "posts": 5,
+          "average_engagement_rate": 0.10193,
+          "total_views": 1769
         }
       ],
-      "qualified_posts": 5,
-      "measured_posts": 102
+      "qualified_posts": 10,
+      "measured_posts": 103
     }
   ],
   "analyzed_ids": [

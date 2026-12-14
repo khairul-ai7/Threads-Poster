@@ -2,9 +2,9 @@
   "date": "2026-12-14",
   "published": {
     "affiliate": 0,
-    "community": 6,
+    "community": 7,
     "life": 0,
-    "conversation": 6
+    "conversation": 7
   },
   "preview": {
     "affiliate": 0,
@@ -21,7 +21,8 @@
     "17998210239096397",
     "17960104962027732",
     "18137106868834618",
-    "17926022379462272"
+    "17926022379462272",
+    "18122116502087418"
   ],
   "used_topics": [
     "Pilihan produk mampu milik",
@@ -33,9 +34,9 @@
     "Life / Cerita Kehidupan: Perbualan affiliate: apa maklumat produk yang korang wajib tahu sebelum membeli?",
     "Life / Cerita Kehidupan: Perbualan santai: perkara kecil yang orang harap lebih ramai faham",
     "Life / Cerita Kehidupan: Perbualan santai: tip praktikal rumah, keluarga, kerja dan kehidupan",
-    "Life / Cerita Kehidupan: Perbualan affiliate: apa yang buat orang yakin sebelum beli barang melalui link affiliate?"
+    "Life / Cerita Kehidupan: Perbualan affiliate: apa yang buat orang yakin sebelum beli barang melalui link affiliate?",
+    "Life / Cerita Kehidupan: Perbualan harian: rutin selepas balik kerja dan cara recharge tenaga"
   ],
-  "last_published_at": "2026-12-14T08:02:54+08:00",
-  "pending_affiliate_threads": [],
-  "community_turn_due": true
+  "last_published_at": "2026-12-14T16:22:53+08:00",
+  "pending_affiliate_threads": []
 }
