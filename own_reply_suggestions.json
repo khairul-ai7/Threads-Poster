@@ -737,5 +737,31 @@
     "last_seen_at": "2026-12-13T21:00:12.170543+00:00",
     "status": "skipped_by_ai",
     "last_attempt_at": "2026-12-13T21:00:12.170543+00:00"
+  },
+  "18104160767431629": {
+    "reply_id": "18104160767431629",
+    "on_post_id": "18146047342616891",
+    "author": "alhafiz1489",
+    "original_comment": "Done",
+    "post_context": "Nak cari geng baru kat sini. Dah follow, komen done ya 🤍",
+    "comment_timestamp": "2026-12-14T00:27:07+0000",
+    "first_seen_at": "2026-12-14T00:52:30.169499+00:00",
+    "last_seen_at": "2026-12-14T00:52:30.169499+00:00",
+    "status": "skipped_by_ai",
+    "last_attempt_at": "2026-12-14T00:52:30.169499+00:00"
+  },
+  "18060005591609474": {
+    "reply_id": "18060005591609474",
+    "on_post_id": "18146047342616891",
+    "author": "dkgadget2",
+    "original_comment": "meh follow akaun sy, kt sini ada gadget murah2 n berpatutan",
+    "post_context": "Nak cari geng baru kat sini. Dah follow, komen done ya 🤍",
+    "comment_timestamp": "2026-12-14T00:04:23+0000",
+    "first_seen_at": "2026-12-14T00:52:30.169499+00:00",
+    "last_seen_at": "2026-12-14T00:52:30.169499+00:00",
+    "status": "published",
+    "last_attempt_at": "2026-12-14T00:52:30.169499+00:00",
+    "suggested_reply": "Welcome geng baru! Meriah la s\nikit feed kat sini nanti.",
+    "published_reply_id": "18364405138174720"
   }
 }
