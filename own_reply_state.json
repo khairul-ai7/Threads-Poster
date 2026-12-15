@@ -117,10 +117,10 @@
     "18667041109027459"
   ],
   "last_scan": {
-    "timestamp": "2026-12-15T02:02:54.287600+00:00",
+    "timestamp": "2026-12-15T02:17:50.699815+00:00",
     "posts_scanned": 30,
     "posts_returned": 30,
-    "new_comments": 2,
+    "new_comments": 0,
     "pending_comments": 0,
     "scan_failures": 0,
     "status": "completed"
