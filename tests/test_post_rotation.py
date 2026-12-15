@@ -33,7 +33,6 @@ class CaptionRetryTests(unittest.TestCase):
         self.assertNotIn(long_draft.strip(), third)
         self.assertEqual(caption, valid)
 
-
     def test_reviewed_alternative_avoids_duplicate_hook(self):
         original = "Tunggu bas lama betul, tiket pun dah jadi kipas 😅"
         alternate = "Bas belum nampak, panas dah rasa sampai muka 🥵"
@@ -41,7 +40,9 @@ class CaptionRetryTests(unittest.TestCase):
             patch.object(post, "approved_hook_copy", return_value=(original, "Tip.")),
             patch.object(post, "approved_hook_variants", return_value=[alternate]),
         ):
-            caption, topic = post.prepare_affiliate_caption(None, {"id": "1", "name": "Kipas"}, [original])
+            caption, topic = post.prepare_affiliate_caption(
+                None, {"id": "1", "name": "Kipas"}, [original]
+            )
         self.assertEqual(caption, alternate)
         self.assertEqual(topic, "Kipas")
 
@@ -136,7 +137,8 @@ class PostingTurnTests(unittest.TestCase):
 
     def test_duplicate_only_slot_is_skipped_without_publishing(self):
         with patch.object(
-            post, "prepare_affiliate_caption",
+            post,
+            "prepare_affiliate_caption",
             side_effect=post.CaptionValidationError("Hook sama dengan post terdahulu."),
         ):
             post.main()
@@ -147,21 +149,38 @@ class PostingTurnTests(unittest.TestCase):
 
     def test_rejected_product_retries_other_eligible_product(self):
         products = [
-            {"id": str(i), "name": "Kipas", "link": f"https://s.shopee.com.my/{i}",
-             "value": 10, "sales": 5, "rate": 1}
+            {
+                "id": str(i),
+                "name": "Kipas",
+                "link": f"https://s.shopee.com.my/{i}",
+                "value": 10,
+                "sales": 5,
+                "rate": 1,
+            }
             for i in (1, 2)
         ]
         with (
             patch.object(post, "load_products", return_value=products),
-            patch.object(post, "prepare_affiliate_caption",
-                         side_effect=[post.CaptionValidationError("Hook sama dengan post terdahulu."),
-                                      ("Korang suka kipas kecik macam ni? 😅", "Kipas")]) as prepare,
-            patch.object(post, "generate_affiliate_link", return_value="Korang rasa okay tak?\\n\\nhttps://s.shopee.com.my/test"),
+            patch.object(
+                post,
+                "prepare_affiliate_caption",
+                side_effect=[
+                    post.CaptionValidationError("Hook sama dengan post terdahulu."),
+                    ("Korang suka kipas kecik macam ni? 😅", "Kipas"),
+                ],
+            ) as prepare,
+            patch.object(
+                post,
+                "generate_affiliate_link",
+                return_value="Korang rasa okay tak?\\n\\nhttps://s.shopee.com.my/test",
+            ),
         ):
             self.live.return_value = False
             post.main()
         self.assertEqual(prepare.call_count, 2)
-        self.assertNotEqual(prepare.call_args_list[0].args[1]["id"], prepare.call_args_list[1].args[1]["id"])
+        self.assertNotEqual(
+            prepare.call_args_list[0].args[1]["id"], prepare.call_args_list[1].args[1]["id"]
+        )
         self.api.create_image_post.assert_not_called()
 
     def test_failed_community_attempt_also_releases_turn(self):
