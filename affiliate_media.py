@@ -77,8 +77,11 @@ def approved_hook_variants(item_id):
         if not isinstance(variants, list):
             return []
         return [
-            hook.strip() for hook in variants
-            if isinstance(hook, str) and hook.strip() and "\n" not in hook.strip()
+            hook.strip()
+            for hook in variants
+            if isinstance(hook, str)
+            and hook.strip()
+            and "\n" not in hook.strip()
             and not affiliate_copy_issue(hook.strip(), limit=130)
         ]
     except (OSError, ValueError, TypeError, KeyError):
