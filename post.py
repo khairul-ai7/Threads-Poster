@@ -1315,7 +1315,9 @@ def main():
             "Hook sama dengan post terdahulu.",
             "Hook terlalu serupa dengan post terdahulu.",
         ):
-            message = "[AFFILIATE SKIPPED] Semua pilihan hook yang layak ditolak; tiada post dihantar."
+            message = (
+                "[AFFILIATE SKIPPED] Semua pilihan hook yang layak ditolak; tiada post dihantar."
+            )
             print(message)
             summary = os.getenv("GITHUB_STEP_SUMMARY")
             if summary:
