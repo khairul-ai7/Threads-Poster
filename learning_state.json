@@ -484,7 +484,7 @@
       "measured_posts": 103
     },
     {
-      "generated_at": "2026-12-15T10:18:18+08:00",
+      "generated_at": "2026-12-15T12:11:45+08:00",
       "source": "own_threads_insights",
       "hook_patterns": [
         {
@@ -508,8 +508,8 @@
         {
           "category": "community",
           "hook_reference": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
-          "views": 1143,
-          "engagement_rate": 0.19335
+          "views": 1179,
+          "engagement_rate": 0.20102
         },
         {
           "category": "community",
@@ -542,8 +542,8 @@
         {
           "hour": 10,
           "posts": 5,
-          "average_engagement_rate": 0.10223,
-          "total_views": 1797
+          "average_engagement_rate": 0.10376,
+          "total_views": 1833
         }
       ],
       "qualified_posts": 11,
