@@ -1,7 +1,7 @@
 {
   "version": 2,
   "created_at": "2026-12-07T18:12:48+08:00",
-  "updated_at": "2026-12-15T08:14:35+08:00",
+  "updated_at": "2026-12-15T10:03:47+08:00",
   "posts": [
     {
       "id": "18120269234115840",
@@ -1042,6 +1042,24 @@
       "status": "published",
       "original_comment": "Reviews",
       "suggested_reply": "Betul jugak tu, kadang-kadang tengok video demo baru terliur nak beli 😆"
+    },
+    {
+      "id": "17968458501241600",
+      "time": "2026-12-15T10:03:24+08:00",
+      "post_id": "18140917699784937",
+      "author": "shaeqalqystina",
+      "status": "published",
+      "original_comment": "Done follow , follow back ✌️",
+      "suggested_reply": "Dah follow balik sat tadi, terima kasih support geng Threads! ✌️"
+    },
+    {
+      "id": "17924325654466333",
+      "time": "2026-12-15T10:03:47+08:00",
+      "post_id": "18140917699784937",
+      "author": "kliza9290",
+      "status": "published",
+      "original_comment": "Done follow",
+      "suggested_reply": "Terima kasih sebab follow! Dah masuk dalam senarai geng baru ni ✨"
     }
   ],
   "promoted_products": [
@@ -2800,6 +2818,12 @@
       "status": "completed",
       "details": "generated=0; skipped=0; failed=0; processed=0; detected=0; pending=0",
       "time": "2026-12-15T08:14:23+08:00"
+    },
+    {
+      "action": "own_reply_review",
+      "status": "completed",
+      "details": "generated=2; skipped=0; failed=0; processed=2; detected=2; pending=0",
+      "time": "2026-12-15T10:03:47+08:00"
     }
   ],
   "performance": [
