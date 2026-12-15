@@ -13,7 +13,10 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from affiliate_media import (
-    affiliate_recommendation, approved_hook_copy, approved_hook_url, approved_hook_variants,
+    affiliate_recommendation,
+    approved_hook_copy,
+    approved_hook_url,
+    approved_hook_variants,
 )
 from ai_brain import AIBrain, GeminiError
 from config import live_posting_allowed, settings
