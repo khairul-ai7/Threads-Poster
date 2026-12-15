@@ -12,7 +12,9 @@ from difflib import SequenceMatcher
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from affiliate_media import affiliate_recommendation, approved_hook_copy, approved_hook_url
+from affiliate_media import (
+    affiliate_recommendation, approved_hook_copy, approved_hook_url, approved_hook_variants,
+)
 from ai_brain import AIBrain, GeminiError
 from config import live_posting_allowed, settings
 from memory import memory
@@ -778,12 +780,15 @@ def prepare_affiliate_caption(brain, product, recent):
     if not copy:
         raise CaptionValidationError("Gambar atau teks hook belum diluluskan.")
     hook, _ = copy
-    reason = validate_caption(
-        hook, recent, 130, max_lines=1, require_casual=True, require_emoji=True
-    )
-    if reason:
-        raise CaptionValidationError(reason)
-    return hook, str(product.get("name") or "affiliate")
+    reason = ""
+    for candidate in dict.fromkeys([hook, *approved_hook_variants(product.get("id"))]):
+        reason = validate_caption(
+            candidate, recent, 130, max_lines=1, require_casual=True, require_emoji=True
+        )
+        if not reason:
+            return candidate, str(product.get("name") or "affiliate")
+        print("[AFFILIATE HOOK] Ditolak:", reason)
+    raise CaptionValidationError(reason)
 
 
 def generate_affiliate_link(brain, product, page_one):
@@ -1281,16 +1286,39 @@ def main():
 
     try:
         if mode == "affiliate":
-            caption, topic = prepare_affiliate_caption(brain, product, recent)
+            remaining = [item for item in products if item["link"] != product["link"]]
+            while True:
+                try:
+                    caption, topic = prepare_affiliate_caption(brain, product, recent)
+                    break
+                except CaptionValidationError as exc:
+                    print("[AFFILIATE] Hook produk ditolak:", product["id"], str(exc))
+                    replacement = choose_product(remaining, used_links | recent_links, recent_links)
+                    if replacement is None:
+                        raise
+                    product = replacement
+                    remaining = [item for item in remaining if item["link"] != product["link"]]
+                    print("[AFFILIATE] Cuba produk lain:", product["name"])
         else:
             caption, topic = generate_caption(
                 brain, mode, product, recent, life_topic=life_topic, selected_topic=learned_topic
             )
-    except CaptionValidationError:
+    except CaptionValidationError as exc:
         if live_mode and mode == "affiliate" and state["published"]["community"] < TARGET_COMMUNITY:
             state["community_turn_due"] = True
             save_json(STATE_FILE, state)
             print("[GILIRAN] Slot penerbitan seterusnya diberi kepada komuniti.")
+        if mode == "affiliate" and str(exc) in (
+            "Hook sama dengan post terdahulu.",
+            "Hook terlalu serupa dengan post terdahulu.",
+        ):
+            message = "[AFFILIATE SKIPPED] Semua pilihan hook yang layak ditolak; tiada post dihantar."
+            print(message)
+            summary = os.getenv("GITHUB_STEP_SUMMARY")
+            if summary:
+                with open(summary, "a", encoding="utf-8") as file:
+                    file.write(f"- {message}\n")
+            return
         raise
 
     topic_tag, _hashtags = select_topic_and_hashtags(
