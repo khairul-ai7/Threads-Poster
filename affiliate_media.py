@@ -67,6 +67,24 @@ def approved_hook_copy(item_id):
         return None
 
 
+def approved_hook_variants(item_id):
+    """Only use reviewed alternatives for the same approved scene and solution."""
+    if not approved_hook_copy(item_id):
+        return []
+    try:
+        entry = json.loads((FOLDER / "approved.json").read_text(encoding="utf-8"))[str(item_id)]
+        variants = entry.get("alternative_hooks", [])
+        if not isinstance(variants, list):
+            return []
+        return [
+            hook.strip() for hook in variants
+            if isinstance(hook, str) and hook.strip() and "\n" not in hook.strip()
+            and not affiliate_copy_issue(hook.strip(), limit=130)
+        ]
+    except (OSError, ValueError, TypeError, KeyError):
+        return []
+
+
 def affiliate_recommendation(item_id, day):
     """Read the closing question for this product, including on pending replies."""
     entries = json.loads((FOLDER / "approved.json").read_text(encoding="utf-8"))
