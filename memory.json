@@ -1,7 +1,7 @@
 {
   "version": 2,
   "created_at": "2026-12-07T18:12:48+08:00",
-  "updated_at": "2026-12-15T18:26:51+08:00",
+  "updated_at": "2026-12-15T18:49:15+08:00",
   "posts": [
     {
       "id": "18120269234115840",
@@ -2915,6 +2915,12 @@
       "status": "completed",
       "details": "generated=0; skipped=0; failed=0; processed=0; detected=0; pending=0",
       "time": "2026-12-15T18:26:51+08:00"
+    },
+    {
+      "action": "own_reply_review",
+      "status": "completed",
+      "details": "generated=0; skipped=0; failed=0; processed=0; detected=0; pending=0",
+      "time": "2026-12-15T18:49:08+08:00"
     }
   ],
   "performance": [
@@ -4480,7 +4486,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.2,
-      "updated_at": "2026-12-15T16:43:04+08:00",
+      "updated_at": "2026-12-15T18:49:15+08:00",
       "caption_digest": "2c79534022af159f5ce431af4e174823c92515b144a530f014edd68cbd33ba1c"
     },
     {
@@ -4499,7 +4505,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.18181818181818182,
-      "updated_at": "2026-12-15T16:43:03+08:00",
+      "updated_at": "2026-12-15T18:49:15+08:00",
       "caption_digest": "ef1488d3d001499d728399051f90e8ab143eed13541a0d8535b045147f8e2132",
       "day_one": {
         "views": 6,
@@ -4541,7 +4547,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.25,
-      "updated_at": "2026-12-15T16:43:03+08:00",
+      "updated_at": "2026-12-15T18:49:15+08:00",
       "caption_digest": "56302008478abdbd42777418589e3425b3dae719bc52613f80f627918c18fcc1",
       "day_one": {
         "views": 4,
@@ -4555,7 +4561,7 @@
       "topic": "Montigo Ace Bottle Mega (950ml/32oz) - Durable Stainless Steel, Temperature Retention, Leakproof",
       "created_at": "2026-12-12T03:33:01+0000",
       "metrics": {
-        "views": 17,
+        "views": 0,
         "likes": 1,
         "replies": 1,
         "reposts": 1,
@@ -4563,8 +4569,8 @@
         "shares": 0
       },
       "weighted_engagements": 5,
-      "engagement_rate": 0.29411764705882354,
-      "updated_at": "2026-12-15T16:43:03+08:00",
+      "engagement_rate": null,
+      "updated_at": "2026-12-15T18:49:14+08:00",
       "caption_digest": "2968757a388d7a43aa3fb7b1042459c8cfdf8f103dfacff2689b98730920b289",
       "day_one": {
         "views": 12,
@@ -4587,7 +4593,7 @@
       },
       "weighted_engagements": 11,
       "engagement_rate": 0.7333333333333333,
-      "updated_at": "2026-12-15T16:43:03+08:00",
+      "updated_at": "2026-12-15T18:49:14+08:00",
       "caption_digest": "d7a7840bbaa018eef9acd333a9e97c1ab3876b47520894bba8c4040e3a1a9134",
       "day_one": {
         "views": 9,
@@ -4610,7 +4616,7 @@
       },
       "weighted_engagements": 10,
       "engagement_rate": 0.18181818181818182,
-      "updated_at": "2026-12-15T16:43:03+08:00",
+      "updated_at": "2026-12-15T18:49:14+08:00",
       "caption_digest": "d3ef3b8362371b4b7307c2696511a247eaae98979d1fb23381a83f5db29959eb",
       "day_one": {
         "views": 51,
@@ -4633,7 +4639,7 @@
       },
       "weighted_engagements": 5,
       "engagement_rate": 0.08928571428571429,
-      "updated_at": "2026-12-15T16:43:02+08:00",
+      "updated_at": "2026-12-15T18:49:13+08:00",
       "caption_digest": "188834d924dcbb7566312d0a1c5a4eb875c3fb117b2e6ce9fe6e9d4cf0ec6ad4",
       "day_one": {
         "views": 52,
@@ -4647,7 +4653,7 @@
       "topic": "",
       "created_at": "2026-12-13T02:11:35+0000",
       "metrics": {
-        "views": 1186,
+        "views": 1189,
         "likes": 37,
         "replies": 98,
         "reposts": 2,
@@ -4655,8 +4661,8 @@
         "shares": 0
       },
       "weighted_engagements": 237,
-      "engagement_rate": 0.19983136593591905,
-      "updated_at": "2026-12-15T16:43:02+08:00",
+      "engagement_rate": 0.19932716568544995,
+      "updated_at": "2026-12-15T18:49:14+08:00",
       "caption_digest": "340b99e5e6611c9edf7a783952d8987cf9322a322bfcebc72b3e3db793b651de",
       "day_one": {
         "views": 1119,
@@ -4679,7 +4685,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-15T16:43:02+08:00",
+      "updated_at": "2026-12-15T18:49:13+08:00",
       "caption_digest": "ac7b6dd6860059ef8970aa73af9462e42adca9e945564267f7aab0600a8bef91",
       "day_one": {
         "views": 0,
@@ -4721,7 +4727,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-15T16:43:02+08:00",
+      "updated_at": "2026-12-15T18:49:13+08:00",
       "caption_digest": "3d33dca6117f7ddb6ff375bbf5283e9d4ee02a18a878cccca6b063fd99ef9db1",
       "day_one": {
         "views": 17,
@@ -4735,7 +4741,7 @@
       "topic": "Gaya hidup harian",
       "created_at": "2026-12-13T14:49:49+0000",
       "metrics": {
-        "views": 21,
+        "views": 0,
         "likes": 2,
         "replies": 0,
         "reposts": 0,
@@ -4743,8 +4749,8 @@
         "shares": 0
       },
       "weighted_engagements": 2,
-      "engagement_rate": 0.09523809523809523,
-      "updated_at": "2026-12-15T16:43:01+08:00",
+      "engagement_rate": null,
+      "updated_at": "2026-12-15T18:49:13+08:00",
       "caption_digest": "67f3cd9bca9d69270cca30662f6c36c40f81ab0fa1e2d9fd15822f20f8aa9dc2",
       "day_one": {
         "views": 21,
@@ -4758,7 +4764,7 @@
       "topic": "Life / Cerita Kehidupan: Perbualan santai: pendapat berbeza tentang perkara kecil dalam kehidupan",
       "created_at": "2026-12-13T16:10:23+0000",
       "metrics": {
-        "views": 29,
+        "views": 0,
         "likes": 1,
         "replies": 3,
         "reposts": 0,
@@ -4766,8 +4772,8 @@
         "shares": 0
       },
       "weighted_engagements": 7,
-      "engagement_rate": 0.2413793103448276,
-      "updated_at": "2026-12-15T16:43:01+08:00",
+      "engagement_rate": null,
+      "updated_at": "2026-12-15T18:49:12+08:00",
       "caption_digest": "1c7af05f4ef6ffebeefec42781e10d7194ea147ca69cc11988aab356d13c6087",
       "day_one": {
         "views": 29,
@@ -4790,7 +4796,7 @@
       },
       "weighted_engagements": 1,
       "engagement_rate": 0.08333333333333333,
-      "updated_at": "2026-12-15T16:43:01+08:00",
+      "updated_at": "2026-12-15T18:49:12+08:00",
       "caption_digest": "2929db240a2da800f9434186dc2003e9a2fc4b1fd456476a4a80385a62d94532",
       "day_one": {
         "views": 11,
@@ -4813,7 +4819,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-15T16:43:01+08:00",
+      "updated_at": "2026-12-15T18:49:12+08:00",
       "caption_digest": "150b77b1c112a43e75efa376bc63afbfbf58553eb2d8babf322e6b2bae3832d5",
       "day_one": {
         "views": 12,
@@ -4836,7 +4842,7 @@
       },
       "weighted_engagements": 17,
       "engagement_rate": 0.34,
-      "updated_at": "2026-12-15T16:43:01+08:00",
+      "updated_at": "2026-12-15T18:49:12+08:00",
       "caption_digest": "7c668911d4b6b261fb09157c869e9103c5f7b4dc1def22205b87b51c846161ac",
       "day_one": {
         "views": 49,
@@ -4859,7 +4865,7 @@
       },
       "weighted_engagements": 2,
       "engagement_rate": 0.10526315789473684,
-      "updated_at": "2026-12-15T16:43:00+08:00",
+      "updated_at": "2026-12-15T18:49:11+08:00",
       "caption_digest": "572b070fe7442bb46c64ad528111744e691e20952c24615f71464c1dbf88b7bc",
       "day_one": {
         "views": 18,
@@ -4892,7 +4898,7 @@
       "topic": "Life / Cerita Kehidupan: Perbualan affiliate: apa yang buat orang yakin sebelum beli barang melalui link affiliate?",
       "created_at": "2026-12-14T00:02:51+0000",
       "metrics": {
-        "views": 12,
+        "views": 13,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -4901,7 +4907,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-15T16:43:00+08:00",
+      "updated_at": "2026-12-15T18:49:11+08:00",
       "caption_digest": "77ed233ceaea5b09f6f6948fc8241247a49e126272729025fd10ae56dfc47bc5",
       "day_one": {
         "views": 11,
@@ -4915,7 +4921,7 @@
       "topic": "Life / Cerita Kehidupan: Perbualan harian: rutin selepas balik kerja dan cara recharge tenaga",
       "created_at": "2026-12-14T08:22:50+0000",
       "metrics": {
-        "views": 9,
+        "views": 10,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -4924,7 +4930,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-15T16:43:00+08:00",
+      "updated_at": "2026-12-15T18:49:11+08:00",
       "caption_digest": "6ab76bf72f0096ce4f273257caed49865405b3141a38358159e5a395aee3e700",
       "day_one": {
         "views": 9,
@@ -4938,7 +4944,7 @@
       "topic": "Life / Cerita Kehidupan: Perbualan affiliate: korang lebih percaya review jujur, video demo atau komen pembeli?",
       "created_at": "2026-12-14T16:43:09+0000",
       "metrics": {
-        "views": 10,
+        "views": 11,
         "likes": 1,
         "replies": 2,
         "reposts": 0,
@@ -4946,8 +4952,8 @@
         "shares": 0
       },
       "weighted_engagements": 5,
-      "engagement_rate": 0.5,
-      "updated_at": "2026-12-15T16:43:00+08:00",
+      "engagement_rate": 0.45454545454545453,
+      "updated_at": "2026-12-15T18:49:10+08:00",
       "caption_digest": "824bee54b124142e4511bb4b03378146b43efc1be7cb876280632e29f4a81a34"
     },
     {
@@ -4956,6 +4962,44 @@
       "hook": "Tanda review nampak terlalu menjual ni senang sikit nak nampak bila semua ayat puji melambung tanpa henti 😅",
       "topic": "Life / Cerita Kehidupan: Perbualan affiliate: apa tanda-tanda content review yang nampak terlalu menjual?",
       "created_at": "2026-12-14T19:29:25+0000",
+      "metrics": {
+        "views": 9,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 0,
+      "engagement_rate": 0.0,
+      "updated_at": "2026-12-15T18:49:10+08:00",
+      "caption_digest": "23e3dd3e7f252642a965a7924037e31be6a6c8858a713d1eb631fcae833049ef"
+    },
+    {
+      "id": "17892588876690328",
+      "category": "community",
+      "hook": "Jom tambah geng baru kat sini. Dah follow, komen DONE ya 🤍",
+      "topic": "",
+      "created_at": "2026-12-14T19:49:59+0000",
+      "metrics": {
+        "views": 11,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 0,
+      "engagement_rate": 0.0,
+      "updated_at": "2026-12-15T18:49:10+08:00",
+      "caption_digest": "ec9539892a19ea1f9dbc87989c805b06c2ff4a54fa559a174d4e4fb57c09f6ec"
+    },
+    {
+      "id": "18147244201612854",
+      "category": "community",
+      "hook": "Gaji masuk je laju je nampak nombor turun kan 💸",
+      "topic": "Life / Cerita Kehidupan: Perbualan harian: cara orang urus gaji, komitmen dan perbelanjaan kecil",
+      "created_at": "2026-12-15T02:18:06+0000",
       "metrics": {
         "views": 8,
         "likes": 0,
@@ -4966,45 +5010,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-15T16:42:59+08:00",
-      "caption_digest": "23e3dd3e7f252642a965a7924037e31be6a6c8858a713d1eb631fcae833049ef"
-    },
-    {
-      "id": "17892588876690328",
-      "category": "community",
-      "hook": "Jom tambah geng baru kat sini. Dah follow, komen DONE ya 🤍",
-      "topic": "",
-      "created_at": "2026-12-14T19:49:59+0000",
-      "metrics": {
-        "views": 10,
-        "likes": 0,
-        "replies": 0,
-        "reposts": 0,
-        "quotes": 0,
-        "shares": 0
-      },
-      "weighted_engagements": 0,
-      "engagement_rate": 0.0,
-      "updated_at": "2026-12-15T16:42:59+08:00",
-      "caption_digest": "ec9539892a19ea1f9dbc87989c805b06c2ff4a54fa559a174d4e4fb57c09f6ec"
-    },
-    {
-      "id": "18147244201612854",
-      "category": "community",
-      "hook": "Gaji masuk je laju je nampak nombor turun kan 💸",
-      "topic": "Life / Cerita Kehidupan: Perbualan harian: cara orang urus gaji, komitmen dan perbelanjaan kecil",
-      "created_at": "2026-12-15T02:18:06+0000",
-      "metrics": {
-        "views": 7,
-        "likes": 0,
-        "replies": 0,
-        "reposts": 0,
-        "quotes": 0,
-        "shares": 0
-      },
-      "weighted_engagements": 0,
-      "engagement_rate": 0.0,
-      "updated_at": "2026-12-15T16:42:59+08:00",
+      "updated_at": "2026-12-15T18:49:09+08:00",
       "caption_digest": "55ad2307b41aeca2e05d2a53cd9a7cd8814147e89bf3c5037f4e79d30e023476"
     }
   ],
@@ -5014,36 +5020,34 @@
         "hook": "Nak cari geng baru kat sini. Dah follow, komen done ya 🤍",
         "score": 0.34,
         "category": "community",
-        "time": "2026-12-15T16:43:04+08:00"
+        "time": "2026-12-15T18:49:26+08:00"
       },
       {
         "hook": "Sapa sini rindu nak tambah geng baru? Mai sat, kita ⁠support creator lokal sesama kita.",
         "score": 0.3181818181818182,
         "category": "community",
-        "time": "2026-12-15T16:43:04+08:00"
-      },
-      {
-        "hook": "Ada orang suka lipat baju terus simpan, ada yang jenis tumpuk atas kerusi dulu. Korang team mana? 🧺",
-        "score": 0.2413793103448276,
-        "category": "community",
-        "time": "2026-12-15T16:43:04+08:00"
+        "time": "2026-12-15T18:49:26+08:00"
       },
       {
         "hook": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
-        "score": 0.19983136593591905,
+        "score": 0.19932716568544995,
         "category": "community",
-        "time": "2026-12-15T16:43:04+08:00"
+        "time": "2026-12-15T18:49:26+08:00"
       },
       {
         "hook": "affiliate creator korang post link dekat mana?",
         "score": 0.18181818181818182,
         "category": "community",
-        "time": "2026-12-15T16:43:04+08:00"
+        "time": "2026-12-15T18:49:26+08:00"
+      },
+      {
+        "hook": "Kenapa saya post langsung tak ada view??",
+        "score": 0.13894324853228962,
+        "category": "community",
+        "time": "2026-12-15T18:49:26+08:00"
       }
     ],
-    "topic_scores": {
-      "Life / Cerita Kehidupan: Perbualan santai: pendapat berbeza tentang perkara kecil dalam kehidupan": 0.2413793103448276
-    },
+    "topic_scores": {},
     "format_scores": {}
   }
 }

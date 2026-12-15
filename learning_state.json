@@ -484,7 +484,7 @@
       "measured_posts": 103
     },
     {
-      "generated_at": "2026-12-15T16:43:04+08:00",
+      "generated_at": "2026-12-15T18:49:26+08:00",
       "source": "own_threads_insights",
       "hook_patterns": [
         {
@@ -501,21 +501,21 @@
         },
         {
           "category": "community",
-          "hook_reference": "Ada orang suka lipat baju terus simpan, ada yang jenis tumpuk atas kerusi dulu. Korang team mana? 🧺",
-          "views": 29,
-          "engagement_rate": 0.24138
-        },
-        {
-          "category": "community",
           "hook_reference": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
-          "views": 1186,
-          "engagement_rate": 0.19983
+          "views": 1189,
+          "engagement_rate": 0.19933
         },
         {
           "category": "community",
           "hook_reference": "affiliate creator korang post link dekat mana?",
           "views": 55,
           "engagement_rate": 0.18182
+        },
+        {
+          "category": "community",
+          "hook_reference": "Kenapa saya post langsung tak ada view??",
+          "views": 511,
+          "engagement_rate": 0.13894
         }
       ],
       "lessons": [
@@ -523,9 +523,7 @@
         "Kategori community mempunyai lebih banyak post yang melepasi ambang prestasi dalam sampel semasa."
       ],
       "formats": [],
-      "themes": [
-        "Life / Cerita Kehidupan: Perbualan santai: pendapat berbeza tentang perkara kecil dalam kehidupan"
-      ],
+      "themes": [],
       "posting_windows": [
         {
           "hour": 3,
@@ -534,19 +532,13 @@
           "total_views": 72
         },
         {
-          "hour": 0,
-          "posts": 2,
-          "average_engagement_rate": 0.18736,
-          "total_views": 59
-        },
-        {
           "hour": 10,
           "posts": 5,
-          "average_engagement_rate": 0.10352,
-          "total_views": 1840
+          "average_engagement_rate": 0.10342,
+          "total_views": 1843
         }
       ],
-      "qualified_posts": 11,
+      "qualified_posts": 9,
       "measured_posts": 107
     }
   ],
