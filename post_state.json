@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "published": {
     "affiliate": 0,
-    "community": 2,
+    "community": 1,
     "life": 0,
-    "conversation": 2
+    "conversation": 1
   },
   "preview": {
     "affiliate": 0,
@@ -16,12 +16,9 @@
     "community": []
   },
   "published_ids": [
-    "18124959263053183",
-    "18130374221485711"
+    "17915408784310866"
   ],
   "used_topics": [
-    "Life / Cerita Kehidupan: Perbualan santai: perkara kecil yang orang harap lebih ramai faham",
-    "Life / Cerita Kehidupan: Perbualan santai: tip praktikal rumah, keluarga, kerja dan kehidupan",
     "Life / Cerita Kehidupan: Perbualan affiliate: apa yang buat orang yakin sebelum beli barang melalui link affiliate?",
     "Life / Cerita Kehidupan: Perbualan harian: rutin selepas balik kerja dan cara recharge tenaga",
     "Life / Cerita Kehidupan: Perbualan affiliate: korang lebih percaya review jujur, video demo atau komen pembeli?",
@@ -29,9 +26,9 @@
     "Life / Cerita Kehidupan: Perbualan harian: cara orang urus gaji, komitmen dan perbelanjaan kecil",
     "Life / Cerita Kehidupan: Perbualan santai: pilihan A atau B yang mudah orang jawab dan beri sebab",
     "Life / Cerita Kehidupan: Perbualan santai: pendapat berbeza tentang perkara kecil dalam kehidupan",
-    "Life / Cerita Kehidupan: Perbualan affiliate: apa maklumat produk yang korang wajib tahu sebelum membeli?"
+    "Life / Cerita Kehidupan: Perbualan affiliate: apa maklumat produk yang korang wajib tahu sebelum membeli?",
+    "Life / Cerita Kehidupan: Perbualan santai: perkara kecil yang orang harap lebih ramai faham"
   ],
-  "last_published_at": "2026-12-16T10:46:18+08:00",
-  "pending_affiliate_threads": [],
-  "community_turn_due": true
+  "last_published_at": "2026-12-17T00:44:52+08:00",
+  "pending_affiliate_threads": []
 }
