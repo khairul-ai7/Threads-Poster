@@ -1,7 +1,7 @@
 {
   "version": 2,
   "created_at": "2026-12-07T18:12:48+08:00",
-  "updated_at": "2026-12-17T00:45:00+08:00",
+  "updated_at": "2026-12-17T01:01:50+08:00",
   "posts": [
     {
       "id": "18120269234115840",
@@ -3285,6 +3285,12 @@
       "status": "success",
       "details": "mode=community; post_id=17915408784310866; topic=Life / Cerita Kehidupan: Perbualan santai: perkara kecil yang orang harap lebih ramai faham",
       "time": "2026-12-17T00:44:52+08:00"
+    },
+    {
+      "action": "own_reply_review",
+      "status": "completed",
+      "details": "generated=0; skipped=0; failed=0; processed=0; detected=0; pending=0",
+      "time": "2026-12-17T01:01:50+08:00"
     }
   ],
   "performance": [
