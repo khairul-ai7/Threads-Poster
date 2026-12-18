@@ -2,9 +2,9 @@
   "date": "2026-12-18",
   "published": {
     "affiliate": 0,
-    "community": 2,
+    "community": 3,
     "life": 0,
-    "conversation": 2
+    "conversation": 3
   },
   "preview": {
     "affiliate": 0,
@@ -17,7 +17,8 @@
   },
   "published_ids": [
     "18107995865650348",
-    "18455418925127000"
+    "18455418925127000",
+    "18110959892363316"
   ],
   "used_topics": [
     "Life / Cerita Kehidupan: Perbualan affiliate: korang lebih percaya review jujur, video demo atau komen pembeli?",
@@ -29,9 +30,9 @@
     "Life / Cerita Kehidupan: Perbualan santai: perkara kecil yang orang harap lebih ramai faham",
     "Life / Cerita Kehidupan: Perbualan santai: tip praktikal rumah, keluarga, kerja dan kehidupan",
     "Life / Cerita Kehidupan: Perbualan harian: pengalaman membeli-belah online dan tip elak tersalah beli",
-    "Life / Cerita Kehidupan: Perbualan membeli-belah: korang tengok saiz atau bahan dulu sebelum beli?"
+    "Life / Cerita Kehidupan: Perbualan membeli-belah: korang tengok saiz atau bahan dulu sebelum beli?",
+    "Life / Cerita Kehidupan: Perbualan affiliate: apa pengalaman korang dengan barang viral yang akhirnya berbaloi atau mengecewakan?"
   ],
-  "last_published_at": "2026-12-18T03:43:49+08:00",
-  "pending_affiliate_threads": [],
-  "community_turn_due": true
+  "last_published_at": "2026-12-18T10:49:53+08:00",
+  "pending_affiliate_threads": []
 }
