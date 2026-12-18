@@ -1,7 +1,7 @@
 {
   "version": 2,
   "created_at": "2026-12-07T18:12:48+08:00",
-  "updated_at": "2026-12-18T10:49:58+08:00",
+  "updated_at": "2026-12-18T11:28:51+08:00",
   "posts": [
     {
       "id": "18120269234115840",
@@ -1177,6 +1177,15 @@
       "status": "published",
       "original_comment": "Selamat berkenalan. Done follow.",
       "suggested_reply": "Hai Serena! Terima kasih sebab join, dah follow balik tau ✨"
+    },
+    {
+      "id": "18393891772232325",
+      "time": "2026-12-18T11:28:51+08:00",
+      "post_id": "18110959892363316",
+      "author": "adiladaisy",
+      "status": "published",
+      "original_comment": "Jarang beli sebab trend. Biasanya beli sebab memang perlukan or dah check reviews and puas hati. Kalau makanan tu, ye ada. Lebih banyak yang x sedap dari sedap imho",
+      "suggested_reply": "Betul jugak tu, part makanan memang seksa sikit kalau terpedaya dengan rupa paras dalam video 😭"
     }
   ],
   "promoted_products": [
@@ -3787,6 +3796,12 @@
       "status": "success",
       "details": "mode=community; post_id=18110959892363316; topic=Life / Cerita Kehidupan: Perbualan affiliate: apa pengalaman korang dengan barang viral yang akhirnya berbaloi atau mengecewakan?",
       "time": "2026-12-18T10:49:53+08:00"
+    },
+    {
+      "action": "own_reply_review",
+      "status": "completed",
+      "details": "generated=1; skipped=0; failed=0; processed=1; detected=1; pending=0",
+      "time": "2026-12-18T11:28:51+08:00"
     }
   ],
   "performance": [
