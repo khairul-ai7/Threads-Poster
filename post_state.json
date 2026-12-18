@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "published": {
     "affiliate": 0,
-    "community": 3,
+    "community": 1,
     "life": 0,
-    "conversation": 3
+    "conversation": 1
   },
   "preview": {
     "affiliate": 0,
@@ -16,14 +16,9 @@
     "community": []
   },
   "published_ids": [
-    "18107995865650348",
-    "18455418925127000",
-    "18110959892363316"
+    "17910272349351898"
   ],
   "used_topics": [
-    "Life / Cerita Kehidupan: Perbualan affiliate: korang lebih percaya review jujur, video demo atau komen pembeli?",
-    "Life / Cerita Kehidupan: Perbualan affiliate: apa tanda-tanda content review yang nampak terlalu menjual?",
-    "Life / Cerita Kehidupan: Perbualan harian: cara orang urus gaji, komitmen dan perbelanjaan kecil",
     "Life / Cerita Kehidupan: Perbualan santai: pilihan A atau B yang mudah orang jawab dan beri sebab",
     "Life / Cerita Kehidupan: Perbualan santai: pendapat berbeza tentang perkara kecil dalam kehidupan",
     "Life / Cerita Kehidupan: Perbualan affiliate: apa maklumat produk yang korang wajib tahu sebelum membeli?",
@@ -31,9 +26,9 @@
     "Life / Cerita Kehidupan: Perbualan santai: tip praktikal rumah, keluarga, kerja dan kehidupan",
     "Life / Cerita Kehidupan: Perbualan harian: pengalaman membeli-belah online dan tip elak tersalah beli",
     "Life / Cerita Kehidupan: Perbualan membeli-belah: korang tengok saiz atau bahan dulu sebelum beli?",
-    "Life / Cerita Kehidupan: Perbualan affiliate: apa pengalaman korang dengan barang viral yang akhirnya berbaloi atau mengecewakan?"
+    "Life / Cerita Kehidupan: Perbualan affiliate: apa pengalaman korang dengan barang viral yang akhirnya berbaloi atau mengecewakan?",
+    "Life / Cerita Kehidupan: Perbualan harian: cara orang urus gaji, komitmen dan perbelanjaan kecil"
   ],
-  "last_published_at": "2026-12-18T10:49:53+08:00",
-  "pending_affiliate_threads": [],
-  "community_turn_due": true
+  "last_published_at": "2026-12-19T00:41:10+08:00",
+  "pending_affiliate_threads": []
 }
