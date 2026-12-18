@@ -2,9 +2,9 @@
   "date": "2026-12-19",
   "published": {
     "affiliate": 0,
-    "community": 1,
+    "community": 2,
     "life": 0,
-    "conversation": 1
+    "conversation": 2
   },
   "preview": {
     "affiliate": 0,
@@ -16,7 +16,8 @@
     "community": []
   },
   "published_ids": [
-    "17910272349351898"
+    "17910272349351898",
+    "18136662817883667"
   ],
   "used_topics": [
     "Life / Cerita Kehidupan: Perbualan santai: pilihan A atau B yang mudah orang jawab dan beri sebab",
@@ -27,8 +28,9 @@
     "Life / Cerita Kehidupan: Perbualan harian: pengalaman membeli-belah online dan tip elak tersalah beli",
     "Life / Cerita Kehidupan: Perbualan membeli-belah: korang tengok saiz atau bahan dulu sebelum beli?",
     "Life / Cerita Kehidupan: Perbualan affiliate: apa pengalaman korang dengan barang viral yang akhirnya berbaloi atau mengecewakan?",
-    "Life / Cerita Kehidupan: Perbualan harian: cara orang urus gaji, komitmen dan perbelanjaan kecil"
+    "Life / Cerita Kehidupan: Perbualan harian: cara orang urus gaji, komitmen dan perbelanjaan kecil",
+    "Life / Cerita Kehidupan: Perbualan harian: teknologi dan aplikasi yang betul-betul memudahkan hidup"
   ],
-  "last_published_at": "2026-12-19T00:41:10+08:00",
+  "last_published_at": "2026-12-19T03:46:58+08:00",
   "pending_affiliate_threads": []
 }
