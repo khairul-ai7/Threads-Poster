@@ -1,4 +1,15 @@
 {
+  "3764322776": {
+    "sha256": "fd6133d12d7069ba47c6a158cb4fea286ac004ec5332fa29e8bf4549952d8743",
+    "width": 660,
+    "height": 660,
+    "note": "AI-generated illustrative scene, not a product photo.",
+    "hook": "Lauk dah penuh satu meja, nak letak pinggan nasi sendiri pun kena pegang dulu 😂",
+    "solution": "Pindah lauk yang tinggal sikit ke mangkuk kecik dulu.\n\nKalau nak susun bertingkat, cek tinggi mangkuk sekali.",
+    "closings": [
+      "Korang rasa tudung saji ni muat tak kalau mangkuk kari tu tinggi sikit?"
+    ]
+  },
   "51871327134": {
     "sha256": "772f0d0c01f7e8dfeccb70bb20a2b8ed4e21aaaa65da9d99ee66180536f246f3",
     "width": 1080,
@@ -32,6 +43,39 @@
       "Yang ni muat tak dalam beg kecik?",
       "Korang rasa okay tak bawak kipas ni naik bas hari-hari?",
       "Beg dah penuh pun rasa macam nak selit kipas ni kan? 👀"
+    ]
+  },
+  "7063078234": {
+    "sha256": "bb3bdc5672456f957923b946f9bf076698ec2009c73729727db29f05ed8f33cd",
+    "width": 660,
+    "height": 660,
+    "note": "AI-generated illustrative scene, not a product photo.",
+    "hook": "Buka almari nak cari blaus biru, rupanya dah separuh melurut kat bawah 😭",
+    "solution": "Kalau ada tali kecik kat bahu baju, sangkutkan sekali.\n\nCek lebar penyangkut bagi ngam dengan bahu blaus.",
+    "closings": [
+      "Ada yang dah cuba penyangkut ni untuk blaus jenis licin?"
+    ]
+  },
+  "23679991771": {
+    "sha256": "0ede7f37b5b470d68e1191ffd126b06bb920afd1c362380bb7ae6b359b09d293",
+    "width": 660,
+    "height": 660,
+    "note": "AI-generated illustrative scene, not a product photo.",
+    "hook": "Masa lap cermin nampak elok je, dah kering baru nampak semua jalur tu 🫠",
+    "solution": "Lap guna kain lembap dulu, lepas tu lap balik dengan bahagian yang kering.\n\nCek kain tu ada tinggal bulu tak kat bucu cermin.",
+    "closings": [
+      "Kalau lap cermin pakai kain ni, ada tinggal jalur lagi tak?"
+    ]
+  },
+  "50959370319": {
+    "sha256": "4c72fd1d59d7657579d8149c7f4df87ea2c8b6a2bc087c3e363c765fa97962c1",
+    "width": 660,
+    "height": 660,
+    "note": "AI-generated illustrative scene, not a product photo.",
+    "hook": "Bab paling susah masa picnic atas rumput ni nak cari tempat letak air supaya tak senget 😅",
+    "solution": "Letak dulang atas bahagian tikar yang rata dulu.\n\nKalau nak bawak meja lipat, cek panjang dia bila dah lipat.",
+    "closings": [
+      "Meja ni bila dah lipat muat tak dalam boot sekali dengan bakul picnic?"
     ]
   }
 }

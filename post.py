@@ -1232,7 +1232,16 @@ def main():
     product = None
 
     if mode == "affiliate":
-        products = [item for item in load_products() if approved_hook_copy(item.get("id"))]
+        products = []
+        for item in load_products():
+            if not approved_hook_copy(item.get("id")):
+                continue
+            try:
+                prepare_affiliate_caption(None, item, recent)
+            except CaptionValidationError as exc:
+                print("[AFFILIATE] Langkau", item["id"], str(exc))
+                continue
+            products.append(item)
 
         print("Produk layak dengan gambar diluluskan:", len(products))
 
