@@ -1,7 +1,7 @@
 {
   "version": 2,
   "created_at": "2026-12-07T18:12:48+08:00",
-  "updated_at": "2026-12-19T14:51:40+08:00",
+  "updated_at": "2026-12-21T19:16:33+08:00",
   "posts": [
     {
       "id": "18120269234115840",
@@ -722,6 +722,16 @@
       "status": "published",
       "product_id": null,
       "created_at": "2026-12-19T10:46:11+08:00"
+    },
+    {
+      "id": "18140353051580745",
+      "time": "2026-12-21T19:16:28+08:00",
+      "mode": "affiliate",
+      "topic": "Cake Box Talam Box 💪🏻EXTRA THICK Pizza Box / Kotak Kuih Talam / Kotak Kek Tapak Kuda Kek Kotak Kuih Lapis Kotak Donut",
+      "text": "Kek muat dalam kotak tapi krim kena penutup 🥲\n\n[PAGE 2 REPLY]\nUkur sampai hujung hiasan paling tinggi.\n\nCek tinggi bahagian dalam kotak.\n\n[PAGE 3 REPLY]\nKotak ni ngam tak untuk kek bertopping tebal?\n\nhttps://s.shopee.com.my/2LaRpPdYaz",
+      "status": "published",
+      "product_id": "6968029969",
+      "created_at": "2026-12-21T19:16:28+08:00"
     }
   ],
   "discovered_posts": [
@@ -1378,6 +1388,14 @@
       "link": "https://s.shopee.com.my/3g5pB8cvxL",
       "status": "published",
       "post_id": "17977621050243760"
+    },
+    {
+      "id": "6968029969",
+      "time": "2026-12-21T19:16:28+08:00",
+      "name": "Cake Box Talam Box 💪🏻EXTRA THICK Pizza Box / Kotak Kuih Talam / Kotak Kek Tapak Kuda Kek Kotak Kuih Lapis Kotak Donut",
+      "link": "https://s.shopee.com.my/2LaRpPdYaz",
+      "status": "published",
+      "post_id": "18140353051580745"
     }
   ],
   "topic_history": [
@@ -4198,6 +4216,18 @@
       "status": "completed",
       "details": "generated=0; skipped=0; failed=0; processed=0; detected=0; pending=0",
       "time": "2026-12-19T14:51:30+08:00"
+    },
+    {
+      "action": "own_reply_review",
+      "status": "completed",
+      "details": "generated=0; skipped=0; failed=0; processed=0; detected=0; pending=0",
+      "time": "2026-12-21T19:15:53+08:00"
+    },
+    {
+      "action": "post_publish",
+      "status": "success",
+      "details": "mode=affiliate; post_id=18140353051580745; topic=Cake Box Talam Box 💪🏻EXTRA THICK Pizza Box / Kotak Kuih Talam / Kotak Kek Tapak Kuda Kek Kotak Kuih Lapis Kotak Donut",
+      "time": "2026-12-21T19:16:28+08:00"
     }
   ],
   "performance": [
@@ -6133,7 +6163,7 @@
       "topic": "Life / Cerita Kehidupan: Perbualan santai: perkara kecil yang orang harap lebih ramai faham",
       "created_at": "2026-12-13T21:00:51+0000",
       "metrics": {
-        "views": 19,
+        "views": 20,
         "likes": 2,
         "replies": 0,
         "reposts": 0,
@@ -6141,8 +6171,8 @@
         "shares": 0
       },
       "weighted_engagements": 2,
-      "engagement_rate": 0.10526315789473684,
-      "updated_at": "2026-12-19T14:51:40+08:00",
+      "engagement_rate": 0.1,
+      "updated_at": "2026-12-21T19:16:33+08:00",
       "caption_digest": "572b070fe7442bb46c64ad528111744e691e20952c24615f71464c1dbf88b7bc",
       "day_one": {
         "views": 18,
@@ -6184,7 +6214,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-19T14:51:40+08:00",
+      "updated_at": "2026-12-21T19:16:33+08:00",
       "caption_digest": "77ed233ceaea5b09f6f6948fc8241247a49e126272729025fd10ae56dfc47bc5",
       "day_one": {
         "views": 11,
@@ -6207,7 +6237,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-19T14:51:39+08:00",
+      "updated_at": "2026-12-21T19:16:32+08:00",
       "caption_digest": "6ab76bf72f0096ce4f273257caed49865405b3141a38358159e5a395aee3e700",
       "day_one": {
         "views": 9,
@@ -6230,7 +6260,7 @@
       },
       "weighted_engagements": 5,
       "engagement_rate": 0.45454545454545453,
-      "updated_at": "2026-12-19T14:51:38+08:00",
+      "updated_at": "2026-12-21T19:16:32+08:00",
       "caption_digest": "824bee54b124142e4511bb4b03378146b43efc1be7cb876280632e29f4a81a34",
       "day_one": {
         "views": 11,
@@ -6253,7 +6283,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-19T14:51:38+08:00",
+      "updated_at": "2026-12-21T19:16:32+08:00",
       "caption_digest": "23e3dd3e7f252642a965a7924037e31be6a6c8858a713d1eb631fcae833049ef",
       "day_one": {
         "views": 10,
@@ -6276,7 +6306,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-19T14:51:38+08:00",
+      "updated_at": "2026-12-21T19:16:32+08:00",
       "caption_digest": "ec9539892a19ea1f9dbc87989c805b06c2ff4a54fa559a174d4e4fb57c09f6ec",
       "day_one": {
         "views": 12,
@@ -6299,7 +6329,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-19T14:51:37+08:00",
+      "updated_at": "2026-12-21T19:16:32+08:00",
       "caption_digest": "55ad2307b41aeca2e05d2a53cd9a7cd8814147e89bf3c5037f4e79d30e023476",
       "day_one": {
         "views": 8,
@@ -6322,7 +6352,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-19T14:51:37+08:00",
+      "updated_at": "2026-12-21T19:16:32+08:00",
       "caption_digest": "24f63fe38f3fc18246203f22b1dcc57112de158b64b8cdc19c721a03667a3bfc",
       "day_one": {
         "views": 3,
@@ -6345,7 +6375,7 @@
       },
       "weighted_engagements": 1,
       "engagement_rate": 0.09090909090909091,
-      "updated_at": "2026-12-19T14:51:37+08:00",
+      "updated_at": "2026-12-21T19:16:31+08:00",
       "caption_digest": "e886668734799eb7be4c6e3ab1756c0a1e896013d8d15cb332e17ac5ae5f9866",
       "day_one": {
         "views": 11,
@@ -6359,7 +6389,7 @@
       "topic": "",
       "created_at": "2026-12-15T19:52:50+0000",
       "metrics": {
-        "views": 24,
+        "views": 33,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -6368,7 +6398,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-19T14:51:36+08:00",
+      "updated_at": "2026-12-21T19:16:31+08:00",
       "caption_digest": "ffd9b0e09cae51eeb066fe72205ac032138d493d6a6323fecade1808a06478c8",
       "day_one": {
         "views": 22,
@@ -6391,7 +6421,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-19T14:51:36+08:00",
+      "updated_at": "2026-12-21T19:16:31+08:00",
       "caption_digest": "ed65da507da96a7435ee4fb1fab73524fe695a5b3aed0aaab63ba486c34fb552",
       "day_one": {
         "views": 5,
@@ -6414,7 +6444,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-19T14:51:35+08:00",
+      "updated_at": "2026-12-21T19:16:31+08:00",
       "caption_digest": "3f60c44b62403f47eb4f99c324edacca54cedd39b697b41761788fbca601bb60",
       "day_one": {
         "views": 3,
@@ -6437,7 +6467,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-19T14:51:35+08:00",
+      "updated_at": "2026-12-21T19:16:30+08:00",
       "caption_digest": "c6e78dc451ecb46675b9f3fd4486e761f509d51c46173c753ff975a88158dcce",
       "day_one": {
         "views": 11,
@@ -6451,7 +6481,7 @@
       "topic": "",
       "created_at": "2026-12-16T19:07:36+0000",
       "metrics": {
-        "views": 22,
+        "views": 23,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -6460,7 +6490,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-19T14:51:35+08:00",
+      "updated_at": "2026-12-21T19:16:31+08:00",
       "caption_digest": "62c1d87618e87fa534872bc440c4936de784ce7fe2b7cb96b1aa9b1f85ff668e",
       "day_one": {
         "views": 22,
@@ -6483,7 +6513,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-19T14:51:34+08:00",
+      "updated_at": "2026-12-21T19:16:30+08:00",
       "caption_digest": "c78cd37702913674416107da338c98c0f4ccc82e7934760c4c0d312070d6fb89",
       "day_one": {
         "views": 4,
@@ -6506,7 +6536,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-19T14:51:33+08:00",
+      "updated_at": "2026-12-21T19:16:30+08:00",
       "caption_digest": "6e6ecba6b5a1f031c0e34d6f74e85fa0dfcafebe8fe0ea5183ddbf7c5a8c48e6",
       "day_one": {
         "views": 51,
@@ -6520,7 +6550,7 @@
       "topic": "",
       "created_at": "2026-12-17T19:11:30+0000",
       "metrics": {
-        "views": 19,
+        "views": 32,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -6529,7 +6559,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-19T14:51:34+08:00",
+      "updated_at": "2026-12-21T19:16:30+08:00",
       "caption_digest": "62c1d87618e87fa534872bc440c4936de784ce7fe2b7cb96b1aa9b1f85ff668e",
       "day_one": {
         "views": 19,
@@ -6552,7 +6582,7 @@
       },
       "weighted_engagements": 6,
       "engagement_rate": 0.35294117647058826,
-      "updated_at": "2026-12-19T14:51:33+08:00",
+      "updated_at": "2026-12-21T19:16:30+08:00",
       "caption_digest": "68a5bb104e6bf5faf318415979813c74aecd06d309d64d8d8ef61ab526269da7",
       "day_one": {
         "views": 17,
@@ -6566,7 +6596,7 @@
       "topic": "Life / Cerita Kehidupan: Perbualan harian: cara orang urus gaji, komitmen dan perbelanjaan kecil",
       "created_at": "2026-12-18T16:41:07+0000",
       "metrics": {
-        "views": 1,
+        "views": 3,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -6575,7 +6605,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-19T14:51:33+08:00",
+      "updated_at": "2026-12-21T19:16:30+08:00",
       "caption_digest": "96a68d27e3d9426042fc8d751587e9bf6abf6680e64fb346daa743db4f21d9c4"
     },
     {
@@ -6585,7 +6615,7 @@
       "topic": "Life / Cerita Kehidupan: Perbualan harian: teknologi dan aplikasi yang betul-betul memudahkan hidup",
       "created_at": "2026-12-18T19:46:54+0000",
       "metrics": {
-        "views": 8,
+        "views": 12,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -6594,7 +6624,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-19T14:51:32+08:00",
+      "updated_at": "2026-12-21T19:16:29+08:00",
       "caption_digest": "39ad9ade93677b6368b2a7d94977f7df225a6628f669f942f738e5abb31d8fd4"
     },
     {
@@ -6604,7 +6634,7 @@
       "topic": "",
       "created_at": "2026-12-18T19:14:10+0000",
       "metrics": {
-        "views": 25,
+        "views": 69,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -6613,7 +6643,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-19T14:51:32+08:00",
+      "updated_at": "2026-12-21T19:16:29+08:00",
       "caption_digest": "8e4bb5fde22da0ebd003853de83384f0a40cef653a57d2a64456508a4160e0ce"
     },
     {
@@ -6623,7 +6653,7 @@
       "topic": "Life / Cerita Kehidupan: Perbualan affiliate: apa kategori barang yang korang selalu cari review sebelum beli?",
       "created_at": "2026-12-19T02:46:08+0000",
       "metrics": {
-        "views": 2,
+        "views": 7,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -6632,8 +6662,27 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-19T14:51:31+08:00",
+      "updated_at": "2026-12-21T19:16:29+08:00",
       "caption_digest": "ade96ddcba448935ff2ecf4c5dc7be4fbfe149232f55d8a0f5bbc5ca2a927840"
+    },
+    {
+      "id": "18140353051580745",
+      "category": "affiliate",
+      "hook": "Kek muat dalam kotak tapi krim kena penutup 🥲",
+      "topic": "Cake Box Talam Box 💪🏻EXTRA THICK Pizza Box / Kotak Kuih Talam / Kotak Kek Tapak Kuda Kek Kotak Kuih Lapis Kotak Donut",
+      "created_at": "2026-12-21T11:16:04+0000",
+      "metrics": {
+        "views": 0,
+        "likes": 0,
+        "replies": 2,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 4,
+      "engagement_rate": null,
+      "updated_at": "2026-12-21T19:16:29+08:00",
+      "caption_digest": "677c7216bad31c3f4c40cfaad0163abdc397f57bf3af5227b94bcf479da6a2f6"
     }
   ],
   "learning": {
@@ -6642,31 +6691,31 @@
         "hook": "Nak cari geng baru kat sini. Dah follow, komen done ya 🤍",
         "score": 0.34,
         "category": "community",
-        "time": "2026-12-19T14:51:42+08:00"
+        "time": "2026-12-21T19:16:34+08:00"
       },
       {
         "hook": "Sapa sini rindu nak tambah geng baru? Mai sat, kita ⁠support creator lokal sesama kita.",
         "score": 0.3181818181818182,
         "category": "community",
-        "time": "2026-12-19T14:51:42+08:00"
+        "time": "2026-12-21T19:16:34+08:00"
       },
       {
         "hook": "Ada orang suka lipat baju terus simpan, ada yang jenis tumpuk atas kerusi dulu. Korang team mana? 🧺",
         "score": 0.2413793103448276,
         "category": "community",
-        "time": "2026-12-19T14:51:42+08:00"
+        "time": "2026-12-21T19:16:34+08:00"
       },
       {
         "hook": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
         "score": 0.1984924623115578,
         "category": "community",
-        "time": "2026-12-19T14:51:42+08:00"
+        "time": "2026-12-21T19:16:34+08:00"
       },
       {
         "hook": "affiliate creator korang post link dekat mana?",
         "score": 0.18181818181818182,
         "category": "community",
-        "time": "2026-12-19T14:51:42+08:00"
+        "time": "2026-12-21T19:16:34+08:00"
       }
     ],
     "topic_scores": {
