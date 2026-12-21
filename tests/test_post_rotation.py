@@ -7,7 +7,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import post
-from ai_brain import AIBrain, GeminiError
+from ai_brain import AIBrain
 from posting_policy import MY_TZ
 
 
@@ -66,26 +66,17 @@ class PostingTurnTests(unittest.TestCase):
             "rate": 1,
         }
         self.enterContext(patch.object(post, "load_products", return_value=[product]))
-        self.enterContext(
+        self.hook = self.enterContext(
             patch.object(post, "approved_hook_copy", return_value=("Hook 😅", "Penyelesaian."))
         )
         self.enterContext(
             patch.object(post, "approved_hook_url", return_value="https://example.com/1.jpg")
         )
-        self.enterContext(
-            patch.object(
-                post,
-                "prepare_affiliate_caption",
-                side_effect=lambda brain, product, recent: post.generate_caption(
-                    brain, "affiliate", product, recent
-                ),
-            )
-        )
 
-    def test_three_rejections_give_next_eligible_live_slot_to_community(self):
-        with self.assertRaises(post.CaptionValidationError):
-            post.main()
-        self.assertEqual(self.model.call_count, 3)
+    def test_rejected_hook_gives_next_eligible_live_slot_to_community(self):
+        post.main()
+        self.model.assert_not_called()
+        self.api.create_image_post.assert_not_called()
         state = post.load_state()
         self.assertEqual(post.choose_mode(state), "community")
         self.assertEqual(state["published"]["affiliate"], 0)
@@ -97,7 +88,7 @@ class PostingTurnTests(unittest.TestCase):
             patch("smart_scheduler.schedule_decision", return_value={"allowed": False}),
         ):
             post.main()
-        self.assertEqual(self.model.call_count, 3)
+        self.model.assert_not_called()
 
         self.model.return_value = "Korang suka kopi ke teh tarik pagi-pagi? ☕"
         self.live.return_value = False
@@ -114,8 +105,7 @@ class PostingTurnTests(unittest.TestCase):
         self.assertEqual(post.choose_mode(state), "affiliate")
 
     def test_failed_community_attempt_also_releases_turn(self):
-        with self.assertRaises(post.CaptionValidationError):
-            post.main()
+        post.main()
         with self.assertRaises(post.CaptionValidationError):
             post.main()
         self.assertEqual(post.choose_mode(post.load_state()), "affiliate")
@@ -123,12 +113,12 @@ class PostingTurnTests(unittest.TestCase):
 
     def test_preview_rejection_and_api_error_do_not_reserve_a_turn(self):
         self.live.return_value = False
-        with self.assertRaises(post.CaptionValidationError):
-            post.main()
+        post.main()
         self.assertEqual(post.choose_mode(post.load_state()), "affiliate")
         self.live.return_value = True
-        self.model.side_effect = GeminiError("Service unavailable")
-        with self.assertRaisesRegex(GeminiError, "Service unavailable"):
+        self.hook.return_value = ("Korang suka kopi ke teh tarik pagi-pagi? ☕", "Penyelesaian.")
+        self.api.create_image_post.side_effect = RuntimeError("Service unavailable")
+        with self.assertRaisesRegex(RuntimeError, "Service unavailable"):
             post.main()
         self.assertEqual(post.choose_mode(post.load_state()), "affiliate")
 
