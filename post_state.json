@@ -2,9 +2,9 @@
   "date": "2026-12-22",
   "published": {
     "affiliate": 0,
-    "community": 1,
+    "community": 2,
     "life": 0,
-    "conversation": 1
+    "conversation": 2
   },
   "preview": {
     "affiliate": 0,
@@ -16,7 +16,8 @@
     "community": []
   },
   "published_ids": [
-    "18101855846694601"
+    "18101855846694601",
+    "18486972814116346"
   ],
   "used_topics": [
     "Life / Cerita Kehidupan: Perbualan santai: perkara kecil yang orang harap lebih ramai faham",
@@ -27,9 +28,10 @@
     "Life / Cerita Kehidupan: Perbualan harian: cara orang urus gaji, komitmen dan perbelanjaan kecil",
     "Life / Cerita Kehidupan: Perbualan harian: teknologi dan aplikasi yang betul-betul memudahkan hidup",
     "Life / Cerita Kehidupan: Perbualan affiliate: apa kategori barang yang korang selalu cari review sebelum beli?",
-    "Life / Cerita Kehidupan: Perbualan santai: pendapat berbeza tentang perkara kecil dalam kehidupan"
+    "Life / Cerita Kehidupan: Perbualan santai: pendapat berbeza tentang perkara kecil dalam kehidupan",
+    "Life / Cerita Kehidupan: Perbualan harian: pilihan makanan, tempat makan dan tip berjimat"
   ],
-  "last_published_at": "2026-12-22T00:50:52+08:00",
+  "last_published_at": "2026-12-22T03:48:00+08:00",
   "pending_affiliate_threads": [],
   "community_turn_due": false
 }
