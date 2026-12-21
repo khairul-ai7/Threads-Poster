@@ -1,7 +1,7 @@
 {
   "date": "2026-12-22",
   "published": {
-    "affiliate": 0,
+    "affiliate": 1,
     "community": 2,
     "life": 0,
     "conversation": 2
@@ -12,12 +12,15 @@
     "life": 0
   },
   "used_products": {
-    "affiliate": [],
+    "affiliate": [
+      "https://s.shopee.com.my/5AudCcSlqG"
+    ],
     "community": []
   },
   "published_ids": [
     "18101855846694601",
-    "18486972814116346"
+    "18486972814116346",
+    "18102590915388119"
   ],
   "used_topics": [
     "Life / Cerita Kehidupan: Perbualan santai: perkara kecil yang orang harap lebih ramai faham",
@@ -31,7 +34,19 @@
     "Life / Cerita Kehidupan: Perbualan santai: pendapat berbeza tentang perkara kecil dalam kehidupan",
     "Life / Cerita Kehidupan: Perbualan harian: pilihan makanan, tempat makan dan tip berjimat"
   ],
-  "last_published_at": "2026-12-22T03:48:00+08:00",
+  "last_published_at": "2026-12-22T07:40:04+08:00",
   "pending_affiliate_threads": [],
-  "community_turn_due": false
+  "community_turn_due": false,
+  "affiliate_threads": [
+    {
+      "product_id": "17501892569",
+      "page_one_id": "18102590915388119",
+      "page_two_id": "18108171146552597",
+      "page_three_id": "18134843531475137",
+      "format_version": 3,
+      "link_in_reply": true,
+      "media_attached": true,
+      "published_at": "2026-12-22T07:39:37+08:00"
+    }
+  ]
 }
