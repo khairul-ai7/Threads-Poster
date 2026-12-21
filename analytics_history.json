@@ -1,125 +1,5 @@
 [
   {
-    "generated_at": "2026-12-16T11:44:48+08:00",
-    "date": "2026-12-16",
-    "posting": {
-      "published_affiliate": 0,
-      "published_community": 2,
-      "preview_affiliate": 0,
-      "preview_community": 0
-    },
-    "engagement": {
-      "public_posts_reviewed": 14,
-      "status_counts": {
-        "reviewed": 6,
-        "suggestion_ready": 4,
-        "published": 4
-      },
-      "own_comments_handled": 118
-    },
-    "learning": {
-      "topics_recorded": 4,
-      "successful_hooks": 5,
-      "performance_records": 111,
-      "qualified_posts_for_learning": 11,
-      "owned_post_metrics_totals": {
-        "views": 2884,
-        "likes": 90,
-        "replies": 208,
-        "reposts": 5,
-        "quotes": 0,
-        "shares": 0
-      },
-      "top_posts": [
-        {
-          "post_id": "18146047342616891",
-          "category": "community",
-          "hook": "Nak cari geng baru kat sini. Dah follow, komen done ya 🤍",
-          "views": 50,
-          "likes": 1,
-          "replies": 8,
-          "reposts": 0,
-          "weighted_engagements": 17,
-          "engagement_rate": 0.34
-        },
-        {
-          "post_id": "17976764295183673",
-          "category": "community",
-          "hook": "Sapa sini rindu nak tambah geng baru? Mai sat, kita ⁠support creator lokal sesama kita.",
-          "views": 22,
-          "likes": 1,
-          "replies": 3,
-          "reposts": 0,
-          "weighted_engagements": 7,
-          "engagement_rate": 0.3181818181818182
-        },
-        {
-          "post_id": "17970671817231409",
-          "category": "community",
-          "hook": "Ada orang suka lipat baju terus simpan, ada yang jenis tumpuk atas kerusi dulu. Korang team mana? 🧺",
-          "views": 29,
-          "likes": 1,
-          "replies": 3,
-          "reposts": 0,
-          "weighted_engagements": 7,
-          "engagement_rate": 0.2413793103448276
-        },
-        {
-          "post_id": "18140917699784937",
-          "category": "community",
-          "hook": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
-          "views": 1192,
-          "likes": 37,
-          "replies": 98,
-          "reposts": 2,
-          "weighted_engagements": 237,
-          "engagement_rate": 0.1988255033557047
-        },
-        {
-          "post_id": "18357148159280284",
-          "category": "community",
-          "hook": "affiliate creator korang post link dekat mana?",
-          "views": 55,
-          "likes": 2,
-          "replies": 4,
-          "reposts": 0,
-          "weighted_engagements": 10,
-          "engagement_rate": 0.18181818181818182
-        }
-      ],
-      "lessons": [
-        "Utamakan pembukaan yang ringkas dan jelas; post terbaik setakat ini mencatat kadar engagement berwajaran 34.0% daripada 50 views.",
-        "Kategori community mempunyai lebih banyak post yang melepasi ambang prestasi dalam sampel semasa."
-      ],
-      "recommended_posting_windows": [
-        {
-          "hour": 3,
-          "posts": 2,
-          "average_engagement_rate": 0.32909,
-          "total_views": 72
-        },
-        {
-          "hour": 0,
-          "posts": 2,
-          "average_engagement_rate": 0.18736,
-          "total_views": 59
-        },
-        {
-          "hour": 10,
-          "posts": 5,
-          "average_engagement_rate": 0.10332,
-          "total_views": 1846
-        }
-      ]
-    },
-    "notes": [
-      "Preview bukan posting sebenar.",
-      "Metrik hanya berdasarkan data yang berjaya direkod.",
-      "Data kosong tidak bermaksud prestasi sifar.",
-      "Pembelajaran hanya menggunakan post akaun sendiri."
-    ]
-  },
-  {
     "generated_at": "2026-12-16T12:47:25+08:00",
     "date": "2026-12-16",
     "posting": {
@@ -10735,6 +10615,132 @@
   },
   {
     "generated_at": "2026-12-22T05:44:11+08:00",
+    "date": "2026-12-22",
+    "posting": {
+      "published_affiliate": 0,
+      "published_community": 2,
+      "preview_affiliate": 0,
+      "preview_community": 0
+    },
+    "engagement": {
+      "public_posts_reviewed": 14,
+      "status_counts": {
+        "reviewed": 6,
+        "suggestion_ready": 4,
+        "published": 4
+      },
+      "own_comments_handled": 121
+    },
+    "learning": {
+      "topics_recorded": 4,
+      "successful_hooks": 5,
+      "performance_records": 127,
+      "qualified_posts_for_learning": 12,
+      "owned_post_metrics_totals": {
+        "views": 3214,
+        "likes": 90,
+        "replies": 215,
+        "reposts": 5,
+        "quotes": 0,
+        "shares": 0
+      },
+      "top_posts": [
+        {
+          "post_id": "18146047342616891",
+          "category": "community",
+          "hook": "Nak cari geng baru kat sini. Dah follow, komen done ya 🤍",
+          "views": 50,
+          "likes": 1,
+          "replies": 8,
+          "reposts": 0,
+          "weighted_engagements": 17,
+          "engagement_rate": 0.34
+        },
+        {
+          "post_id": "17976764295183673",
+          "category": "community",
+          "hook": "Sapa sini rindu nak tambah geng baru? Mai sat, kita ⁠support creator lokal sesama kita.",
+          "views": 22,
+          "likes": 1,
+          "replies": 3,
+          "reposts": 0,
+          "weighted_engagements": 7,
+          "engagement_rate": 0.3181818181818182
+        },
+        {
+          "post_id": "17970671817231409",
+          "category": "community",
+          "hook": "Ada orang suka lipat baju terus simpan, ada yang jenis tumpuk atas kerusi dulu. Korang team mana? 🧺",
+          "views": 29,
+          "likes": 1,
+          "replies": 3,
+          "reposts": 0,
+          "weighted_engagements": 7,
+          "engagement_rate": 0.2413793103448276
+        },
+        {
+          "post_id": "18140917699784937",
+          "category": "community",
+          "hook": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
+          "views": 1194,
+          "likes": 37,
+          "replies": 98,
+          "reposts": 2,
+          "weighted_engagements": 237,
+          "engagement_rate": 0.1984924623115578
+        },
+        {
+          "post_id": "18357148159280284",
+          "category": "community",
+          "hook": "affiliate creator korang post link dekat mana?",
+          "views": 55,
+          "likes": 2,
+          "replies": 4,
+          "reposts": 0,
+          "weighted_engagements": 10,
+          "engagement_rate": 0.18181818181818182
+        }
+      ],
+      "lessons": [
+        "Utamakan pembukaan yang ringkas dan jelas; post terbaik setakat ini mencatat kadar engagement berwajaran 34.0% daripada 50 views.",
+        "Kategori community mempunyai lebih banyak post yang melepasi ambang prestasi dalam sampel semasa."
+      ],
+      "recommended_posting_windows": [
+        {
+          "hour": 0,
+          "posts": 2,
+          "average_engagement_rate": 0.18736,
+          "total_views": 59
+        },
+        {
+          "hour": 10,
+          "posts": 5,
+          "average_engagement_rate": 0.10325,
+          "total_views": 1848
+        },
+        {
+          "hour": 3,
+          "posts": 7,
+          "average_engagement_rate": 0.09403,
+          "total_views": 282
+        },
+        {
+          "hour": 19,
+          "posts": 2,
+          "average_engagement_rate": 0.09091,
+          "total_views": 81
+        }
+      ]
+    },
+    "notes": [
+      "Preview bukan posting sebenar.",
+      "Metrik hanya berdasarkan data yang berjaya direkod.",
+      "Data kosong tidak bermaksud prestasi sifar.",
+      "Pembelajaran hanya menggunakan post akaun sendiri."
+    ]
+  },
+  {
+    "generated_at": "2026-12-22T06:43:43+08:00",
     "date": "2026-12-22",
     "posting": {
       "published_affiliate": 0,
