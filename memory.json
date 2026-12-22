@@ -1,7 +1,7 @@
 {
   "version": 2,
   "created_at": "2026-12-07T18:12:48+08:00",
-  "updated_at": "2026-12-22T09:00:58+08:00",
+  "updated_at": "2026-12-22T09:50:17+08:00",
   "posts": [
     {
       "id": "18120269234115840",
@@ -4475,6 +4475,12 @@
       "status": "success",
       "details": "mode=affiliate; post_id=18145017937626972; topic=Courier Bag Pocket Parcel Bag Flyer Flyers Courier Plastic Pos Kurier Plastik Mailing 快递袋 Packing Shipping Packagingwuu",
       "time": "2026-12-22T09:00:49+08:00"
+    },
+    {
+      "action": "own_reply_review",
+      "status": "completed",
+      "details": "generated=0; skipped=1; failed=0; processed=0; detected=0; pending=0",
+      "time": "2026-12-22T09:50:17+08:00"
     }
   ],
   "performance": [
