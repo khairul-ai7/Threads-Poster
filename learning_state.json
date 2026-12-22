@@ -886,7 +886,7 @@
       "measured_posts": 124
     },
     {
-      "generated_at": "2026-12-22T10:55:21+08:00",
+      "generated_at": "2026-12-22T11:53:12+08:00",
       "source": "own_threads_insights",
       "hook_patterns": [
         {
@@ -936,16 +936,16 @@
           "total_views": 59
         },
         {
-          "hour": 3,
-          "posts": 8,
-          "average_engagement_rate": 0.10401,
-          "total_views": 313
-        },
-        {
           "hour": 10,
           "posts": 5,
           "average_engagement_rate": 0.10325,
           "total_views": 1848
+        },
+        {
+          "hour": 3,
+          "posts": 8,
+          "average_engagement_rate": 0.10227,
+          "total_views": 315
         },
         {
           "hour": 19,
@@ -955,7 +955,7 @@
         }
       ],
       "qualified_posts": 13,
-      "measured_posts": 131
+      "measured_posts": 132
     }
   ],
   "analyzed_ids": [

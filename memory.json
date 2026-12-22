@@ -1,7 +1,7 @@
 {
   "version": 2,
   "created_at": "2026-12-07T18:12:48+08:00",
-  "updated_at": "2026-12-22T11:33:24+08:00",
+  "updated_at": "2026-12-22T11:53:10+08:00",
   "posts": [
     {
       "id": "18120269234115840",
@@ -792,6 +792,16 @@
       "status": "published",
       "product_id": null,
       "created_at": "2026-12-22T10:55:10+08:00"
+    },
+    {
+      "id": "18097286561230703",
+      "time": "2026-12-22T11:53:05+08:00",
+      "mode": "affiliate",
+      "topic": "Hangers Premium Stainless Steel Anti Slip Hanger Baju [Ready Stock] Penyangkut Baju & Tudung Berkualiti Tinggi",
+      "text": "Buka almari nak cari blaus biru, rupanya dah separuh melurut kat bawah 😭\n\n[PAGE 2 REPLY]\nKalau ada tali kecik kat bahu baju, sangkutkan sekali.\n\nCek lebar penyangkut bagi ngam dengan bahu blaus.\n\n[PAGE 3 REPLY]\nAda yang dah cuba penyangkut ni untuk blaus jenis licin?\n\nhttps://s.shopee.com.my/1qeBEOHHOI",
+      "status": "published",
+      "product_id": "7063078234",
+      "created_at": "2026-12-22T11:53:05+08:00"
     }
   ],
   "discovered_posts": [
@@ -1473,6 +1483,14 @@
       "link": "https://s.shopee.com.my/AUw9YCZunB",
       "status": "published",
       "post_id": "18130405349291726"
+    },
+    {
+      "id": "7063078234",
+      "time": "2026-12-22T11:53:05+08:00",
+      "name": "Hangers Premium Stainless Steel Anti Slip Hanger Baju [Ready Stock] Penyangkut Baju & Tudung Berkualiti Tinggi",
+      "link": "https://s.shopee.com.my/1qeBEOHHOI",
+      "status": "published",
+      "post_id": "18097286561230703"
     }
   ],
   "topic_history": [
@@ -4545,6 +4563,18 @@
       "status": "completed",
       "details": "generated=0; skipped=0; failed=0; processed=0; detected=0; pending=0",
       "time": "2026-12-22T11:33:24+08:00"
+    },
+    {
+      "action": "own_reply_review",
+      "status": "completed",
+      "details": "generated=0; skipped=0; failed=0; processed=0; detected=0; pending=0",
+      "time": "2026-12-22T11:52:19+08:00"
+    },
+    {
+      "action": "post_publish",
+      "status": "success",
+      "details": "mode=affiliate; post_id=18097286561230703; topic=Hangers Premium Stainless Steel Anti Slip Hanger Baju [Ready Stock] Penyangkut Baju & Tudung Berkualiti Tinggi",
+      "time": "2026-12-22T11:53:05+08:00"
     }
   ],
   "performance": [
@@ -6669,7 +6699,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-22T10:55:20+08:00",
+      "updated_at": "2026-12-22T11:53:10+08:00",
       "caption_digest": "24f63fe38f3fc18246203f22b1dcc57112de158b64b8cdc19c721a03667a3bfc",
       "day_one": {
         "views": 3,
@@ -6692,7 +6722,7 @@
       },
       "weighted_engagements": 1,
       "engagement_rate": 0.08333333333333333,
-      "updated_at": "2026-12-22T10:55:19+08:00",
+      "updated_at": "2026-12-22T11:53:10+08:00",
       "caption_digest": "e886668734799eb7be4c6e3ab1756c0a1e896013d8d15cb332e17ac5ae5f9866",
       "day_one": {
         "views": 11,
@@ -6715,7 +6745,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-22T10:55:19+08:00",
+      "updated_at": "2026-12-22T11:53:10+08:00",
       "caption_digest": "ffd9b0e09cae51eeb066fe72205ac032138d493d6a6323fecade1808a06478c8",
       "day_one": {
         "views": 22,
@@ -6738,7 +6768,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-22T10:55:18+08:00",
+      "updated_at": "2026-12-22T11:53:09+08:00",
       "caption_digest": "ed65da507da96a7435ee4fb1fab73524fe695a5b3aed0aaab63ba486c34fb552",
       "day_one": {
         "views": 5,
@@ -6761,7 +6791,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-22T10:55:18+08:00",
+      "updated_at": "2026-12-22T11:53:09+08:00",
       "caption_digest": "3f60c44b62403f47eb4f99c324edacca54cedd39b697b41761788fbca601bb60",
       "day_one": {
         "views": 3,
@@ -6784,7 +6814,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-22T10:55:17+08:00",
+      "updated_at": "2026-12-22T11:53:09+08:00",
       "caption_digest": "c6e78dc451ecb46675b9f3fd4486e761f509d51c46173c753ff975a88158dcce",
       "day_one": {
         "views": 11,
@@ -6807,7 +6837,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-22T10:55:17+08:00",
+      "updated_at": "2026-12-22T11:53:09+08:00",
       "caption_digest": "62c1d87618e87fa534872bc440c4936de784ce7fe2b7cb96b1aa9b1f85ff668e",
       "day_one": {
         "views": 22,
@@ -6830,7 +6860,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-22T10:55:16+08:00",
+      "updated_at": "2026-12-22T11:53:09+08:00",
       "caption_digest": "c78cd37702913674416107da338c98c0f4ccc82e7934760c4c0d312070d6fb89",
       "day_one": {
         "views": 4,
@@ -6853,7 +6883,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-22T10:55:16+08:00",
+      "updated_at": "2026-12-22T11:53:08+08:00",
       "caption_digest": "6e6ecba6b5a1f031c0e34d6f74e85fa0dfcafebe8fe0ea5183ddbf7c5a8c48e6",
       "day_one": {
         "views": 51,
@@ -6876,7 +6906,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-22T10:55:16+08:00",
+      "updated_at": "2026-12-22T11:53:08+08:00",
       "caption_digest": "62c1d87618e87fa534872bc440c4936de784ce7fe2b7cb96b1aa9b1f85ff668e",
       "day_one": {
         "views": 19,
@@ -6899,7 +6929,7 @@
       },
       "weighted_engagements": 6,
       "engagement_rate": 0.3157894736842105,
-      "updated_at": "2026-12-22T10:55:16+08:00",
+      "updated_at": "2026-12-22T11:53:08+08:00",
       "caption_digest": "68a5bb104e6bf5faf318415979813c74aecd06d309d64d8d8ef61ab526269da7",
       "day_one": {
         "views": 17,
@@ -6922,7 +6952,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-22T10:55:15+08:00",
+      "updated_at": "2026-12-22T11:53:08+08:00",
       "caption_digest": "96a68d27e3d9426042fc8d751587e9bf6abf6680e64fb346daa743db4f21d9c4"
     },
     {
@@ -6941,7 +6971,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-22T10:55:14+08:00",
+      "updated_at": "2026-12-22T11:53:08+08:00",
       "caption_digest": "39ad9ade93677b6368b2a7d94977f7df225a6628f669f942f738e5abb31d8fd4"
     },
     {
@@ -6960,7 +6990,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-22T10:55:15+08:00",
+      "updated_at": "2026-12-22T11:53:08+08:00",
       "caption_digest": "8e4bb5fde22da0ebd003853de83384f0a40cef653a57d2a64456508a4160e0ce"
     },
     {
@@ -6979,7 +7009,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-22T10:55:14+08:00",
+      "updated_at": "2026-12-22T11:53:07+08:00",
       "caption_digest": "ade96ddcba448935ff2ecf4c5dc7be4fbfe149232f55d8a0f5bbc5ca2a927840"
     },
     {
@@ -6998,7 +7028,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 0.5714285714285714,
-      "updated_at": "2026-12-22T10:55:14+08:00",
+      "updated_at": "2026-12-22T11:53:07+08:00",
       "caption_digest": "677c7216bad31c3f4c40cfaad0163abdc397f57bf3af5227b94bcf479da6a2f6"
     },
     {
@@ -7017,7 +7047,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-22T10:55:13+08:00",
+      "updated_at": "2026-12-22T11:53:07+08:00",
       "caption_digest": "0bf153901c3a3e3b2cbba02d341ddac1481d3ab4a88374fa849a149a260095d1"
     },
     {
@@ -7036,7 +7066,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-22T10:55:13+08:00",
+      "updated_at": "2026-12-22T11:53:07+08:00",
       "caption_digest": "3621a5a04ee0ae7e43a742dd3c46636c13066582c3b200b3275143ede889e40d"
     },
     {
@@ -7046,7 +7076,7 @@
       "topic": "Life / Cerita Kehidupan: Perbualan harian: pilihan makanan, tempat makan dan tip berjimat",
       "created_at": "2026-12-21T19:47:56+0000",
       "metrics": {
-        "views": 16,
+        "views": 17,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -7055,7 +7085,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-22T10:55:12+08:00",
+      "updated_at": "2026-12-22T11:53:06+08:00",
       "caption_digest": "47637f4005c4a4b5bc378455e90c2c162f1fcfed73b2b0b6b22384228a01ecfb"
     },
     {
@@ -7065,7 +7095,7 @@
       "topic": "",
       "created_at": "2026-12-21T19:14:55+0000",
       "metrics": {
-        "views": 23,
+        "views": 25,
         "likes": 0,
         "replies": 2,
         "reposts": 0,
@@ -7073,8 +7103,8 @@
         "shares": 0
       },
       "weighted_engagements": 4,
-      "engagement_rate": 0.17391304347826086,
-      "updated_at": "2026-12-22T10:55:12+08:00",
+      "engagement_rate": 0.16,
+      "updated_at": "2026-12-22T11:53:06+08:00",
       "caption_digest": "ec9539892a19ea1f9dbc87989c805b06c2ff4a54fa559a174d4e4fb57c09f6ec"
     },
     {
@@ -7093,7 +7123,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 0.5714285714285714,
-      "updated_at": "2026-12-22T10:55:12+08:00",
+      "updated_at": "2026-12-22T11:53:06+08:00",
       "caption_digest": "67d5647c9f1e70d0102cf462bf75a74588c118c2b5afc2c826daf40e563efaa4"
     },
     {
@@ -7103,7 +7133,7 @@
       "topic": "Courier Bag Pocket Parcel Bag Flyer Flyers Courier Plastic Pos Kurier Plastik Mailing 快递袋 Packing Shipping Packagingwuu",
       "created_at": "2026-12-22T01:00:17+0000",
       "metrics": {
-        "views": 2,
+        "views": 3,
         "likes": 0,
         "replies": 2,
         "reposts": 0,
@@ -7111,8 +7141,8 @@
         "shares": 0
       },
       "weighted_engagements": 4,
-      "engagement_rate": 2.0,
-      "updated_at": "2026-12-22T10:55:11+08:00",
+      "engagement_rate": 1.3333333333333333,
+      "updated_at": "2026-12-22T11:53:06+08:00",
       "caption_digest": "f5a376e67b80abd8bd1c703540fa8cb6ce493470a48cdddeb30fe8f9d91270e1"
     },
     {
@@ -7131,7 +7161,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 4.0,
-      "updated_at": "2026-12-22T10:55:11+08:00",
+      "updated_at": "2026-12-22T11:53:06+08:00",
       "caption_digest": "67a8e7c2481759447a12a4e82ce5021de19314904aaa4549c5796fc797fd6a9e"
     },
     {
@@ -7150,8 +7180,27 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": null,
-      "updated_at": "2026-12-22T10:55:11+08:00",
+      "updated_at": "2026-12-22T11:53:05+08:00",
       "caption_digest": "5b5f4b9fa1a03ff02dd77c7bdcb258527d59b5437bca3b3c2227c0e726e880ca"
+    },
+    {
+      "id": "18097286561230703",
+      "category": "affiliate",
+      "hook": "Buka almari nak cari blaus biru, rupanya dah separuh melurut kat bawah 😭",
+      "topic": "Hangers Premium Stainless Steel Anti Slip Hanger Baju [Ready Stock] Penyangkut Baju & Tudung Berkualiti Tinggi",
+      "created_at": "2026-12-22T03:52:29+0000",
+      "metrics": {
+        "views": 0,
+        "likes": 0,
+        "replies": 2,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 4,
+      "engagement_rate": null,
+      "updated_at": "2026-12-22T11:53:05+08:00",
+      "caption_digest": "74f9dd6b055fda88ba805eb366dbdd394e89ed6d60884be8202df1f95bfc5345"
     }
   ],
   "learning": {
@@ -7160,31 +7209,31 @@
         "hook": "Nak cari geng baru kat sini. Dah follow, komen done ya 🤍",
         "score": 0.34,
         "category": "community",
-        "time": "2026-12-22T10:55:21+08:00"
+        "time": "2026-12-22T11:53:12+08:00"
       },
       {
         "hook": "Sapa sini rindu nak tambah geng baru? Mai sat, kita ⁠support creator lokal sesama kita.",
         "score": 0.3181818181818182,
         "category": "community",
-        "time": "2026-12-22T10:55:21+08:00"
+        "time": "2026-12-22T11:53:12+08:00"
       },
       {
         "hook": "Ada orang suka lipat baju terus simpan, ada yang jenis tumpuk atas kerusi dulu. Korang team mana? 🧺",
         "score": 0.2413793103448276,
         "category": "community",
-        "time": "2026-12-22T10:55:21+08:00"
+        "time": "2026-12-22T11:53:12+08:00"
       },
       {
         "hook": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
         "score": 0.1984924623115578,
         "category": "community",
-        "time": "2026-12-22T10:55:21+08:00"
+        "time": "2026-12-22T11:53:12+08:00"
       },
       {
         "hook": "affiliate creator korang post link dekat mana?",
         "score": 0.18181818181818182,
         "category": "community",
-        "time": "2026-12-22T10:55:21+08:00"
+        "time": "2026-12-22T11:53:12+08:00"
       }
     ],
     "topic_scores": {
