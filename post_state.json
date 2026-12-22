@@ -1,7 +1,7 @@
 {
   "date": "2026-12-22",
   "published": {
-    "affiliate": 1,
+    "affiliate": 2,
     "community": 2,
     "life": 0,
     "conversation": 2
@@ -13,14 +13,16 @@
   },
   "used_products": {
     "affiliate": [
-      "https://s.shopee.com.my/5AudCcSlqG"
+      "https://s.shopee.com.my/5AudCcSlqG",
+      "https://s.shopee.com.my/4qHmo0U2XH"
     ],
     "community": []
   },
   "published_ids": [
     "18101855846694601",
     "18486972814116346",
-    "18102590915388119"
+    "18102590915388119",
+    "18145017937626972"
   ],
   "used_topics": [
     "Life / Cerita Kehidupan: Perbualan santai: perkara kecil yang orang harap lebih ramai faham",
@@ -34,7 +36,7 @@
     "Life / Cerita Kehidupan: Perbualan santai: pendapat berbeza tentang perkara kecil dalam kehidupan",
     "Life / Cerita Kehidupan: Perbualan harian: pilihan makanan, tempat makan dan tip berjimat"
   ],
-  "last_published_at": "2026-12-22T07:40:04+08:00",
+  "last_published_at": "2026-12-22T09:00:49+08:00",
   "pending_affiliate_threads": [],
   "community_turn_due": false,
   "affiliate_threads": [
@@ -47,6 +49,16 @@
       "link_in_reply": true,
       "media_attached": true,
       "published_at": "2026-12-22T07:39:37+08:00"
+    },
+    {
+      "product_id": "5745472646",
+      "page_one_id": "18145017937626972",
+      "page_two_id": "18139973896826998",
+      "page_three_id": "18109339415649085",
+      "format_version": 3,
+      "link_in_reply": true,
+      "media_attached": true,
+      "published_at": "2026-12-22T09:00:25+08:00"
     }
   ]
 }

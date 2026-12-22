@@ -1,7 +1,7 @@
 {
   "version": 2,
   "created_at": "2026-12-07T18:12:48+08:00",
-  "updated_at": "2026-12-22T08:23:47+08:00",
+  "updated_at": "2026-12-22T09:00:58+08:00",
   "posts": [
     {
       "id": "18120269234115840",
@@ -762,6 +762,16 @@
       "status": "published",
       "product_id": "17501892569",
       "created_at": "2026-12-22T07:40:04+08:00"
+    },
+    {
+      "id": "18145017937626972",
+      "time": "2026-12-22T09:00:49+08:00",
+      "mode": "affiliate",
+      "topic": "Courier Bag Pocket Parcel Bag Flyer Flyers Courier Plastic Pos Kurier Plastik Mailing 快递袋 Packing Shipping Packagingwuu",
+      "text": "Dah balut parcel tebal baru tahu plastik courier tak lepas 🫠\n\n[PAGE 2 REPLY]\nUkur lepas siap bungkus.\n\nCek ruang lebih untuk tutup pelekat.\n\n[PAGE 3 REPLY]\nKorang naik satu saiz tak kalau guna beg ni?\n\nhttps://s.shopee.com.my/4qHmo0U2XH",
+      "status": "published",
+      "product_id": "5745472646",
+      "created_at": "2026-12-22T09:00:49+08:00"
     }
   ],
   "discovered_posts": [
@@ -4453,6 +4463,18 @@
       "status": "completed",
       "details": "generated=0; skipped=0; failed=0; processed=0; detected=0; pending=0",
       "time": "2026-12-22T08:23:47+08:00"
+    },
+    {
+      "action": "own_reply_review",
+      "status": "completed",
+      "details": "generated=0; skipped=0; failed=0; processed=0; detected=0; pending=0",
+      "time": "2026-12-22T09:00:04+08:00"
+    },
+    {
+      "action": "post_publish",
+      "status": "success",
+      "details": "mode=affiliate; post_id=18145017937626972; topic=Courier Bag Pocket Parcel Bag Flyer Flyers Courier Plastic Pos Kurier Plastik Mailing 快递袋 Packing Shipping Packagingwuu",
+      "time": "2026-12-22T09:00:49+08:00"
     }
   ],
   "performance": [
@@ -6508,7 +6530,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-22T07:40:11+08:00",
+      "updated_at": "2026-12-22T09:00:58+08:00",
       "caption_digest": "23e3dd3e7f252642a965a7924037e31be6a6c8858a713d1eb631fcae833049ef",
       "day_one": {
         "views": 10,
@@ -6531,7 +6553,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-22T07:40:11+08:00",
+      "updated_at": "2026-12-22T09:00:58+08:00",
       "caption_digest": "ec9539892a19ea1f9dbc87989c805b06c2ff4a54fa559a174d4e4fb57c09f6ec",
       "day_one": {
         "views": 12,
@@ -6554,7 +6576,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-22T07:40:11+08:00",
+      "updated_at": "2026-12-22T09:00:58+08:00",
       "caption_digest": "55ad2307b41aeca2e05d2a53cd9a7cd8814147e89bf3c5037f4e79d30e023476",
       "day_one": {
         "views": 8,
@@ -6568,7 +6590,7 @@
       "topic": "Life / Cerita Kehidupan: Perbualan santai: pilihan A atau B yang mudah orang jawab dan beri sebab",
       "created_at": "2026-12-15T12:35:48+0000",
       "metrics": {
-        "views": 3,
+        "views": 4,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -6577,7 +6599,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-22T07:40:10+08:00",
+      "updated_at": "2026-12-22T09:00:57+08:00",
       "caption_digest": "24f63fe38f3fc18246203f22b1dcc57112de158b64b8cdc19c721a03667a3bfc",
       "day_one": {
         "views": 3,
@@ -6591,7 +6613,7 @@
       "topic": "Life / Cerita Kehidupan: Perbualan santai: pendapat berbeza tentang perkara kecil dalam kehidupan",
       "created_at": "2026-12-15T16:12:32+0000",
       "metrics": {
-        "views": 11,
+        "views": 12,
         "likes": 1,
         "replies": 0,
         "reposts": 0,
@@ -6599,8 +6621,8 @@
         "shares": 0
       },
       "weighted_engagements": 1,
-      "engagement_rate": 0.09090909090909091,
-      "updated_at": "2026-12-22T07:40:10+08:00",
+      "engagement_rate": 0.08333333333333333,
+      "updated_at": "2026-12-22T09:00:57+08:00",
       "caption_digest": "e886668734799eb7be4c6e3ab1756c0a1e896013d8d15cb332e17ac5ae5f9866",
       "day_one": {
         "views": 11,
@@ -6614,7 +6636,7 @@
       "topic": "",
       "created_at": "2026-12-15T19:52:50+0000",
       "metrics": {
-        "views": 33,
+        "views": 34,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -6623,7 +6645,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-22T07:40:09+08:00",
+      "updated_at": "2026-12-22T09:00:57+08:00",
       "caption_digest": "ffd9b0e09cae51eeb066fe72205ac032138d493d6a6323fecade1808a06478c8",
       "day_one": {
         "views": 22,
@@ -6637,7 +6659,7 @@
       "topic": "Life / Cerita Kehidupan: Perbualan affiliate: apa maklumat produk yang korang wajib tahu sebelum membeli?",
       "created_at": "2026-12-16T02:46:14+0000",
       "metrics": {
-        "views": 6,
+        "views": 7,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -6646,7 +6668,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-22T07:40:09+08:00",
+      "updated_at": "2026-12-22T09:00:56+08:00",
       "caption_digest": "ed65da507da96a7435ee4fb1fab73524fe695a5b3aed0aaab63ba486c34fb552",
       "day_one": {
         "views": 5,
@@ -6660,7 +6682,7 @@
       "topic": "Life / Cerita Kehidupan: Perbualan santai: perkara kecil yang orang harap lebih ramai faham",
       "created_at": "2026-12-16T16:44:49+0000",
       "metrics": {
-        "views": 4,
+        "views": 5,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -6669,7 +6691,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-22T07:40:08+08:00",
+      "updated_at": "2026-12-22T09:00:56+08:00",
       "caption_digest": "3f60c44b62403f47eb4f99c324edacca54cedd39b697b41761788fbca601bb60",
       "day_one": {
         "views": 3,
@@ -6683,7 +6705,7 @@
       "topic": "Life / Cerita Kehidupan: Perbualan santai: tip praktikal rumah, keluarga, kerja dan kehidupan",
       "created_at": "2026-12-16T19:42:26+0000",
       "metrics": {
-        "views": 11,
+        "views": 12,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -6692,7 +6714,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-22T07:40:08+08:00",
+      "updated_at": "2026-12-22T09:00:55+08:00",
       "caption_digest": "c6e78dc451ecb46675b9f3fd4486e761f509d51c46173c753ff975a88158dcce",
       "day_one": {
         "views": 11,
@@ -6706,7 +6728,7 @@
       "topic": "",
       "created_at": "2026-12-16T19:07:36+0000",
       "metrics": {
-        "views": 23,
+        "views": 24,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -6715,7 +6737,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-22T07:40:08+08:00",
+      "updated_at": "2026-12-22T09:00:56+08:00",
       "caption_digest": "62c1d87618e87fa534872bc440c4936de784ce7fe2b7cb96b1aa9b1f85ff668e",
       "day_one": {
         "views": 22,
@@ -6729,7 +6751,7 @@
       "topic": "Life / Cerita Kehidupan: Perbualan harian: pengalaman membeli-belah online dan tip elak tersalah beli",
       "created_at": "2026-12-17T16:46:05+0000",
       "metrics": {
-        "views": 4,
+        "views": 5,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -6738,7 +6760,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-22T07:40:08+08:00",
+      "updated_at": "2026-12-22T09:00:55+08:00",
       "caption_digest": "c78cd37702913674416107da338c98c0f4ccc82e7934760c4c0d312070d6fb89",
       "day_one": {
         "views": 4,
@@ -6752,7 +6774,7 @@
       "topic": "Life / Cerita Kehidupan: Perbualan membeli-belah: korang tengok saiz atau bahan dulu sebelum beli?",
       "created_at": "2026-12-17T19:43:46+0000",
       "metrics": {
-        "views": 52,
+        "views": 53,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -6761,7 +6783,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-22T07:40:07+08:00",
+      "updated_at": "2026-12-22T09:00:54+08:00",
       "caption_digest": "6e6ecba6b5a1f031c0e34d6f74e85fa0dfcafebe8fe0ea5183ddbf7c5a8c48e6",
       "day_one": {
         "views": 51,
@@ -6775,7 +6797,7 @@
       "topic": "",
       "created_at": "2026-12-17T19:11:30+0000",
       "metrics": {
-        "views": 32,
+        "views": 33,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -6784,7 +6806,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-22T07:40:08+08:00",
+      "updated_at": "2026-12-22T09:00:54+08:00",
       "caption_digest": "62c1d87618e87fa534872bc440c4936de784ce7fe2b7cb96b1aa9b1f85ff668e",
       "day_one": {
         "views": 19,
@@ -6798,7 +6820,7 @@
       "topic": "Life / Cerita Kehidupan: Perbualan affiliate: apa pengalaman korang dengan barang viral yang akhirnya berbaloi atau mengecewakan?",
       "created_at": "2026-12-18T02:49:49+0000",
       "metrics": {
-        "views": 17,
+        "views": 18,
         "likes": 0,
         "replies": 3,
         "reposts": 0,
@@ -6806,8 +6828,8 @@
         "shares": 0
       },
       "weighted_engagements": 6,
-      "engagement_rate": 0.35294117647058826,
-      "updated_at": "2026-12-22T07:40:07+08:00",
+      "engagement_rate": 0.3333333333333333,
+      "updated_at": "2026-12-22T09:00:54+08:00",
       "caption_digest": "68a5bb104e6bf5faf318415979813c74aecd06d309d64d8d8ef61ab526269da7",
       "day_one": {
         "views": 17,
@@ -6821,7 +6843,7 @@
       "topic": "Life / Cerita Kehidupan: Perbualan harian: cara orang urus gaji, komitmen dan perbelanjaan kecil",
       "created_at": "2026-12-18T16:41:07+0000",
       "metrics": {
-        "views": 4,
+        "views": 5,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -6830,7 +6852,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-22T07:40:07+08:00",
+      "updated_at": "2026-12-22T09:00:53+08:00",
       "caption_digest": "96a68d27e3d9426042fc8d751587e9bf6abf6680e64fb346daa743db4f21d9c4"
     },
     {
@@ -6840,7 +6862,7 @@
       "topic": "Life / Cerita Kehidupan: Perbualan harian: teknologi dan aplikasi yang betul-betul memudahkan hidup",
       "created_at": "2026-12-18T19:46:54+0000",
       "metrics": {
-        "views": 14,
+        "views": 15,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -6849,7 +6871,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-22T07:40:07+08:00",
+      "updated_at": "2026-12-22T09:00:53+08:00",
       "caption_digest": "39ad9ade93677b6368b2a7d94977f7df225a6628f669f942f738e5abb31d8fd4"
     },
     {
@@ -6859,7 +6881,7 @@
       "topic": "",
       "created_at": "2026-12-18T19:14:10+0000",
       "metrics": {
-        "views": 70,
+        "views": 71,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -6868,7 +6890,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-22T07:40:07+08:00",
+      "updated_at": "2026-12-22T09:00:53+08:00",
       "caption_digest": "8e4bb5fde22da0ebd003853de83384f0a40cef653a57d2a64456508a4160e0ce"
     },
     {
@@ -6878,7 +6900,7 @@
       "topic": "Life / Cerita Kehidupan: Perbualan affiliate: apa kategori barang yang korang selalu cari review sebelum beli?",
       "created_at": "2026-12-19T02:46:08+0000",
       "metrics": {
-        "views": 9,
+        "views": 10,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -6887,7 +6909,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-22T07:40:06+08:00",
+      "updated_at": "2026-12-22T09:00:52+08:00",
       "caption_digest": "ade96ddcba448935ff2ecf4c5dc7be4fbfe149232f55d8a0f5bbc5ca2a927840"
     },
     {
@@ -6897,7 +6919,7 @@
       "topic": "Cake Box Talam Box 💪🏻EXTRA THICK Pizza Box / Kotak Kuih Talam / Kotak Kek Tapak Kuda Kek Kotak Kuih Lapis Kotak Donut",
       "created_at": "2026-12-21T11:16:04+0000",
       "metrics": {
-        "views": 5,
+        "views": 6,
         "likes": 0,
         "replies": 2,
         "reposts": 0,
@@ -6905,8 +6927,8 @@
         "shares": 0
       },
       "weighted_engagements": 4,
-      "engagement_rate": 0.8,
-      "updated_at": "2026-12-22T07:40:05+08:00",
+      "engagement_rate": 0.6666666666666666,
+      "updated_at": "2026-12-22T09:00:52+08:00",
       "caption_digest": "677c7216bad31c3f4c40cfaad0163abdc397f57bf3af5227b94bcf479da6a2f6"
     },
     {
@@ -6916,7 +6938,7 @@
       "topic": "",
       "created_at": "2026-12-21T11:16:48+0000",
       "metrics": {
-        "views": 27,
+        "views": 29,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -6925,7 +6947,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-22T07:40:05+08:00",
+      "updated_at": "2026-12-22T09:00:52+08:00",
       "caption_digest": "0bf153901c3a3e3b2cbba02d341ddac1481d3ab4a88374fa849a149a260095d1"
     },
     {
@@ -6935,7 +6957,7 @@
       "topic": "Life / Cerita Kehidupan: Perbualan santai: pendapat berbeza tentang perkara kecil dalam kehidupan",
       "created_at": "2026-12-21T16:50:49+0000",
       "metrics": {
-        "views": 5,
+        "views": 6,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -6944,7 +6966,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-22T07:40:05+08:00",
+      "updated_at": "2026-12-22T09:00:51+08:00",
       "caption_digest": "3621a5a04ee0ae7e43a742dd3c46636c13066582c3b200b3275143ede889e40d"
     },
     {
@@ -6954,7 +6976,7 @@
       "topic": "Life / Cerita Kehidupan: Perbualan harian: pilihan makanan, tempat makan dan tip berjimat",
       "created_at": "2026-12-21T19:47:56+0000",
       "metrics": {
-        "views": 14,
+        "views": 15,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -6963,7 +6985,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-22T07:40:05+08:00",
+      "updated_at": "2026-12-22T09:00:50+08:00",
       "caption_digest": "47637f4005c4a4b5bc378455e90c2c162f1fcfed73b2b0b6b22384228a01ecfb"
     },
     {
@@ -6973,7 +6995,7 @@
       "topic": "",
       "created_at": "2026-12-21T19:14:55+0000",
       "metrics": {
-        "views": 14,
+        "views": 20,
         "likes": 0,
         "replies": 2,
         "reposts": 0,
@@ -6981,8 +7003,8 @@
         "shares": 0
       },
       "weighted_engagements": 4,
-      "engagement_rate": 0.2857142857142857,
-      "updated_at": "2026-12-22T07:40:05+08:00",
+      "engagement_rate": 0.2,
+      "updated_at": "2026-12-22T09:00:51+08:00",
       "caption_digest": "ec9539892a19ea1f9dbc87989c805b06c2ff4a54fa559a174d4e4fb57c09f6ec"
     },
     {
@@ -6991,6 +7013,25 @@
       "hook": "Kotak kasut dah beratur sampai pintu sebab almari penuh baju lama 😅",
       "topic": "Vacuum Bag Clothes Organization Vacuum Storage Bag Vacuum Plastic Bag With Electric Pump Plastik Vacum Bag Vakum Beg",
       "created_at": "2026-12-21T23:39:31+0000",
+      "metrics": {
+        "views": 4,
+        "likes": 0,
+        "replies": 2,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 4,
+      "engagement_rate": 1.0,
+      "updated_at": "2026-12-22T09:00:50+08:00",
+      "caption_digest": "67d5647c9f1e70d0102cf462bf75a74588c118c2b5afc2c826daf40e563efaa4"
+    },
+    {
+      "id": "18145017937626972",
+      "category": "affiliate",
+      "hook": "Dah balut parcel tebal baru tahu plastik courier tak lepas 🫠",
+      "topic": "Courier Bag Pocket Parcel Bag Flyer Flyers Courier Plastic Pos Kurier Plastik Mailing 快递袋 Packing Shipping Packagingwuu",
+      "created_at": "2026-12-22T01:00:17+0000",
       "metrics": {
         "views": 0,
         "likes": 0,
@@ -7001,8 +7042,8 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": null,
-      "updated_at": "2026-12-22T07:40:04+08:00",
-      "caption_digest": "67d5647c9f1e70d0102cf462bf75a74588c118c2b5afc2c826daf40e563efaa4"
+      "updated_at": "2026-12-22T09:00:49+08:00",
+      "caption_digest": "f5a376e67b80abd8bd1c703540fa8cb6ce493470a48cdddeb30fe8f9d91270e1"
     }
   ],
   "learning": {
@@ -7011,31 +7052,31 @@
         "hook": "Nak cari geng baru kat sini. Dah follow, komen done ya 🤍",
         "score": 0.34,
         "category": "community",
-        "time": "2026-12-22T07:40:12+08:00"
+        "time": "2026-12-22T09:00:59+08:00"
       },
       {
         "hook": "Sapa sini rindu nak tambah geng baru? Mai sat, kita ⁠support creator lokal sesama kita.",
         "score": 0.3181818181818182,
         "category": "community",
-        "time": "2026-12-22T07:40:12+08:00"
+        "time": "2026-12-22T09:00:59+08:00"
       },
       {
         "hook": "Ada orang suka lipat baju terus simpan, ada yang jenis tumpuk atas kerusi dulu. Korang team mana? 🧺",
         "score": 0.2413793103448276,
         "category": "community",
-        "time": "2026-12-22T07:40:12+08:00"
+        "time": "2026-12-22T09:00:59+08:00"
+      },
+      {
+        "hook": "Jom tambah geng baru kat sini. Dah follow, komen DONE ya 🤍",
+        "score": 0.2,
+        "category": "community",
+        "time": "2026-12-22T09:00:59+08:00"
       },
       {
         "hook": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
         "score": 0.1984924623115578,
         "category": "community",
-        "time": "2026-12-22T07:40:12+08:00"
-      },
-      {
-        "hook": "affiliate creator korang post link dekat mana?",
-        "score": 0.18181818181818182,
-        "category": "community",
-        "time": "2026-12-22T07:40:12+08:00"
+        "time": "2026-12-22T09:00:59+08:00"
       }
     ],
     "topic_scores": {
