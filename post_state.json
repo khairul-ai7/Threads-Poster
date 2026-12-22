@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "published": {
-    "affiliate": 5,
-    "community": 4,
+    "affiliate": 0,
+    "community": 1,
     "life": 0,
-    "conversation": 4
+    "conversation": 1
   },
   "preview": {
     "affiliate": 0,
@@ -12,31 +12,13 @@
     "life": 0
   },
   "used_products": {
-    "affiliate": [
-      "https://s.shopee.com.my/5AudCcSlqG",
-      "https://s.shopee.com.my/4qHmo0U2XH",
-      "https://s.shopee.com.my/AUw9YCZunB",
-      "https://s.shopee.com.my/1qeBEOHHOI",
-      "https://s.shopee.com.my/907LlncAZB"
-    ],
+    "affiliate": [],
     "community": []
   },
   "published_ids": [
-    "18101855846694601",
-    "18486972814116346",
-    "18102590915388119",
-    "18145017937626972",
-    "18130405349291726",
-    "18133935475871914",
-    "18097286561230703",
-    "18082709813448018",
-    "17960834490291748"
+    "18125896565063337"
   ],
   "used_topics": [
-    "Life / Cerita Kehidupan: Perbualan santai: perkara kecil yang orang harap lebih ramai faham",
-    "Life / Cerita Kehidupan: Perbualan santai: tip praktikal rumah, keluarga, kerja dan kehidupan",
-    "Life / Cerita Kehidupan: Perbualan harian: pengalaman membeli-belah online dan tip elak tersalah beli",
-    "Life / Cerita Kehidupan: Perbualan membeli-belah: korang tengok saiz atau bahan dulu sebelum beli?",
     "Life / Cerita Kehidupan: Perbualan affiliate: apa pengalaman korang dengan barang viral yang akhirnya berbaloi atau mengecewakan?",
     "Life / Cerita Kehidupan: Perbualan harian: cara orang urus gaji, komitmen dan perbelanjaan kecil",
     "Life / Cerita Kehidupan: Perbualan harian: teknologi dan aplikasi yang betul-betul memudahkan hidup",
@@ -44,61 +26,10 @@
     "Life / Cerita Kehidupan: Perbualan santai: pendapat berbeza tentang perkara kecil dalam kehidupan",
     "Life / Cerita Kehidupan: Perbualan harian: pilihan makanan, tempat makan dan tip berjimat",
     "Life / Cerita Kehidupan: Perbualan affiliate: pernah tak jumpa barang murah tetapi masih ragu-ragu nak checkout?",
-    "Life / Cerita Kehidupan: Perbualan affiliate: apa maklumat produk yang korang wajib tahu sebelum membeli?"
+    "Life / Cerita Kehidupan: Perbualan affiliate: apa maklumat produk yang korang wajib tahu sebelum membeli?",
+    "Life / Cerita Kehidupan: Perbualan santai: perkara kecil yang orang harap lebih ramai faham"
   ],
-  "last_published_at": "2026-12-22T20:18:51+08:00",
+  "last_published_at": "2026-12-23T00:53:22+08:00",
   "pending_affiliate_threads": [],
-  "community_turn_due": false,
-  "affiliate_threads": [
-    {
-      "product_id": "17501892569",
-      "page_one_id": "18102590915388119",
-      "page_two_id": "18108171146552597",
-      "page_three_id": "18134843531475137",
-      "format_version": 3,
-      "link_in_reply": true,
-      "media_attached": true,
-      "published_at": "2026-12-22T07:39:37+08:00"
-    },
-    {
-      "product_id": "5745472646",
-      "page_one_id": "18145017937626972",
-      "page_two_id": "18139973896826998",
-      "page_three_id": "18109339415649085",
-      "format_version": 3,
-      "link_in_reply": true,
-      "media_attached": true,
-      "published_at": "2026-12-22T09:00:25+08:00"
-    },
-    {
-      "product_id": "26956026578",
-      "page_one_id": "18130405349291726",
-      "page_two_id": "18006106937813919",
-      "page_three_id": "17975532429033743",
-      "format_version": 3,
-      "link_in_reply": true,
-      "media_attached": true,
-      "published_at": "2026-12-22T10:03:39+08:00"
-    },
-    {
-      "product_id": "7063078234",
-      "page_one_id": "18097286561230703",
-      "page_two_id": "18005962476051687",
-      "page_three_id": "18021085967752955",
-      "format_version": 3,
-      "link_in_reply": true,
-      "media_attached": true,
-      "published_at": "2026-12-22T11:52:32+08:00"
-    },
-    {
-      "product_id": "8161414992",
-      "page_one_id": "17960834490291748",
-      "page_two_id": "18364463530221418",
-      "page_three_id": "17907121089373707",
-      "format_version": 3,
-      "link_in_reply": true,
-      "media_attached": true,
-      "published_at": "2026-12-22T20:18:29+08:00"
-    }
-  ]
+  "community_turn_due": false
 }
