@@ -886,7 +886,7 @@
       "measured_posts": 124
     },
     {
-      "generated_at": "2026-12-22T09:01:00+08:00",
+      "generated_at": "2026-12-22T10:04:10+08:00",
       "source": "own_threads_insights",
       "hook_patterns": [
         {
@@ -909,15 +909,15 @@
         },
         {
           "category": "community",
-          "hook_reference": "Jom tambah geng baru kat sini. Dah follow, komen DONE ya 🤍",
-          "views": 20,
-          "engagement_rate": 0.2
-        },
-        {
-          "category": "community",
           "hook_reference": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
           "views": 1194,
           "engagement_rate": 0.19849
+        },
+        {
+          "category": "community",
+          "hook_reference": "affiliate creator korang post link dekat mana?",
+          "views": 55,
+          "engagement_rate": 0.18182
         }
       ],
       "lessons": [
@@ -938,8 +938,8 @@
         {
           "hour": 3,
           "posts": 8,
-          "average_engagement_rate": 0.10727,
-          "total_views": 307
+          "average_engagement_rate": 0.105,
+          "total_views": 312
         },
         {
           "hour": 10,
@@ -951,11 +951,11 @@
           "hour": 19,
           "posts": 2,
           "average_engagement_rate": 0.09091,
-          "total_views": 84
+          "total_views": 85
         }
       ],
       "qualified_posts": 13,
-      "measured_posts": 129
+      "measured_posts": 130
     }
   ],
   "analyzed_ids": [
