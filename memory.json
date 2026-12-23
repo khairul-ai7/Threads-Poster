@@ -1,7 +1,7 @@
 {
   "version": 2,
   "created_at": "2026-12-07T18:12:48+08:00",
-  "updated_at": "2026-12-23T10:02:38+08:00",
+  "updated_at": "2026-12-23T10:33:16+08:00",
   "posts": [
     {
       "id": "18120269234115840",
@@ -1365,6 +1365,15 @@
       "status": "published",
       "original_comment": "DONE 🤍 dah follow awak, jom tambah geng baru — followback yaa, salam kenal 🙋‍♂️",
       "suggested_reply": "Waalaikumussalam! Dah  settle followback, selamat datang kat geng sini 🤍"
+    },
+    {
+      "id": "17920158426561684",
+      "time": "2026-12-23T10:33:16+08:00",
+      "post_id": "18101405534142071",
+      "author": "brojemi28",
+      "status": "published",
+      "original_comment": "Done.. nanti fb balik ye",
+      "suggested_reply": "Terima kasih bossku! Sat lagi kami check list tu ✨"
     }
   ],
   "promoted_products": [
@@ -4953,6 +4962,12 @@
       "status": "success",
       "details": "mode=community; post_id=18615641248071574; topic=Life / Cerita Kehidupan: Perbualan affiliate: apa tanda-tanda content review yang nampak terlalu menjual?",
       "time": "2026-12-23T10:02:29+08:00"
+    },
+    {
+      "action": "own_reply_review",
+      "status": "completed",
+      "details": "generated=1; skipped=1; failed=0; processed=2; detected=2; pending=0",
+      "time": "2026-12-23T10:33:16+08:00"
     }
   ],
   "performance": [

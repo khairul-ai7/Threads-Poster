@@ -889,5 +889,31 @@
     "last_attempt_at": "2026-12-21T21:43:36.969211+00:00",
     "suggested_reply": "Waalaikumussalam! Dah  settle followback, selamat datang kat geng sini 🤍",
     "published_reply_id": "18184387558446820"
+  },
+  "17920158426561684": {
+    "reply_id": "17920158426561684",
+    "on_post_id": "18101405534142071",
+    "author": "brojemi28",
+    "original_comment": "Done.. nanti fb balik ye",
+    "post_context": "Jom tambah geng. Dah follow, komen DONE ya 🤍",
+    "comment_timestamp": "2026-12-23T02:19:32+0000",
+    "first_seen_at": "2026-12-23T02:33:01.674591+00:00",
+    "last_seen_at": "2026-12-23T02:33:01.674591+00:00",
+    "status": "published",
+    "last_attempt_at": "2026-12-23T02:33:01.674591+00:00",
+    "suggested_reply": "Terima kasih bossku! Sat lagi kami check list tu ✨",
+    "published_reply_id": "17889426618626303"
+  },
+  "17965549356295045": {
+    "reply_id": "17965549356295045",
+    "on_post_id": "18101405534142071",
+    "author": "amyza25",
+    "original_comment": "Done",
+    "post_context": "Jom tambah geng. Dah follow, komen DONE ya 🤍",
+    "comment_timestamp": "2026-12-23T02:15:40+0000",
+    "first_seen_at": "2026-12-23T02:33:01.674591+00:00",
+    "last_seen_at": "2026-12-23T02:33:01.674591+00:00",
+    "status": "skipped_by_ai",
+    "last_attempt_at": "2026-12-23T02:33:01.674591+00:00"
   }
 }
