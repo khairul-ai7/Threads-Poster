@@ -1,7 +1,7 @@
 {
   "date": "2026-12-23",
   "published": {
-    "affiliate": 1,
+    "affiliate": 2,
     "community": 1,
     "life": 0,
     "conversation": 1
@@ -13,13 +13,15 @@
   },
   "used_products": {
     "affiliate": [
-      "https://s.shopee.com.my/8KreyKsXCh"
+      "https://s.shopee.com.my/8KreyKsXCh",
+      "https://s.shopee.com.my/5qAJzfaenI"
     ],
     "community": []
   },
   "published_ids": [
     "18125896565063337",
-    "18140447242779114"
+    "18140447242779114",
+    "17910416028354669"
   ],
   "used_topics": [
     "Life / Cerita Kehidupan: Perbualan affiliate: apa pengalaman korang dengan barang viral yang akhirnya berbaloi atau mengecewakan?",
@@ -32,7 +34,7 @@
     "Life / Cerita Kehidupan: Perbualan affiliate: apa maklumat produk yang korang wajib tahu sebelum membeli?",
     "Life / Cerita Kehidupan: Perbualan santai: perkara kecil yang orang harap lebih ramai faham"
   ],
-  "last_published_at": "2026-12-23T07:40:17+08:00",
+  "last_published_at": "2026-12-23T09:03:33+08:00",
   "pending_affiliate_threads": [],
   "community_turn_due": false,
   "affiliate_threads": [
@@ -45,6 +47,16 @@
       "link_in_reply": true,
       "media_attached": true,
       "published_at": "2026-12-23T07:39:52+08:00"
+    },
+    {
+      "product_id": "17667315532",
+      "page_one_id": "17910416028354669",
+      "page_two_id": "18445419364145195",
+      "page_three_id": "18673699345034826",
+      "format_version": 3,
+      "link_in_reply": true,
+      "media_attached": true,
+      "published_at": "2026-12-23T09:03:10+08:00"
     }
   ]
 }
