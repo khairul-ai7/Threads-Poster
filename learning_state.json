@@ -958,7 +958,7 @@
       "measured_posts": 134
     },
     {
-      "generated_at": "2026-12-23T20:18:34+08:00",
+      "generated_at": "2026-12-23T21:39:00+08:00",
       "source": "own_threads_insights",
       "hook_patterns": [
         {
@@ -1016,14 +1016,14 @@
         {
           "hour": 3,
           "posts": 10,
-          "average_engagement_rate": 0.08153,
-          "total_views": 460
+          "average_engagement_rate": 0.08148,
+          "total_views": 461
         },
         {
           "hour": 19,
           "posts": 3,
           "average_engagement_rate": 0.06061,
-          "total_views": 113
+          "total_views": 122
         }
       ],
       "qualified_posts": 14,
