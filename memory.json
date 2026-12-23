@@ -1,7 +1,7 @@
 {
   "version": 2,
   "created_at": "2026-12-07T18:12:48+08:00",
-  "updated_at": "2026-12-24T03:49:54+08:00",
+  "updated_at": "2026-12-24T04:23:03+08:00",
   "posts": [
     {
       "id": "18120269234115840",
@@ -5268,6 +5268,12 @@
       "status": "success",
       "details": "mode=community; post_id=18021773591960508; topic=Life / Cerita Kehidupan: Perbualan santai: tip praktikal rumah, keluarga, kerja dan kehidupan",
       "time": "2026-12-24T03:49:41+08:00"
+    },
+    {
+      "action": "own_reply_review",
+      "status": "completed",
+      "details": "generated=0; skipped=0; failed=0; processed=0; detected=0; pending=0",
+      "time": "2026-12-24T04:23:03+08:00"
     }
   ],
   "performance": [
