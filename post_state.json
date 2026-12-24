@@ -2,9 +2,9 @@
   "date": "2026-12-24",
   "published": {
     "affiliate": 3,
-    "community": 2,
+    "community": 3,
     "life": 0,
-    "conversation": 2
+    "conversation": 3
   },
   "preview": {
     "affiliate": 0,
@@ -24,7 +24,8 @@
     "18021773591960508",
     "17901769539416480",
     "17984609637176189",
-    "18042873158655059"
+    "18042873158655059",
+    "18177388348467038"
   ],
   "used_topics": [
     "Life / Cerita Kehidupan: Perbualan affiliate: apa kategori barang yang korang selalu cari review sebelum beli?",
@@ -36,9 +37,10 @@
     "Life / Cerita Kehidupan: Perbualan affiliate: apa tanda-tanda content review yang nampak terlalu menjual?",
     "Life / Cerita Kehidupan: Perbualan membeli-belah: korang tengok saiz atau bahan dulu sebelum beli?",
     "Life / Cerita Kehidupan: Perbualan harian: teknologi dan aplikasi yang betul-betul memudahkan hidup",
-    "Life / Cerita Kehidupan: Perbualan santai: tip praktikal rumah, keluarga, kerja dan kehidupan"
+    "Life / Cerita Kehidupan: Perbualan santai: tip praktikal rumah, keluarga, kerja dan kehidupan",
+    "Life / Cerita Kehidupan: Perbualan harian: pengalaman membeli-belah online dan tip elak tersalah beli"
   ],
-  "last_published_at": "2026-12-24T10:04:11+08:00",
+  "last_published_at": "2026-12-24T10:54:28+08:00",
   "pending_affiliate_threads": [],
   "community_turn_due": false,
   "affiliate_threads": [
