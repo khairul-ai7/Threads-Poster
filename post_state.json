@@ -2,9 +2,9 @@
   "date": "2026-12-25",
   "published": {
     "affiliate": 0,
-    "community": 1,
+    "community": 2,
     "life": 0,
-    "conversation": 1
+    "conversation": 2
   },
   "preview": {
     "affiliate": 0,
@@ -16,7 +16,8 @@
     "community": []
   },
   "published_ids": [
-    "18021209481004032"
+    "18021209481004032",
+    "18034187951872188"
   ],
   "used_topics": [
     "Life / Cerita Kehidupan: Perbualan affiliate: pernah tak jumpa barang murah tetapi masih ragu-ragu nak checkout?",
@@ -27,9 +28,10 @@
     "Life / Cerita Kehidupan: Perbualan harian: teknologi dan aplikasi yang betul-betul memudahkan hidup",
     "Life / Cerita Kehidupan: Perbualan santai: tip praktikal rumah, keluarga, kerja dan kehidupan",
     "Life / Cerita Kehidupan: Perbualan harian: pengalaman membeli-belah online dan tip elak tersalah beli",
-    "Life / Cerita Kehidupan: Perbualan santai: pendapat berbeza tentang perkara kecil dalam kehidupan"
+    "Life / Cerita Kehidupan: Perbualan santai: pendapat berbeza tentang perkara kecil dalam kehidupan",
+    "Life / Cerita Kehidupan: Perbualan affiliate: apa kategori barang yang korang selalu cari review sebelum beli?"
   ],
-  "last_published_at": "2026-12-25T00:51:43+08:00",
+  "last_published_at": "2026-12-25T03:46:22+08:00",
   "pending_affiliate_threads": [],
   "community_turn_due": false
 }
