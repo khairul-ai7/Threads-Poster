@@ -1,7 +1,7 @@
 {
   "version": 2,
   "created_at": "2026-12-07T18:12:48+08:00",
-  "updated_at": "2026-12-24T11:35:04+08:00",
+  "updated_at": "2026-12-24T11:54:22+08:00",
   "posts": [
     {
       "id": "18120269234115840",
@@ -952,6 +952,16 @@
       "status": "published",
       "product_id": null,
       "created_at": "2026-12-24T10:54:28+08:00"
+    },
+    {
+      "id": "18663343792044356",
+      "time": "2026-12-24T11:54:13+08:00",
+      "mode": "affiliate",
+      "topic": "ELGINI Kemeja-T Kapas Kosong S-XXL | Plain Cotton Tee AIN FASHION Brand, Reflective E design short sleeve tshirt",
+      "text": "Baju kosong saiz M dua helai tapi bila tindih beza dua jari 🥲\n\n[PAGE 2 REPLY]\nBentang baju kegemaran atas meja.\n\nCek lebar ketiak ke ketiak.\n\n[PAGE 3 REPLY]\nKorang ambik saiz biasa ke untuk tee ni?\n\nhttps://s.shopee.com.my/qle2kGJ9k",
+      "status": "published",
+      "product_id": "52810351032",
+      "created_at": "2026-12-24T11:54:13+08:00"
     }
   ],
   "discovered_posts": [
@@ -1715,6 +1725,14 @@
       "link": "https://s.shopee.com.my/6q2rBgMQTL",
       "status": "published",
       "post_id": "18042873158655059"
+    },
+    {
+      "id": "52810351032",
+      "time": "2026-12-24T11:54:13+08:00",
+      "name": "ELGINI Kemeja-T Kapas Kosong S-XXL | Plain Cotton Tee AIN FASHION Brand, Reflective E design short sleeve tshirt",
+      "link": "https://s.shopee.com.my/qle2kGJ9k",
+      "status": "published",
+      "post_id": "18663343792044356"
     }
   ],
   "topic_history": [
@@ -5447,6 +5465,18 @@
       "status": "completed",
       "details": "generated=0; skipped=0; failed=0; processed=0; detected=0; pending=0",
       "time": "2026-12-24T11:35:04+08:00"
+    },
+    {
+      "action": "own_reply_review",
+      "status": "completed",
+      "details": "generated=0; skipped=0; failed=0; processed=0; detected=0; pending=0",
+      "time": "2026-12-24T11:53:34+08:00"
+    },
+    {
+      "action": "post_publish",
+      "status": "success",
+      "details": "mode=affiliate; post_id=18663343792044356; topic=ELGINI Kemeja-T Kapas Kosong S-XXL | Plain Cotton Tee AIN FASHION Brand, Reflective E design short sleeve tshirt",
+      "time": "2026-12-24T11:54:13+08:00"
     }
   ],
   "performance": [
@@ -7969,7 +7999,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-24T10:54:34+08:00",
+      "updated_at": "2026-12-24T11:54:21+08:00",
       "caption_digest": "47637f4005c4a4b5bc378455e90c2c162f1fcfed73b2b0b6b22384228a01ecfb",
       "day_one": {
         "views": 20,
@@ -7992,7 +8022,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 0.1,
-      "updated_at": "2026-12-24T10:54:34+08:00",
+      "updated_at": "2026-12-24T11:54:22+08:00",
       "caption_digest": "ec9539892a19ea1f9dbc87989c805b06c2ff4a54fa559a174d4e4fb57c09f6ec",
       "day_one": {
         "views": 30,
@@ -8015,7 +8045,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 0.4,
-      "updated_at": "2026-12-24T10:54:34+08:00",
+      "updated_at": "2026-12-24T11:54:21+08:00",
       "caption_digest": "67d5647c9f1e70d0102cf462bf75a74588c118c2b5afc2c826daf40e563efaa4",
       "day_one": {
         "views": 9,
@@ -8038,7 +8068,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 0.8,
-      "updated_at": "2026-12-24T10:54:33+08:00",
+      "updated_at": "2026-12-24T11:54:21+08:00",
       "caption_digest": "f5a376e67b80abd8bd1c703540fa8cb6ce493470a48cdddeb30fe8f9d91270e1",
       "day_one": {
         "views": 4,
@@ -8061,7 +8091,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 2.0,
-      "updated_at": "2026-12-24T10:54:33+08:00",
+      "updated_at": "2026-12-24T11:54:21+08:00",
       "caption_digest": "67a8e7c2481759447a12a4e82ce5021de19314904aaa4549c5796fc797fd6a9e",
       "day_one": {
         "views": 2,
@@ -8084,7 +8114,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-24T10:54:33+08:00",
+      "updated_at": "2026-12-24T11:54:20+08:00",
       "caption_digest": "5b5f4b9fa1a03ff02dd77c7bdcb258527d59b5437bca3b3c2227c0e726e880ca",
       "day_one": {
         "views": 3,
@@ -8107,7 +8137,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 0.6666666666666666,
-      "updated_at": "2026-12-24T10:54:33+08:00",
+      "updated_at": "2026-12-24T11:54:20+08:00",
       "caption_digest": "74f9dd6b055fda88ba805eb366dbdd394e89ed6d60884be8202df1f95bfc5345",
       "day_one": {
         "views": 6,
@@ -8130,7 +8160,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-24T10:54:32+08:00",
+      "updated_at": "2026-12-24T11:54:19+08:00",
       "caption_digest": "108c39401b18733f57e5e7db3e4df4bed716476a6ac512d4ce8f00017e00207d",
       "day_one": {
         "views": 6,
@@ -8153,7 +8183,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 0.8,
-      "updated_at": "2026-12-24T10:54:32+08:00",
+      "updated_at": "2026-12-24T11:54:19+08:00",
       "caption_digest": "7f9488a9cd643dd59c6e2a433c0f992636682b88256ecc0e98ed5c5649c3c9fd",
       "day_one": {
         "views": 5,
@@ -8176,7 +8206,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-24T10:54:32+08:00",
+      "updated_at": "2026-12-24T11:54:19+08:00",
       "caption_digest": "29ea0ae5b2938d7419aca174555b723e409509abb29c963219669a02781b260b",
       "day_one": {
         "views": 1,
@@ -8199,7 +8229,7 @@
       },
       "weighted_engagements": 6,
       "engagement_rate": 0.05309734513274336,
-      "updated_at": "2026-12-24T10:54:31+08:00",
+      "updated_at": "2026-12-24T11:54:19+08:00",
       "caption_digest": "0bf153901c3a3e3b2cbba02d341ddac1481d3ab4a88374fa849a149a260095d1",
       "day_one": {
         "views": 112,
@@ -8222,7 +8252,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 0.3333333333333333,
-      "updated_at": "2026-12-24T10:54:31+08:00",
+      "updated_at": "2026-12-24T11:54:18+08:00",
       "caption_digest": "a395fec548e4a65c1bf1b4b9cd2c6e6dc5a8ca93d2a4268040bdf04d34902a4e",
       "day_one": {
         "views": 12,
@@ -8245,7 +8275,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 0.26666666666666666,
-      "updated_at": "2026-12-24T10:54:31+08:00",
+      "updated_at": "2026-12-24T11:54:18+08:00",
       "caption_digest": "13b1af2f97aae711bb072c4cac940462855ae04c9c9c3daf88b3f8e5036d3fc7",
       "day_one": {
         "views": 15,
@@ -8268,7 +8298,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-24T10:54:31+08:00",
+      "updated_at": "2026-12-24T11:54:17+08:00",
       "caption_digest": "e1284fe2d809baa2cadf7ae59cc4c3331dc8e1ab8f8f806145d645f7dbc88959",
       "day_one": {
         "views": 7,
@@ -8291,7 +8321,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 0.6666666666666666,
-      "updated_at": "2026-12-24T10:54:31+08:00",
+      "updated_at": "2026-12-24T11:54:17+08:00",
       "caption_digest": "0761573b00aaa3e80e36472fc45a02c864dd18c522bd433043aaf35e50fabf48",
       "day_one": {
         "views": 6,
@@ -8314,7 +8344,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-24T10:54:30+08:00",
+      "updated_at": "2026-12-24T11:54:17+08:00",
       "caption_digest": "12d791066150ca0b079725f4122add909a8a1f82fe5c2ff3661c115218000957"
     },
     {
@@ -8333,7 +8363,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 1.3333333333333333,
-      "updated_at": "2026-12-24T10:54:30+08:00",
+      "updated_at": "2026-12-24T11:54:16+08:00",
       "caption_digest": "978790283ce912099fe9ee458973e45dc2dae9e5d02b8bc52ca6a49e7be8baa9"
     },
     {
@@ -8352,7 +8382,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-24T10:54:30+08:00",
+      "updated_at": "2026-12-24T11:54:16+08:00",
       "caption_digest": "bd568259278efea5ef9502ba5efc7038d09ebdf481f3bf5ef79069d09380c06b"
     },
     {
@@ -8371,7 +8401,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-24T10:54:29+08:00",
+      "updated_at": "2026-12-24T11:54:15+08:00",
       "caption_digest": "59f2c2c98772b8326a09b884b5c9f0ed740b1c3c162fe3f31431b6ff4717a255"
     },
     {
@@ -8381,7 +8411,7 @@
       "topic": "",
       "created_at": "2026-12-23T19:19:14+0000",
       "metrics": {
-        "views": 7,
+        "views": 8,
         "likes": 0,
         "replies": 2,
         "reposts": 0,
@@ -8389,8 +8419,8 @@
         "shares": 0
       },
       "weighted_engagements": 4,
-      "engagement_rate": 0.5714285714285714,
-      "updated_at": "2026-12-24T10:54:30+08:00",
+      "engagement_rate": 0.5,
+      "updated_at": "2026-12-24T11:54:15+08:00",
       "caption_digest": "62c1d87618e87fa534872bc440c4936de784ce7fe2b7cb96b1aa9b1f85ff668e"
     },
     {
@@ -8400,7 +8430,7 @@
       "topic": "SHEBA CAT WET FOOD POUCH 70G",
       "created_at": "2026-12-23T23:41:50+0000",
       "metrics": {
-        "views": 13,
+        "views": 14,
         "likes": 0,
         "replies": 2,
         "reposts": 0,
@@ -8408,8 +8438,8 @@
         "shares": 0
       },
       "weighted_engagements": 4,
-      "engagement_rate": 0.3076923076923077,
-      "updated_at": "2026-12-24T10:54:29+08:00",
+      "engagement_rate": 0.2857142857142857,
+      "updated_at": "2026-12-24T11:54:15+08:00",
       "caption_digest": "6cbad22ca67fc2980eb937b710089299dee631cf1ca127fd124787ae44f3a90f"
     },
     {
@@ -8428,7 +8458,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 0.6666666666666666,
-      "updated_at": "2026-12-24T10:54:29+08:00",
+      "updated_at": "2026-12-24T11:54:15+08:00",
       "caption_digest": "c1b1c2b19643680b4016d6c8873ebd1cfe00a050bdb6ceef646750b3d8ee870d"
     },
     {
@@ -8438,7 +8468,7 @@
       "topic": "Custom cut Plywood Papan lapis 2.5mm 5mm 9mm 12mm 15mm 18mm (CUT TO SIZE)",
       "created_at": "2026-12-24T02:03:45+0000",
       "metrics": {
-        "views": 4,
+        "views": 5,
         "likes": 0,
         "replies": 2,
         "reposts": 0,
@@ -8446,8 +8476,8 @@
         "shares": 0
       },
       "weighted_engagements": 4,
-      "engagement_rate": 1.0,
-      "updated_at": "2026-12-24T10:54:28+08:00",
+      "engagement_rate": 0.8,
+      "updated_at": "2026-12-24T11:54:14+08:00",
       "caption_digest": "984a3949cc2ecfdcca978e9e47fc2b3018f610de990be83b07967bade26deee3"
     },
     {
@@ -8457,7 +8487,7 @@
       "topic": "Life / Cerita Kehidupan: Perbualan harian: pengalaman membeli-belah online dan tip elak tersalah beli",
       "created_at": "2026-12-24T02:54:25+0000",
       "metrics": {
-        "views": 0,
+        "views": 2,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -8465,9 +8495,28 @@
         "shares": 0
       },
       "weighted_engagements": 0,
-      "engagement_rate": null,
-      "updated_at": "2026-12-24T10:54:28+08:00",
+      "engagement_rate": 0.0,
+      "updated_at": "2026-12-24T11:54:14+08:00",
       "caption_digest": "b9296d0f51c7fe81abe3ebed3704edafaaa8c4f73dc3609dd08f9bdad0835622"
+    },
+    {
+      "id": "18663343792044356",
+      "category": "affiliate",
+      "hook": "Baju kosong saiz M dua helai tapi bila tindih beza dua jari 🥲",
+      "topic": "ELGINI Kemeja-T Kapas Kosong S-XXL | Plain Cotton Tee AIN FASHION Brand, Reflective E design short sleeve tshirt",
+      "created_at": "2026-12-24T03:53:47+0000",
+      "metrics": {
+        "views": 0,
+        "likes": 0,
+        "replies": 2,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 4,
+      "engagement_rate": null,
+      "updated_at": "2026-12-24T11:54:14+08:00",
+      "caption_digest": "e34d6f7087999d0309e71d0355859746054c0b41219b3fb0c35c06999e92b4d1"
     }
   ],
   "learning": {
@@ -8476,31 +8525,31 @@
         "hook": "Nak cari geng baru kat sini. Dah follow, komen done ya 🤍",
         "score": 0.34,
         "category": "community",
-        "time": "2026-12-24T10:54:35+08:00"
+        "time": "2026-12-24T11:54:23+08:00"
       },
       {
         "hook": "Sapa sini rindu nak tambah geng baru? Mai sat, kita ⁠support creator lokal sesama kita.",
         "score": 0.3181818181818182,
         "category": "community",
-        "time": "2026-12-24T10:54:35+08:00"
+        "time": "2026-12-24T11:54:23+08:00"
       },
       {
         "hook": "Ada orang suka lipat baju terus simpan, ada yang jenis tumpuk atas kerusi dulu. Korang team mana? 🧺",
         "score": 0.2413793103448276,
         "category": "community",
-        "time": "2026-12-24T10:54:35+08:00"
+        "time": "2026-12-24T11:54:23+08:00"
       },
       {
         "hook": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
         "score": 0.1984924623115578,
         "category": "community",
-        "time": "2026-12-24T10:54:35+08:00"
+        "time": "2026-12-24T11:54:23+08:00"
       },
       {
         "hook": "affiliate creator korang post link dekat mana?",
         "score": 0.18181818181818182,
         "category": "community",
-        "time": "2026-12-24T10:54:35+08:00"
+        "time": "2026-12-24T11:54:23+08:00"
       }
     ],
     "topic_scores": {
