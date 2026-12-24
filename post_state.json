@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "published": {
-    "affiliate": 4,
-    "community": 3,
+    "affiliate": 0,
+    "community": 1,
     "life": 0,
-    "conversation": 3
+    "conversation": 1
   },
   "preview": {
     "affiliate": 0,
@@ -12,27 +12,13 @@
     "life": 0
   },
   "used_products": {
-    "affiliate": [
-      "https://s.shopee.com.my/7Afha7Va6j",
-      "https://s.shopee.com.my/1154EkA53g",
-      "https://s.shopee.com.my/6q2rBgMQTL",
-      "https://s.shopee.com.my/qle2kGJ9k"
-    ],
+    "affiliate": [],
     "community": []
   },
   "published_ids": [
-    "18118534988611113",
-    "18021773591960508",
-    "17901769539416480",
-    "17984609637176189",
-    "18042873158655059",
-    "18177388348467038",
-    "18663343792044356"
+    "18021209481004032"
   ],
   "used_topics": [
-    "Life / Cerita Kehidupan: Perbualan affiliate: apa kategori barang yang korang selalu cari review sebelum beli?",
-    "Life / Cerita Kehidupan: Perbualan santai: pendapat berbeza tentang perkara kecil dalam kehidupan",
-    "Life / Cerita Kehidupan: Perbualan harian: pilihan makanan, tempat makan dan tip berjimat",
     "Life / Cerita Kehidupan: Perbualan affiliate: pernah tak jumpa barang murah tetapi masih ragu-ragu nak checkout?",
     "Life / Cerita Kehidupan: Perbualan affiliate: apa maklumat produk yang korang wajib tahu sebelum membeli?",
     "Life / Cerita Kehidupan: Perbualan santai: perkara kecil yang orang harap lebih ramai faham",
@@ -40,51 +26,10 @@
     "Life / Cerita Kehidupan: Perbualan membeli-belah: korang tengok saiz atau bahan dulu sebelum beli?",
     "Life / Cerita Kehidupan: Perbualan harian: teknologi dan aplikasi yang betul-betul memudahkan hidup",
     "Life / Cerita Kehidupan: Perbualan santai: tip praktikal rumah, keluarga, kerja dan kehidupan",
-    "Life / Cerita Kehidupan: Perbualan harian: pengalaman membeli-belah online dan tip elak tersalah beli"
+    "Life / Cerita Kehidupan: Perbualan harian: pengalaman membeli-belah online dan tip elak tersalah beli",
+    "Life / Cerita Kehidupan: Perbualan santai: pendapat berbeza tentang perkara kecil dalam kehidupan"
   ],
-  "last_published_at": "2026-12-24T11:54:13+08:00",
+  "last_published_at": "2026-12-25T00:51:43+08:00",
   "pending_affiliate_threads": [],
-  "community_turn_due": false,
-  "affiliate_threads": [
-    {
-      "product_id": "11759584488",
-      "page_one_id": "17901769539416480",
-      "page_two_id": "18112684829210189",
-      "page_three_id": "17913755748327220",
-      "format_version": 3,
-      "link_in_reply": true,
-      "media_attached": true,
-      "published_at": "2026-12-24T07:41:54+08:00"
-    },
-    {
-      "product_id": "29262586649",
-      "page_one_id": "17984609637176189",
-      "page_two_id": "18159841021529681",
-      "page_three_id": "18239147509324287",
-      "format_version": 3,
-      "link_in_reply": true,
-      "media_attached": true,
-      "published_at": "2026-12-24T09:00:14+08:00"
-    },
-    {
-      "product_id": "9658841552",
-      "page_one_id": "18042873158655059",
-      "page_two_id": "18186682588440856",
-      "page_three_id": "18204772786354176",
-      "format_version": 3,
-      "link_in_reply": true,
-      "media_attached": true,
-      "published_at": "2026-12-24T10:03:48+08:00"
-    },
-    {
-      "product_id": "52810351032",
-      "page_one_id": "18663343792044356",
-      "page_two_id": "17921358855556563",
-      "page_three_id": "17919184695487215",
-      "format_version": 3,
-      "link_in_reply": true,
-      "media_attached": true,
-      "published_at": "2026-12-24T11:53:50+08:00"
-    }
-  ]
+  "community_turn_due": false
 }
