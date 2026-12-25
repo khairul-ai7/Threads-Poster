@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "published": {
-    "affiliate": 4,
-    "community": 3,
+    "affiliate": 0,
+    "community": 1,
     "life": 0,
-    "conversation": 3
+    "conversation": 1
   },
   "preview": {
     "affiliate": 0,
@@ -12,27 +12,13 @@
     "life": 0
   },
   "used_products": {
-    "affiliate": [
-      "https://s.shopee.com.my/2qWiQ9m4sU",
-      "https://s.shopee.com.my/9AQlxkezU0",
-      "https://s.shopee.com.my/70MHNsxbup",
-      "https://s.shopee.com.my/9fN2Z1ZdC4"
-    ],
+    "affiliate": [],
     "community": []
   },
   "published_ids": [
-    "18021209481004032",
-    "18034187951872188",
-    "18106047323425236",
-    "17984331509922126",
-    "18139561058506539",
-    "18208938274375863",
-    "17888593641527634"
+    "18666035560056737"
   ],
   "used_topics": [
-    "Life / Cerita Kehidupan: Perbualan affiliate: pernah tak jumpa barang murah tetapi masih ragu-ragu nak checkout?",
-    "Life / Cerita Kehidupan: Perbualan affiliate: apa maklumat produk yang korang wajib tahu sebelum membeli?",
-    "Life / Cerita Kehidupan: Perbualan santai: perkara kecil yang orang harap lebih ramai faham",
     "Life / Cerita Kehidupan: Perbualan affiliate: apa tanda-tanda content review yang nampak terlalu menjual?",
     "Life / Cerita Kehidupan: Perbualan membeli-belah: korang tengok saiz atau bahan dulu sebelum beli?",
     "Life / Cerita Kehidupan: Perbualan harian: teknologi dan aplikasi yang betul-betul memudahkan hidup",
@@ -40,51 +26,10 @@
     "Life / Cerita Kehidupan: Perbualan harian: pengalaman membeli-belah online dan tip elak tersalah beli",
     "Life / Cerita Kehidupan: Perbualan santai: pendapat berbeza tentang perkara kecil dalam kehidupan",
     "Life / Cerita Kehidupan: Perbualan affiliate: apa kategori barang yang korang selalu cari review sebelum beli?",
-    "Life / Cerita Kehidupan: Perbualan affiliate: apa pengalaman korang dengan barang viral yang akhirnya berbaloi atau mengecewakan?"
+    "Life / Cerita Kehidupan: Perbualan affiliate: apa pengalaman korang dengan barang viral yang akhirnya berbaloi atau mengecewakan?",
+    "Life / Cerita Kehidupan: Perbualan affiliate: pernah tak jumpa barang murah tetapi masih ragu-ragu nak checkout?"
   ],
-  "last_published_at": "2026-12-25T11:54:55+08:00",
+  "last_published_at": "2026-12-26T00:17:58+08:00",
   "pending_affiliate_threads": [],
-  "community_turn_due": false,
-  "affiliate_threads": [
-    {
-      "product_id": "19373145288",
-      "page_one_id": "18106047323425236",
-      "page_two_id": "17964025272316172",
-      "page_three_id": "18124176968068503",
-      "format_version": 3,
-      "link_in_reply": true,
-      "media_attached": true,
-      "published_at": "2026-12-25T07:41:18+08:00"
-    },
-    {
-      "product_id": "25829520853",
-      "page_one_id": "17984331509922126",
-      "page_two_id": "17922254316472034",
-      "page_three_id": "18142075933649337",
-      "format_version": 3,
-      "link_in_reply": true,
-      "media_attached": true,
-      "published_at": "2026-12-25T09:01:19+08:00"
-    },
-    {
-      "product_id": "24206348836",
-      "page_one_id": "18139561058506539",
-      "page_two_id": "17910329610356380",
-      "page_three_id": "17971338752980501",
-      "format_version": 3,
-      "link_in_reply": true,
-      "media_attached": true,
-      "published_at": "2026-12-25T10:03:56+08:00"
-    },
-    {
-      "product_id": "27655408457",
-      "page_one_id": "17888593641527634",
-      "page_two_id": "18142866988649548",
-      "page_three_id": "18214478278373040",
-      "format_version": 3,
-      "link_in_reply": true,
-      "media_attached": true,
-      "published_at": "2026-12-25T11:54:29+08:00"
-    }
-  ]
+  "community_turn_due": false
 }
