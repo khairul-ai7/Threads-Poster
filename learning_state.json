@@ -1102,7 +1102,7 @@
       "measured_posts": 150
     },
     {
-      "generated_at": "2026-12-25T17:21:13+08:00",
+      "generated_at": "2026-12-25T18:23:35+08:00",
       "source": "own_threads_insights",
       "hook_patterns": [
         {
@@ -1125,15 +1125,15 @@
         },
         {
           "category": "community",
+          "hook_reference": "Jom tambah geng. Dah follow, komen DONE ye 🤍",
+          "views": 20,
+          "engagement_rate": 0.2
+        },
+        {
+          "category": "community",
           "hook_reference": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
           "views": 1194,
           "engagement_rate": 0.19849
-        },
-        {
-          "category": "affiliate",
-          "hook_reference": "Bekas makanan kucing terbalik, satu lantai penuh kibble 😂",
-          "views": 21,
-          "engagement_rate": 0.19048
         }
       ],
       "lessons": [
@@ -1159,9 +1159,9 @@
         },
         {
           "hour": 3,
-          "posts": 10,
-          "average_engagement_rate": 0.08075,
-          "total_views": 468
+          "posts": 11,
+          "average_engagement_rate": 0.09159,
+          "total_views": 488
         },
         {
           "hour": 19,
@@ -1170,7 +1170,7 @@
           "total_views": 125
         }
       ],
-      "qualified_posts": 15,
+      "qualified_posts": 16,
       "measured_posts": 158
     }
   ],

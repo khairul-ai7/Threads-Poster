@@ -1,7 +1,7 @@
 {
   "version": 2,
   "created_at": "2026-12-07T18:12:48+08:00",
-  "updated_at": "2026-12-25T18:03:50+08:00",
+  "updated_at": "2026-12-25T18:23:33+08:00",
   "posts": [
     {
       "id": "18120269234115840",
@@ -5972,6 +5972,12 @@
       "status": "completed",
       "details": "generated=0; skipped=0; failed=0; processed=0; detected=0; pending=0",
       "time": "2026-12-25T18:03:50+08:00"
+    },
+    {
+      "action": "own_reply_review",
+      "status": "completed",
+      "details": "generated=0; skipped=0; failed=0; processed=0; detected=0; pending=0",
+      "time": "2026-12-25T18:23:26+08:00"
     }
   ],
   "performance": [
@@ -8678,7 +8684,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 0.8,
-      "updated_at": "2026-12-25T17:21:11+08:00",
+      "updated_at": "2026-12-25T18:23:33+08:00",
       "caption_digest": "7f9488a9cd643dd59c6e2a433c0f992636682b88256ecc0e98ed5c5649c3c9fd",
       "day_one": {
         "views": 5,
@@ -8701,7 +8707,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-25T17:21:11+08:00",
+      "updated_at": "2026-12-25T18:23:33+08:00",
       "caption_digest": "29ea0ae5b2938d7419aca174555b723e409509abb29c963219669a02781b260b",
       "day_one": {
         "views": 1,
@@ -8724,7 +8730,7 @@
       },
       "weighted_engagements": 6,
       "engagement_rate": 0.05172413793103448,
-      "updated_at": "2026-12-25T17:21:10+08:00",
+      "updated_at": "2026-12-25T18:23:33+08:00",
       "caption_digest": "0bf153901c3a3e3b2cbba02d341ddac1481d3ab4a88374fa849a149a260095d1",
       "day_one": {
         "views": 112,
@@ -8747,7 +8753,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 0.3333333333333333,
-      "updated_at": "2026-12-25T17:21:10+08:00",
+      "updated_at": "2026-12-25T18:23:33+08:00",
       "caption_digest": "a395fec548e4a65c1bf1b4b9cd2c6e6dc5a8ca93d2a4268040bdf04d34902a4e",
       "day_one": {
         "views": 12,
@@ -8770,7 +8776,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 0.26666666666666666,
-      "updated_at": "2026-12-25T17:21:10+08:00",
+      "updated_at": "2026-12-25T18:23:32+08:00",
       "caption_digest": "13b1af2f97aae711bb072c4cac940462855ae04c9c9c3daf88b3f8e5036d3fc7",
       "day_one": {
         "views": 15,
@@ -8793,7 +8799,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-25T17:21:09+08:00",
+      "updated_at": "2026-12-25T18:23:32+08:00",
       "caption_digest": "e1284fe2d809baa2cadf7ae59cc4c3331dc8e1ab8f8f806145d645f7dbc88959",
       "day_one": {
         "views": 7,
@@ -8816,7 +8822,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 0.5714285714285714,
-      "updated_at": "2026-12-25T17:21:09+08:00",
+      "updated_at": "2026-12-25T18:23:32+08:00",
       "caption_digest": "0761573b00aaa3e80e36472fc45a02c864dd18c522bd433043aaf35e50fabf48",
       "day_one": {
         "views": 6,
@@ -8839,7 +8845,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-25T17:21:09+08:00",
+      "updated_at": "2026-12-25T18:23:31+08:00",
       "caption_digest": "12d791066150ca0b079725f4122add909a8a1f82fe5c2ff3661c115218000957",
       "day_one": {
         "views": 33,
@@ -8862,7 +8868,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 1.3333333333333333,
-      "updated_at": "2026-12-25T17:21:08+08:00",
+      "updated_at": "2026-12-25T18:23:31+08:00",
       "caption_digest": "978790283ce912099fe9ee458973e45dc2dae9e5d02b8bc52ca6a49e7be8baa9",
       "day_one": {
         "views": 3,
@@ -8885,7 +8891,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-25T17:21:08+08:00",
+      "updated_at": "2026-12-25T18:23:31+08:00",
       "caption_digest": "bd568259278efea5ef9502ba5efc7038d09ebdf481f3bf5ef79069d09380c06b",
       "day_one": {
         "views": 3,
@@ -8908,7 +8914,7 @@
       },
       "weighted_engagements": 6,
       "engagement_rate": 0.3157894736842105,
-      "updated_at": "2026-12-25T17:21:07+08:00",
+      "updated_at": "2026-12-25T18:23:31+08:00",
       "caption_digest": "59f2c2c98772b8326a09b884b5c9f0ed740b1c3c162fe3f31431b6ff4717a255",
       "day_one": {
         "views": 19,
@@ -8922,7 +8928,7 @@
       "topic": "",
       "created_at": "2026-12-23T19:19:14+0000",
       "metrics": {
-        "views": 19,
+        "views": 20,
         "likes": 0,
         "replies": 2,
         "reposts": 0,
@@ -8930,8 +8936,8 @@
         "shares": 0
       },
       "weighted_engagements": 4,
-      "engagement_rate": 0.21052631578947367,
-      "updated_at": "2026-12-25T17:21:08+08:00",
+      "engagement_rate": 0.2,
+      "updated_at": "2026-12-25T18:23:31+08:00",
       "caption_digest": "62c1d87618e87fa534872bc440c4936de784ce7fe2b7cb96b1aa9b1f85ff668e",
       "day_one": {
         "views": 15,
@@ -8954,7 +8960,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 0.19047619047619047,
-      "updated_at": "2026-12-25T17:21:07+08:00",
+      "updated_at": "2026-12-25T18:23:30+08:00",
       "caption_digest": "6cbad22ca67fc2980eb937b710089299dee631cf1ca127fd124787ae44f3a90f",
       "day_one": {
         "views": 20,
@@ -8977,7 +8983,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 0.5,
-      "updated_at": "2026-12-25T17:21:07+08:00",
+      "updated_at": "2026-12-25T18:23:30+08:00",
       "caption_digest": "c1b1c2b19643680b4016d6c8873ebd1cfe00a050bdb6ceef646750b3d8ee870d",
       "day_one": {
         "views": 8,
@@ -9000,7 +9006,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 0.5714285714285714,
-      "updated_at": "2026-12-25T17:21:07+08:00",
+      "updated_at": "2026-12-25T18:23:30+08:00",
       "caption_digest": "984a3949cc2ecfdcca978e9e47fc2b3018f610de990be83b07967bade26deee3",
       "day_one": {
         "views": 7,
@@ -9023,7 +9029,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-25T17:21:06+08:00",
+      "updated_at": "2026-12-25T18:23:29+08:00",
       "caption_digest": "b9296d0f51c7fe81abe3ebed3704edafaaa8c4f73dc3609dd08f9bdad0835622",
       "day_one": {
         "views": 2,
@@ -9046,7 +9052,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 2.0,
-      "updated_at": "2026-12-25T17:21:06+08:00",
+      "updated_at": "2026-12-25T18:23:29+08:00",
       "caption_digest": "e34d6f7087999d0309e71d0355859746054c0b41219b3fb0c35c06999e92b4d1",
       "day_one": {
         "views": 2,
@@ -9069,7 +9075,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-25T17:21:06+08:00",
+      "updated_at": "2026-12-25T18:23:29+08:00",
       "caption_digest": "402b87c4fb88346a9304386118876c57ca573648ac129500d7e84f124bea9d70"
     },
     {
@@ -9088,7 +9094,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-25T17:21:05+08:00",
+      "updated_at": "2026-12-25T18:23:28+08:00",
       "caption_digest": "540c9b98048f5e87a72d37771392c715062e10e47f243bcb32d0a43f86e9a224"
     },
     {
@@ -9098,7 +9104,7 @@
       "topic": "",
       "created_at": "2026-12-24T19:14:15+0000",
       "metrics": {
-        "views": 16,
+        "views": 17,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -9107,7 +9113,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-25T17:21:06+08:00",
+      "updated_at": "2026-12-25T18:23:29+08:00",
       "caption_digest": "0bf153901c3a3e3b2cbba02d341ddac1481d3ab4a88374fa849a149a260095d1"
     },
     {
@@ -9126,7 +9132,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 2.0,
-      "updated_at": "2026-12-25T17:21:05+08:00",
+      "updated_at": "2026-12-25T18:23:28+08:00",
       "caption_digest": "a4ac2869bb6f54a5122e1b4c1ac4902636ee720e978cd892ad7834b6647e3bb0"
     },
     {
@@ -9145,7 +9151,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 1.0,
-      "updated_at": "2026-12-25T17:21:05+08:00",
+      "updated_at": "2026-12-25T18:23:28+08:00",
       "caption_digest": "4df175cbb239162400fe8f076dbfa4048efc8fa6cb6adc635630313f9f9ed985"
     },
     {
@@ -9164,7 +9170,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 1.3333333333333333,
-      "updated_at": "2026-12-25T17:21:05+08:00",
+      "updated_at": "2026-12-25T18:23:28+08:00",
       "caption_digest": "4b2f86cd071cef1a9c923ae5265bb88f9caedafbc96759574577e00994152c82"
     },
     {
@@ -9183,7 +9189,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-25T17:21:04+08:00",
+      "updated_at": "2026-12-25T18:23:27+08:00",
       "caption_digest": "cf4cfad71f168706d3d27d34b0f094264d2ad4b819a7f3f91fbecc6a9e81ba02"
     },
     {
@@ -9202,7 +9208,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 0.8,
-      "updated_at": "2026-12-25T17:21:04+08:00",
+      "updated_at": "2026-12-25T18:23:27+08:00",
       "caption_digest": "7486380ab7bdaeb3c13a73ce9947544ec606e08126d96c0b4b6a9e434e4ee211"
     }
   ],
@@ -9212,36 +9218,35 @@
         "hook": "Nak cari geng baru kat sini. Dah follow, komen done ya 🤍",
         "score": 0.34,
         "category": "community",
-        "time": "2026-12-25T17:21:13+08:00"
+        "time": "2026-12-25T18:23:34+08:00"
       },
       {
         "hook": "Sapa sini rindu nak tambah geng baru? Mai sat, kita ⁠support creator lokal sesama kita.",
         "score": 0.3181818181818182,
         "category": "community",
-        "time": "2026-12-25T17:21:13+08:00"
+        "time": "2026-12-25T18:23:34+08:00"
       },
       {
         "hook": "Ada orang suka lipat baju terus simpan, ada yang jenis tumpuk atas kerusi dulu. Korang team mana? 🧺",
         "score": 0.2413793103448276,
         "category": "community",
-        "time": "2026-12-25T17:21:13+08:00"
+        "time": "2026-12-25T18:23:34+08:00"
+      },
+      {
+        "hook": "Jom tambah geng. Dah follow, komen DONE ye 🤍",
+        "score": 0.2,
+        "category": "community",
+        "time": "2026-12-25T18:23:34+08:00"
       },
       {
         "hook": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
         "score": 0.1984924623115578,
         "category": "community",
-        "time": "2026-12-25T17:21:13+08:00"
-      },
-      {
-        "hook": "Bekas makanan kucing terbalik, satu lantai penuh kibble 😂",
-        "score": 0.19047619047619047,
-        "category": "affiliate",
-        "time": "2026-12-25T17:21:13+08:00"
+        "time": "2026-12-25T18:23:34+08:00"
       }
     ],
     "topic_scores": {
-      "Life / Cerita Kehidupan: Perbualan santai: pendapat berbeza tentang perkara kecil dalam kehidupan": 0.2413793103448276,
-      "SHEBA CAT WET FOOD POUCH 70G": 0.19047619047619047
+      "Life / Cerita Kehidupan: Perbualan santai: pendapat berbeza tentang perkara kecil dalam kehidupan": 0.2413793103448276
     },
     "format_scores": {}
   }
