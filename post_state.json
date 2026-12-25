@@ -2,9 +2,9 @@
   "date": "2026-12-26",
   "published": {
     "affiliate": 0,
-    "community": 1,
+    "community": 2,
     "life": 0,
-    "conversation": 1
+    "conversation": 2
   },
   "preview": {
     "affiliate": 0,
@@ -16,7 +16,8 @@
     "community": []
   },
   "published_ids": [
-    "18666035560056737"
+    "18666035560056737",
+    "18038251268878195"
   ],
   "used_topics": [
     "Life / Cerita Kehidupan: Perbualan affiliate: apa tanda-tanda content review yang nampak terlalu menjual?",
@@ -27,9 +28,10 @@
     "Life / Cerita Kehidupan: Perbualan santai: pendapat berbeza tentang perkara kecil dalam kehidupan",
     "Life / Cerita Kehidupan: Perbualan affiliate: apa kategori barang yang korang selalu cari review sebelum beli?",
     "Life / Cerita Kehidupan: Perbualan affiliate: apa pengalaman korang dengan barang viral yang akhirnya berbaloi atau mengecewakan?",
-    "Life / Cerita Kehidupan: Perbualan affiliate: pernah tak jumpa barang murah tetapi masih ragu-ragu nak checkout?"
+    "Life / Cerita Kehidupan: Perbualan affiliate: pernah tak jumpa barang murah tetapi masih ragu-ragu nak checkout?",
+    "Life / Cerita Kehidupan: Perbualan affiliate: apa yang buat orang yakin sebelum beli barang melalui link affiliate?"
   ],
-  "last_published_at": "2026-12-26T00:17:58+08:00",
+  "last_published_at": "2026-12-26T03:45:03+08:00",
   "pending_affiliate_threads": [],
   "community_turn_due": false
 }
