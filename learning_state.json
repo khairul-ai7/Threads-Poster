@@ -1102,7 +1102,7 @@
       "measured_posts": 150
     },
     {
-      "generated_at": "2026-12-25T22:23:33+08:00",
+      "generated_at": "2026-12-25T23:20:41+08:00",
       "source": "own_threads_insights",
       "hook_patterns": [
         {
@@ -1119,15 +1119,15 @@
         },
         {
           "category": "community",
-          "hook_reference": "Ada orang suka lipat baju terus simpan, ada yang jenis tumpuk atas kerusi dulu. Korang team mana? 🧺",
-          "views": 29,
-          "engagement_rate": 0.24138
+          "hook_reference": "Kadang penat juga fikir menu apa nak masak hari ni 🫠",
+          "views": 20,
+          "engagement_rate": 0.3
         },
         {
           "category": "community",
-          "hook_reference": "Jom tambah geng. Dah follow, komen DONE ye 🤍",
-          "views": 20,
-          "engagement_rate": 0.2
+          "hook_reference": "Ada orang suka lipat baju terus simpan, ada yang jenis tumpuk atas kerusi dulu. Korang team mana? 🧺",
+          "views": 29,
+          "engagement_rate": 0.24138
         },
         {
           "category": "community",
@@ -1142,7 +1142,8 @@
       ],
       "formats": [],
       "themes": [
-        "Life / Cerita Kehidupan: Perbualan santai: pendapat berbeza tentang perkara kecil dalam kehidupan"
+        "Life / Cerita Kehidupan: Perbualan santai: pendapat berbeza tentang perkara kecil dalam kehidupan",
+        "Life / Cerita Kehidupan: Perbualan santai: tip praktikal rumah, keluarga, kerja dan kehidupan"
       ],
       "posting_windows": [
         {
@@ -1152,16 +1153,16 @@
           "total_views": 59
         },
         {
+          "hour": 3,
+          "posts": 12,
+          "average_engagement_rate": 0.10816,
+          "total_views": 509
+        },
+        {
           "hour": 10,
           "posts": 5,
           "average_engagement_rate": 0.10325,
           "total_views": 1848
-        },
-        {
-          "hour": 3,
-          "posts": 11,
-          "average_engagement_rate": 0.09159,
-          "total_views": 488
         },
         {
           "hour": 19,
@@ -1170,7 +1171,7 @@
           "total_views": 125
         }
       ],
-      "qualified_posts": 16,
+      "qualified_posts": 17,
       "measured_posts": 158
     }
   ],
