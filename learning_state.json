@@ -1102,7 +1102,7 @@
       "measured_posts": 150
     },
     {
-      "generated_at": "2026-12-25T07:41:54+08:00",
+      "generated_at": "2026-12-25T09:01:48+08:00",
       "source": "own_threads_insights",
       "hook_patterns": [
         {
@@ -1171,7 +1171,7 @@
         }
       ],
       "qualified_posts": 15,
-      "measured_posts": 154
+      "measured_posts": 155
     }
   ],
   "analyzed_ids": [

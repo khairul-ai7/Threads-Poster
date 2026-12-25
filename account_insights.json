@@ -710,6 +710,7 @@
     "followers_count": 169,
     "followers_count_observed_at": "2026-12-24T23:51:21+08:00",
     "shopee_clicks_by_url": {
+      "https://s.shopee.com.my/9AQlxkezU0": 0,
       "https://s.shopee.com.my/2qWiQ9m4sU": 0,
       "https://s.shopee.com.my/qle2kGJ9k": 0,
       "https://s.shopee.com.my/6q2rBgMQTL": 0,
@@ -768,10 +769,10 @@
       "https://s.shopee.com.my/BS4PRdyyp": 0,
       "https://s.shopee.com.my/9zw03OHxpl": 0
     },
-    "shopee_clicks_by_url_observed_at": "2026-12-25T07:41:53+08:00"
+    "shopee_clicks_by_url_observed_at": "2026-12-25T09:01:48+08:00"
   },
   "2026-12-25": {
     "followers_count": 169,
-    "followers_count_observed_at": "2026-12-25T07:41:53+08:00"
+    "followers_count_observed_at": "2026-12-25T09:01:48+08:00"
   }
 }
