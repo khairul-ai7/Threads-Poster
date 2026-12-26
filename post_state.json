@@ -1,7 +1,7 @@
 {
   "date": "2026-12-26",
   "published": {
-    "affiliate": 2,
+    "affiliate": 3,
     "community": 2,
     "life": 0,
     "conversation": 2
@@ -14,7 +14,8 @@
   "used_products": {
     "affiliate": [
       "https://s.shopee.com.my/3qPFcG4t4c",
-      "https://s.shopee.com.my/3B9YoqCChD"
+      "https://s.shopee.com.my/3B9YoqCChD",
+      "https://s.shopee.com.my/7pvONPuRDu"
     ],
     "community": []
   },
@@ -22,7 +23,8 @@
     "18666035560056737",
     "18038251268878195",
     "18066277673658135",
-    "18152324563570825"
+    "18152324563570825",
+    "18123696553983146"
   ],
   "used_topics": [
     "Life / Cerita Kehidupan: Perbualan affiliate: apa tanda-tanda content review yang nampak terlalu menjual?",
@@ -36,7 +38,7 @@
     "Life / Cerita Kehidupan: Perbualan affiliate: pernah tak jumpa barang murah tetapi masih ragu-ragu nak checkout?",
     "Life / Cerita Kehidupan: Perbualan affiliate: apa yang buat orang yakin sebelum beli barang melalui link affiliate?"
   ],
-  "last_published_at": "2026-12-26T09:00:09+08:00",
+  "last_published_at": "2026-12-26T09:58:38+08:00",
   "pending_affiliate_threads": [],
   "community_turn_due": false,
   "affiliate_threads": [
@@ -59,6 +61,16 @@
       "link_in_reply": true,
       "media_attached": true,
       "published_at": "2026-12-26T08:59:45+08:00"
+    },
+    {
+      "product_id": "4541657728",
+      "page_one_id": "18123696553983146",
+      "page_two_id": "18039642455908922",
+      "page_three_id": "17955588750360237",
+      "format_version": 3,
+      "link_in_reply": true,
+      "media_attached": true,
+      "published_at": "2026-12-26T09:58:14+08:00"
     }
   ]
 }
