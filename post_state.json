@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "published": {
-    "affiliate": 4,
-    "community": 3,
+    "affiliate": 0,
+    "community": 1,
     "life": 0,
-    "conversation": 3
+    "conversation": 1
   },
   "preview": {
     "affiliate": 0,
@@ -12,27 +12,13 @@
     "life": 0
   },
   "used_products": {
-    "affiliate": [
-      "https://s.shopee.com.my/3qPFcG4t4c",
-      "https://s.shopee.com.my/3B9YoqCChD",
-      "https://s.shopee.com.my/7pvONPuRDu",
-      "https://s.shopee.com.my/3qPFZhC3WL"
-    ],
+    "affiliate": [],
     "community": []
   },
   "published_ids": [
-    "18666035560056737",
-    "18038251268878195",
-    "18066277673658135",
-    "18152324563570825",
-    "18123696553983146",
-    "18115384682205439",
-    "18163206523511521"
+    "18119618069224746"
   ],
   "used_topics": [
-    "Life / Cerita Kehidupan: Perbualan affiliate: apa tanda-tanda content review yang nampak terlalu menjual?",
-    "Life / Cerita Kehidupan: Perbualan membeli-belah: korang tengok saiz atau bahan dulu sebelum beli?",
-    "Life / Cerita Kehidupan: Perbualan harian: teknologi dan aplikasi yang betul-betul memudahkan hidup",
     "Life / Cerita Kehidupan: Perbualan santai: tip praktikal rumah, keluarga, kerja dan kehidupan",
     "Life / Cerita Kehidupan: Perbualan harian: pengalaman membeli-belah online dan tip elak tersalah beli",
     "Life / Cerita Kehidupan: Perbualan santai: pendapat berbeza tentang perkara kecil dalam kehidupan",
@@ -40,51 +26,10 @@
     "Life / Cerita Kehidupan: Perbualan affiliate: apa pengalaman korang dengan barang viral yang akhirnya berbaloi atau mengecewakan?",
     "Life / Cerita Kehidupan: Perbualan affiliate: pernah tak jumpa barang murah tetapi masih ragu-ragu nak checkout?",
     "Life / Cerita Kehidupan: Perbualan affiliate: apa yang buat orang yakin sebelum beli barang melalui link affiliate?",
-    "Life / Cerita Kehidupan: Perbualan harian: pilihan makanan, tempat makan dan tip berjimat"
+    "Life / Cerita Kehidupan: Perbualan harian: pilihan makanan, tempat makan dan tip berjimat",
+    "Life / Cerita Kehidupan: Perbualan santai: perkara kecil yang orang harap lebih ramai faham"
   ],
-  "last_published_at": "2026-12-26T11:48:19+08:00",
+  "last_published_at": "2026-12-27T00:07:52+08:00",
   "pending_affiliate_threads": [],
-  "community_turn_due": false,
-  "affiliate_threads": [
-    {
-      "product_id": "25806494205",
-      "page_one_id": "18066277673658135",
-      "page_two_id": "18138111769683827",
-      "page_three_id": "18134768957484696",
-      "format_version": 3,
-      "link_in_reply": true,
-      "media_attached": true,
-      "published_at": "2026-12-26T07:38:11+08:00"
-    },
-    {
-      "product_id": "8610543070",
-      "page_one_id": "18152324563570825",
-      "page_two_id": "18158052040527416",
-      "page_three_id": "18111733022645795",
-      "format_version": 3,
-      "link_in_reply": true,
-      "media_attached": true,
-      "published_at": "2026-12-26T08:59:45+08:00"
-    },
-    {
-      "product_id": "4541657728",
-      "page_one_id": "18123696553983146",
-      "page_two_id": "18039642455908922",
-      "page_three_id": "17955588750360237",
-      "format_version": 3,
-      "link_in_reply": true,
-      "media_attached": true,
-      "published_at": "2026-12-26T09:58:14+08:00"
-    },
-    {
-      "product_id": "26138438414",
-      "page_one_id": "18163206523511521",
-      "page_two_id": "17889789345582344",
-      "page_three_id": "17895916992620571",
-      "format_version": 3,
-      "link_in_reply": true,
-      "media_attached": true,
-      "published_at": "2026-12-26T11:47:57+08:00"
-    }
-  ]
+  "community_turn_due": false
 }
