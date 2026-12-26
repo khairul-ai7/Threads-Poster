@@ -1,7 +1,7 @@
 {
   "version": 2,
   "created_at": "2026-12-07T18:12:48+08:00",
-  "updated_at": "2026-12-26T12:29:35+08:00",
+  "updated_at": "2026-12-26T12:49:32+08:00",
   "posts": [
     {
       "id": "18120269234115840",
@@ -1632,6 +1632,15 @@
       "status": "published",
       "original_comment": "https://doyousmellcooking.fsfapps.workers.dev/\ntry apps ni sis.. \nhope menbantu cari idea. key in je bahan apa yg ada.",
       "suggested_reply": "Seriuslah, senang betul kerja kalau tinggal key in bahan yang ada dalam peti ais tu kan 😅 Nanti satgi nak cuba tengok link tu, terima kasih hantarkan suggestion ni!"
+    },
+    {
+      "id": "17950453026379525",
+      "time": "2026-12-26T12:49:26+08:00",
+      "post_id": "18115384682205439",
+      "author": "syazana_zana91",
+      "status": "published",
+      "original_comment": "Western laaaa",
+      "suggested_reply": "Aduhai, tekak memang meragam kalau terbayang kuah banjir dengan ayam goreng panas-panas 🤤"
     }
   ],
   "promoted_products": [
@@ -6350,6 +6359,12 @@
       "status": "completed",
       "details": "generated=0; skipped=1; failed=0; processed=0; detected=0; pending=0",
       "time": "2026-12-26T12:29:35+08:00"
+    },
+    {
+      "action": "own_reply_review",
+      "status": "completed",
+      "details": "generated=1; skipped=0; failed=0; processed=1; detected=1; pending=0",
+      "time": "2026-12-26T12:49:26+08:00"
     }
   ],
   "performance": [
@@ -9240,7 +9255,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 1.0,
-      "updated_at": "2026-12-26T11:48:27+08:00",
+      "updated_at": "2026-12-26T12:49:32+08:00",
       "caption_digest": "978790283ce912099fe9ee458973e45dc2dae9e5d02b8bc52ca6a49e7be8baa9",
       "day_one": {
         "views": 3,
@@ -9263,7 +9278,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-26T11:48:27+08:00",
+      "updated_at": "2026-12-26T12:49:32+08:00",
       "caption_digest": "bd568259278efea5ef9502ba5efc7038d09ebdf481f3bf5ef79069d09380c06b",
       "day_one": {
         "views": 3,
@@ -9286,7 +9301,7 @@
       },
       "weighted_engagements": 6,
       "engagement_rate": 0.3,
-      "updated_at": "2026-12-26T11:48:26+08:00",
+      "updated_at": "2026-12-26T12:49:31+08:00",
       "caption_digest": "59f2c2c98772b8326a09b884b5c9f0ed740b1c3c162fe3f31431b6ff4717a255",
       "day_one": {
         "views": 19,
@@ -9309,7 +9324,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 0.17391304347826086,
-      "updated_at": "2026-12-26T11:48:26+08:00",
+      "updated_at": "2026-12-26T12:49:32+08:00",
       "caption_digest": "62c1d87618e87fa534872bc440c4936de784ce7fe2b7cb96b1aa9b1f85ff668e",
       "day_one": {
         "views": 15,
@@ -9332,7 +9347,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 0.19047619047619047,
-      "updated_at": "2026-12-26T11:48:26+08:00",
+      "updated_at": "2026-12-26T12:49:31+08:00",
       "caption_digest": "6cbad22ca67fc2980eb937b710089299dee631cf1ca127fd124787ae44f3a90f",
       "day_one": {
         "views": 20,
@@ -9355,7 +9370,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 0.5,
-      "updated_at": "2026-12-26T11:48:25+08:00",
+      "updated_at": "2026-12-26T12:49:31+08:00",
       "caption_digest": "c1b1c2b19643680b4016d6c8873ebd1cfe00a050bdb6ceef646750b3d8ee870d",
       "day_one": {
         "views": 8,
@@ -9378,7 +9393,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 0.5714285714285714,
-      "updated_at": "2026-12-26T11:48:25+08:00",
+      "updated_at": "2026-12-26T12:49:31+08:00",
       "caption_digest": "984a3949cc2ecfdcca978e9e47fc2b3018f610de990be83b07967bade26deee3",
       "day_one": {
         "views": 7,
@@ -9401,7 +9416,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-26T11:48:25+08:00",
+      "updated_at": "2026-12-26T12:49:31+08:00",
       "caption_digest": "b9296d0f51c7fe81abe3ebed3704edafaaa8c4f73dc3609dd08f9bdad0835622",
       "day_one": {
         "views": 2,
@@ -9424,7 +9439,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 2.0,
-      "updated_at": "2026-12-26T11:48:25+08:00",
+      "updated_at": "2026-12-26T12:49:31+08:00",
       "caption_digest": "e34d6f7087999d0309e71d0355859746054c0b41219b3fb0c35c06999e92b4d1",
       "day_one": {
         "views": 2,
@@ -9447,7 +9462,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-26T11:48:24+08:00",
+      "updated_at": "2026-12-26T12:49:30+08:00",
       "caption_digest": "402b87c4fb88346a9304386118876c57ca573648ac129500d7e84f124bea9d70",
       "day_one": {
         "views": 5,
@@ -9470,7 +9485,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-26T11:48:24+08:00",
+      "updated_at": "2026-12-26T12:49:30+08:00",
       "caption_digest": "540c9b98048f5e87a72d37771392c715062e10e47f243bcb32d0a43f86e9a224",
       "day_one": {
         "views": 7,
@@ -9493,7 +9508,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-26T11:48:24+08:00",
+      "updated_at": "2026-12-26T12:49:30+08:00",
       "caption_digest": "0bf153901c3a3e3b2cbba02d341ddac1481d3ab4a88374fa849a149a260095d1",
       "day_one": {
         "views": 19,
@@ -9516,7 +9531,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 1.3333333333333333,
-      "updated_at": "2026-12-26T11:48:23+08:00",
+      "updated_at": "2026-12-26T12:49:30+08:00",
       "caption_digest": "a4ac2869bb6f54a5122e1b4c1ac4902636ee720e978cd892ad7834b6647e3bb0",
       "day_one": {
         "views": 3,
@@ -9539,7 +9554,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 0.8,
-      "updated_at": "2026-12-26T11:48:23+08:00",
+      "updated_at": "2026-12-26T12:49:30+08:00",
       "caption_digest": "4df175cbb239162400fe8f076dbfa4048efc8fa6cb6adc635630313f9f9ed985",
       "day_one": {
         "views": 5,
@@ -9562,7 +9577,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 1.3333333333333333,
-      "updated_at": "2026-12-26T11:48:23+08:00",
+      "updated_at": "2026-12-26T12:49:29+08:00",
       "caption_digest": "4b2f86cd071cef1a9c923ae5265bb88f9caedafbc96759574577e00994152c82",
       "day_one": {
         "views": 3,
@@ -9585,7 +9600,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-26T11:48:22+08:00",
+      "updated_at": "2026-12-26T12:49:29+08:00",
       "caption_digest": "cf4cfad71f168706d3d27d34b0f094264d2ad4b819a7f3f91fbecc6a9e81ba02",
       "day_one": {
         "views": 3,
@@ -9608,8 +9623,12 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 0.5714285714285714,
-      "updated_at": "2026-12-26T11:48:22+08:00",
-      "caption_digest": "7486380ab7bdaeb3c13a73ce9947544ec606e08126d96c0b4b6a9e434e4ee211"
+      "updated_at": "2026-12-26T12:49:29+08:00",
+      "caption_digest": "7486380ab7bdaeb3c13a73ce9947544ec606e08126d96c0b4b6a9e434e4ee211",
+      "day_one": {
+        "views": 7,
+        "observed_at": "2026-12-26T12:49:29+08:00"
+      }
     },
     {
       "id": "18666035560056737",
@@ -9627,7 +9646,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-26T11:48:22+08:00",
+      "updated_at": "2026-12-26T12:49:28+08:00",
       "caption_digest": "edaed51e562d1cb8ba336a37108c041b0842e76ed98fbfaeb631dc8ad56cd70c"
     },
     {
@@ -9646,7 +9665,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-26T11:48:21+08:00",
+      "updated_at": "2026-12-26T12:49:28+08:00",
       "caption_digest": "a46dd71042058f1df74309e0786efc4a372377a9c2cf22d0c0342ba914dccc89"
     },
     {
@@ -9656,7 +9675,7 @@
       "topic": "",
       "created_at": "2026-12-25T19:10:05+0000",
       "metrics": {
-        "views": 29,
+        "views": 30,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -9665,7 +9684,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-26T11:48:21+08:00",
+      "updated_at": "2026-12-26T12:49:28+08:00",
       "caption_digest": "cdec529948607926efff4be1b8f239605cb6487c4c454a15ee62f2a290c6c4f6"
     },
     {
@@ -9684,7 +9703,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 4.0,
-      "updated_at": "2026-12-26T11:48:21+08:00",
+      "updated_at": "2026-12-26T12:49:28+08:00",
       "caption_digest": "8ab41f48fe6e2d04f1b4e0f5e04ce2695bb8c095d9b94c025736128874c9fe6e"
     },
     {
@@ -9703,7 +9722,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 4.0,
-      "updated_at": "2026-12-26T11:48:21+08:00",
+      "updated_at": "2026-12-26T12:49:27+08:00",
       "caption_digest": "d46bfbb45cf0c7eae2178e7d48eb662f83eb2d6753f118e9043e0c684bfe5af7"
     },
     {
@@ -9722,7 +9741,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 2.0,
-      "updated_at": "2026-12-26T11:48:20+08:00",
+      "updated_at": "2026-12-26T12:49:27+08:00",
       "caption_digest": "ebef4d915ad5ba1d79050823fc60d6738f4513cec604f84e1ba6e36cccfade87"
     },
     {
@@ -9732,16 +9751,16 @@
       "topic": "Life / Cerita Kehidupan: Perbualan harian: pilihan makanan, tempat makan dan tip berjimat",
       "created_at": "2026-12-26T02:50:07+0000",
       "metrics": {
-        "views": 3,
+        "views": 4,
         "likes": 0,
-        "replies": 0,
+        "replies": 2,
         "reposts": 0,
         "quotes": 0,
         "shares": 0
       },
-      "weighted_engagements": 0,
-      "engagement_rate": 0.0,
-      "updated_at": "2026-12-26T11:48:20+08:00",
+      "weighted_engagements": 4,
+      "engagement_rate": 1.0,
+      "updated_at": "2026-12-26T12:49:27+08:00",
       "caption_digest": "d6f3b3baca71055458b49706d45447ba7a7f7cc8418d1db16f00970fb945ec83"
     },
     {
@@ -9751,7 +9770,7 @@
       "topic": "Auremi 2/3 Tier Rak Pinggan Dish Rack Stainless Steel Dish Drainer Rak Dish Plate Drying Storage Rack Organizer",
       "created_at": "2026-12-26T03:47:54+0000",
       "metrics": {
-        "views": 0,
+        "views": 8,
         "likes": 0,
         "replies": 2,
         "reposts": 0,
@@ -9759,8 +9778,8 @@
         "shares": 0
       },
       "weighted_engagements": 4,
-      "engagement_rate": null,
-      "updated_at": "2026-12-26T11:48:20+08:00",
+      "engagement_rate": 0.5,
+      "updated_at": "2026-12-26T12:49:27+08:00",
       "caption_digest": "c5a6f9969f5f5798306f3c0db461510472b698d9186d478500dc854f8497e174"
     }
   ],
@@ -9770,31 +9789,31 @@
         "hook": "Nak cari geng baru kat sini. Dah follow, komen done ya 🤍",
         "score": 0.34,
         "category": "community",
-        "time": "2026-12-26T11:48:28+08:00"
+        "time": "2026-12-26T12:49:33+08:00"
       },
       {
         "hook": "Sapa sini rindu nak tambah geng baru? Mai sat, kita ⁠support creator lokal sesama kita.",
         "score": 0.3181818181818182,
         "category": "community",
-        "time": "2026-12-26T11:48:28+08:00"
+        "time": "2026-12-26T12:49:33+08:00"
       },
       {
         "hook": "Kadang penat juga fikir menu apa nak masak hari ni 🫠",
         "score": 0.3,
         "category": "community",
-        "time": "2026-12-26T11:48:28+08:00"
+        "time": "2026-12-26T12:49:33+08:00"
       },
       {
         "hook": "Ada orang suka lipat baju terus simpan, ada yang jenis tumpuk atas kerusi dulu. Korang team mana? 🧺",
         "score": 0.2413793103448276,
         "category": "community",
-        "time": "2026-12-26T11:48:28+08:00"
+        "time": "2026-12-26T12:49:33+08:00"
       },
       {
         "hook": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
         "score": 0.1984924623115578,
         "category": "community",
-        "time": "2026-12-26T11:48:28+08:00"
+        "time": "2026-12-26T12:49:33+08:00"
       }
     ],
     "topic_scores": {
