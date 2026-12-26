@@ -1,7 +1,7 @@
 {
   "version": 2,
   "created_at": "2026-12-07T18:12:48+08:00",
-  "updated_at": "2026-12-26T20:20:46+08:00",
+  "updated_at": "2026-12-26T21:14:13+08:00",
   "posts": [
     {
       "id": "18120269234115840",
@@ -1650,6 +1650,15 @@
       "status": "published",
       "original_comment": "Done follow",
       "suggested_reply": "Terima kasih! Dah follow balik depa semua kat sini ✨"
+    },
+    {
+      "id": "18025847438970293",
+      "time": "2026-12-26T21:14:13+08:00",
+      "post_id": "18145759957619314",
+      "author": "mielyaahmad",
+      "status": "published",
+      "original_comment": "Done ✔️fb",
+      "suggested_reply": "Mantap Mielya! Satgi Qalesya check list tu mana yang belum follow balik. 🫶"
     }
   ],
   "promoted_products": [
@@ -6482,6 +6491,12 @@
       "status": "completed",
       "details": "generated=0; skipped=0; failed=0; processed=0; detected=0; pending=0",
       "time": "2026-12-26T20:20:46+08:00"
+    },
+    {
+      "action": "own_reply_review",
+      "status": "completed",
+      "details": "generated=1; skipped=0; failed=0; processed=1; detected=1; pending=0",
+      "time": "2026-12-26T21:14:13+08:00"
     }
   ],
   "performance": [
