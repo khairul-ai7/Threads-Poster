@@ -1,7 +1,7 @@
 {
   "version": 2,
   "created_at": "2026-12-07T18:12:48+08:00",
-  "updated_at": "2026-12-26T19:36:52+08:00",
+  "updated_at": "2026-12-26T19:49:52+08:00",
   "posts": [
     {
       "id": "18120269234115840",
@@ -1641,6 +1641,15 @@
       "status": "published",
       "original_comment": "Western laaaa",
       "suggested_reply": "Aduhai, tekak memang meragam kalau terbayang kuah banjir dengan ayam goreng panas-panas 🤤"
+    },
+    {
+      "id": "18120458285110095",
+      "time": "2026-12-26T19:49:52+08:00",
+      "post_id": "18145759957619314",
+      "author": "cikpuan_n_",
+      "status": "published",
+      "original_comment": "Done follow",
+      "suggested_reply": "Terima kasih! Dah follow balik depa semua kat sini ✨"
     }
   ],
   "promoted_products": [
@@ -6455,6 +6464,12 @@
       "status": "completed",
       "details": "generated=0; skipped=0; failed=0; processed=0; detected=0; pending=0",
       "time": "2026-12-26T19:36:46+08:00"
+    },
+    {
+      "action": "own_reply_review",
+      "status": "completed",
+      "details": "generated=1; skipped=0; failed=0; processed=1; detected=1; pending=0",
+      "time": "2026-12-26T19:49:52+08:00"
     }
   ],
   "performance": [
