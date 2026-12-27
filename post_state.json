@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "published": {
-    "affiliate": 4,
-    "community": 3,
+    "affiliate": 0,
+    "community": 1,
     "life": 0,
-    "conversation": 3
+    "conversation": 1
   },
   "preview": {
     "affiliate": 0,
@@ -12,27 +12,13 @@
     "life": 0
   },
   "used_products": {
-    "affiliate": [
-      "https://s.shopee.com.my/7Kz7mYMlW9",
-      "https://s.shopee.com.my/7pvONIk4CP",
-      "https://s.shopee.com.my/4LLWCz7lJX",
-      "https://s.shopee.com.my/6fjQzKPIrx"
-    ],
+    "affiliate": [],
     "community": []
   },
   "published_ids": [
-    "18119618069224746",
-    "18138613498813606",
-    "18146389420634067",
-    "18105044522086944",
-    "18101377181139821",
-    "17939587185146904",
-    "18117153911235908"
+    "18127986550940055"
   ],
   "used_topics": [
-    "Life / Cerita Kehidupan: Perbualan santai: tip praktikal rumah, keluarga, kerja dan kehidupan",
-    "Life / Cerita Kehidupan: Perbualan harian: pengalaman membeli-belah online dan tip elak tersalah beli",
-    "Life / Cerita Kehidupan: Perbualan santai: pendapat berbeza tentang perkara kecil dalam kehidupan",
     "Life / Cerita Kehidupan: Perbualan affiliate: apa kategori barang yang korang selalu cari review sebelum beli?",
     "Life / Cerita Kehidupan: Perbualan affiliate: apa pengalaman korang dengan barang viral yang akhirnya berbaloi atau mengecewakan?",
     "Life / Cerita Kehidupan: Perbualan affiliate: pernah tak jumpa barang murah tetapi masih ragu-ragu nak checkout?",
@@ -40,51 +26,10 @@
     "Life / Cerita Kehidupan: Perbualan harian: pilihan makanan, tempat makan dan tip berjimat",
     "Life / Cerita Kehidupan: Perbualan santai: perkara kecil yang orang harap lebih ramai faham",
     "Life / Cerita Kehidupan: Perbualan affiliate: korang lebih percaya review jujur, video demo atau komen pembeli?",
-    "Life / Cerita Kehidupan: Perbualan affiliate: korang suka tengok perbandingan beberapa produk atau satu review mendalam?"
+    "Life / Cerita Kehidupan: Perbualan affiliate: korang suka tengok perbandingan beberapa produk atau satu review mendalam?",
+    "Life / Cerita Kehidupan: Perbualan santai: tip praktikal rumah, keluarga, kerja dan kehidupan"
   ],
-  "last_published_at": "2026-12-27T11:52:24+08:00",
+  "last_published_at": "2026-12-28T00:14:16+08:00",
   "pending_affiliate_threads": [],
-  "community_turn_due": false,
-  "affiliate_threads": [
-    {
-      "product_id": "24962747917",
-      "page_one_id": "18146389420634067",
-      "page_two_id": "18111414305372531",
-      "page_three_id": "17922291195259544",
-      "format_version": 3,
-      "link_in_reply": true,
-      "media_attached": true,
-      "published_at": "2026-12-27T07:06:15+08:00"
-    },
-    {
-      "product_id": "24975601642",
-      "page_one_id": "18105044522086944",
-      "page_two_id": "18121667102120913",
-      "page_three_id": "18140801083748039",
-      "format_version": 3,
-      "link_in_reply": true,
-      "media_attached": true,
-      "published_at": "2026-12-27T08:05:23+08:00"
-    },
-    {
-      "product_id": "23318707250",
-      "page_one_id": "18101377181139821",
-      "page_two_id": "18187680136448807",
-      "page_three_id": "18163980355519350",
-      "format_version": 3,
-      "link_in_reply": true,
-      "media_attached": true,
-      "published_at": "2026-12-27T09:02:14+08:00"
-    },
-    {
-      "product_id": "24258312585",
-      "page_one_id": "18117153911235908",
-      "page_two_id": "17899725516439958",
-      "page_three_id": "18199132090405046",
-      "format_version": 3,
-      "link_in_reply": true,
-      "media_attached": true,
-      "published_at": "2026-12-27T11:51:58+08:00"
-    }
-  ]
+  "community_turn_due": false
 }
