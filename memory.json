@@ -1,7 +1,7 @@
 {
   "version": 2,
   "created_at": "2026-12-07T18:12:48+08:00",
-  "updated_at": "2026-12-27T11:52:32+08:00",
+  "updated_at": "2026-12-27T12:34:27+08:00",
   "posts": [
     {
       "id": "18120269234115840",
@@ -6884,6 +6884,12 @@
       "status": "success",
       "details": "mode=affiliate; post_id=18117153911235908; topic=TYESO Silicone Non-slip Boot TS-8102/TS-8103/TS-8104/TS-8105/TS-8106/TS-8107/TS-8108/TS-8109",
       "time": "2026-12-27T11:52:24+08:00"
+    },
+    {
+      "action": "own_reply_review",
+      "status": "completed",
+      "details": "generated=0; skipped=1; failed=0; processed=0; detected=0; pending=0",
+      "time": "2026-12-27T12:34:27+08:00"
     }
   ],
   "performance": [
