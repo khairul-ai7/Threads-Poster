@@ -1,7 +1,7 @@
 {
   "date": "2026-12-27",
   "published": {
-    "affiliate": 3,
+    "affiliate": 4,
     "community": 3,
     "life": 0,
     "conversation": 3
@@ -15,7 +15,8 @@
     "affiliate": [
       "https://s.shopee.com.my/7Kz7mYMlW9",
       "https://s.shopee.com.my/7pvONIk4CP",
-      "https://s.shopee.com.my/4LLWCz7lJX"
+      "https://s.shopee.com.my/4LLWCz7lJX",
+      "https://s.shopee.com.my/6fjQzKPIrx"
     ],
     "community": []
   },
@@ -25,7 +26,8 @@
     "18146389420634067",
     "18105044522086944",
     "18101377181139821",
-    "17939587185146904"
+    "17939587185146904",
+    "18117153911235908"
   ],
   "used_topics": [
     "Life / Cerita Kehidupan: Perbualan santai: tip praktikal rumah, keluarga, kerja dan kehidupan",
@@ -40,7 +42,7 @@
     "Life / Cerita Kehidupan: Perbualan affiliate: korang lebih percaya review jujur, video demo atau komen pembeli?",
     "Life / Cerita Kehidupan: Perbualan affiliate: korang suka tengok perbandingan beberapa produk atau satu review mendalam?"
   ],
-  "last_published_at": "2026-12-27T10:51:27+08:00",
+  "last_published_at": "2026-12-27T11:52:24+08:00",
   "pending_affiliate_threads": [],
   "community_turn_due": false,
   "affiliate_threads": [
@@ -73,6 +75,16 @@
       "link_in_reply": true,
       "media_attached": true,
       "published_at": "2026-12-27T09:02:14+08:00"
+    },
+    {
+      "product_id": "24258312585",
+      "page_one_id": "18117153911235908",
+      "page_two_id": "17899725516439958",
+      "page_three_id": "18199132090405046",
+      "format_version": 3,
+      "link_in_reply": true,
+      "media_attached": true,
+      "published_at": "2026-12-27T11:51:58+08:00"
     }
   ]
 }
