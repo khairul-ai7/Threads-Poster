@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "published": {
-    "affiliate": 4,
-    "community": 3,
+    "affiliate": 0,
+    "community": 1,
     "life": 0,
-    "conversation": 3
+    "conversation": 1
   },
   "preview": {
     "affiliate": 0,
@@ -12,27 +12,13 @@
     "life": 0
   },
   "used_products": {
-    "affiliate": [
-      "https://s.shopee.com.my/8KreyWnkw2",
-      "https://s.shopee.com.my/1CX37mRKd",
-      "https://s.shopee.com.my/5AudCcSlqG",
-      "https://s.shopee.com.my/3B9Yotccxe"
-    ],
+    "affiliate": [],
     "community": []
   },
   "published_ids": [
-    "18127986550940055",
-    "18136376947888559",
-    "18663979498012489",
-    "18125096033326868",
-    "17949692304391815",
-    "18125455736049937",
-    "17910702285353636"
+    "17899721733434068"
   ],
   "used_topics": [
-    "Life / Cerita Kehidupan: Perbualan affiliate: apa kategori barang yang korang selalu cari review sebelum beli?",
-    "Life / Cerita Kehidupan: Perbualan affiliate: apa pengalaman korang dengan barang viral yang akhirnya berbaloi atau mengecewakan?",
-    "Life / Cerita Kehidupan: Perbualan affiliate: pernah tak jumpa barang murah tetapi masih ragu-ragu nak checkout?",
     "Life / Cerita Kehidupan: Perbualan affiliate: apa yang buat orang yakin sebelum beli barang melalui link affiliate?",
     "Life / Cerita Kehidupan: Perbualan harian: pilihan makanan, tempat makan dan tip berjimat",
     "Life / Cerita Kehidupan: Perbualan santai: perkara kecil yang orang harap lebih ramai faham",
@@ -40,51 +26,10 @@
     "Life / Cerita Kehidupan: Perbualan affiliate: korang suka tengok perbandingan beberapa produk atau satu review mendalam?",
     "Life / Cerita Kehidupan: Perbualan santai: tip praktikal rumah, keluarga, kerja dan kehidupan",
     "Life / Cerita Kehidupan: Perbualan santai: pendapat berbeza tentang perkara kecil dalam kehidupan",
-    "Life / Cerita Kehidupan: Perbualan membeli-belah: korang tengok saiz atau bahan dulu sebelum beli?"
+    "Life / Cerita Kehidupan: Perbualan membeli-belah: korang tengok saiz atau bahan dulu sebelum beli?",
+    "Life / Cerita Kehidupan: Perbualan affiliate: apa tanda-tanda content review yang nampak terlalu menjual?"
   ],
-  "last_published_at": "2026-12-28T11:59:14+08:00",
+  "last_published_at": "2026-12-29T00:27:09+08:00",
   "pending_affiliate_threads": [],
-  "community_turn_due": false,
-  "affiliate_threads": [
-    {
-      "product_id": "23820114366",
-      "page_one_id": "18663979498012489",
-      "page_two_id": "18123695288094444",
-      "page_three_id": "17997993654097506",
-      "format_version": 3,
-      "link_in_reply": true,
-      "media_attached": true,
-      "published_at": "2026-12-28T07:08:06+08:00"
-    },
-    {
-      "product_id": "6050706544",
-      "page_one_id": "18125096033326868",
-      "page_two_id": "18088545845721457",
-      "page_three_id": "18106861568060850",
-      "format_version": 3,
-      "link_in_reply": true,
-      "media_attached": true,
-      "published_at": "2026-12-28T08:11:29+08:00"
-    },
-    {
-      "product_id": "17501892569",
-      "page_one_id": "17949692304391815",
-      "page_two_id": "18028063328723558",
-      "page_three_id": "18157795087567440",
-      "format_version": 3,
-      "link_in_reply": true,
-      "media_attached": true,
-      "published_at": "2026-12-28T09:49:14+08:00"
-    },
-    {
-      "product_id": "25253275794",
-      "page_one_id": "17910702285353636",
-      "page_two_id": "17875632831684264",
-      "page_three_id": "17960069700038165",
-      "format_version": 3,
-      "link_in_reply": true,
-      "media_attached": true,
-      "published_at": "2026-12-28T11:58:51+08:00"
-    }
-  ]
+  "community_turn_due": false
 }
