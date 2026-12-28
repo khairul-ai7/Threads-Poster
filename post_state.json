@@ -1,7 +1,7 @@
 {
   "date": "2026-12-28",
   "published": {
-    "affiliate": 2,
+    "affiliate": 3,
     "community": 2,
     "life": 0,
     "conversation": 2
@@ -14,7 +14,8 @@
   "used_products": {
     "affiliate": [
       "https://s.shopee.com.my/8KreyWnkw2",
-      "https://s.shopee.com.my/1CX37mRKd"
+      "https://s.shopee.com.my/1CX37mRKd",
+      "https://s.shopee.com.my/5AudCcSlqG"
     ],
     "community": []
   },
@@ -22,7 +23,8 @@
     "18127986550940055",
     "18136376947888559",
     "18663979498012489",
-    "18125096033326868"
+    "18125096033326868",
+    "17949692304391815"
   ],
   "used_topics": [
     "Life / Cerita Kehidupan: Perbualan affiliate: apa kategori barang yang korang selalu cari review sebelum beli?",
@@ -36,7 +38,7 @@
     "Life / Cerita Kehidupan: Perbualan santai: tip praktikal rumah, keluarga, kerja dan kehidupan",
     "Life / Cerita Kehidupan: Perbualan santai: pendapat berbeza tentang perkara kecil dalam kehidupan"
   ],
-  "last_published_at": "2026-12-28T08:11:53+08:00",
+  "last_published_at": "2026-12-28T09:49:40+08:00",
   "pending_affiliate_threads": [],
   "community_turn_due": false,
   "affiliate_threads": [
@@ -59,6 +61,16 @@
       "link_in_reply": true,
       "media_attached": true,
       "published_at": "2026-12-28T08:11:29+08:00"
+    },
+    {
+      "product_id": "17501892569",
+      "page_one_id": "17949692304391815",
+      "page_two_id": "18028063328723558",
+      "page_three_id": "18157795087567440",
+      "format_version": 3,
+      "link_in_reply": true,
+      "media_attached": true,
+      "published_at": "2026-12-28T09:49:14+08:00"
     }
   ]
 }
