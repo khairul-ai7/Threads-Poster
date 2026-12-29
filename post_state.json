@@ -1,7 +1,7 @@
 {
   "date": "2026-12-29",
   "published": {
-    "affiliate": 1,
+    "affiliate": 2,
     "community": 1,
     "life": 0,
     "conversation": 1
@@ -13,13 +13,15 @@
   },
   "used_products": {
     "affiliate": [
-      "https://s.shopee.com.my/4qHmo0U2XH"
+      "https://s.shopee.com.my/4qHmo0U2XH",
+      "https://s.shopee.com.my/30q8cdb1Ev"
     ],
     "community": []
   },
   "published_ids": [
     "17899721733434068",
-    "17910663234680898"
+    "17910663234680898",
+    "17920037442488642"
   ],
   "used_topics": [
     "Life / Cerita Kehidupan: Perbualan affiliate: apa yang buat orang yakin sebelum beli barang melalui link affiliate?",
@@ -32,7 +34,7 @@
     "Life / Cerita Kehidupan: Perbualan membeli-belah: korang tengok saiz atau bahan dulu sebelum beli?",
     "Life / Cerita Kehidupan: Perbualan affiliate: apa tanda-tanda content review yang nampak terlalu menjual?"
   ],
-  "last_published_at": "2026-12-29T07:43:41+08:00",
+  "last_published_at": "2026-12-29T09:50:02+08:00",
   "pending_affiliate_threads": [],
   "community_turn_due": false,
   "affiliate_threads": [
@@ -45,6 +47,16 @@
       "link_in_reply": true,
       "media_attached": true,
       "published_at": "2026-12-29T07:43:18+08:00"
+    },
+    {
+      "product_id": "6457474819",
+      "page_one_id": "17920037442488642",
+      "page_two_id": "18121198748121968",
+      "page_three_id": "18392759005239557",
+      "format_version": 3,
+      "link_in_reply": true,
+      "media_attached": true,
+      "published_at": "2026-12-29T09:49:39+08:00"
     }
   ]
 }
