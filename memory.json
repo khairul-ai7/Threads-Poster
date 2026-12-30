@@ -1,7 +1,7 @@
 {
   "version": 2,
   "created_at": "2026-12-07T18:12:48+08:00",
-  "updated_at": "2026-12-30T12:40:39+08:00",
+  "updated_at": "2026-12-30T12:58:41+08:00",
   "posts": [
     {
       "id": "18120269234115840",
@@ -8078,6 +8078,12 @@
       "status": "completed",
       "details": "generated=0; skipped=1; failed=0; processed=0; detected=0; pending=0",
       "time": "2026-12-30T12:40:39+08:00"
+    },
+    {
+      "action": "own_reply_review",
+      "status": "completed",
+      "details": "generated=0; skipped=0; failed=0; processed=0; detected=0; pending=0",
+      "time": "2026-12-30T12:58:33+08:00"
     }
   ],
   "performance": [
@@ -11612,7 +11618,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 0.6666666666666666,
-      "updated_at": "2026-12-30T11:56:50+08:00",
+      "updated_at": "2026-12-30T12:58:41+08:00",
       "caption_digest": "5df8921461060b9f5f9bcbed4b9cbdd890d514c5c1c2abc42225371805ae165f",
       "day_one": {
         "views": 6,
@@ -11635,7 +11641,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 0.3333333333333333,
-      "updated_at": "2026-12-30T11:56:50+08:00",
+      "updated_at": "2026-12-30T12:58:41+08:00",
       "caption_digest": "7fe7de49ae733bef5b39b3d2593b0984a0194fe2acf137f4e89a07cd73bff598",
       "day_one": {
         "views": 12,
@@ -11658,7 +11664,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 1.3333333333333333,
-      "updated_at": "2026-12-30T11:56:50+08:00",
+      "updated_at": "2026-12-30T12:58:40+08:00",
       "caption_digest": "f3b0719a9e022793904c98cfb76fcdc20378431c5accb47bfac03fb77b77c8bb",
       "day_one": {
         "views": 3,
@@ -11681,7 +11687,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-30T11:56:49+08:00",
+      "updated_at": "2026-12-30T12:58:40+08:00",
       "caption_digest": "a79f8d5d7fb091266e4640ee7b051c7eb1e31df610b64b09fe1fa21f8a1b342f",
       "day_one": {
         "views": 10,
@@ -11704,7 +11710,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 0.3076923076923077,
-      "updated_at": "2026-12-30T11:56:49+08:00",
+      "updated_at": "2026-12-30T12:58:39+08:00",
       "caption_digest": "064e1f02e864cde33de05080215b89d5900976bbf36bb2a90ae392f9d006e913",
       "day_one": {
         "views": 11,
@@ -11727,7 +11733,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-30T11:56:49+08:00",
+      "updated_at": "2026-12-30T12:58:39+08:00",
       "caption_digest": "a81db7e88e43cf268cfcc46fff05713884937aa198b174614de6900bd1754761",
       "day_one": {
         "views": 7,
@@ -11750,7 +11756,7 @@
       },
       "weighted_engagements": 1,
       "engagement_rate": 0.1,
-      "updated_at": "2026-12-30T11:56:48+08:00",
+      "updated_at": "2026-12-30T12:58:38+08:00",
       "caption_digest": "ebfcef42a98d3ed70e58e28645f6edaa743160c8c3463b45230576bd1b7c2be0",
       "day_one": {
         "views": 9,
@@ -11773,7 +11779,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-30T11:56:48+08:00",
+      "updated_at": "2026-12-30T12:58:39+08:00",
       "caption_digest": "0bf153901c3a3e3b2cbba02d341ddac1481d3ab4a88374fa849a149a260095d1",
       "day_one": {
         "views": 13,
@@ -11796,7 +11802,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 0.5714285714285714,
-      "updated_at": "2026-12-30T11:56:48+08:00",
+      "updated_at": "2026-12-30T12:58:38+08:00",
       "caption_digest": "ed3178e1890e4a3efbb36b56fd2f0e6aa6bf85e1bf2ddf498a34232d3472f972",
       "day_one": {
         "views": 6,
@@ -11819,7 +11825,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 2.0,
-      "updated_at": "2026-12-30T11:56:48+08:00",
+      "updated_at": "2026-12-30T12:58:38+08:00",
       "caption_digest": "bf95908687de3cf20642890f75e99935a31cb5c6eefde9528fa08c2a6a51af84",
       "day_one": {
         "views": 2,
@@ -11842,7 +11848,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 0.8,
-      "updated_at": "2026-12-30T11:56:47+08:00",
+      "updated_at": "2026-12-30T12:58:38+08:00",
       "caption_digest": "67d5647c9f1e70d0102cf462bf75a74588c118c2b5afc2c826daf40e563efaa4",
       "day_one": {
         "views": 3,
@@ -11865,7 +11871,7 @@
       },
       "weighted_engagements": 13,
       "engagement_rate": 0.7647058823529411,
-      "updated_at": "2026-12-30T11:56:47+08:00",
+      "updated_at": "2026-12-30T12:58:37+08:00",
       "caption_digest": "34ca42e18cb255a62c66175d9ecec2299161b9cd72db4423404bec2b76f63833",
       "day_one": {
         "views": 9,
@@ -11888,7 +11894,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 0.36363636363636365,
-      "updated_at": "2026-12-30T11:56:47+08:00",
+      "updated_at": "2026-12-30T12:58:37+08:00",
       "caption_digest": "e8c188582b4ab65e644e620558f5a9a629ed25cab65e81121059abdbe38f5f02",
       "day_one": {
         "views": 10,
@@ -11911,7 +11917,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-30T11:56:47+08:00",
+      "updated_at": "2026-12-30T12:58:37+08:00",
       "caption_digest": "a07ebc9106ad1def1d30138d27779e0754a2b6caaf20ea13881770a7a9235a41",
       "day_one": {
         "views": 5,
@@ -11934,7 +11940,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-30T11:56:47+08:00",
+      "updated_at": "2026-12-30T12:58:36+08:00",
       "caption_digest": "0bf153901c3a3e3b2cbba02d341ddac1481d3ab4a88374fa849a149a260095d1",
       "day_one": {
         "views": 13,
@@ -11957,7 +11963,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 0.8,
-      "updated_at": "2026-12-30T11:56:46+08:00",
+      "updated_at": "2026-12-30T12:58:36+08:00",
       "caption_digest": "f5a376e67b80abd8bd1c703540fa8cb6ce493470a48cdddeb30fe8f9d91270e1",
       "day_one": {
         "views": 5,
@@ -11971,7 +11977,7 @@
       "topic": "(0.05sen/Page) A4 BLACK & WHITE, DOUBLE SIDED Printing service | Photocopy | Ebook | Notes | Examspaper | Booklet",
       "created_at": "2026-12-29T01:49:36+0000",
       "metrics": {
-        "views": 6,
+        "views": 7,
         "likes": 0,
         "replies": 2,
         "reposts": 0,
@@ -11979,8 +11985,8 @@
         "shares": 0
       },
       "weighted_engagements": 4,
-      "engagement_rate": 0.6666666666666666,
-      "updated_at": "2026-12-30T11:56:46+08:00",
+      "engagement_rate": 0.5714285714285714,
+      "updated_at": "2026-12-30T12:58:36+08:00",
       "caption_digest": "c21d8cb6fd6ebc23c5e93d321ed4377f338c9e5982186a359f260f19f017d1eb",
       "day_one": {
         "views": 6,
@@ -12003,7 +12009,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-30T11:56:46+08:00",
+      "updated_at": "2026-12-30T12:58:36+08:00",
       "caption_digest": "849292dfbde84014818e4a66b503ec5c0ea5451dafc3913b5e394199cf062f64"
     },
     {
@@ -12022,7 +12028,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-30T11:56:45+08:00",
+      "updated_at": "2026-12-30T12:58:35+08:00",
       "caption_digest": "b4e62f8d0fa993964e25f3a4b1f8a2dcd3d73e5f3e53a86739e9d5ad576d888b"
     },
     {
@@ -12041,7 +12047,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-30T11:56:46+08:00",
+      "updated_at": "2026-12-30T12:58:36+08:00",
       "caption_digest": "cdec529948607926efff4be1b8f239605cb6487c4c454a15ee62f2a290c6c4f6"
     },
     {
@@ -12060,7 +12066,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 1.0,
-      "updated_at": "2026-12-30T11:56:45+08:00",
+      "updated_at": "2026-12-30T12:58:35+08:00",
       "caption_digest": "358f43079ddd771243b8769593fd057dff99e4c0f954219e285c3fb8d7ba4114"
     },
     {
@@ -12069,6 +12075,25 @@
       "hook": "Jalan jauh sikit baru perasan jari kaki dah rapat sangat kat depan kasut 😂",
       "topic": "Hawkwell Women's Knit Walking Shoes Running Shoes Nurse Shoes Cloud Zero Active - Cushy/9501",
       "created_at": "2026-12-30T00:59:21+0000",
+      "metrics": {
+        "views": 6,
+        "likes": 0,
+        "replies": 2,
+        "reposts": 0,
+        "quotes": 0,
+        "shares": 0
+      },
+      "weighted_engagements": 4,
+      "engagement_rate": 0.6666666666666666,
+      "updated_at": "2026-12-30T12:58:35+08:00",
+      "caption_digest": "67a8e7c2481759447a12a4e82ce5021de19314904aaa4549c5796fc797fd6a9e"
+    },
+    {
+      "id": "18424605940092287",
+      "category": "affiliate",
+      "hook": "Lampu siling nampak sama je tapi lubang dia lain saiz 🫠",
+      "topic": "[SIRIM] LED Downlight Round Square 6W 9W 12W 18W 20W 24W  4\" 6'' 8\" Recessed Downlight Panel Celling Lampu Daylight Warm",
+      "created_at": "2026-12-30T02:00:40+0000",
       "metrics": {
         "views": 4,
         "likes": 0,
@@ -12079,26 +12104,7 @@
       },
       "weighted_engagements": 4,
       "engagement_rate": 1.0,
-      "updated_at": "2026-12-30T11:56:45+08:00",
-      "caption_digest": "67a8e7c2481759447a12a4e82ce5021de19314904aaa4549c5796fc797fd6a9e"
-    },
-    {
-      "id": "18424605940092287",
-      "category": "affiliate",
-      "hook": "Lampu siling nampak sama je tapi lubang dia lain saiz 🫠",
-      "topic": "[SIRIM] LED Downlight Round Square 6W 9W 12W 18W 20W 24W  4\" 6'' 8\" Recessed Downlight Panel Celling Lampu Daylight Warm",
-      "created_at": "2026-12-30T02:00:40+0000",
-      "metrics": {
-        "views": 2,
-        "likes": 0,
-        "replies": 2,
-        "reposts": 0,
-        "quotes": 0,
-        "shares": 0
-      },
-      "weighted_engagements": 4,
-      "engagement_rate": 2.0,
-      "updated_at": "2026-12-30T11:56:44+08:00",
+      "updated_at": "2026-12-30T12:58:35+08:00",
       "caption_digest": "a395fec548e4a65c1bf1b4b9cd2c6e6dc5a8ca93d2a4268040bdf04d34902a4e"
     },
     {
@@ -12108,7 +12114,7 @@
       "topic": "Life / Cerita Kehidupan: Perbualan affiliate: apa maklumat produk yang korang wajib tahu sebelum membeli?",
       "created_at": "2026-12-30T02:53:42+0000",
       "metrics": {
-        "views": 24,
+        "views": 29,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -12117,7 +12123,7 @@
       },
       "weighted_engagements": 0,
       "engagement_rate": 0.0,
-      "updated_at": "2026-12-30T11:56:44+08:00",
+      "updated_at": "2026-12-30T12:58:34+08:00",
       "caption_digest": "8c8510debdb76188ff05c933d66d6489da82027a05d16bd7ce3372fe9a72b6a3"
     },
     {
@@ -12127,7 +12133,7 @@
       "topic": "Clashe Palazzo JEANS Women Elastic Waistband Casual Plus Size S-10XL Denim Pants Wanita Solid Color Celana Baggy Jeans",
       "created_at": "2026-12-30T03:56:18+0000",
       "metrics": {
-        "views": 0,
+        "views": 1,
         "likes": 0,
         "replies": 2,
         "reposts": 0,
@@ -12135,8 +12141,8 @@
         "shares": 0
       },
       "weighted_engagements": 4,
-      "engagement_rate": null,
-      "updated_at": "2026-12-30T11:56:44+08:00",
+      "engagement_rate": 4.0,
+      "updated_at": "2026-12-30T12:58:34+08:00",
       "caption_digest": "978790283ce912099fe9ee458973e45dc2dae9e5d02b8bc52ca6a49e7be8baa9"
     }
   ],
@@ -12146,31 +12152,31 @@
         "hook": "Nak cari geng baru kat sini. Dah follow, komen done ya 🤍",
         "score": 0.34,
         "category": "community",
-        "time": "2026-12-30T11:56:51+08:00"
+        "time": "2026-12-30T12:58:42+08:00"
       },
       {
         "hook": "Sapa sini rindu nak tambah geng baru? Mai sat, kita ⁠support creator lokal sesama kita.",
         "score": 0.3181818181818182,
         "category": "community",
-        "time": "2026-12-30T11:56:51+08:00"
+        "time": "2026-12-30T12:58:42+08:00"
       },
       {
         "hook": "Kadang penat juga fikir menu apa nak masak hari ni 🫠",
         "score": 0.2857142857142857,
         "category": "community",
-        "time": "2026-12-30T11:56:51+08:00"
+        "time": "2026-12-30T12:58:42+08:00"
       },
       {
         "hook": "Ada orang suka lipat baju terus simpan, ada yang jenis tumpuk atas kerusi dulu. Korang team mana? 🧺",
         "score": 0.2413793103448276,
         "category": "community",
-        "time": "2026-12-30T11:56:51+08:00"
+        "time": "2026-12-30T12:58:42+08:00"
       },
       {
         "hook": "Nak tambah geng baru. Dah follow, komen DONE ya ✨",
         "score": 0.1984924623115578,
         "category": "community",
-        "time": "2026-12-30T11:56:51+08:00"
+        "time": "2026-12-30T12:58:42+08:00"
       }
     ],
     "topic_scores": {
