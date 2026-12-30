@@ -1,7 +1,7 @@
 {
   "date": "2026-12-31",
   "published": {
-    "affiliate": 0,
+    "affiliate": 1,
     "community": 1,
     "life": 0,
     "conversation": 1
@@ -12,11 +12,14 @@
     "life": 0
   },
   "used_products": {
-    "affiliate": [],
+    "affiliate": [
+      "https://s.shopee.com.my/5qAJzfaenI"
+    ],
     "community": []
   },
   "published_ids": [
-    "18109742738651851"
+    "18109742738651851",
+    "18124654166013058"
   ],
   "used_topics": [
     "Life / Cerita Kehidupan: Perbualan affiliate: korang suka tengok perbandingan beberapa produk atau satu review mendalam?",
@@ -29,7 +32,19 @@
     "Life / Cerita Kehidupan: Perbualan affiliate: apa maklumat produk yang korang wajib tahu sebelum membeli?",
     "Life / Cerita Kehidupan: Perbualan harian: pengalaman membeli-belah online dan tip elak tersalah beli"
   ],
-  "last_published_at": "2026-12-31T00:25:34+08:00",
+  "last_published_at": "2026-12-31T07:40:37+08:00",
   "pending_affiliate_threads": [],
-  "community_turn_due": false
+  "community_turn_due": false,
+  "affiliate_threads": [
+    {
+      "product_id": "17667315532",
+      "page_one_id": "18124654166013058",
+      "page_two_id": "18131886253919204",
+      "page_three_id": "18139078321825769",
+      "format_version": 3,
+      "link_in_reply": true,
+      "media_attached": true,
+      "published_at": "2026-12-31T07:40:16+08:00"
+    }
+  ]
 }
