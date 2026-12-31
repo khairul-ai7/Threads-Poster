@@ -2,9 +2,9 @@
   "date": "2027-01-01",
   "published": {
     "affiliate": 0,
-    "community": 1,
+    "community": 2,
     "life": 0,
-    "conversation": 1
+    "conversation": 2
   },
   "preview": {
     "affiliate": 0,
@@ -16,7 +16,8 @@
     "community": []
   },
   "published_ids": [
-    "17880910269587622"
+    "17880910269587622",
+    "18110418470566859"
   ],
   "used_topics": [
     "Life / Cerita Kehidupan: Perbualan santai: pendapat berbeza tentang perkara kecil dalam kehidupan",
@@ -27,9 +28,10 @@
     "Life / Cerita Kehidupan: Perbualan affiliate: apa maklumat produk yang korang wajib tahu sebelum membeli?",
     "Life / Cerita Kehidupan: Perbualan harian: pengalaman membeli-belah online dan tip elak tersalah beli",
     "Life / Cerita Kehidupan: Perbualan harian: rutin selepas balik kerja dan cara recharge tenaga",
-    "Life / Cerita Kehidupan: Perbualan santai: tip praktikal rumah, keluarga, kerja dan kehidupan"
+    "Life / Cerita Kehidupan: Perbualan santai: tip praktikal rumah, keluarga, kerja dan kehidupan",
+    "Life / Cerita Kehidupan: Perbualan harian: pilihan makanan, tempat makan dan tip berjimat"
   ],
-  "last_published_at": "2027-01-01T00:51:27+08:00",
+  "last_published_at": "2027-01-01T03:46:25+08:00",
   "pending_affiliate_threads": [],
   "community_turn_due": false
 }
