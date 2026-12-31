@@ -1,7 +1,7 @@
 {
   "version": 2,
   "created_at": "2026-12-07T18:12:48+08:00",
-  "updated_at": "2027-01-01T07:39:21+08:00",
+  "updated_at": "2027-01-01T07:51:33+08:00",
   "posts": [
     {
       "id": "18120269234115840",
@@ -8716,6 +8716,12 @@
       "status": "success",
       "details": "mode=affiliate; post_id=17957230665054906; topic=New Clear PVC Tote Bag/Cosmetic Bag/Gift Bag/Goodies Bag/Travel Accessories/PVC Transparent Bag",
       "time": "2027-01-01T07:39:08+08:00"
+    },
+    {
+      "action": "own_reply_review",
+      "status": "completed",
+      "details": "generated=0; skipped=1; failed=0; processed=0; detected=0; pending=0",
+      "time": "2027-01-01T07:51:33+08:00"
     }
   ],
   "performance": [
